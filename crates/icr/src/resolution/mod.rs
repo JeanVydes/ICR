@@ -6,16 +6,16 @@
 //! the network. It performs no generic JSON merge and no provider inheritance:
 //! every step is an explicit domain rule.
 //!
-//! The request and result types live in [`contract`]; this module holds the
-//! algorithm.
+//! The request and result types live in `contract` and `outcome`; the route
+//! map lives in `route`; this module holds the algorithm.
 
 mod contract;
 mod outcome;
-
-use norte_types::InferenceOperation;
+mod route;
 
 pub use contract::{CanonicalValue, PropertyProvenance, ResolutionRequest};
 pub use outcome::{AmbiguousBinding, NotApplicableReason, ResolutionOutcome, ResolvedContract};
+pub use route::route_endpoint;
 
 use serde::Serialize;
 use thiserror::Error;
@@ -66,7 +66,7 @@ pub fn resolve(
         }));
     };
 
-    let endpoint = route_endpoint(request.operation);
+    let endpoint = route::route_endpoint(request.operation);
     let route = surface.routes.get(&endpoint).cloned();
     let mut unresolved = Vec::new();
     if matches!(surface.base_url, Knowledge::Unknown) {
@@ -84,10 +84,11 @@ pub fn resolve(
         }));
     };
     let quirks = applicable_quirks(contract, request);
-    let effective_quirks = crate::records::QuirkKnowledge {
-        assertions: quirks.clone(),
-    }
-    .effective();
+    // An executable projection cannot combine incompatible quirks: if the
+    // requested conditions still leave two payloads of one category
+    // applicable, resolution reports ambiguity instead of choosing one.
+    let effective_quirks =
+        crate::records::effective_for(&quirks, &request.conditions, &request.as_of);
     if effective_quirks.is_err() {
         return Ok(ResolutionOutcome::Ambiguous(AmbiguousBinding {
             candidates: vec![binding.contract.clone()],
@@ -193,34 +194,7 @@ fn provenance(
     provenance
 }
 
-/// The endpoint a Norte operation is routed through.
-#[must_use]
-pub fn route_endpoint(operation: InferenceOperation) -> norte_types::Endpoint {
-    match operation {
-        InferenceOperation::Embeddings => norte_types::Endpoint::Embedding,
-        InferenceOperation::CountTokens => norte_types::Endpoint::CountTokens,
-        InferenceOperation::Batch => norte_types::Endpoint::BatchSubmit,
-        InferenceOperation::Realtime => norte_types::Endpoint::Realtime,
-        InferenceOperation::Rerank => norte_types::Endpoint::Rerank,
-        InferenceOperation::ImageGeneration => norte_types::Endpoint::ImageGeneration,
-        InferenceOperation::ImageEditing => norte_types::Endpoint::ImageEditing,
-        InferenceOperation::Transcription => norte_types::Endpoint::SpeechRecognition,
-        InferenceOperation::SpeechSynthesis => norte_types::Endpoint::SpeechSynthesis,
-        InferenceOperation::AudioGeneration => norte_types::Endpoint::AudioGeneration,
-        InferenceOperation::MusicGeneration => norte_types::Endpoint::MusicGeneration,
-        InferenceOperation::VideoGeneration => norte_types::Endpoint::VideoGeneration,
-        InferenceOperation::VideoEditing => norte_types::Endpoint::VideoOperation,
-        InferenceOperation::Moderation => norte_types::Endpoint::Moderation,
-        InferenceOperation::Classification => norte_types::Endpoint::Classification,
-        InferenceOperation::Decision => norte_types::Endpoint::Decision,
-        // Generation is the inference route, and Norte's operation enum is
-        // non-exhaustive: an operation with no dedicated route is described by
-        // that same route.
-        _ => norte_types::Endpoint::Inference,
-    }
-}
-
-/// The quirks asserted for this request, with no incompatible pair.
+/// The quirks whose scope applies to this request.
 fn applicable_quirks(contract: &Contract, request: &ResolutionRequest) -> Vec<QuirkAssertion> {
     let mut quirks: Vec<QuirkAssertion> = contract
         .quirks
@@ -232,6 +206,7 @@ fn applicable_quirks(contract: &Contract, request: &ResolutionRequest) -> Vec<Qu
                 .operation
                 .is_none_or(|operation| operation == request.operation)
         })
+        .filter(|assertion| crate::records::applies_to(&assertion.scope, &request.conditions))
         .filter(|assertion| assertion.scope.is_valid_at(&request.as_of))
         .cloned()
         .collect();

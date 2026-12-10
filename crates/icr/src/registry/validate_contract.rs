@@ -26,13 +26,14 @@ pub fn validate_contract(
             to: format!("surface {}", contract.surface),
         });
     }
-    contract
-        .quirks
-        .effective()
-        .map_err(|conflict| RegistryError::IncompatibleQuirks {
+    // Only a structurally inconsistent declaration is invalid. Overlapping
+    // incompatible scopes are preserved as disputed knowledge.
+    if let Some(conflict) = contract.quirks.structural_inconsistency() {
+        return Err(RegistryError::IncompatibleQuirks {
             contract: id.clone(),
             detail: conflict.to_string(),
-        })?;
+        });
+    }
     let context = format!("contract {id}");
     for operation in &contract.wire.operations {
         check_knowledge_evidence(&operation.transport, evidence, &context)?;

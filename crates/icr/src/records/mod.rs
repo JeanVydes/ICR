@@ -5,6 +5,7 @@ mod contract_record;
 mod model;
 mod offering;
 mod provider;
+mod quirk;
 mod surface;
 mod wire;
 
@@ -16,6 +17,7 @@ pub use contract_record::{Contract, GenerationKnowledge};
 pub use model::ModelRecord;
 pub use offering::{Offering, OfferingBinding};
 pub use provider::{Documentation, Provider};
+pub use quirk::{QuirkRelation, applies_to, effective_for, relate, structural_inconsistency};
 pub use surface::{ApiSurface, RouteKnowledge};
 pub use wire::{
     ExtensionDocument, Extensions, OperationDescription, QuirkAssertion, QuirkConflict,

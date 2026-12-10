@@ -1,0 +1,175 @@
+{
+  "$defs": {
+    "ExecutionMode": {
+      "description": "A distinct way to execute an operation, not a property of every model call.",
+      "oneOf": [
+        {
+          "description": "Return one complete response.",
+          "properties": {
+            "mode": {
+              "const": "unary",
+              "type": "string"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Return an incrementally consumed response.",
+          "properties": {
+            "mode": {
+              "const": "stream",
+              "type": "string"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Submit a remote job and release the request.",
+          "properties": {
+            "actions": {
+              "items": {
+                "$ref": "#/$defs/JobAction"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "mode": {
+              "const": "job",
+              "type": "string"
+            }
+          },
+          "required": [
+            "mode",
+            "actions"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Hold a bidirectional session; not a response stream.",
+          "properties": {
+            "mode": {
+              "const": "duplex",
+              "type": "string"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "JobAction": {
+      "description": "A remote-job action supported independently of submission.",
+      "oneOf": [
+        {
+          "const": "retrieve",
+          "description": "Retrieve a job snapshot.",
+          "type": "string"
+        },
+        {
+          "const": "list",
+          "description": "List jobs visible in the namespace.",
+          "type": "string"
+        },
+        {
+          "const": "cancel",
+          "description": "Request cancellation at the provider.",
+          "type": "string"
+        },
+        {
+          "const": "results",
+          "description": "Read individual correlated results or output artifacts.",
+          "type": "string"
+        }
+      ]
+    },
+    "ModelKey": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "ValidityInterval": {
+      "description": "A half-open interval `[start, end)` of instants.\n\nA missing bound is unbounded on that side. `end` must be after `start` when\nboth are present, so an empty interval cannot be constructed.",
+      "properties": {
+        "end": {
+          "description": "The instant it stops applying, exclusive.",
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "start": {
+          "description": "The first instant the assertion applies, inclusive.",
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The conditions under which an assertion applies.\n\n`None` means the condition is not restricted by that field. It does not\nmean the underlying value was verified universally.",
+  "properties": {
+    "access_tier": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelKey"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The access tier it applies to."
+    },
+    "deployment": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelKey"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The deployment it applies to."
+    },
+    "execution": {
+      "description": "The execution modes it applies to.",
+      "items": {
+        "$ref": "#/$defs/ExecutionMode"
+      },
+      "type": "array"
+    },
+    "region": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelKey"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The region the assertion was established in."
+    },
+    "validity": {
+      "$ref": "#/$defs/ValidityInterval",
+      "default": {},
+      "description": "When it applies."
+    }
+  },
+  "title": "Applicability",
+  "type": "object"
+}

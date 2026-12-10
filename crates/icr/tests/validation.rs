@@ -63,6 +63,7 @@ fn an_offering_cannot_bind_another_providers_surface() {
             surface_record("other-cloud/chat", "other-cloud"),
         )]
         .into(),
+        BTreeMap::new(),
         EvidenceIndex::default(),
     )
     .expect_err("fails");
@@ -96,6 +97,7 @@ fn a_duplicate_binding_is_rejected() {
             surface_record("example-cloud/chat", "example-cloud"),
         )]
         .into(),
+        BTreeMap::new(),
         EvidenceIndex::default(),
     )
     .expect_err("fails");

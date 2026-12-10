@@ -119,6 +119,14 @@ pub enum RegistryError {
         /// The absent source, as written.
         source_id: String,
     },
+    /// A contract asserts incompatible payloads of one quirk category.
+    #[error("contract {contract} has incompatible quirks: {detail}")]
+    IncompatibleQuirks {
+        /// The contract.
+        contract: crate::identity::ContractId,
+        /// The conflict.
+        detail: String,
+    },
     /// An observation assertion has an empty identifier.
     #[error("observation {observation} has an assertion with an empty identifier")]
     EmptyAssertion {

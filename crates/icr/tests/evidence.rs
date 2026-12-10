@@ -94,22 +94,12 @@ fn a_source_revision_must_name_a_known_source() {
             "lifecycle": { "state": "unknown" }
         }),
     );
+    let mut evidence = common::evidence_index();
+    evidence.sources.clear();
     write(
         &dir,
         "evidence.json",
-        &serde_json::json!({
-            "sources": {},
-            "revisions": {
-                "example-cloud/docs-r1": {
-                    "id": "example-cloud/docs-r1",
-                    "source": "example-cloud/docs",
-                    "retrieved_at": "2026-01-02T03:04:05Z",
-                    "digest": "a".repeat(64),
-                    "effective_url": "https://docs.example.invalid/models"
-                }
-            },
-            "observations": {}
-        }),
+        &serde_json::to_value(evidence).expect("serializes"),
     );
     let error = Registry::load(&dir).expect_err("fails");
     assert!(

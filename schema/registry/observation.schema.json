@@ -1,0 +1,199 @@
+{
+  "$defs": {
+    "AssertionOutcome": {
+      "description": "The conclusion of one assertion.",
+      "oneOf": [
+        {
+          "description": "The expected structure was observed.",
+          "properties": {
+            "result": {
+              "const": "passed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The observation did not establish the assertion.",
+          "properties": {
+            "reason": {
+              "description": "Why it could not be decided.",
+              "type": "string"
+            },
+            "result": {
+              "const": "inconclusive",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Negative evidence under a recorded scope.",
+          "properties": {
+            "reason": {
+              "description": "What was observed.",
+              "type": "string"
+            },
+            "result": {
+              "const": "failed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The assertion was not executed.",
+          "properties": {
+            "reason": {
+              "description": "Why it was not executed.",
+              "type": "string"
+            },
+            "result": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result",
+            "reason"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "AssertionRecord": {
+      "additionalProperties": false,
+      "description": "One evaluated assertion and its outcome.",
+      "properties": {
+        "id": {
+          "description": "The assertion identifier referenced by evidence.",
+          "type": "string"
+        },
+        "outcome": {
+          "$ref": "#/$defs/AssertionOutcome",
+          "description": "What was concluded."
+        }
+      },
+      "required": [
+        "id",
+        "outcome"
+      ],
+      "type": "object"
+    },
+    "ModelIdJson": {
+      "description": "A model identifier accepted by a provider, as written.",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9\\-_.:/@]+$",
+      "type": "string"
+    },
+    "ObservationId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "ProbeId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "ProviderIdJson": {
+      "description": "A Norte provider name, as written.",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-z0-9\\-_/]+$",
+      "type": "string"
+    },
+    "SurfaceId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "VerificationScope": {
+      "additionalProperties": false,
+      "description": "What one observation applied to.",
+      "properties": {
+        "model_id": {
+          "$ref": "#/$defs/ModelIdJson",
+          "description": "The provider's model identifier."
+        },
+        "provider": {
+          "$ref": "#/$defs/ProviderIdJson",
+          "description": "The provider."
+        },
+        "surface": {
+          "$ref": "#/$defs/SurfaceId",
+          "description": "The API surface."
+        }
+      },
+      "required": [
+        "provider",
+        "model_id",
+        "surface"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A recorded observation, referenced by evidence.\n\nObservations are produced by the verification executor, never asserted by\na research model.",
+  "properties": {
+    "artifacts": {
+      "description": "Sanitized artifact references.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "assertions": {
+      "description": "The assertions the observation evaluated, each with its outcome.",
+      "items": {
+        "$ref": "#/$defs/AssertionRecord"
+      },
+      "type": "array"
+    },
+    "id": {
+      "$ref": "#/$defs/ObservationId",
+      "description": "The observation identity."
+    },
+    "observed_at": {
+      "description": "When it was observed.",
+      "format": "date-time",
+      "type": "string"
+    },
+    "probe": {
+      "$ref": "#/$defs/ProbeId",
+      "description": "The probe that produced it."
+    },
+    "target": {
+      "$ref": "#/$defs/VerificationScope",
+      "description": "The provider, model identifier and surface it applied to."
+    }
+  },
+  "required": [
+    "id",
+    "probe",
+    "target",
+    "observed_at",
+    "assertions"
+  ],
+  "title": "ObservationRecord",
+  "type": "object"
+}

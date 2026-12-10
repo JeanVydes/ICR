@@ -107,14 +107,24 @@ pub fn evidence_document() -> serde_json::Value {
 }
 
 pub fn valid_dataset(dir: &std::path::Path) {
+    write_manifest(dir);
+    write_provider(dir);
+    write_model(dir);
+    write_surface(dir);
+    write_offering(dir);
+    write_contract(dir);
+    write(dir, "evidence.json", &evidence_document());
+}
+
+fn write_manifest(dir: &std::path::Path) {
     write(
         dir,
         "manifest.json",
-        &serde_json::json!({
-            "schema_version": "0.1.0",
-            "format": "icr"
-        }),
+        &serde_json::json!({ "schema_version": "0.1.0", "format": "icr" }),
     );
+}
+
+fn write_provider(dir: &std::path::Path) {
     write(
         dir,
         "providers/example-cloud.json",
@@ -126,6 +136,9 @@ pub fn valid_dataset(dir: &std::path::Path) {
             "lifecycle": { "state": "established", "value": "active", "evidence": [evidence()] }
         }),
     );
+}
+
+fn write_model(dir: &std::path::Path) {
     write(
         dir,
         "models/example-lab/model-x.json",
@@ -135,6 +148,9 @@ pub fn valid_dataset(dir: &std::path::Path) {
             "lifecycle": { "state": "unknown" }
         }),
     );
+}
+
+fn write_surface(dir: &std::path::Path) {
     write(
         dir,
         "surfaces/example-cloud/chat.json",
@@ -148,6 +164,9 @@ pub fn valid_dataset(dir: &std::path::Path) {
             }
         }),
     );
+}
+
+fn write_offering(dir: &std::path::Path) {
     write(
         dir,
         "offerings/example-cloud/model-x.json",
@@ -169,7 +188,63 @@ pub fn valid_dataset(dir: &std::path::Path) {
             }
         }),
     );
-    write(dir, "evidence.json", &evidence_document());
+}
+
+fn write_contract(dir: &std::path::Path) {
+    write(
+        dir,
+        "contracts/example-cloud/model-x-chat.json",
+        &serde_json::json!({
+            "id": "example-cloud/model-x-chat",
+            "surface": "example-cloud/chat",
+            "wire": {
+                "family": "example-chat",
+                "operations": [{
+                    "operation": "generation",
+                    "transport": { "state": "established", "value": "http", "evidence": [evidence()] },
+                    "execution": [
+                        { "state": "established", "value": { "mode": "unary" }, "evidence": [evidence()] },
+                        { "state": "established", "value": { "mode": "stream" }, "evidence": [observation_evidence()] }
+                    ]
+                }]
+            },
+            "operations": ["generation"],
+            "generation": {
+                "input": { "text": { "state": "established", "value": true, "evidence": [evidence()] } },
+                "output": { "text": { "state": "established", "value": true, "evidence": [evidence()] } },
+                "tools": {
+                    "calling": { "state": "unknown" },
+                    "parallel_calls": { "state": "unknown" },
+                    "arguments": { "state": "unknown" }
+                },
+                "reasoning": {
+                    "format": { "state": "unknown" },
+                    "replay": { "state": "unknown" },
+                    "control": { "state": "unknown" }
+                },
+                "streaming": {
+                    "framing": { "state": "established", "value": "sse", "evidence": [observation_evidence()] },
+                    "termination": { "state": "established", "value": "sentinel_required", "evidence": [observation_evidence()] },
+                    "usage": { "state": "unknown" }
+                },
+                "limits": {
+                    "context_window": { "state": "unknown" },
+                    "max_output_tokens": { "state": "unknown" }
+                }
+            },
+            "quirks": {
+                "assertions": [{
+                    "surface": "example-cloud/chat",
+                    "operation": "generation",
+                    "scope": { "validity": {} },
+                    "deviation": {
+                        "value": { "stream_framing": "sse" },
+                        "evidence": [observation_evidence()]
+                    }
+                }]
+            }
+        }),
+    );
 }
 
 #[allow(dead_code, reason = "shared fixture used by some test binaries only")]

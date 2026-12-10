@@ -9,6 +9,7 @@ mod error;
 mod loader;
 mod strict_json;
 mod validate;
+mod validate_contract;
 mod validate_evidence;
 mod validate_model;
 
@@ -16,6 +17,7 @@ pub use error::RegistryError;
 pub use loader::{DatasetManifest, read_json};
 pub use strict_json::parse_unique;
 pub use validate::{validate_offering, validate_registry};
+pub use validate_contract::validate_contract;
 pub use validate_evidence::{check_evidence, check_evidence_ref, check_knowledge_evidence};
 pub use validate_model::check_model_knowledge;
 
@@ -25,8 +27,9 @@ use norte_core::ProviderId;
 
 use crate::{
     evidence::EvidenceIndex,
-    identity::{ModelKey, OfferingId, SurfaceId},
-    records::{ApiSurface, ModelRecord, Offering, Provider},
+    identity::{ContractId, ModelKey, OfferingId, SurfaceId},
+    knowledge::Knowledge,
+    records::{ApiSurface, Contract, ModelRecord, Offering, Provider},
 };
 
 /// The provider records, keyed by provider identity.
@@ -41,6 +44,12 @@ pub type OfferingIndex = BTreeMap<OfferingId, Offering>;
 /// The provider API surfaces, keyed by surface identity.
 pub type SurfaceIndex = BTreeMap<SurfaceId, ApiSurface>;
 
+/// The descriptive contracts, keyed by contract identity.
+pub type ContractIndex = BTreeMap<ContractId, Contract>;
+
+/// Known context-window sizes, in tokens.
+pub type ContextWindowKnowledge = Knowledge<u64>;
+
 /// A validated dataset, immutable after loading.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, schemars::JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -50,6 +59,7 @@ pub struct Registry {
     models: ModelIndex,
     offerings: OfferingIndex,
     surfaces: SurfaceIndex,
+    contracts: ContractIndex,
     evidence: EvidenceIndex,
 }
 
@@ -74,9 +84,10 @@ impl Registry {
         models: ModelIndex,
         offerings: OfferingIndex,
         surfaces: SurfaceIndex,
+        contracts: ContractIndex,
         evidence: EvidenceIndex,
     ) -> Result<Self, RegistryError> {
-        validate::validate_registry(providers, models, offerings, surfaces, evidence)
+        validate::validate_registry(providers, models, offerings, surfaces, contracts, evidence)
     }
 
     /// Builds a Registry from parts that validation has already checked.
@@ -85,6 +96,7 @@ impl Registry {
         models: ModelIndex,
         offerings: OfferingIndex,
         surfaces: SurfaceIndex,
+        contracts: ContractIndex,
         evidence: EvidenceIndex,
     ) -> Self {
         Self {
@@ -92,6 +104,7 @@ impl Registry {
             models,
             offerings,
             surfaces,
+            contracts,
             evidence,
         }
     }
@@ -120,6 +133,12 @@ impl Registry {
         &self.surfaces
     }
 
+    /// The descriptive contracts.
+    #[must_use]
+    pub const fn contracts(&self) -> &ContractIndex {
+        &self.contracts
+    }
+
     /// The evidence records.
     #[must_use]
     pub const fn evidence(&self) -> &EvidenceIndex {
@@ -134,6 +153,7 @@ impl Registry {
             models: self.models.len(),
             offerings: self.offerings.len(),
             surfaces: self.surfaces.len(),
+            contracts: self.contracts.len(),
             source_revisions: self.evidence.revisions.len(),
             observations: self.evidence.observations.len(),
         }
@@ -151,6 +171,8 @@ pub struct ValidationSummary {
     pub offerings: usize,
     /// API surfaces.
     pub surfaces: usize,
+    /// Descriptive contracts.
+    pub contracts: usize,
     /// Captured source revisions.
     pub source_revisions: usize,
     /// Recorded observations.
@@ -161,11 +183,12 @@ impl std::fmt::Display for ValidationSummary {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(
             formatter,
-            "valid: {} providers, {} models, {} offerings, {} surfaces, {} source revisions, {} observations",
+            "valid: {} providers, {} models, {} offerings, {} surfaces, {} contracts, {} source revisions, {} observations",
             self.providers,
             self.models,
             self.offerings,
             self.surfaces,
+            self.contracts,
             self.source_revisions,
             self.observations
         )

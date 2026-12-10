@@ -7,11 +7,12 @@ use crate::{
     identity::{OfferingId, SurfaceId},
     records::Offering,
     registry::{
-        ModelIndex, OfferingIndex, ProviderIndex, Registry, RegistryError, SurfaceIndex,
-        check_knowledge_evidence, check_model_knowledge,
+        ContractIndex, ModelIndex, OfferingIndex, ProviderIndex, Registry, RegistryError,
+        SurfaceIndex, check_knowledge_evidence, check_model_knowledge,
     },
 };
 
+use super::validate_contract::validate_contract;
 use super::validate_evidence::check_evidence_index;
 
 /// Validates parsed records as one coherent graph.
@@ -26,11 +27,17 @@ pub fn validate_registry(
     models: ModelIndex,
     offerings: OfferingIndex,
     surfaces: SurfaceIndex,
+    contracts: ContractIndex,
     evidence: EvidenceIndex,
 ) -> Result<Registry, RegistryError> {
-    check_keys(&providers, &models, &surfaces, &evidence)?;
+    check_keys(&providers, &models, &surfaces, &contracts, &evidence)?;
     for (id, offering) in &offerings {
-        validate_offering(id, offering, &providers, &models, &surfaces, &evidence)?;
+        validate_offering(
+            id, offering, &providers, &models, &surfaces, &contracts, &evidence,
+        )?;
+    }
+    for (id, contract) in &contracts {
+        validate_contract(id, contract, &surfaces, &evidence)?;
     }
     check_provider_references(&providers, &surfaces, &evidence)?;
     check_evidence_index(&evidence)?;
@@ -63,7 +70,7 @@ pub fn validate_registry(
         }
     }
     Ok(Registry::from_validated(
-        providers, models, offerings, surfaces, evidence,
+        providers, models, offerings, surfaces, contracts, evidence,
     ))
 }
 
@@ -72,6 +79,7 @@ fn check_keys(
     providers: &ProviderIndex,
     models: &ModelIndex,
     surfaces: &SurfaceIndex,
+    contracts: &ContractIndex,
     evidence: &EvidenceIndex,
 ) -> Result<(), RegistryError> {
     for (key, provider) in providers {
@@ -95,6 +103,14 @@ fn check_keys(
             return Err(RegistryError::KeyMismatch {
                 path: format!("surfaces/{id}"),
                 declared: surface.id.to_string(),
+            });
+        }
+    }
+    for (id, contract) in contracts {
+        if id != &contract.id {
+            return Err(RegistryError::KeyMismatch {
+                path: format!("contracts/{id}"),
+                declared: contract.id.to_string(),
             });
         }
     }
@@ -129,6 +145,7 @@ pub fn validate_offering(
     providers: &ProviderIndex,
     models: &ModelIndex,
     surfaces: &SurfaceIndex,
+    contracts: &ContractIndex,
     evidence: &EvidenceIndex,
 ) -> Result<(), RegistryError> {
     if id != &offering.id {
@@ -175,6 +192,16 @@ pub fn validate_offering(
             return Err(RegistryError::DuplicateBinding {
                 offering: id.clone(),
                 surface: binding.surface.clone(),
+            });
+        }
+    }
+    // Referential checks follow the structural ones, so a malformed binding is
+    // reported as malformed before its target is looked up.
+    for binding in &offering.bindings {
+        if !contracts.contains_key(&binding.contract) {
+            return Err(RegistryError::MissingReference {
+                from: format!("offering {id} binding"),
+                to: format!("contract {}", binding.contract),
             });
         }
     }

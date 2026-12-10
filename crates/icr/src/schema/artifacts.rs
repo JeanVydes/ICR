@@ -9,13 +9,18 @@ use std::{path::Path, path::PathBuf};
 use thiserror::Error;
 
 use crate::{
-    evidence::{EvidenceIndex, EvidenceRef, EvidenceRefs, SourceRevision},
+    evidence::{
+        EvidenceIndex, EvidenceRef, EvidenceRefs, ObservationRecord, Source, SourceRevision,
+    },
     identity::{
         ContractId, ModelKey, ObservationId, OfferingId, ProbeId, RevisionId, SchemaId, SourceId,
         SourceRevisionId, SurfaceId,
     },
-    knowledge::{Knowledge, Lifecycle},
-    records::{ApiSurface, ModelRecord, Offering, Provider},
+    knowledge::{Applicability, Knowledge, Lifecycle, ValidityInterval},
+    records::{
+        ApiSurface, Contract, GenerationContract, ModelRecord, Offering, Provider, QuirkAssertion,
+        WireContract,
+    },
     registry::{DatasetManifest, Registry},
 };
 
@@ -65,6 +70,17 @@ fn artifacts() -> Vec<Artifact> {
         artifact!("registry/model.schema.json", ModelRecord),
         artifact!("registry/offering.schema.json", Offering),
         artifact!("registry/surface.schema.json", ApiSurface),
+        artifact!("registry/contract.schema.json", Contract),
+        artifact!("registry/wire.schema.json", WireContract),
+        artifact!("registry/quirk-assertion.schema.json", QuirkAssertion),
+        artifact!(
+            "registry/generation-contract.schema.json",
+            GenerationContract
+        ),
+        artifact!("registry/applicability.schema.json", Applicability),
+        artifact!("registry/validity-interval.schema.json", ValidityInterval),
+        artifact!("registry/source.schema.json", Source),
+        artifact!("registry/observation.schema.json", ObservationRecord),
         artifact!("registry/evidence.schema.json", EvidenceIndex),
         artifact!("registry/source-revision.schema.json", SourceRevision),
         artifact!("registry/dataset-manifest.schema.json", DatasetManifest),

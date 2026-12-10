@@ -1,0 +1,1253 @@
+{
+  "$defs": {
+    "Claim": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "description": "The candidate value.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Claim2": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "$ref": "#/$defs/ToolArgumentsFormat",
+          "description": "The candidate value."
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Claim3": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "$ref": "#/$defs/ReasoningFormat",
+          "description": "The candidate value."
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Claim4": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "$ref": "#/$defs/ReasoningReplay",
+          "description": "The candidate value."
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Claim5": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "$ref": "#/$defs/ThinkingControl",
+          "description": "The candidate value."
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Claim6": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "$ref": "#/$defs/StreamFraming",
+          "description": "The candidate value."
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Claim7": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "$ref": "#/$defs/StreamTermination",
+          "description": "The candidate value."
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Claim8": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "$ref": "#/$defs/StreamUsageMode",
+          "description": "The candidate value."
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Claim9": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "$ref": "#/$defs/TokenCount",
+          "description": "The candidate value."
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "description": "A reference to the evidence supporting a claim.",
+      "oneOf": [
+        {
+          "description": "A specific location within a source revision.",
+          "properties": {
+            "kind": {
+              "const": "source",
+              "type": "string"
+            },
+            "locator": {
+              "$ref": "#/$defs/SourceLocator",
+              "description": "Location within that revision."
+            },
+            "revision": {
+              "$ref": "#/$defs/SourceRevisionId",
+              "description": "Captured source revision."
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "locator"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An assertion evaluated by a recorded observation.",
+          "properties": {
+            "assertion": {
+              "description": "Assertion identifier within the observation.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "observation",
+              "type": "string"
+            },
+            "observation": {
+              "$ref": "#/$defs/ObservationId",
+              "description": "Recorded experimental observation."
+            }
+          },
+          "required": [
+            "kind",
+            "observation",
+            "assertion"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "EvidenceRefs": {
+      "description": "A non-empty, deduplicated set of evidence references.\n\nOrdering is deterministic, so two collections of the same references are\nequal regardless of insertion order.",
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "FieldValue": {
+      "anyOf": [
+        {
+          "description": "A string, the usual form of a vendor flag.",
+          "type": "string"
+        },
+        {
+          "description": "A boolean, which some vendors take instead of a string.",
+          "type": "boolean"
+        },
+        {
+          "description": "A number, for a level or a budget the wire names itself.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      ],
+      "description": "One value of a named thinking field: what the wire accepts, typed.\n\nThe wire writes it as the JSON it is; this crate only names the shapes, so\nit does not depend on a serializer."
+    },
+    "GenerationLimits": {
+      "additionalProperties": false,
+      "description": "Known generation limits.",
+      "properties": {
+        "context_window": {
+          "$ref": "#/$defs/Knowledge_for_TokenCount",
+          "description": "The context window, when known."
+        },
+        "max_output_tokens": {
+          "$ref": "#/$defs/Knowledge_for_TokenCount",
+          "description": "The maximum output tokens, when known."
+        }
+      },
+      "required": [
+        "context_window",
+        "max_output_tokens"
+      ],
+      "type": "object"
+    },
+    "Knowledge_for_ReasoningFormat": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "$ref": "#/$defs/ReasoningFormat"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim3"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Knowledge_for_ReasoningReplay": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "$ref": "#/$defs/ReasoningReplay"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim4"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Knowledge_for_StreamFraming": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "$ref": "#/$defs/StreamFraming"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim6"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Knowledge_for_StreamTermination": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "$ref": "#/$defs/StreamTermination"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim7"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Knowledge_for_StreamUsageMode": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "$ref": "#/$defs/StreamUsageMode"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim8"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Knowledge_for_ThinkingControl": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "$ref": "#/$defs/ThinkingControl"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim5"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Knowledge_for_TokenCount": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "$ref": "#/$defs/TokenCount"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim9"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Knowledge_for_ToolArgumentsFormat": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "$ref": "#/$defs/ToolArgumentsFormat"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim2"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Knowledge_for_boolean": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ObservationId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "ReasoningFormat": {
+      "description": "How a wire represents reasoning.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "One string field, such as `reasoning_content`.",
+          "properties": {
+            "field": {
+              "properties": {
+                "name": {
+                  "description": "The field name.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "field"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A list of structured blocks in a field, such as `reasoning_details`.",
+          "properties": {
+            "structured": {
+              "properties": {
+                "field": {
+                  "description": "The field name.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "field"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "structured"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Content blocks of a type inside the content list, such as `thinking`.",
+          "properties": {
+            "content_blocks": {
+              "properties": {
+                "block_type": {
+                  "description": "The block type.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "block_type"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "content_blocks"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Tags inside the text, such as `<thinking>` and `</thinking>`.",
+          "properties": {
+            "inline_tags": {
+              "properties": {
+                "closing": {
+                  "description": "The closing tag.",
+                  "type": "string"
+                },
+                "opening": {
+                  "description": "The opening tag.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "opening",
+                "closing"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "inline_tags"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ReasoningKnowledge": {
+      "additionalProperties": false,
+      "description": "What is known about reasoning output.",
+      "properties": {
+        "control": {
+          "$ref": "#/$defs/Knowledge_for_ThinkingControl",
+          "description": "How thinking is controlled."
+        },
+        "format": {
+          "$ref": "#/$defs/Knowledge_for_ReasoningFormat",
+          "description": "How reasoning is represented."
+        },
+        "replay": {
+          "$ref": "#/$defs/Knowledge_for_ReasoningReplay",
+          "description": "When earlier reasoning must be sent back."
+        }
+      },
+      "required": [
+        "format",
+        "replay",
+        "control"
+      ],
+      "type": "object"
+    },
+    "ReasoningReplay": {
+      "description": "When a wire needs earlier reasoning sent back.",
+      "oneOf": [
+        {
+          "const": "never",
+          "description": "Never send it back.",
+          "type": "string"
+        },
+        {
+          "const": "tool_call_turns",
+          "description": "Only on turns that carry a tool call.",
+          "type": "string"
+        },
+        {
+          "const": "current_turn",
+          "description": "Only within the turn being answered.",
+          "type": "string"
+        },
+        {
+          "const": "all_assistant_turns",
+          "description": "Every assistant turn.",
+          "type": "string"
+        },
+        {
+          "const": "all_assistant_turns_when_tools_present",
+          "description": "Every assistant turn, but only when the request has tools.",
+          "type": "string"
+        }
+      ]
+    },
+    "SourceLocator": {
+      "description": "Where inside a source revision an assertion was read.",
+      "oneOf": [
+        {
+          "description": "A section, identified by its heading.",
+          "properties": {
+            "heading": {
+              "description": "The section heading.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "section",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "heading"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A location inside a JSON document, by RFC 6901 pointer.",
+          "properties": {
+            "kind": {
+              "const": "json_pointer",
+              "type": "string"
+            },
+            "pointer": {
+              "description": "The pointer, such as `/data/0/context_window`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "pointer"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A line range in a repository file.",
+          "properties": {
+            "end_line": {
+              "description": "The last line, 1-based and inclusive.",
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "repository_file",
+              "type": "string"
+            },
+            "path": {
+              "description": "The path within the repository.",
+              "type": "string"
+            },
+            "start_line": {
+              "description": "The first line, 1-based and inclusive.",
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "path",
+            "start_line",
+            "end_line"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SourceRevisionId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "StreamFraming": {
+      "description": "How a wire frames its stream.",
+      "oneOf": [
+        {
+          "const": "sse",
+          "description": "Server-sent events.",
+          "type": "string"
+        },
+        {
+          "const": "ndjson",
+          "description": "Newline-delimited `JSON`.",
+          "type": "string"
+        },
+        {
+          "const": "json_sequence",
+          "description": "A sequence of `JSON` values without a delimiter.",
+          "type": "string"
+        }
+      ]
+    },
+    "StreamTermination": {
+      "description": "How a wire says its stream ended.",
+      "oneOf": [
+        {
+          "const": "sentinel_required",
+          "description": "A sentinel such as `[DONE]`.",
+          "type": "string"
+        },
+        {
+          "const": "finish_event_required",
+          "description": "A finish event.",
+          "type": "string"
+        },
+        {
+          "const": "finish_event_or_sentinel",
+          "description": "Either of the two.",
+          "type": "string"
+        },
+        {
+          "const": "eof",
+          "description": "End of input, which only a protocol that defines it may use.",
+          "type": "string"
+        }
+      ]
+    },
+    "StreamUsageMode": {
+      "description": "How a wire reports usage in a stream.",
+      "oneOf": [
+        {
+          "const": "snapshot",
+          "description": "Each usage event is the whole count so far.",
+          "type": "string"
+        },
+        {
+          "const": "incremental",
+          "description": "Each usage event adds to the previous one.",
+          "type": "string"
+        },
+        {
+          "const": "final_only",
+          "description": "Usage arrives once, at the end.",
+          "type": "string"
+        }
+      ]
+    },
+    "StreamingKnowledge": {
+      "additionalProperties": false,
+      "description": "What is known about streaming.",
+      "properties": {
+        "framing": {
+          "$ref": "#/$defs/Knowledge_for_StreamFraming",
+          "description": "How the stream is framed."
+        },
+        "termination": {
+          "$ref": "#/$defs/Knowledge_for_StreamTermination",
+          "description": "How termination is signalled."
+        },
+        "usage": {
+          "$ref": "#/$defs/Knowledge_for_StreamUsageMode",
+          "description": "How usage is reported."
+        }
+      },
+      "required": [
+        "framing",
+        "termination",
+        "usage"
+      ],
+      "type": "object"
+    },
+    "ThinkingControl": {
+      "description": "How a wire lets the host steer thinking.",
+      "oneOf": [
+        {
+          "const": "budget",
+          "description": "A `thinking` object whose budget is the request's. A request that turns\nthinking off writes a zero budget, and one that names an effort writes\nthe object without a budget, because an effort is not a budget.",
+          "type": "string"
+        },
+        {
+          "const": "reasoning_object",
+          "description": "A `reasoning` object, as the routers take.",
+          "type": "string"
+        },
+        {
+          "const": "reasoning_split",
+          "description": "A `reasoning_split` flag that moves reasoning into its own field.",
+          "type": "string"
+        },
+        {
+          "const": "none",
+          "description": "Thinking is controlled by the model, with no request field.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A field the host names, with the value it takes when thinking is on and\nthe value it takes when it is off.",
+          "properties": {
+            "field": {
+              "properties": {
+                "disabled": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/FieldValue"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The value that disables it, when the wire has one: a wire that\nonly knows the enabling value omits the field to turn thinking off."
+                },
+                "enabled": {
+                  "$ref": "#/$defs/FieldValue",
+                  "description": "The value that enables it."
+                },
+                "name": {
+                  "description": "The field name.",
+                  "type": "string"
+                },
+                "replaces_effort": {
+                  "description": "Whether this field is the only thinking control the wire reads, so\nthe neutral `reasoning_effort` must not be sent beside it.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "enabled",
+                "replaces_effort"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "field"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "TokenCount": {
+      "description": "A non-negative token count, bounded by the platform's `u64`.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "ToolArgumentsFormat": {
+      "description": "How a wire writes the arguments of a tool call.",
+      "oneOf": [
+        {
+          "const": "json_string",
+          "description": "A `JSON` string, which the model fills in token by token.",
+          "type": "string"
+        },
+        {
+          "const": "json_object",
+          "description": "A `JSON` object, sent whole.",
+          "type": "string"
+        }
+      ]
+    },
+    "ToolKnowledge": {
+      "additionalProperties": false,
+      "description": "What is known about tool use.",
+      "properties": {
+        "arguments": {
+          "$ref": "#/$defs/Knowledge_for_ToolArgumentsFormat",
+          "description": "How tool arguments are encoded."
+        },
+        "calling": {
+          "$ref": "#/$defs/Knowledge_for_boolean",
+          "description": "Whether tools can be called at all."
+        },
+        "parallel_calls": {
+          "$ref": "#/$defs/Knowledge_for_boolean",
+          "description": "Whether several tools can be called in one turn."
+        }
+      },
+      "required": [
+        "calling",
+        "parallel_calls",
+        "arguments"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The generation capabilities of a contract.\n\nEvery field composes a value Norte already models with the Registry's\nevidence wrapper; no inference vocabulary is redefined here.",
+  "properties": {
+    "input": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Knowledge_for_boolean"
+      },
+      "description": "Accepted input modalities.",
+      "type": "object"
+    },
+    "limits": {
+      "$ref": "#/$defs/GenerationLimits",
+      "description": "Limits."
+    },
+    "output": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Knowledge_for_boolean"
+      },
+      "description": "Produced output modalities.",
+      "type": "object"
+    },
+    "reasoning": {
+      "$ref": "#/$defs/ReasoningKnowledge",
+      "description": "Reasoning behavior."
+    },
+    "streaming": {
+      "$ref": "#/$defs/StreamingKnowledge",
+      "description": "Streaming behavior."
+    },
+    "tools": {
+      "$ref": "#/$defs/ToolKnowledge",
+      "description": "Tool use."
+    }
+  },
+  "required": [
+    "input",
+    "output",
+    "tools",
+    "reasoning",
+    "streaming",
+    "limits"
+  ],
+  "title": "GenerationContract",
+  "type": "object"
+}

@@ -1,0 +1,265 @@
+{
+  "$defs": {
+    "Endpoint": {
+      "description": "One configurable protocol endpoint. Identity describes the wire\nresource, not the model's capability or a global vendor registry.",
+      "oneOf": [
+        {
+          "const": "chat_classification",
+          "description": "Classify an ordered chat.",
+          "type": "string"
+        },
+        {
+          "const": "chat_moderation",
+          "description": "Moderate an ordered chat.",
+          "type": "string"
+        },
+        {
+          "const": "speech_translation",
+          "description": "Translate spoken audio.",
+          "type": "string"
+        },
+        {
+          "const": "audio_generation",
+          "description": "Generate sound from a description.",
+          "type": "string"
+        },
+        {
+          "const": "music_generation",
+          "description": "Generate music.",
+          "type": "string"
+        },
+        {
+          "const": "video_generation",
+          "description": "Start a video job.",
+          "type": "string"
+        },
+        {
+          "const": "video_operation",
+          "description": "Retrieve a native video job snapshot.",
+          "type": "string"
+        },
+        {
+          "const": "classification",
+          "description": "Native classification.",
+          "type": "string"
+        },
+        {
+          "const": "moderation",
+          "description": "Score provider-native moderation categories.",
+          "type": "string"
+        },
+        {
+          "const": "decision",
+          "description": "Make a bounded native decision.",
+          "type": "string"
+        },
+        {
+          "const": "inference",
+          "description": "Streaming conversational generation.",
+          "type": "string"
+        },
+        {
+          "const": "responses",
+          "description": "Responses-style model generation.",
+          "type": "string"
+        },
+        {
+          "const": "inference_blocking",
+          "description": "Blocking generation.",
+          "type": "string"
+        },
+        {
+          "const": "count_tokens",
+          "description": "Native request token counting.",
+          "type": "string"
+        },
+        {
+          "const": "batch_submit",
+          "description": "Submit one native inference job on a dedicated route.",
+          "type": "string"
+        },
+        {
+          "const": "batch_list",
+          "description": "List native inference jobs on a dedicated route.",
+          "type": "string"
+        },
+        {
+          "const": "batch_jobs",
+          "description": "Native batch job collection.",
+          "type": "string"
+        },
+        {
+          "const": "rerank",
+          "description": "Rank documents relative to a query.",
+          "type": "string"
+        },
+        {
+          "const": "embedding",
+          "description": "Turn model input into vectors.",
+          "type": "string"
+        },
+        {
+          "const": "models",
+          "description": "List provider models.",
+          "type": "string"
+        },
+        {
+          "const": "image_generation",
+          "description": "Produce images from a prompt.",
+          "type": "string"
+        },
+        {
+          "const": "image_editing",
+          "description": "Transform existing images.",
+          "type": "string"
+        },
+        {
+          "const": "speech_recognition",
+          "description": "Transcribe speech.",
+          "type": "string"
+        },
+        {
+          "const": "speech_synthesis",
+          "description": "Synthesize speech.",
+          "type": "string"
+        },
+        {
+          "const": "realtime",
+          "description": "Establish a native bidirectional session.",
+          "type": "string"
+        }
+      ]
+    },
+    "PublisherIdentity": {
+      "additionalProperties": false,
+      "description": "Who published a source.",
+      "properties": {
+        "name": {
+          "description": "The publisher's name.",
+          "type": "string"
+        },
+        "url": {
+          "description": "The publisher's site, when it has one.",
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "SourceId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "SourceLocation": {
+      "description": "Where a source lives.",
+      "oneOf": [
+        {
+          "description": "A web page.",
+          "properties": {
+            "kind": {
+              "const": "web",
+              "type": "string"
+            },
+            "url": {
+              "description": "Its URL.",
+              "format": "uri",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "url"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A file in a repository.",
+          "properties": {
+            "kind": {
+              "const": "repository",
+              "type": "string"
+            },
+            "path": {
+              "description": "The path within it.",
+              "type": "string"
+            },
+            "repository": {
+              "description": "The repository URL.",
+              "format": "uri",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "repository",
+            "path"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A route of a provider API surface.",
+          "properties": {
+            "kind": {
+              "const": "api",
+              "type": "string"
+            },
+            "route": {
+              "$ref": "#/$defs/Endpoint",
+              "description": "The protocol endpoint."
+            },
+            "surface": {
+              "$ref": "#/$defs/SurfaceId",
+              "description": "The surface."
+            }
+          },
+          "required": [
+            "kind",
+            "surface",
+            "route"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SurfaceId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A source: a publisher and a location, independent of when it was read.",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/SourceId",
+      "description": "The source identity."
+    },
+    "location": {
+      "$ref": "#/$defs/SourceLocation",
+      "description": "Where it lives."
+    },
+    "publisher": {
+      "$ref": "#/$defs/PublisherIdentity",
+      "description": "Who published it."
+    }
+  },
+  "required": [
+    "id",
+    "publisher",
+    "location"
+  ],
+  "title": "Source",
+  "type": "object"
+}

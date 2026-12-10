@@ -9,22 +9,28 @@
 //! The request and result types live in `contract` and `outcome`; the route
 //! map lives in `route`; this module holds the algorithm.
 
+mod ambiguity;
 mod contract;
 mod outcome;
+mod provenance;
 mod route;
 
+use ambiguity::property_ambiguity;
 pub use contract::{CanonicalValue, PropertyProvenance, ResolutionRequest};
-pub use outcome::{AmbiguousBinding, NotApplicableReason, ResolutionOutcome, ResolvedContract};
+pub use outcome::{
+    Ambiguity, BindingAmbiguity, NotApplicableReason, PropertyAmbiguity, QuirkAlternative,
+    ResolutionOutcome, ResolvedContract,
+};
 pub use route::route_endpoint;
 
 use norte_types::InferenceOperation;
-use serde::Serialize;
 use thiserror::Error;
 
 use crate::{
     knowledge::Knowledge,
     records::{Contract, QuirkAssertion},
     registry::Registry,
+    resolution::provenance::{declared, property},
 };
 
 /// An invalid resolution request.
@@ -105,15 +111,15 @@ pub fn resolve(
         _ => None,
     };
     let quirks = applicable_quirks(contract, request);
-    // An executable projection cannot combine incompatible quirks: if the
-    // requested conditions still leave two payloads of one category
-    // applicable, resolution reports ambiguity instead of choosing one.
-    let effective_quirks =
-        crate::records::effective_for(&quirks, &request.conditions, &request.as_of);
-    if effective_quirks.is_err() {
-        return Ok(ResolutionOutcome::Ambiguous(AmbiguousBinding {
-            candidates: vec![binding.contract.clone()],
-        }));
+    // An executable projection cannot combine incompatible quirks. The
+    // descriptive contract is still reported; the ambiguity names the
+    // property, its alternatives, their scopes and evidence, and why.
+    if let Err(conflict) =
+        crate::records::effective_for(&quirks, &request.conditions, &request.as_of)
+    {
+        return Ok(ResolutionOutcome::Ambiguous(Ambiguity::Property(
+            property_ambiguity(&binding.contract, &quirks, &conflict),
+        )));
     }
     let provenance = provenance(contract, surface, route.as_ref());
     Ok(ResolutionOutcome::Resolved(Box::new(ResolvedContract {
@@ -187,29 +193,45 @@ fn applicable_binding<'a>(
 }
 
 /// The property-level provenance of a resolved contract, in canonical order.
+///
+/// Each entry is either supported by evidence of its own, or structurally
+/// declared by the records. Evidence attached to one property is never
+/// presented as support for another: the operations a contract lists are
+/// declarations of its structure, not claims inferred from quirk evidence.
 fn provenance(
     contract: &Contract,
     surface: &crate::records::ApiSurface,
     route: Option<&Knowledge<String>>,
 ) -> Vec<PropertyProvenance> {
-    let mut provenance = vec![property("surface.base_url", surface.base_url.clone())];
-    if let Some(evidence) = contract_evidence(contract) {
-        provenance.push(property(
+    let mut provenance = vec![
+        property("surface.base_url", surface.base_url.clone()),
+        declared(
             "contract.operations",
-            Knowledge::Established(crate::knowledge::Claim::new(
-                serde_json::json!(
-                    contract
-                        .operations
-                        .iter()
-                        .map(|operation| operation.as_str())
-                        .collect::<Vec<_>>()
-                ),
-                evidence,
-            )),
-        ));
-    }
+            serde_json::json!(
+                contract
+                    .operations
+                    .iter()
+                    .map(|operation| operation.as_str())
+                    .collect::<Vec<_>>()
+            ),
+        ),
+        declared("contract.surface", serde_json::json!(contract.surface)),
+        declared("contract.wire", serde_json::json!(contract.wire.family)),
+    ];
     if let Some(route) = route {
         provenance.push(property("surface.route", route.clone()));
+    }
+    for assertion in &contract.quirks.assertions {
+        provenance.push(property(
+            &format!(
+                "contract.quirks/{}",
+                crate::integration::knowledge_document::canonical_text(
+                    &serde_json::to_value(assertion.deviation.value())
+                        .unwrap_or(serde_json::Value::Null)
+                )
+            ),
+            Knowledge::Established(assertion.deviation.clone()),
+        ));
     }
     provenance.sort_by(|left, right| left.property.cmp(&right.property));
     provenance
@@ -238,55 +260,6 @@ fn applicable_quirks(contract: &Contract, request: &ResolutionRequest) -> Vec<Qu
             .then_with(|| left.scope.region.cmp(&right.scope.region))
     });
     quirks
-}
-
-/// The evidence a contract record carries, from its quirk assertions.
-///
-/// It is absent when the contract asserts nothing: a record without evidence
-/// supports no claim, and the resolver reports that rather than inventing one.
-fn contract_evidence(contract: &Contract) -> Option<crate::evidence::EvidenceRefs> {
-    let entries: Vec<_> = contract
-        .quirks
-        .assertions
-        .iter()
-        .flat_map(|assertion| assertion.deviation.evidence().iter().cloned())
-        .collect();
-    crate::evidence::EvidenceRefs::new(entries).ok()
-}
-
-/// One property and its knowledge.
-fn property<T>(name: &str, knowledge: Knowledge<T>) -> PropertyProvenance
-where
-    T: Serialize + Clone,
-{
-    let knowledge = match knowledge {
-        Knowledge::Unknown => Knowledge::Unknown,
-        Knowledge::Established(claim) => Knowledge::Established(crate::knowledge::Claim::new(
-            to_canonical(claim.value()),
-            claim.evidence().clone(),
-        )),
-        Knowledge::Disputed(dispute) => {
-            let alternatives = dispute.entries().iter().map(|alternative| {
-                crate::knowledge::Claim::new(
-                    to_canonical(alternative.value()),
-                    alternative.evidence().clone(),
-                )
-            });
-            Knowledge::disputed(alternatives).unwrap_or(Knowledge::Unknown)
-        }
-    };
-    PropertyProvenance {
-        property: name.to_owned(),
-        knowledge,
-    }
-}
-
-/// A value as canonical JSON.
-///
-/// A value that cannot be serialized becomes `null` in the provenance listing;
-/// it is a presentation detail and never replaces the typed value elsewhere.
-fn to_canonical<T: Serialize>(value: &T) -> CanonicalValue {
-    CanonicalValue::new(serde_json::to_value(value).unwrap_or(serde_json::Value::Null))
 }
 
 /// A not-applicable outcome.

@@ -14,7 +14,7 @@ mod document;
 mod entity;
 mod error;
 mod guard;
-mod knowledge_document;
+pub mod knowledge_document;
 mod mutation;
 mod overlap;
 mod proposal;

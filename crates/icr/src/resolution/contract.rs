@@ -35,6 +35,10 @@ pub struct PropertyProvenance {
     /// What is known about it, as canonical JSON.
     #[serde(flatten)]
     pub knowledge: Knowledge<CanonicalValue>,
+    /// The value the records declare structurally, when it is not a knowledge
+    /// claim. It carries no evidence because none supports it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub declared: Option<serde_json::Value>,
 }
 
 impl<'de> Deserialize<'de> for PropertyProvenance {
@@ -45,12 +49,15 @@ impl<'de> Deserialize<'de> for PropertyProvenance {
             property: String,
             #[serde(flatten)]
             knowledge: Knowledge<CanonicalValue>,
+            #[serde(default)]
+            declared: Option<serde_json::Value>,
         }
 
         let document = Document::deserialize(deserializer)?;
         Ok(Self {
             property: document.property,
             knowledge: document.knowledge,
+            declared: document.declared,
         })
     }
 }

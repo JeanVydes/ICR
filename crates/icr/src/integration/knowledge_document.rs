@@ -28,6 +28,7 @@ pub fn state(knowledge: &Value) -> Result<&str, IntegrationError> {
 }
 
 /// An established knowledge document.
+#[must_use]
 pub fn established(value: &Value, evidence: &EvidenceRefs) -> Value {
     serde_json::json!({
         "state": "established",
@@ -37,6 +38,7 @@ pub fn established(value: &Value, evidence: &EvidenceRefs) -> Value {
 }
 
 /// One alternative holding `value` and `evidence`.
+#[must_use]
 pub fn alternative(value: &Value, evidence: &EvidenceRefs) -> Value {
     serde_json::json!({ "value": value, "evidence": evidence })
 }
@@ -130,6 +132,7 @@ pub fn extend(entries: &mut Vec<Value>, evidence: &EvidenceRefs) {
 }
 
 /// A rejection with a reason.
+#[must_use]
 pub fn rejected(reason: &str) -> IntegrationError {
     IntegrationError::Rejected {
         target: "knowledge".to_owned(),

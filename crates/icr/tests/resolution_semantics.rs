@@ -65,7 +65,7 @@ fn contract_with(
 }
 
 /// One quirk assertion of a framing value under `scope`.
-fn framing(value: &str, scope: serde_json::Value) -> serde_json::Value {
+fn framing(value: &str, scope: &serde_json::Value) -> serde_json::Value {
     serde_json::json!({
         "surface": "example-cloud/chat",
         "operation": "generation",
@@ -172,11 +172,11 @@ fn incompatible_applicable_quirks_are_a_typed_property_ambiguity() {
             serde_json::json!([
                 framing(
                     "sse",
-                    serde_json::json!({ "region": "us-east", "validity": {} })
+                    &serde_json::json!({ "region": "us-east", "validity": {} })
                 ),
                 framing(
                     "ndjson",
-                    serde_json::json!({ "region": "us-west", "validity": {} })
+                    &serde_json::json!({ "region": "us-west", "validity": {} })
                 )
             ]),
         ),

@@ -26,7 +26,7 @@ pub fn property_ambiguity(
             evidence: assertion.deviation.evidence().clone(),
         })
         .collect();
-    alternatives.sort_by(|left, right| left.value.to_string().cmp(&right.value.to_string()));
+    alternatives.sort_by_key(|alternative| alternative.value.to_string());
     alternatives.dedup();
     PropertyAmbiguity {
         contract: contract.clone(),

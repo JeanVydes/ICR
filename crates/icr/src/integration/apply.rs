@@ -134,14 +134,18 @@ fn apply_change(
                 target: change.target.address(),
                 reason: error.to_string(),
             }),
-        Mutation::AttachEvidence { evidence } => {
+        Mutation::AttachEvidence {
+            evidence,
+            alternative,
+        } => {
             let Some(value) = current else {
                 return Err(IntegrationError::Rejected {
                     target: change.target.address(),
                     reason: "there is no claim to attach evidence to".to_owned(),
                 });
             };
-            let consolidated = crate::integration::evidence::attach(&value, evidence)?;
+            let consolidated =
+                crate::integration::evidence::attach(&value, evidence, alternative.as_deref())?;
             if consolidated == value {
                 return Ok(ChangeDisposition::AlreadyApplied);
             }
@@ -152,6 +156,42 @@ fn apply_change(
                 }
             })?;
             Ok(ChangeDisposition::EvidenceConsolidated)
+        }
+        Mutation::Dispute { payload, evidence } => {
+            let Some(value) = current else {
+                return Err(IntegrationError::Rejected {
+                    target: change.target.address(),
+                    reason: "a dispute needs an existing claim to contradict".to_owned(),
+                });
+            };
+            let disputed =
+                crate::integration::evidence::dispute(&value, payload.as_value(), evidence)?;
+            document::set_at(candidate, &segments, disputed).map_err(|error| {
+                IntegrationError::Rejected {
+                    target: change.target.address(),
+                    reason: error.to_string(),
+                }
+            })?;
+            Ok(ChangeDisposition::ConflictRecorded)
+        }
+        Mutation::ResolveDispute {
+            alternative,
+            evidence,
+        } => {
+            let Some(value) = current else {
+                return Err(IntegrationError::Rejected {
+                    target: change.target.address(),
+                    reason: "there is no dispute to resolve".to_owned(),
+                });
+            };
+            let resolved = crate::integration::evidence::resolve(&value, alternative, evidence)?;
+            document::set_at(candidate, &segments, resolved).map_err(|error| {
+                IntegrationError::Rejected {
+                    target: change.target.address(),
+                    reason: error.to_string(),
+                }
+            })?;
+            Ok(ChangeDisposition::Applied)
         }
     }
 }

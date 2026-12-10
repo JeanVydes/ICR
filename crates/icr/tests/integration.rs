@@ -251,6 +251,7 @@ fn equivalent_claims_consolidate_their_evidence() {
             )
             .expect("valid reference")])
             .expect("non-empty"),
+            alternative: None,
         },
     };
     let integrated = integrate(&base, &proposal(vec![change]), &[]).expect("integrates");

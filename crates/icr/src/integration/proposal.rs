@@ -132,6 +132,37 @@ pub enum Mutation {
     AttachEvidence {
         /// The additional evidence.
         evidence: EvidenceRefs,
+        /// The alternative to attach it to, by its canonical value text.
+        ///
+        /// Required when the target is disputed and more than one
+        /// alternative exists, so evidence is never attached to an arbitrary
+        /// alternative.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        alternative: Option<String>,
+    },
+    /// Record a newly discovered contradictory value without resubmitting the
+    /// existing one.
+    ///
+    /// The integration authority reads the existing value at the target and
+    /// keeps it, with its evidence, as one alternative of the dispute; the
+    /// proposing value, with the proposer's evidence, becomes the other.
+    /// Nothing is discarded and no winner is chosen.
+    Dispute {
+        /// The contradictory value.
+        payload: ProposalPayload,
+        /// The evidence supporting it.
+        evidence: EvidenceRefs,
+    },
+    /// Resolve a dispute to one alternative, explicitly authorized.
+    ///
+    /// The selected alternative keeps its own value and evidence; the
+    /// resolution itself is recorded as an explicit change, never as a silent
+    /// selection.
+    ResolveDispute {
+        /// The canonical value text of the selected alternative.
+        alternative: String,
+        /// Evidence supporting the resolution decision.
+        evidence: EvidenceRefs,
     },
 }
 
@@ -171,7 +202,10 @@ impl Proposal {
         self.changes
             .iter()
             .filter_map(|change| match &change.mutation {
-                Mutation::AttachEvidence { evidence } => Some(evidence),
+                Mutation::AttachEvidence { evidence, .. } | Mutation::Dispute { evidence, .. } => {
+                    Some(evidence)
+                }
+                Mutation::ResolveDispute { evidence, .. } => Some(evidence),
                 Mutation::Set { .. } | Mutation::Remove => None,
             })
     }

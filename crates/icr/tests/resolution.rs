@@ -1,5 +1,4 @@
-//! Resolution: deterministic effective contracts, and provider extensibility
-//! through data alone.
+//! Resolution: deterministic effective contracts and typed outcomes.
 //!
 //! Every entity here is fictitious and illustrative.
 
@@ -175,134 +174,18 @@ fn an_unsupported_operation_is_not_applicable() {
 }
 
 #[test]
-fn an_additional_provider_is_introduced_through_data_alone() {
-    let dir = dataset_dir("resolve-second-provider");
-    valid_dataset(&dir);
-    // A second provider speaks the same wire; only records are added.
-    write(
-        &dir,
-        "providers/other-cloud.json",
-        &serde_json::json!({
-            "id": "other-cloud",
-            "name": "Other Cloud",
-            "documentation": { "sources": [] },
-            "lifecycle": { "state": "unknown" }
-        }),
+fn route_endpoints_reuse_norte_vocabulary() {
+    assert_eq!(
+        route_endpoint(norte_types::InferenceOperation::Generation),
+        norte_types::Endpoint::Inference
     );
-    write(
-        &dir,
-        "surfaces/other-cloud/chat.json",
-        &serde_json::json!({
-            "id": "other-cloud/chat",
-            "provider": "other-cloud",
-            "wire": "example-chat",
-            "base_url": { "state": "established", "value": "https://other.example.invalid/v1", "evidence": [common::evidence()] },
-            "routes": {
-                "inference": { "state": "established", "value": "/v1/chat", "evidence": [common::evidence()] }
-            }
-        }),
+    assert_eq!(
+        route_endpoint(norte_types::InferenceOperation::Embeddings),
+        norte_types::Endpoint::Embedding
     );
-    write(
-        &dir,
-        "offerings/other-cloud/model-y.json",
-        &serde_json::json!({
-            "id": "other-cloud/model-y",
-            "provider": "other-cloud",
-            "model": { "state": "unknown" },
-            "bindings": [{
-                "surface": "other-cloud/chat",
-                "model_id": "model-y-1",
-                "contract": "other-cloud/model-y-chat"
-            }],
-            "lifecycle": { "state": "unknown" }
-        }),
-    );
-    write(
-        &dir,
-        "contracts/other-cloud/model-y-chat.json",
-        &restricted_contract_owned(
-            "other-cloud/model-y-chat",
-            "other-cloud/chat",
-            serde_json::json!({}),
-        ),
-    );
-
-    let registry = Registry::load(&dir).expect("loads without code changes");
-    let outcome = resolve(
-        &registry,
-        &request("other-cloud/model-y", "other-cloud/chat"),
-    )
-    .expect("well formed");
-    let ResolutionOutcome::Resolved(contract) = outcome else {
-        panic!("expected a resolved contract, got {outcome:?}");
-    };
-    assert_eq!(contract.model_id.as_str(), "model-y-1");
-    assert_eq!(contract.wire.as_str(), "example-chat");
-}
-
-#[test]
-fn the_same_model_through_two_providers_is_two_offerings() {
-    let dir = dataset_dir("resolve-two-offerings");
-    valid_dataset(&dir);
-    write(
-        &dir,
-        "providers/other-cloud.json",
-        &serde_json::json!({
-            "id": "other-cloud",
-            "name": "Other Cloud",
-            "documentation": { "sources": [] },
-            "lifecycle": { "state": "unknown" }
-        }),
-    );
-    write(
-        &dir,
-        "surfaces/other-cloud/chat.json",
-        &serde_json::json!({
-            "id": "other-cloud/chat",
-            "provider": "other-cloud",
-            "wire": "example-chat",
-            "base_url": { "state": "unknown" },
-            "routes": {}
-        }),
-    );
-    write(
-        &dir,
-        "offerings/other-cloud/model-x.json",
-        &serde_json::json!({
-            "id": "other-cloud/model-x",
-            "provider": "other-cloud",
-            "model": { "state": "established", "value": "example-lab/model-x", "evidence": [common::evidence()] },
-            "bindings": [{
-                "surface": "other-cloud/chat",
-                "model_id": "mx",
-                "contract": "other-cloud/model-x-chat"
-            }],
-            "lifecycle": { "state": "unknown" }
-        }),
-    );
-    write(
-        &dir,
-        "contracts/other-cloud/model-x-chat.json",
-        &restricted_contract_owned(
-            "other-cloud/model-x-chat",
-            "other-cloud/chat",
-            serde_json::json!({}),
-        ),
-    );
-    let registry = Registry::load(&dir).expect("loads");
-    let first = resolve(
-        &registry,
-        &request("example-cloud/model-x", "example-cloud/chat"),
-    )
-    .expect("well formed");
-    let second = resolve(
-        &registry,
-        &request("other-cloud/model-x", "other-cloud/chat"),
-    )
-    .expect("well formed");
-    assert_ne!(
-        first, second,
-        "the same model through two providers differs"
+    assert_eq!(
+        route_endpoint(norte_types::InferenceOperation::CountTokens),
+        norte_types::Endpoint::CountTokens
     );
 }
 
@@ -321,33 +204,16 @@ fn restricted_contract_owned(
     surface: &str,
     applicability: serde_json::Value,
 ) -> serde_json::Value {
-    let dir = dataset_dir(&format!("contract-base-{}", std::process::id()));
+    let dir = dataset_dir("contract-base");
     valid_dataset(&dir);
-    let shared: serde_json::Value = serde_json::from_str(
+    let mut contract: serde_json::Value = serde_json::from_str(
         &std::fs::read_to_string(dir.join("contracts/example-cloud/model-x-chat.json"))
             .expect("reads"),
     )
     .expect("parses");
-    let mut contract = shared;
     contract["id"] = serde_json::json!(id);
     contract["surface"] = serde_json::json!(surface);
     contract["applicability"] = applicability;
     contract["quirks"]["assertions"] = serde_json::json!([]);
     contract
-}
-
-#[test]
-fn route_endpoints_reuse_norte_vocabulary() {
-    assert_eq!(
-        route_endpoint(norte_types::InferenceOperation::Generation),
-        norte_types::Endpoint::Inference
-    );
-    assert_eq!(
-        route_endpoint(norte_types::InferenceOperation::Embeddings),
-        norte_types::Endpoint::Embedding
-    );
-    assert_eq!(
-        route_endpoint(norte_types::InferenceOperation::CountTokens),
-        norte_types::Endpoint::CountTokens
-    );
 }

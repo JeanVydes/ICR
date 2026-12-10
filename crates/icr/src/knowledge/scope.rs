@@ -39,9 +39,9 @@ impl ValidityInterval {
         start: Option<jiff::Timestamp>,
         end: Option<jiff::Timestamp>,
     ) -> Result<Self, ApplicabilityError> {
-        if let (Some(start), Some(end)) = (start, end)
-            && end <= start
-        {
+        // Written without a let-chain: the declared MSRV (Rust 1.85) does not
+        // support them.
+        if matches!((&start, &end), (Some(start), Some(end)) if end <= start) {
             return Err(ApplicabilityError::EmptyInterval);
         }
         Ok(Self { start, end })

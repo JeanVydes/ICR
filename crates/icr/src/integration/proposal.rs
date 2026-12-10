@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 use crate::{
     evidence::EvidenceRefs,
     identity::{InvalidIdentifier, RevisionId, validate_name},
-    integration::PropertyRef,
+    integration::{KnowledgeOperation, PropertyRef},
     knowledge::Knowledge,
 };
 
@@ -23,11 +23,21 @@ use crate::{
 pub const PROPOSAL_SCHEMA_VERSION: &str = "1";
 
 /// The identity of a proposal, unique within one integration history.
-#[derive(
-    Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, JsonSchema,
-)]
+///
+/// Identities are opaque references to a proposal's content: the admission
+/// authority binds each identity to the canonical digest of the proposal it
+/// first admitted, so an identity cannot be silently reused for different
+/// content.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, JsonSchema)]
 #[serde(transparent)]
 pub struct ProposalId(String);
+
+impl<'de> Deserialize<'de> for ProposalId {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let value = String::deserialize(deserializer)?;
+        Self::new(value).map_err(serde::de::Error::custom)
+    }
+}
 
 impl ProposalId {
     /// A proposal identity from `value`.
@@ -118,52 +128,121 @@ impl ProposalPayload {
 }
 
 /// A requested change to one property.
+///
+/// A knowledge target accepts only the semantic operations: there is no
+/// generic `Set` or `Remove` that could replace disputed knowledge, discard an
+/// alternative's evidence, or edit a knowledge document's internals. A
+/// structural target accepts `Set` and `Remove`; replacing an ancestor of
+/// knowledge is checked against every knowledge document below it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(tag = "mutation", rename_all = "snake_case")]
 pub enum Mutation {
-    /// Add or replace a schema-validated value.
+    /// Add or replace a structural value, validated for the target.
     Set {
         /// The replacement, validated for the target.
         payload: ProposalPayload,
     },
-    /// Remove a property, when its domain permits removal.
+    /// Remove a structural property, when its domain permits removal.
     Remove,
-    /// Add evidence to the claim at the target.
-    AttachEvidence {
-        /// The additional evidence.
+    /// Establish knowledge that is unknown, or reaffirm it with more evidence.
+    Establish {
+        /// The value.
+        payload: ProposalPayload,
+        /// Its evidence.
         evidence: EvidenceRefs,
-        /// The alternative to attach it to, by its canonical value text.
-        ///
-        /// Required when the target is disputed and more than one
-        /// alternative exists, so evidence is never attached to an arbitrary
-        /// alternative.
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        alternative: Option<String>,
     },
-    /// Record a newly discovered contradictory value without resubmitting the
-    /// existing one.
-    ///
-    /// The integration authority reads the existing value at the target and
-    /// keeps it, with its evidence, as one alternative of the dispute; the
-    /// proposing value, with the proposer's evidence, becomes the other.
-    /// Nothing is discarded and no winner is chosen.
+    /// Record a contradictory value, keeping every existing alternative and
+    /// its evidence.
     Dispute {
         /// The contradictory value.
         payload: ProposalPayload,
-        /// The evidence supporting it.
+        /// Its evidence.
         evidence: EvidenceRefs,
     },
-    /// Resolve a dispute to one alternative, explicitly authorized.
-    ///
-    /// The selected alternative keeps its own value and evidence; the
-    /// resolution itself is recorded as an explicit change, never as a silent
-    /// selection.
+    /// Add evidence to a claim, or to one named alternative of a dispute.
+    AttachEvidence {
+        /// The additional evidence.
+        evidence: EvidenceRefs,
+        /// The alternative, by canonical value text, when the target is
+        /// disputed.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        alternative: Option<String>,
+    },
+    /// End a dispute by selecting one existing alternative, explicitly.
     ResolveDispute {
         /// The canonical value text of the selected alternative.
         alternative: String,
-        /// Evidence supporting the resolution decision.
+        /// Evidence for the decision.
         evidence: EvidenceRefs,
     },
+    /// Replace knowledge with a newer value, explicitly.
+    Supersede {
+        /// The new value.
+        payload: ProposalPayload,
+        /// Its evidence.
+        evidence: EvidenceRefs,
+    },
+    /// Correct an established value, explicitly.
+    Correct {
+        /// The corrected value.
+        payload: ProposalPayload,
+        /// Its evidence.
+        evidence: EvidenceRefs,
+    },
+    /// Withdraw knowledge, explicitly leaving it unknown.
+    Withdraw {
+        /// Evidence for the withdrawal.
+        evidence: EvidenceRefs,
+    },
+}
+
+impl Mutation {
+    /// The semantic knowledge operation this mutation requests, if any.
+    #[must_use]
+    pub fn knowledge_operation(&self) -> Option<KnowledgeOperation> {
+        match self {
+            Self::Set { .. } | Self::Remove => None,
+            Self::Establish { payload, evidence } => Some(KnowledgeOperation::Establish {
+                value: payload.as_value().clone(),
+                evidence: evidence.clone(),
+            }),
+            Self::Dispute { payload, evidence } => Some(KnowledgeOperation::Dispute {
+                value: payload.as_value().clone(),
+                evidence: evidence.clone(),
+            }),
+            Self::AttachEvidence {
+                evidence,
+                alternative,
+            } => Some(KnowledgeOperation::AttachEvidence {
+                evidence: evidence.clone(),
+                alternative: alternative.clone(),
+            }),
+            Self::ResolveDispute {
+                alternative,
+                evidence,
+            } => Some(KnowledgeOperation::Resolve {
+                alternative: alternative.clone(),
+                evidence: evidence.clone(),
+            }),
+            Self::Supersede { payload, evidence } => Some(KnowledgeOperation::Supersede {
+                value: payload.as_value().clone(),
+                evidence: evidence.clone(),
+            }),
+            Self::Correct { payload, evidence } => Some(KnowledgeOperation::Correct {
+                value: payload.as_value().clone(),
+                evidence: evidence.clone(),
+            }),
+            Self::Withdraw { evidence } => Some(KnowledgeOperation::Withdraw {
+                evidence: evidence.clone(),
+            }),
+        }
+    }
+
+    /// Whether this mutation is a semantic knowledge operation.
+    #[must_use]
+    pub const fn is_knowledge_operation(&self) -> bool {
+        !matches!(self, Self::Set { .. } | Self::Remove)
+    }
 }
 
 /// One proposed mutation with its precondition.
@@ -202,15 +281,22 @@ impl Proposal {
         self.changes
             .iter()
             .filter_map(|change| match &change.mutation {
-                Mutation::AttachEvidence { evidence, .. } | Mutation::Dispute { evidence, .. } => {
-                    Some(evidence)
-                }
-                Mutation::ResolveDispute { evidence, .. } => Some(evidence),
+                Mutation::AttachEvidence { evidence, .. }
+                | Mutation::Dispute { evidence, .. }
+                | Mutation::ResolveDispute { evidence, .. }
+                | Mutation::Establish { evidence, .. }
+                | Mutation::Supersede { evidence, .. }
+                | Mutation::Correct { evidence, .. }
+                | Mutation::Withdraw { evidence } => Some(evidence),
                 Mutation::Set { .. } | Mutation::Remove => None,
             })
     }
 
-    /// The canonical addresses this proposal targets, which must be distinct.
+    /// The canonical addresses this proposal targets, with their occurrences.
+    ///
+    /// Exact repeats are counted here; overlapping addresses (a parent and its
+    /// child, an index alias) are detected by the integration authority, which
+    /// has the record to resolve them against.
     #[must_use]
     pub fn targets(&self) -> BTreeMap<String, usize> {
         let mut counts = BTreeMap::new();

@@ -187,13 +187,30 @@ impl PropertyPointer {
 pub struct InvalidPointer;
 
 /// A property address: one entity and a pointer inside it.
-#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema)]
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct PropertyRef {
     /// The entity category and identity.
     pub entity: EntityRef,
     /// The location inside it.
     pub pointer: PropertyPointer,
+}
+
+impl<'de> Deserialize<'de> for PropertyRef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        #[derive(Deserialize)]
+        #[serde(deny_unknown_fields)]
+        struct Document {
+            entity: EntityRef,
+            pointer: PropertyPointer,
+        }
+
+        let document = Document::deserialize(deserializer)?;
+        Ok(Self {
+            entity: document.entity,
+            pointer: document.pointer,
+        })
+    }
 }
 
 impl PropertyRef {

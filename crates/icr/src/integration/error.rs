@@ -9,9 +9,6 @@ use crate::{
 };
 
 /// What happened to one proposed change.
-///
-/// The variants that report a problem also carry the change they refer to, so a
-/// caller never has to match a bare status against an external list.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ChangeDisposition {
     /// The change was applied to the candidate.
@@ -20,7 +17,7 @@ pub enum ChangeDisposition {
     AlreadyApplied,
     /// The value matched, so only the additional evidence was merged.
     EvidenceConsolidated,
-    /// The value conflicted with current knowledge, so a dispute was recorded.
+    /// A contradictory value was recorded alongside the existing ones.
     ConflictRecorded,
     /// The proposer's expected state no longer matches its base.
     StalePrecondition {
@@ -45,25 +42,15 @@ pub struct ChangeReport {
     pub disposition: ChangeDisposition,
 }
 
-impl ChangeReport {
-    /// Whether this change's disposition is a successful integration.
-    #[must_use]
-    pub fn is_accepted(&self) -> bool {
-        matches!(
-            self.disposition,
-            ChangeDisposition::Applied
-                | ChangeDisposition::AlreadyApplied
-                | ChangeDisposition::EvidenceConsolidated
-                | ChangeDisposition::ConflictRecorded
-        )
-    }
-}
-
 /// The integrated result: the reports and the validated candidate.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct IntegratedProposal {
     /// The proposal identity.
     pub id: ProposalId,
+    /// Whether the proposal's base was the current revision. A proposal with
+    /// an older but known base is rebased, and its per-property preconditions
+    /// decide whether each change still applies.
+    pub base_matched: bool,
     /// One report per change, in the proposal's order.
     pub reports: Vec<ChangeReport>,
     /// The validated candidate Registry.
@@ -82,23 +69,35 @@ pub enum IntegrationError {
     /// The proposal changes nothing.
     #[error("the proposal has no changes")]
     Empty,
-    /// Two changes target the same property.
+    /// Two changes target the same or overlapping properties.
     #[error("the proposal targets {target} more than once")]
     DuplicateTarget {
         /// The repeated target.
         target: String,
     },
-    /// The proposal's base revision is not the one supplied.
-    #[error("the proposal's base {base} is not the supplied base")]
-    BaseMismatch {
+    /// The base is neither current nor a known earlier revision.
+    #[error("the proposal's base {base} is unknown (current: {current})")]
+    UnknownBase {
         /// The declared base.
         base: String,
+        /// The current revision.
+        current: String,
     },
-    /// The proposal has already been integrated.
+    /// The identity was already integrated.
     #[error("proposal {id} was already integrated")]
     AlreadyIntegrated {
         /// The proposal.
         id: ProposalId,
+    },
+    /// The identity was reused for different content.
+    #[error("proposal {id} was already admitted with different content ({admitted} vs {received})")]
+    ProposalIdentityReused {
+        /// The reused identity.
+        id: ProposalId,
+        /// The digest admitted first.
+        admitted: String,
+        /// The digest received now.
+        received: String,
     },
     /// A precondition failed, so nothing was applied.
     ///
@@ -115,7 +114,15 @@ pub enum IntegrationError {
         /// Changes that would have been accepted before this failure.
         accepted: Vec<ChangeReport>,
     },
-    /// A change could not be applied.
+    /// A mutation is not authorized for its target.
+    #[error("{mutation} is not authorized for {target}")]
+    UnauthorizedMutation {
+        /// The target.
+        target: String,
+        /// The requested mutation.
+        mutation: String,
+    },
+    /// A mutation was rejected by its semantic operation.
     #[error("change on {target} was rejected: {reason}")]
     Rejected {
         /// The target.
@@ -126,6 +133,12 @@ pub enum IntegrationError {
     /// The resulting candidate is not a valid Registry.
     #[error("the candidate is invalid: {0}")]
     InvalidCandidate(RegistryError),
+    /// The candidate could not be decoded.
+    #[error("decoding the candidate: {0}")]
+    Decode(serde_json::Error),
+    /// A value could not be encoded.
+    #[error("encoding a value: {0}")]
+    Encode(serde_json::Error),
     /// A value has no canonical representation.
     #[error(transparent)]
     Canonical(#[from] CanonicalError),

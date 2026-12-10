@@ -1,18 +1,26 @@
 //! Proposals and their atomic integration into a candidate Registry.
 //!
-//! A proposal is machine-produced intent with preconditions; the integration
-//! authority turns it into a validated candidate or a typed failure. It never
-//! touches Git, the network or operational storage, and a failed proposal
-//! leaves the base Registry unchanged.
+//! One authority decides what a mutation may do. A proposal addresses a
+//! property with a JSON Pointer, but the address is only that: the authority
+//! classifies it against the record, and only a semantic operation may change
+//! knowledge. Integration never touches Git, the network or operational
+//! storage, and a failed proposal leaves the base Registry unchanged.
 
+pub mod admission;
+mod ancestor;
 mod apply;
+mod authority;
 mod document;
 mod entity;
 mod error;
-mod evidence;
+mod knowledge_document;
 mod proposal;
+mod semantic;
 
+pub use admission::{Admission, Semantics};
+pub use ancestor::apply_ancestor;
 pub use apply::integrate;
+pub use authority::{SemanticTarget, classify, is_knowledge_document};
 pub use document::NavigationError;
 pub use entity::{EntityCollection, EntityRef, InvalidPointer, PropertyPointer, PropertyRef};
 pub use error::{ChangeDisposition, ChangeReport, IntegratedProposal, IntegrationError};
@@ -20,3 +28,4 @@ pub use proposal::{
     CandidateState, ExpectedState, Mutation, PROPOSAL_SCHEMA_VERSION, PropertyKnowledge, Proposal,
     ProposalId, ProposalOrigin, ProposalPayload, ProposedChange,
 };
+pub use semantic::{KnowledgeOperation, apply as apply_knowledge_operation};

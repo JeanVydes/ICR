@@ -11,6 +11,7 @@
 
 mod common;
 
+use common::integrate_now;
 use common::{dataset_dir, valid_dataset};
 use icr::{
     Registry,
@@ -18,7 +19,6 @@ use icr::{
     integration::{
         EntityRef, ExpectedState, IntegrationError, Mutation, PROPOSAL_SCHEMA_VERSION,
         PropertyPointer, PropertyRef, Proposal, ProposalOrigin, ProposalPayload, ProposedChange,
-        integrate,
     },
 };
 
@@ -86,7 +86,7 @@ fn a_reference_to_a_nonexistent_entity_fails_the_candidate() {
             payload: ProposalPayload::new(serde_json::json!("example-cloud/unknown-contract")),
         },
     };
-    let error = integrate(&base, &proposal(vec![change]), &[]).expect_err("fails");
+    let error = integrate_now(&base, &proposal(vec![change])).expect_err("fails");
     assert!(
         matches!(error, IntegrationError::InvalidCandidate(_)),
         "{error}"
@@ -96,7 +96,7 @@ fn a_reference_to_a_nonexistent_entity_fails_the_candidate() {
 #[test]
 fn an_empty_proposal_is_rejected() {
     let base = registry();
-    let error = integrate(&base, &proposal(Vec::new()), &[]).expect_err("fails");
+    let error = integrate_now(&base, &proposal(Vec::new())).expect_err("fails");
     assert!(matches!(error, IntegrationError::Empty), "{error}");
 }
 
@@ -105,7 +105,7 @@ fn an_unsupported_schema_version_is_rejected() {
     let base = registry();
     let mut proposal = proposal(vec![rename_provider("X", provider_name_state(&base))]);
     proposal.schema_version = "99".to_owned();
-    let error = integrate(&base, &proposal, &[]).expect_err("fails");
+    let error = integrate_now(&base, &proposal).expect_err("fails");
     assert!(
         matches!(error, IntegrationError::UnsupportedSchemaVersion { .. }),
         "{error}"
@@ -116,8 +116,8 @@ fn an_unsupported_schema_version_is_rejected() {
 fn replaying_a_proposal_is_deterministic() {
     let base = registry();
     let proposal = proposal(vec![rename_provider("Renamed", provider_name_state(&base))]);
-    let first = integrate(&base, &proposal, &[]).expect("integrates");
-    let second = integrate(&base, &proposal, &[]).expect("integrates again");
+    let first = integrate_now(&base, &proposal).expect("integrates");
+    let second = integrate_now(&base, &proposal).expect("integrates again");
     assert_eq!(first, second);
     let first_digest =
         canonical_digest(&serde_json::to_value(&first.candidate).expect("serializes"))

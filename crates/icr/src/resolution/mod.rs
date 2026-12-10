@@ -17,6 +17,7 @@ pub use contract::{CanonicalValue, PropertyProvenance, ResolutionRequest};
 pub use outcome::{AmbiguousBinding, NotApplicableReason, ResolutionOutcome, ResolvedContract};
 pub use route::route_endpoint;
 
+use norte_types::InferenceOperation;
 use serde::Serialize;
 use thiserror::Error;
 
@@ -66,22 +67,42 @@ pub fn resolve(
         }));
     };
 
+    // The route is operation-specific: an operation with no known route is
+    // unresolved, not routed somewhere else.
     let endpoint = route::route_endpoint(request.operation);
-    let route = surface.routes.get(&endpoint).cloned();
+    let route = endpoint.and_then(|endpoint| surface.routes.get(&endpoint).cloned());
     let mut unresolved = Vec::new();
     if matches!(surface.base_url, Knowledge::Unknown) {
         unresolved.push("base url is unknown".to_owned());
     }
-    if route
-        .as_ref()
-        .is_none_or(|route| matches!(route, Knowledge::Unknown))
-    {
-        unresolved.push(format!("route for {} is unknown", endpoint.as_str()));
+    match endpoint {
+        Some(endpoint) if route.is_none() => {
+            unresolved.push(format!("route for {} is not declared", endpoint.as_str()));
+        }
+        Some(endpoint)
+            if route
+                .as_ref()
+                .is_some_and(|route| matches!(route, Knowledge::Unknown)) =>
+        {
+            unresolved.push(format!("route for {} is unknown", endpoint.as_str()));
+        }
+        Some(_) => {}
+        None => unresolved.push(format!(
+            "operation {} has no known route in the Registry",
+            request.operation.as_str()
+        )),
     }
-    let Some(generation) = &contract.generation else {
-        return Ok(not_applicable(NotApplicableReason::UnsupportedOperation {
-            operation: request.operation,
-        }));
+    // Generation knowledge is only required for the generation operation; a
+    // contract supporting another operation is resolved without it, and its
+    // operation-specific knowledge stays unknown rather than invented.
+    let generation = match (request.operation, &contract.generation) {
+        (InferenceOperation::Generation, None) => {
+            return Ok(not_applicable(NotApplicableReason::UnsupportedOperation {
+                operation: request.operation,
+            }));
+        }
+        (InferenceOperation::Generation, Some(generation)) => Some(generation.clone()),
+        _ => None,
     };
     let quirks = applicable_quirks(contract, request);
     // An executable projection cannot combine incompatible quirks: if the
@@ -104,7 +125,7 @@ pub fn resolve(
         operation: request.operation,
         base_url: surface.base_url.clone(),
         route: route.unwrap_or(Knowledge::Unknown),
-        generation: generation.clone(),
+        generation,
         quirks,
         provenance,
         unresolved,

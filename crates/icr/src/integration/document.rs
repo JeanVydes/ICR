@@ -21,7 +21,11 @@ pub fn get_at<'a>(document: &'a Value, segments: &[String]) -> Option<&'a Value>
     Some(current)
 }
 
-/// Sets the value at `segments`, creating intermediate objects.
+/// Sets the value at `segments`.
+///
+/// The parent must already exist: a missing intermediate step is an error, not
+/// something this function creates. Existing object keys are replaced and
+/// existing array indices are overwritten; no array is grown.
 ///
 /// # Errors
 ///

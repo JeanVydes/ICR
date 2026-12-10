@@ -17,9 +17,16 @@ use crate::{
 };
 
 /// The version of the canonical Registry record format.
-#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema)]
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, JsonSchema)]
 #[serde(transparent)]
 pub struct RegistrySchemaVersion(String);
+
+impl<'de> Deserialize<'de> for RegistrySchemaVersion {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let value = String::deserialize(deserializer)?;
+        Self::new(value).map_err(serde::de::Error::custom)
+    }
+}
 
 impl RegistrySchemaVersion {
     /// The version of the records this build understands.

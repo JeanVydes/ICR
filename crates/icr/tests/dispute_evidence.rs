@@ -13,6 +13,7 @@
 
 mod common;
 
+use common::integrate_now;
 use common::{dataset_dir, valid_dataset};
 use icr::{
     Registry,
@@ -21,7 +22,7 @@ use icr::{
     integration::{
         ChangeDisposition, EntityRef, ExpectedState, IntegrationError, Mutation,
         PROPOSAL_SCHEMA_VERSION, PropertyPointer, PropertyRef, Proposal, ProposalOrigin,
-        ProposalPayload, ProposedChange, integrate,
+        ProposalPayload, ProposedChange,
     },
 };
 
@@ -115,7 +116,7 @@ fn a_contradictory_value_disputes_an_established_claim() {
         evidence: observation_evidence(),
     };
     let integrated =
-        integrate(&base, &proposal(provider(), mutation, state(&before)), &[]).expect("integrates");
+        integrate_now(&base, &proposal(provider(), mutation, state(&before))).expect("integrates");
     assert_eq!(
         integrated.reports.first().expect("one").disposition,
         ChangeDisposition::ConflictRecorded
@@ -144,7 +145,7 @@ fn a_contradictory_value_joins_an_existing_dispute() {
         evidence: observation_evidence(),
     };
     let integrated =
-        integrate(&base, &proposal(offering(), mutation, state(&before)), &[]).expect("integrates");
+        integrate_now(&base, &proposal(offering(), mutation, state(&before))).expect("integrates");
     let after = offering_lifecycle(&integrated.candidate);
     let alternatives = after["alternatives"].as_array().expect("alternatives");
     assert_eq!(alternatives.len(), 3, "{after}");
@@ -162,10 +163,9 @@ fn an_equal_value_consolidates_instead_of_disputing() {
         payload: ProposalPayload::new(serde_json::json!("active")),
         evidence: observation_evidence(),
     };
-    let integrated = integrate(
+    let integrated = integrate_now(
         &base,
         &proposal(provider(), mutation, state(&provider_lifecycle(&base))),
-        &[],
     )
     .expect("integrates");
     let after = provider_lifecycle(&integrated.candidate);
@@ -188,7 +188,7 @@ fn disputing_unknown_knowledge_is_an_invalid_mutation() {
         evidence: source_evidence(),
     };
     let error =
-        integrate(&base, &proposal(entity, mutation, state(&unknown)), &[]).expect_err("fails");
+        integrate_now(&base, &proposal(entity, mutation, state(&unknown))).expect_err("fails");
     match error {
         IntegrationError::Rejected { reason, .. } => {
             assert!(reason.contains("unknown"), "{reason}");
@@ -207,7 +207,7 @@ fn a_stale_precondition_is_not_a_dispute() {
     let stale = ExpectedState::Present {
         digest: "b".repeat(64).parse().expect("valid digest"),
     };
-    let error = integrate(&base, &proposal(provider(), mutation, stale), &[]).expect_err("fails");
+    let error = integrate_now(&base, &proposal(provider(), mutation, stale)).expect_err("fails");
     assert!(
         matches!(error, IntegrationError::StalePrecondition { .. }),
         "{error}"
@@ -221,10 +221,9 @@ fn attaching_evidence_to_a_dispute_requires_an_explicit_alternative() {
         evidence: observation_evidence(),
         alternative: None,
     };
-    let error = integrate(
+    let error = integrate_now(
         &base,
         &proposal(offering(), mutation, state(&offering_lifecycle(&base))),
-        &[],
     )
     .expect_err("fails");
     match error {
@@ -242,10 +241,9 @@ fn attaching_evidence_to_an_established_claim_needs_no_alternative() {
         evidence: observation_evidence(),
         alternative: None,
     };
-    let integrated = integrate(
+    let integrated = integrate_now(
         &base,
         &proposal(provider(), mutation, state(&provider_lifecycle(&base))),
-        &[],
     )
     .expect("integrates");
     let after = provider_lifecycle(&integrated.candidate);
@@ -259,10 +257,9 @@ fn resolution_is_explicit_and_keeps_the_selected_evidence() {
         alternative: "\"active\"".to_owned(),
         evidence: observation_evidence(),
     };
-    let integrated = integrate(
+    let integrated = integrate_now(
         &base,
         &proposal(offering(), mutation, state(&offering_lifecycle(&base))),
-        &[],
     )
     .expect("integrates");
     let after = offering_lifecycle(&integrated.candidate);

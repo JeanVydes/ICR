@@ -15,13 +15,13 @@
 mod common;
 
 use common::{dataset_dir, valid_dataset};
+use common::{integrate_now, integrate_replay};
 use icr::{
     Registry,
     canonical::canonical_digest,
     integration::{
         EntityRef, ExpectedState, IntegrationError, Mutation, PROPOSAL_SCHEMA_VERSION,
         PropertyPointer, PropertyRef, Proposal, ProposalOrigin, ProposalPayload, ProposedChange,
-        integrate,
     },
 };
 
@@ -81,7 +81,7 @@ fn provider_name_state(registry: &Registry) -> ExpectedState {
 fn a_valid_proposal_integrates_atomically() {
     let base = registry();
     let change = rename_provider("Example Cloud Renamed", provider_name_state(&base));
-    let integrated = integrate(&base, &proposal(vec![change]), &[]).expect("integrates");
+    let integrated = integrate_now(&base, &proposal(vec![change])).expect("integrates");
     let provider = integrated
         .candidate
         .providers()
@@ -110,7 +110,7 @@ fn a_failure_in_the_last_change_leaves_no_partial_mutation() {
             payload: ProposalPayload::new(serde_json::json!("https://changed.invalid")),
         },
     };
-    let error = integrate(&base, &proposal(vec![good, bad]), &[]).expect_err("fails");
+    let error = integrate_now(&base, &proposal(vec![good, bad])).expect_err("fails");
     match error {
         IntegrationError::StalePrecondition { accepted, .. } => {
             assert_eq!(
@@ -133,7 +133,7 @@ fn a_stale_record_digest_is_rejected() {
             digest: canonical_digest(&serde_json::json!("Old Name")).expect("canonical"),
         },
     );
-    let error = integrate(&base, &proposal(vec![change]), &[]).expect_err("fails");
+    let error = integrate_now(&base, &proposal(vec![change])).expect_err("fails");
     assert!(
         matches!(error, IntegrationError::StalePrecondition { .. }),
         "{error}"
@@ -148,7 +148,7 @@ fn a_duplicate_target_is_rejected() {
         rename_provider("First", state.clone()),
         rename_provider("Second", state),
     ]);
-    let error = integrate(&base, &proposal, &[]).expect_err("fails");
+    let error = integrate_now(&base, &proposal).expect_err("fails");
     assert!(
         matches!(error, IntegrationError::DuplicateTarget { .. }),
         "{error}"
@@ -159,10 +159,10 @@ fn a_duplicate_target_is_rejected() {
 fn conflicting_target_modifications_are_rejected() {
     let base = registry();
     let first = proposal(vec![rename_provider("A", provider_name_state(&base))]);
-    let integrated = integrate(&base, &first, &[]).expect("integrates");
+    let integrated = integrate_now(&base, &first).expect("integrates");
     // The second proposal still expects the original name.
     let second = proposal(vec![rename_provider("B", provider_name_state(&base))]);
-    let error = integrate(&integrated.candidate, &second, &[]).expect_err("fails");
+    let error = integrate_now(&integrated.candidate, &second).expect_err("fails");
     assert!(
         matches!(error, IntegrationError::StalePrecondition { .. }),
         "{error}"
@@ -186,7 +186,7 @@ fn independent_changes_both_integrate() {
         },
     };
     let integrated =
-        integrate(&base, &proposal(vec![rename, set_model_name]), &[]).expect("integrates");
+        integrate_now(&base, &proposal(vec![rename, set_model_name])).expect("integrates");
     assert_eq!(integrated.reports.len(), 2);
     assert_eq!(
         integrated
@@ -204,9 +204,8 @@ fn an_already_applied_proposal_is_idempotent() {
     let base = registry();
     let change = rename_provider("Renamed", provider_name_state(&base));
     let first = proposal(vec![change]);
-    integrate(&base, &first, &[]).expect("integrates");
-    let error =
-        integrate(&base, &first, std::slice::from_ref(&first.id)).expect_err("reports replay");
+    integrate_now(&base, &first).expect("integrates");
+    let error = integrate_replay(&base, &first).expect_err("reports replay");
     assert!(
         matches!(error, IntegrationError::AlreadyIntegrated { .. }),
         "{error}"
@@ -217,7 +216,7 @@ fn an_already_applied_proposal_is_idempotent() {
 fn setting_the_same_value_reports_already_applied() {
     let base = registry();
     let change = rename_provider("Example Cloud", provider_name_state(&base));
-    let integrated = integrate(&base, &proposal(vec![change]), &[]).expect("integrates");
+    let integrated = integrate_now(&base, &proposal(vec![change])).expect("integrates");
     assert_eq!(
         integrated.reports.first().expect("one").disposition,
         icr::integration::ChangeDisposition::AlreadyApplied
@@ -254,7 +253,7 @@ fn equivalent_claims_consolidate_their_evidence() {
             alternative: None,
         },
     };
-    let integrated = integrate(&base, &proposal(vec![change]), &[]).expect("integrates");
+    let integrated = integrate_now(&base, &proposal(vec![change])).expect("integrates");
     let provider = integrated
         .candidate
         .providers()

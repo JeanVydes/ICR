@@ -177,15 +177,15 @@ fn an_unsupported_operation_is_not_applicable() {
 fn route_endpoints_reuse_norte_vocabulary() {
     assert_eq!(
         route_endpoint(norte_types::InferenceOperation::Generation),
-        norte_types::Endpoint::Inference
+        Some(norte_types::Endpoint::Inference)
     );
     assert_eq!(
         route_endpoint(norte_types::InferenceOperation::Embeddings),
-        norte_types::Endpoint::Embedding
+        Some(norte_types::Endpoint::Embedding)
     );
     assert_eq!(
         route_endpoint(norte_types::InferenceOperation::CountTokens),
-        norte_types::Endpoint::CountTokens
+        Some(norte_types::Endpoint::CountTokens)
     );
 }
 

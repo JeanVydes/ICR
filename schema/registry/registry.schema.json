@@ -2586,7 +2586,7 @@
     },
     "QuirkKnowledge": {
       "additionalProperties": false,
-      "description": "The effective quirks of a surface.\n\nTwo assertions of the same quirk category with incompatible payloads are a\nconflict, not a set that happens to hold both: Norte's [`Quirks`] is a set,\nand its validity depends on this check happening first.",
+      "description": "The asserted quirks of a surface.\n\nTwo assertions of one quirk category with incompatible payloads are only\nrejected when their scopes are identical; overlapping scopes are kept as\ndisputed knowledge (see [`crate::records::QuirkKnowledge::structural_inconsistency`]).",
       "properties": {
         "assertions": {
           "default": [],

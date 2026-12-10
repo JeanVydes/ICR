@@ -134,13 +134,23 @@ fn unknown_knowledge_remains_unknown() {
     };
     assert!(
         matches!(
-            contract.generation.tools.calling,
+            contract
+                .generation
+                .as_ref()
+                .expect("generation")
+                .tools
+                .calling,
             icr::knowledge::Knowledge::Unknown
         ),
         "an unknown property must not become a negative assertion"
     );
     assert!(matches!(
-        contract.generation.limits.context_window,
+        contract
+            .generation
+            .as_ref()
+            .expect("generation")
+            .limits
+            .context_window,
         icr::knowledge::Knowledge::Unknown
     ));
 }

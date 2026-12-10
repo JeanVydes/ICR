@@ -33,8 +33,12 @@ pub struct ResolvedContract {
     pub base_url: Knowledge<url::Url>,
     /// The route of the operation, when known.
     pub route: Knowledge<String>,
-    /// Effective generation knowledge, field by field.
-    pub generation: GenerationContract,
+    /// Effective generation knowledge, for a generation operation only.
+    ///
+    /// It is absent for another operation, whose operation-specific knowledge
+    /// is not fabricated from unrelated generation properties.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub generation: Option<GenerationContract>,
     /// Every compatible asserted quirk, with its provenance.
     pub quirks: Vec<QuirkAssertion>,
     /// Property-level provenance, in canonical order.

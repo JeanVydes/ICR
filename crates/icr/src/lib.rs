@@ -16,6 +16,8 @@ pub mod evidence;
 pub mod identity;
 pub mod integration;
 pub mod knowledge;
+pub mod ledger;
+pub mod publication;
 pub mod records;
 pub mod registry;
 pub mod resolution;

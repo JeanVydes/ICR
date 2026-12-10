@@ -16,7 +16,7 @@
 
 mod common;
 
-use common::integrate_now;
+use common::integration::integrate_now;
 use common::{dataset_dir, valid_dataset};
 use icr::{
     Registry,

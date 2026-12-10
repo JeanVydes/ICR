@@ -70,10 +70,14 @@ pub enum IntegrationError {
     #[error("the proposal has no changes")]
     Empty,
     /// Two changes target the same or overlapping properties.
-    #[error("the proposal targets {target} more than once")]
-    DuplicateTarget {
-        /// The repeated target.
-        target: String,
+    #[error("the proposal targets overlapping properties ({kind}): {first} and {second}")]
+    OverlappingTargets {
+        /// The first target.
+        first: String,
+        /// The second target.
+        second: String,
+        /// How they overlap.
+        kind: &'static str,
     },
     /// The base is neither current nor a known earlier revision.
     #[error("the proposal's base {base} is unknown (current: {current})")]

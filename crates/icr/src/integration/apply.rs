@@ -17,11 +17,11 @@
 use serde_json::Value;
 
 use crate::{
-    canonical::canonical_digest,
     integration::{
-        ChangeDisposition, ChangeReport, ExpectedState, IntegrationError, KnowledgeOperation,
-        Mutation, PROPOSAL_SCHEMA_VERSION, Proposal, Semantics, admission, apply_ancestor,
-        authority, document, semantic,
+        ChangeDisposition, ChangeReport, IntegrationError, KnowledgeOperation, Mutation, Proposal,
+        Semantics, admission, apply_ancestor, authority, document,
+        guard::{check_precondition, validate_candidate, validate_shape},
+        semantic,
     },
     registry::Registry,
 };
@@ -240,61 +240,4 @@ fn disposition(operation: &KnowledgeOperation, before: &Value, after: &Value) ->
         | KnowledgeOperation::Correct { .. }
         | KnowledgeOperation::Withdraw { .. } => ChangeDisposition::Applied,
     }
-}
-
-/// The structural rules every proposal must satisfy.
-fn validate_shape(proposal: &Proposal) -> Result<(), IntegrationError> {
-    if proposal.schema_version != PROPOSAL_SCHEMA_VERSION {
-        return Err(IntegrationError::UnsupportedSchemaVersion {
-            version: proposal.schema_version.clone(),
-        });
-    }
-    if proposal.changes.is_empty() {
-        return Err(IntegrationError::Empty);
-    }
-    for (target, count) in proposal.targets() {
-        if count > 1 {
-            return Err(IntegrationError::DuplicateTarget { target });
-        }
-    }
-    Ok(())
-}
-
-/// Checks the proposer's expected state against the value in the candidate.
-fn check_precondition(
-    current: Option<&Value>,
-    expected: &ExpectedState,
-    target: &str,
-) -> Result<(), IntegrationError> {
-    let matches = match expected {
-        ExpectedState::Absent => current.is_none(),
-        ExpectedState::Present { digest } => match current {
-            Some(value) => canonical_digest(value)? == *digest,
-            None => false,
-        },
-    };
-    if matches {
-        Ok(())
-    } else {
-        Err(IntegrationError::StalePrecondition {
-            target: target.to_owned(),
-            expected: format!("{expected:?}"),
-            actual: current.map_or_else(|| "absent".to_owned(), ToString::to_string),
-            accepted: Vec::new(),
-        })
-    }
-}
-
-/// Parses and re-validates the candidate document.
-fn validate_candidate(candidate: Value) -> Result<Registry, IntegrationError> {
-    let registry: Registry = serde_json::from_value(candidate).map_err(IntegrationError::Decode)?;
-    Registry::validate(
-        registry.providers().clone(),
-        registry.models().clone(),
-        registry.offerings().clone(),
-        registry.surfaces().clone(),
-        registry.contracts().clone(),
-        registry.evidence().clone(),
-    )
-    .map_err(IntegrationError::InvalidCandidate)
 }

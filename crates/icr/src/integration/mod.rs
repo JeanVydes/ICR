@@ -13,7 +13,10 @@ mod authority;
 mod document;
 mod entity;
 mod error;
+mod guard;
 mod knowledge_document;
+mod mutation;
+mod overlap;
 mod proposal;
 mod semantic;
 
@@ -24,8 +27,10 @@ pub use authority::{SemanticTarget, classify, is_knowledge_document};
 pub use document::NavigationError;
 pub use entity::{EntityCollection, EntityRef, InvalidPointer, PropertyPointer, PropertyRef};
 pub use error::{ChangeDisposition, ChangeReport, IntegratedProposal, IntegrationError};
+pub use mutation::Mutation;
+pub use overlap::{Overlap, OverlapKind, overlaps};
 pub use proposal::{
-    CandidateState, ExpectedState, Mutation, PROPOSAL_SCHEMA_VERSION, PropertyKnowledge, Proposal,
+    CandidateState, ExpectedState, PROPOSAL_SCHEMA_VERSION, PropertyKnowledge, Proposal,
     ProposalId, ProposalOrigin, ProposalPayload, ProposedChange,
 };
 pub use semantic::{KnowledgeOperation, apply as apply_knowledge_operation};

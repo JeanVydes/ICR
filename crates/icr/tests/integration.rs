@@ -14,8 +14,8 @@
 
 mod common;
 
+use common::integration::{integrate_now, integrate_replay};
 use common::{dataset_dir, valid_dataset};
-use common::{integrate_now, integrate_replay};
 use icr::{
     Registry,
     canonical::canonical_digest,
@@ -150,7 +150,7 @@ fn a_duplicate_target_is_rejected() {
     ]);
     let error = integrate_now(&base, &proposal).expect_err("fails");
     assert!(
-        matches!(error, IntegrationError::DuplicateTarget { .. }),
+        matches!(error, IntegrationError::OverlappingTargets { .. }),
         "{error}"
     );
 }

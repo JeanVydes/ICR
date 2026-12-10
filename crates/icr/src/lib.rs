@@ -16,6 +16,8 @@ pub mod identity;
 pub mod knowledge;
 pub mod records;
 pub mod registry;
+pub mod resolution;
 pub mod schema;
 
 pub use registry::{Registry, RegistryError, ValidationSummary};
+pub use resolution::{ResolutionOutcome, ResolutionRequest, ResolvedContract, resolve};

@@ -89,6 +89,42 @@ pub enum QuirkConflict {
     },
 }
 
+/// The index of `quirk`'s variant, used to group by category.
+///
+/// Two quirks of the same variant share it; `Quirk` is `#[non_exhaustive]`, so
+/// the list is matched by variant rather than by an exhaustive enum.
+fn category_index(quirk: &Quirk) -> Option<usize> {
+    let categories: &[fn(&Quirk) -> bool] = &[
+        |quirk| matches!(quirk, Quirk::NoStreamUsage),
+        |quirk| matches!(quirk, Quirk::NoPromptCacheKey),
+        |quirk| matches!(quirk, Quirk::NoPromptCacheBreakpoints),
+        |quirk| matches!(quirk, Quirk::NoDeveloperRole),
+        |quirk| matches!(quirk, Quirk::AssistantContentRequired),
+        |quirk| matches!(quirk, Quirk::ToolResultNameRequired),
+        |quirk| matches!(quirk, Quirk::MaxTokensField(_)),
+        |quirk| matches!(quirk, Quirk::ThinkingControl(_)),
+        |quirk| matches!(quirk, Quirk::ReasoningEffortMap(_)),
+        |quirk| matches!(quirk, Quirk::ReasoningFormat(_)),
+        |quirk| matches!(quirk, Quirk::ReasoningReplay(_)),
+        |quirk| matches!(quirk, Quirk::ToolCallIndexOptional),
+        |quirk| matches!(quirk, Quirk::ToolCallArgumentsFormat(_)),
+        |quirk| matches!(quirk, Quirk::ToolCallContinuityField { .. }),
+        |quirk| matches!(quirk, Quirk::StreamFraming(_)),
+        |quirk| matches!(quirk, Quirk::StreamTermination(_)),
+        |quirk| matches!(quirk, Quirk::StreamUsageMode(_)),
+        |quirk| matches!(quirk, Quirk::UsageFieldAliases { .. }),
+        |quirk| matches!(quirk, Quirk::MediaByReference),
+        |quirk| matches!(quirk, Quirk::SystemPromptInMessages),
+        |quirk| matches!(quirk, Quirk::NoSeed),
+        |quirk| matches!(quirk, Quirk::NoStopSequences),
+        |quirk| matches!(quirk, Quirk::ModerationCategoryVerdictsOnly),
+        |quirk| matches!(quirk, Quirk::RankingResultsEnvelope),
+        |quirk| matches!(quirk, Quirk::RankingMeteredMetadata),
+        |quirk| matches!(quirk, Quirk::Host { .. }),
+    ];
+    categories.iter().position(|category| category(quirk))
+}
+
 impl QuirkKnowledge {
     /// The effective quirks, when every category has one compatible payload.
     ///
@@ -100,10 +136,10 @@ impl QuirkKnowledge {
         let mut effective = norte_types::Quirks::new();
         for assertion in &self.assertions {
             let quirk = assertion.deviation.value().clone();
-            let conflicting = effective.iter().find(|existing| {
-                std::mem::discriminant(*existing) == std::mem::discriminant(&quirk)
-                    && **existing != quirk
-            });
+            let category = category_index(&quirk);
+            let conflicting = effective
+                .iter()
+                .find(|existing| category_index(existing) == category && **existing != quirk);
             if let Some(existing) = conflicting {
                 return Err(QuirkConflict::Incompatible {
                     first: Box::new(existing.clone()),

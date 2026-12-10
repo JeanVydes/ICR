@@ -118,6 +118,12 @@ pub struct Applicability {
     pub validity: ValidityInterval,
 }
 
+impl Default for Applicability {
+    fn default() -> Self {
+        Self::unrestricted()
+    }
+}
+
 impl Applicability {
     /// Conditions that restrict nothing.
     #[must_use]

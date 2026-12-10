@@ -21,7 +21,14 @@ use icr::{
 };
 
 pub fn dataset_dir(name: &str) -> PathBuf {
-    let dir = std::env::temp_dir().join(format!("icr-dataset-{name}-{}", std::process::id()));
+    // Tests run in parallel threads of one process, so a name and a process id
+    // are not unique: a counter keeps every call isolated.
+    static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let serial = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let dir = std::env::temp_dir().join(format!(
+        "icr-dataset-{name}-{}-{serial}",
+        std::process::id()
+    ));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).expect("creates the dataset directory");
     dir

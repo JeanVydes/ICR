@@ -473,6 +473,13 @@
       "additionalProperties": false,
       "description": "A descriptive contract for one offering binding.\n\nIt is not executable: a `VendorProfile` is produced only after resolution\nand the attachment of authorized credentials.",
       "properties": {
+        "applicability": {
+          "$ref": "#/$defs/Applicability",
+          "default": {
+            "validity": {}
+          },
+          "description": "When the contract applies, if restricted."
+        },
         "extensions": {
           "additionalProperties": {
             "$ref": "#/$defs/ExtensionDocument"

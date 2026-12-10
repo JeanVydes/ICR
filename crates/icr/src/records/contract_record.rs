@@ -25,6 +25,9 @@ pub struct Contract {
     pub wire: WireContract,
     /// The operations it exposes.
     pub operations: Vec<InferenceOperation>,
+    /// When the contract applies, if restricted.
+    #[serde(default)]
+    pub applicability: crate::knowledge::Applicability,
     /// Generation behavior, when the surface performs generation.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub generation: Option<GenerationContract>,

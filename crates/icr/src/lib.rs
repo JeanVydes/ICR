@@ -14,6 +14,7 @@
 pub mod canonical;
 pub mod evidence;
 pub mod identity;
+pub mod integration;
 pub mod knowledge;
 pub mod records;
 pub mod registry;

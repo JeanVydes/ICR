@@ -51,7 +51,9 @@ pub type ContractIndex = BTreeMap<ContractId, Contract>;
 pub type ContextWindowKnowledge = Knowledge<u64>;
 
 /// A validated dataset, immutable after loading.
-#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, schemars::JsonSchema)]
+#[derive(
+    Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize, schemars::JsonSchema,
+)]
 #[serde(deny_unknown_fields)]
 pub struct Registry {
     #[schemars(with = "std::collections::BTreeMap<crate::schema::ProviderIdJson, Provider>")]

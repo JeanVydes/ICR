@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The committed manifest, which declares structure and never its own Git SHA.",
+  "properties": {
+    "format": {
+      "description": "The dataset format name.",
+      "type": "string"
+    },
+    "schema_version": {
+      "description": "The canonical record schema version.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "format"
+  ],
+  "title": "DatasetManifest",
+  "type": "object"
+}

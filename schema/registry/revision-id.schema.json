@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    {
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  ],
+  "description": "A Git object identifier: 40 or 64 lowercase hexadecimal characters.",
+  "title": "RevisionId",
+  "type": "string"
+}

@@ -1,0 +1,20 @@
+[package]
+name = "icr-cli"
+description = "Command-line interface for ICR"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "icr"
+path = "src/main.rs"
+
+[dependencies]
+icr.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

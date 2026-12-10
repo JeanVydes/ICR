@@ -1,0 +1,84 @@
+{
+  "$defs": {
+    "DigestJson": {
+      "description": "A 32-byte SHA-256 content hash in lowercase hexadecimal.",
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "RevisionId": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        {
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ],
+      "description": "A Git object identifier: 40 or 64 lowercase hexadecimal characters.",
+      "type": "string"
+    },
+    "SourceId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "SourceRevisionId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "An immutable capture of a source at one time.",
+  "properties": {
+    "digest": {
+      "$ref": "#/$defs/DigestJson",
+      "description": "The SHA-256 of the captured artifact."
+    },
+    "effective_url": {
+      "description": "The URL actually retrieved, after redirects.",
+      "format": "uri",
+      "type": "string"
+    },
+    "id": {
+      "$ref": "#/$defs/SourceRevisionId",
+      "description": "The revision identity."
+    },
+    "retrieved_at": {
+      "description": "When it was retrieved.",
+      "format": "date-time",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceId",
+      "description": "The source it was retrieved from."
+    },
+    "upstream_revision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RevisionId"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The upstream commit, for a repository source."
+    }
+  },
+  "required": [
+    "id",
+    "source",
+    "retrieved_at",
+    "digest",
+    "effective_url"
+  ],
+  "title": "SourceRevision",
+  "type": "object"
+}

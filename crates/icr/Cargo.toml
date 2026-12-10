@@ -1,0 +1,23 @@
+[package]
+name = "icr"
+description = "Evidence-backed inference contract knowledge"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+norte-types.workspace = true
+norte-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars = { workspace = true, features = ["url2", "jiff02"] }
+thiserror.workspace = true
+url.workspace = true
+jiff.workspace = true
+
+[dev-dependencies]
+regex = "1"
+
+[lints]
+workspace = true

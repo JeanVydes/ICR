@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Where an entity stands commercially or editorially.",
+  "oneOf": [
+    {
+      "const": "active",
+      "description": "Available for ordinary use.",
+      "type": "string"
+    },
+    {
+      "const": "preview",
+      "description": "Available under preview conditions.",
+      "type": "string"
+    },
+    {
+      "const": "announced",
+      "description": "Announced but not yet available.",
+      "type": "string"
+    },
+    {
+      "const": "deprecated",
+      "description": "Still available but scheduled for retirement.",
+      "type": "string"
+    },
+    {
+      "const": "retired",
+      "description": "No longer offered.",
+      "type": "string"
+    }
+  ],
+  "title": "Lifecycle"
+}

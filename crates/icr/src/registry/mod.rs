@@ -1,0 +1,167 @@
+//! Loading and validating the canonical dataset.
+//!
+//! Loading parses a bounded dataset; validation then checks it as one coherent
+//! graph and produces the immutable [`Registry`]. A malformed dataset never
+//! yields a partially usable Registry: every record is parsed first, and every
+//! cross-entity check runs before the value is returned.
+
+mod error;
+mod loader;
+mod validate;
+
+pub use error::RegistryError;
+pub use loader::{DatasetManifest, read_json};
+pub use validate::{check_model_knowledge, validate_offering};
+
+use std::collections::BTreeMap;
+
+use norte_core::ProviderId;
+
+use crate::{
+    evidence::EvidenceIndex,
+    identity::{ModelKey, OfferingId, SurfaceId},
+    records::{ApiSurface, ModelRecord, Offering, Provider},
+};
+
+/// The provider records, keyed by provider identity.
+pub type ProviderIndex = BTreeMap<ProviderId, Provider>;
+
+/// The global model records, keyed by model key.
+pub type ModelIndex = BTreeMap<ModelKey, ModelRecord>;
+
+/// The offerings, keyed by offering identity.
+pub type OfferingIndex = BTreeMap<OfferingId, Offering>;
+
+/// The provider API surfaces, keyed by surface identity.
+pub type SurfaceIndex = BTreeMap<SurfaceId, ApiSurface>;
+
+/// A validated dataset, immutable after loading.
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Registry {
+    #[schemars(with = "std::collections::BTreeMap<crate::schema::ProviderIdJson, Provider>")]
+    providers: ProviderIndex,
+    models: ModelIndex,
+    offerings: OfferingIndex,
+    surfaces: SurfaceIndex,
+    evidence: EvidenceIndex,
+}
+
+impl Registry {
+    /// Loads and validates the dataset rooted at `path`.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`RegistryError`] when a record is missing, unreadable,
+    /// oversized, malformed or fails validation.
+    pub fn load(path: &std::path::Path) -> Result<Self, RegistryError> {
+        loader::load(path)
+    }
+
+    /// Validates already parsed records as one dataset.
+    ///
+    /// # Errors
+    ///
+    /// Returns the first violation found.
+    pub fn validate(
+        providers: ProviderIndex,
+        models: ModelIndex,
+        offerings: OfferingIndex,
+        surfaces: SurfaceIndex,
+        evidence: EvidenceIndex,
+    ) -> Result<Self, RegistryError> {
+        validate::validate(providers, models, offerings, surfaces, evidence)
+    }
+
+    /// Builds a Registry from parts that validation has already checked.
+    pub(crate) fn from_validated(
+        providers: ProviderIndex,
+        models: ModelIndex,
+        offerings: OfferingIndex,
+        surfaces: SurfaceIndex,
+        evidence: EvidenceIndex,
+    ) -> Self {
+        Self {
+            providers,
+            models,
+            offerings,
+            surfaces,
+            evidence,
+        }
+    }
+
+    /// The validated providers.
+    #[must_use]
+    pub const fn providers(&self) -> &ProviderIndex {
+        &self.providers
+    }
+
+    /// The validated model records.
+    #[must_use]
+    pub const fn models(&self) -> &ModelIndex {
+        &self.models
+    }
+
+    /// The validated offerings.
+    #[must_use]
+    pub const fn offerings(&self) -> &OfferingIndex {
+        &self.offerings
+    }
+
+    /// The validated surfaces.
+    #[must_use]
+    pub const fn surfaces(&self) -> &SurfaceIndex {
+        &self.surfaces
+    }
+
+    /// The evidence records.
+    #[must_use]
+    pub const fn evidence(&self) -> &EvidenceIndex {
+        &self.evidence
+    }
+
+    /// A one-line description of what was validated, for CLI presentation.
+    #[must_use]
+    pub fn validation_summary(&self) -> ValidationSummary {
+        ValidationSummary {
+            providers: self.providers.len(),
+            models: self.models.len(),
+            offerings: self.offerings.len(),
+            surfaces: self.surfaces.len(),
+            source_revisions: self.evidence.revisions.len(),
+            observations: self.evidence.observations.len(),
+        }
+    }
+}
+
+/// The counts a successful validation reports.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ValidationSummary {
+    /// Provider records.
+    pub providers: usize,
+    /// Global model records.
+    pub models: usize,
+    /// Offerings.
+    pub offerings: usize,
+    /// API surfaces.
+    pub surfaces: usize,
+    /// Captured source revisions.
+    pub source_revisions: usize,
+    /// Recorded observations.
+    pub observations: usize,
+}
+
+impl std::fmt::Display for ValidationSummary {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            formatter,
+            "valid: {} providers, {} models, {} offerings, {} surfaces, {} source revisions, {} observations",
+            self.providers,
+            self.models,
+            self.offerings,
+            self.surfaces,
+            self.source_revisions,
+            self.observations
+        )
+    }
+}

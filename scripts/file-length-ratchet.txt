@@ -1,0 +1,5 @@
+# Per-file line-limit exceptions, as "<limit> <path>".
+#
+# Each entry is an approved exception that may only shrink. Removing an entry
+# once the file fits within 300 lines is required; check-file-length.sh fails
+# when an entry no longer matches the file's actual size.

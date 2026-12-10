@@ -1,0 +1,44 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/icr",
+    "crates/icr-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+
+[workspace.dependencies]
+icr = { path = "crates/icr" }
+
+norte-types = { git = "https://github.com/JeanVydes/Norte", rev = "a9116c7f624d9888302573c1f7ad265ae3225ba6", default-features = false }
+norte-core = { git = "https://github.com/JeanVydes/Norte", rev = "a9116c7f624d9888302573c1f7ad265ae3225ba6", default-features = false }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+schemars = "1"
+thiserror = "2"
+jiff = { version = "0.2", features = ["serde"] }
+url = { version = "2", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+deprecated = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+indexing_slicing = "deny"
+arithmetic_side_effects = "deny"
+allow_attributes_without_reason = "deny"

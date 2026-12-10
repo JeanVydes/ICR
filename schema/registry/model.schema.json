@@ -1,0 +1,285 @@
+{
+  "$defs": {
+    "Claim": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "$ref": "#/$defs/Lifecycle",
+          "description": "The candidate value."
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "description": "A reference to the evidence supporting a claim.",
+      "oneOf": [
+        {
+          "description": "A specific location within a source revision.",
+          "properties": {
+            "kind": {
+              "const": "source",
+              "type": "string"
+            },
+            "locator": {
+              "$ref": "#/$defs/SourceLocator",
+              "description": "Location within that revision."
+            },
+            "revision": {
+              "$ref": "#/$defs/SourceRevisionId",
+              "description": "Captured source revision."
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "locator"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An assertion evaluated by a recorded observation.",
+          "properties": {
+            "assertion": {
+              "description": "Assertion identifier within the observation.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "observation",
+              "type": "string"
+            },
+            "observation": {
+              "$ref": "#/$defs/ObservationId",
+              "description": "Recorded experimental observation."
+            }
+          },
+          "required": [
+            "kind",
+            "observation",
+            "assertion"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "EvidenceRefs": {
+      "description": "A non-empty, deduplicated set of evidence references.\n\nOrdering is deterministic, so two collections of the same references are\nequal regardless of insertion order.",
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Knowledge_for_Lifecycle": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "$ref": "#/$defs/Lifecycle"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Lifecycle": {
+      "description": "Where an entity stands commercially or editorially.",
+      "oneOf": [
+        {
+          "const": "active",
+          "description": "Available for ordinary use.",
+          "type": "string"
+        },
+        {
+          "const": "preview",
+          "description": "Available under preview conditions.",
+          "type": "string"
+        },
+        {
+          "const": "announced",
+          "description": "Announced but not yet available.",
+          "type": "string"
+        },
+        {
+          "const": "deprecated",
+          "description": "Still available but scheduled for retirement.",
+          "type": "string"
+        },
+        {
+          "const": "retired",
+          "description": "No longer offered.",
+          "type": "string"
+        }
+      ]
+    },
+    "ModelKey": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "ObservationId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "SourceLocator": {
+      "description": "Where inside a source revision an assertion was read.",
+      "oneOf": [
+        {
+          "description": "A section, identified by its heading.",
+          "properties": {
+            "heading": {
+              "description": "The section heading.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "section",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "heading"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A location inside a JSON document, by RFC 6901 pointer.",
+          "properties": {
+            "kind": {
+              "const": "json_pointer",
+              "type": "string"
+            },
+            "pointer": {
+              "description": "The pointer, such as `/data/0/context_window`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "pointer"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A line range in a repository file.",
+          "properties": {
+            "end_line": {
+              "description": "The last line, 1-based and inclusive.",
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "repository_file",
+              "type": "string"
+            },
+            "path": {
+              "description": "The path within the repository.",
+              "type": "string"
+            },
+            "start_line": {
+              "description": "The first line, 1-based and inclusive.",
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "path",
+            "start_line",
+            "end_line"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SourceRevisionId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A model record: global identity, deliberately distinct from Norte's\nexecutable `Model` trait.\n\nIts global [`ModelKey`] is not Norte's `ModelId`: `ModelId` is the\nidentifier a provider accepts, which an offering binding records per API\nsurface.",
+  "properties": {
+    "key": {
+      "$ref": "#/$defs/ModelKey",
+      "description": "The global Registry identity of the model."
+    },
+    "lifecycle": {
+      "$ref": "#/$defs/Knowledge_for_Lifecycle",
+      "description": "Where the model stands."
+    },
+    "name": {
+      "description": "The model's name as its developer uses it.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "key",
+    "name",
+    "lifecycle"
+  ],
+  "title": "ModelRecord",
+  "type": "object"
+}

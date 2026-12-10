@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+#
+# The one verification entry point, shared by local development and CI.
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+cargo fmt --all -- --check
+
+cargo clippy \
+  --workspace \
+  --all-targets \
+  --all-features \
+  --locked \
+  -- -D warnings
+
+cargo test \
+  --workspace \
+  --all-features \
+  --locked
+
+cargo test \
+  --workspace \
+  --no-default-features \
+  --locked
+
+cargo test \
+  --workspace \
+  --doc \
+  --all-features \
+  --locked
+
+# The declared MSRV, built from the lockfile rather than trusted.
+cargo +1.85.0 build --workspace --locked
+
+cargo deny check
+cargo machete

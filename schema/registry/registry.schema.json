@@ -1,0 +1,884 @@
+{
+  "$defs": {
+    "ApiSurface": {
+      "additionalProperties": false,
+      "description": "A concrete provider API surface.\n\nThe [`SurfaceId`] identifies a particular deployment of a wire, whereas\nNorte's [`Endpoint`] is protocol route vocabulary shared by every provider\nspeaking that wire.",
+      "properties": {
+        "base_url": {
+          "$ref": "#/$defs/Knowledge_for_Url",
+          "description": "The base URL requests are sent to."
+        },
+        "id": {
+          "$ref": "#/$defs/SurfaceId",
+          "description": "The surface identity."
+        },
+        "provider": {
+          "$ref": "#/$defs/ProviderIdJson",
+          "description": "The provider that operates it."
+        },
+        "routes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Knowledge_for_string"
+          },
+          "description": "The routes it exposes.",
+          "type": "object"
+        },
+        "wire": {
+          "$ref": "#/$defs/WireFamilyJson",
+          "description": "The wire family it speaks."
+        }
+      },
+      "required": [
+        "id",
+        "provider",
+        "wire",
+        "base_url",
+        "routes"
+      ],
+      "type": "object"
+    },
+    "Claim": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "$ref": "#/$defs/Lifecycle",
+          "description": "The candidate value."
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Claim2": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "$ref": "#/$defs/ModelKey",
+          "description": "The candidate value."
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Claim3": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "description": "The candidate value.",
+          "format": "uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Claim4": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "description": "The candidate value.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "ContractId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "DigestJson": {
+      "description": "A 32-byte SHA-256 content hash in lowercase hexadecimal.",
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "Documentation": {
+      "additionalProperties": false,
+      "description": "A provider's documentation, as the sources that carry it.",
+      "properties": {
+        "sources": {
+          "description": "The sources of the provider's documentation.",
+          "items": {
+            "$ref": "#/$defs/SourceId"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "sources"
+      ],
+      "type": "object"
+    },
+    "EvidenceIndex": {
+      "additionalProperties": false,
+      "description": "The evidence records a dataset can reference.",
+      "properties": {
+        "observations": {
+          "additionalProperties": false,
+          "description": "Recorded observations, keyed by identity.",
+          "patternProperties": {
+            "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$": {
+              "$ref": "#/$defs/ObservationRecord"
+            }
+          },
+          "type": "object"
+        },
+        "revisions": {
+          "additionalProperties": false,
+          "description": "Captured source revisions, keyed by identity.",
+          "patternProperties": {
+            "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$": {
+              "$ref": "#/$defs/SourceRevision"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "revisions",
+        "observations"
+      ],
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "description": "A reference to the evidence supporting a claim.",
+      "oneOf": [
+        {
+          "description": "A specific location within a source revision.",
+          "properties": {
+            "kind": {
+              "const": "source",
+              "type": "string"
+            },
+            "locator": {
+              "$ref": "#/$defs/SourceLocator",
+              "description": "Location within that revision."
+            },
+            "revision": {
+              "$ref": "#/$defs/SourceRevisionId",
+              "description": "Captured source revision."
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "locator"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An assertion evaluated by a recorded observation.",
+          "properties": {
+            "assertion": {
+              "description": "Assertion identifier within the observation.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "observation",
+              "type": "string"
+            },
+            "observation": {
+              "$ref": "#/$defs/ObservationId",
+              "description": "Recorded experimental observation."
+            }
+          },
+          "required": [
+            "kind",
+            "observation",
+            "assertion"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "EvidenceRefs": {
+      "description": "A non-empty, deduplicated set of evidence references.\n\nOrdering is deterministic, so two collections of the same references are\nequal regardless of insertion order.",
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Knowledge_for_Lifecycle": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "$ref": "#/$defs/Lifecycle"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Knowledge_for_ModelKey": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "$ref": "#/$defs/ModelKey"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim2"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Knowledge_for_Url": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "format": "uri",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim3"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Knowledge_for_string": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim4"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Lifecycle": {
+      "description": "Where an entity stands commercially or editorially.",
+      "oneOf": [
+        {
+          "const": "active",
+          "description": "Available for ordinary use.",
+          "type": "string"
+        },
+        {
+          "const": "preview",
+          "description": "Available under preview conditions.",
+          "type": "string"
+        },
+        {
+          "const": "announced",
+          "description": "Announced but not yet available.",
+          "type": "string"
+        },
+        {
+          "const": "deprecated",
+          "description": "Still available but scheduled for retirement.",
+          "type": "string"
+        },
+        {
+          "const": "retired",
+          "description": "No longer offered.",
+          "type": "string"
+        }
+      ]
+    },
+    "ModelIdJson": {
+      "description": "A model identifier accepted by a provider, as written.",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9\\-_.:/@]+$",
+      "type": "string"
+    },
+    "ModelKey": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "ModelRecord": {
+      "additionalProperties": false,
+      "description": "A model record: global identity, deliberately distinct from Norte's\nexecutable `Model` trait.\n\nIts global [`ModelKey`] is not Norte's `ModelId`: `ModelId` is the\nidentifier a provider accepts, which an offering binding records per API\nsurface.",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/ModelKey",
+          "description": "The global Registry identity of the model."
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/Knowledge_for_Lifecycle",
+          "description": "Where the model stands."
+        },
+        "name": {
+          "description": "The model's name as its developer uses it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "lifecycle"
+      ],
+      "type": "object"
+    },
+    "ObservationId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "ObservationRecord": {
+      "additionalProperties": false,
+      "description": "A recorded observation, referenced by evidence.",
+      "properties": {
+        "assertions": {
+          "description": "The assertions the observation evaluated.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/$defs/ObservationId",
+          "description": "The observation identity."
+        }
+      },
+      "required": [
+        "id",
+        "assertions"
+      ],
+      "type": "object"
+    },
+    "Offering": {
+      "additionalProperties": false,
+      "description": "An offered model on one provider.\n\nAn offering can exist while the global model identity is unconfirmed, so\nthe model field is knowledge rather than a required reference.",
+      "properties": {
+        "bindings": {
+          "description": "Its model identifier, per surface.",
+          "items": {
+            "$ref": "#/$defs/OfferingBinding"
+          },
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/$defs/OfferingId",
+          "description": "The offering identity."
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/Knowledge_for_Lifecycle",
+          "description": "Where the offering stands commercially."
+        },
+        "model": {
+          "$ref": "#/$defs/Knowledge_for_ModelKey",
+          "description": "The global model it is believed to serve."
+        },
+        "provider": {
+          "$ref": "#/$defs/ProviderIdJson",
+          "description": "The provider offering it."
+        }
+      },
+      "required": [
+        "id",
+        "provider",
+        "model",
+        "bindings",
+        "lifecycle"
+      ],
+      "type": "object"
+    },
+    "OfferingBinding": {
+      "additionalProperties": false,
+      "description": "What one API surface calls an offering's model, and under which contract.\n\nA provider may use different model identifiers on different surfaces, so a\nbinding is per surface and there is no single offering-wide model id.",
+      "properties": {
+        "contract": {
+          "$ref": "#/$defs/ContractId",
+          "description": "The contract describing the surface's behavior for this binding."
+        },
+        "model_id": {
+          "$ref": "#/$defs/ModelIdJson",
+          "description": "The model identifier that surface accepts."
+        },
+        "surface": {
+          "$ref": "#/$defs/SurfaceId",
+          "description": "The surface the binding applies to."
+        }
+      },
+      "required": [
+        "surface",
+        "model_id",
+        "contract"
+      ],
+      "type": "object"
+    },
+    "OfferingId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "Provider": {
+      "additionalProperties": false,
+      "description": "A provider: a service identity, not a catalog owner holding model copies.",
+      "properties": {
+        "documentation": {
+          "$ref": "#/$defs/Documentation",
+          "default": {
+            "sources": []
+          },
+          "description": "The sources of its documentation."
+        },
+        "id": {
+          "$ref": "#/$defs/ProviderIdJson",
+          "description": "The provider identity, reused from Norte's validated provider name."
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/Knowledge_for_Lifecycle",
+          "description": "Where the provider stands commercially."
+        },
+        "name": {
+          "description": "The provider's public name.",
+          "type": "string"
+        },
+        "website": {
+          "description": "The provider's website, when it has one.",
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "lifecycle"
+      ],
+      "type": "object"
+    },
+    "ProviderIdJson": {
+      "description": "A Norte provider name, as written.",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-z0-9\\-_/]+$",
+      "type": "string"
+    },
+    "RevisionId": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        {
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ],
+      "description": "A Git object identifier: 40 or 64 lowercase hexadecimal characters.",
+      "type": "string"
+    },
+    "SourceId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "SourceLocator": {
+      "description": "Where inside a source revision an assertion was read.",
+      "oneOf": [
+        {
+          "description": "A section, identified by its heading.",
+          "properties": {
+            "heading": {
+              "description": "The section heading.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "section",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "heading"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A location inside a JSON document, by RFC 6901 pointer.",
+          "properties": {
+            "kind": {
+              "const": "json_pointer",
+              "type": "string"
+            },
+            "pointer": {
+              "description": "The pointer, such as `/data/0/context_window`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "pointer"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A line range in a repository file.",
+          "properties": {
+            "end_line": {
+              "description": "The last line, 1-based and inclusive.",
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "repository_file",
+              "type": "string"
+            },
+            "path": {
+              "description": "The path within the repository.",
+              "type": "string"
+            },
+            "start_line": {
+              "description": "The first line, 1-based and inclusive.",
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "path",
+            "start_line",
+            "end_line"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SourceRevision": {
+      "additionalProperties": false,
+      "description": "An immutable capture of a source at one time.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/DigestJson",
+          "description": "The SHA-256 of the captured artifact."
+        },
+        "effective_url": {
+          "description": "The URL actually retrieved, after redirects.",
+          "format": "uri",
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/SourceRevisionId",
+          "description": "The revision identity."
+        },
+        "retrieved_at": {
+          "description": "When it was retrieved.",
+          "format": "date-time",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceId",
+          "description": "The source it was retrieved from."
+        },
+        "upstream_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RevisionId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The upstream commit, for a repository source."
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "retrieved_at",
+        "digest",
+        "effective_url"
+      ],
+      "type": "object"
+    },
+    "SourceRevisionId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "SurfaceId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "WireFamilyJson": {
+      "description": "A validated wire family name: ASCII letters, digits, '-', '_' or '.'.",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9\\-_.]+$",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A validated dataset, immutable after loading.",
+  "properties": {
+    "evidence": {
+      "$ref": "#/$defs/EvidenceIndex"
+    },
+    "models": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$": {
+          "$ref": "#/$defs/ModelRecord"
+        }
+      },
+      "type": "object"
+    },
+    "offerings": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$": {
+          "$ref": "#/$defs/Offering"
+        }
+      },
+      "type": "object"
+    },
+    "providers": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z0-9\\-_/]+$": {
+          "$ref": "#/$defs/Provider"
+        }
+      },
+      "type": "object"
+    },
+    "surfaces": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$": {
+          "$ref": "#/$defs/ApiSurface"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "providers",
+    "models",
+    "offerings",
+    "surfaces",
+    "evidence"
+  ],
+  "title": "Registry",
+  "type": "object"
+}

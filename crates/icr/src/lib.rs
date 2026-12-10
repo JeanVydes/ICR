@@ -1,0 +1,21 @@
+//! Inference Contract Registry knowledge core.
+//!
+//! This crate is the knowledge and integration core: it owns the Registry's
+//! typed records, evidence relationships, validation, resolution and
+//! publication semantics. It performs no network access, paid inference,
+//! scheduling or credential handling.
+//!
+//! Shared inference vocabulary is reused from Norte rather than redefined:
+//! provider names, model ids, wire families and protocol endpoints come from
+//! `norte-core` and `norte-types`.
+
+#![forbid(unsafe_code)]
+
+pub mod evidence;
+pub mod identity;
+pub mod knowledge;
+pub mod records;
+pub mod registry;
+pub mod schema;
+
+pub use registry::{Registry, RegistryError, ValidationSummary};

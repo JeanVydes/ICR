@@ -15,7 +15,7 @@
 //! Exact monetary amounts are not `JSON` numbers: when they are introduced they
 //! use an explicit decimal string, so this representation never rounds them.
 
-use std::collections::BTreeMap;
+use std::{collections::BTreeMap, fmt::Write as _};
 
 use serde_json::Value;
 
@@ -114,7 +114,8 @@ fn write_string(text: &str, output: &mut String) {
             '\u{8}' => output.push_str("\\b"),
             '\u{c}' => output.push_str("\\f"),
             control if control < '\u{20}' => {
-                output.push_str(&format!("\\u{:04x}", u32::from(control)));
+                // Writing into the string cannot fail.
+                let _ = write!(output, "\\u{:04x}", u32::from(control));
             }
             other => output.push(other),
         }

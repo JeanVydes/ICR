@@ -53,7 +53,7 @@ fn rename_provider(name: &str, expected: ExpectedState) -> ProposedChange {
         ),
         expected,
         mutation: Mutation::Set {
-            payload: ProposalPayload::new(serde_json::json!(name)),
+            payload: ProposalPayload::new(serde_json::json!(name)).expect("bounded payload"),
         },
     }
 }
@@ -83,7 +83,8 @@ fn a_reference_to_a_nonexistent_entity_fails_the_candidate() {
                 .expect("canonical"),
         },
         mutation: Mutation::Set {
-            payload: ProposalPayload::new(serde_json::json!("example-cloud/unknown-contract")),
+            payload: ProposalPayload::new(serde_json::json!("example-cloud/unknown-contract"))
+                .expect("bounded payload"),
         },
     };
     let error = integrate_now(&base, &proposal(vec![change])).expect_err("fails");

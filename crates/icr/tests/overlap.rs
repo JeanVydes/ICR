@@ -37,7 +37,7 @@ fn change(pointer: &str, value: serde_json::Value) -> ProposedChange {
         ),
         expected: ExpectedState::Absent,
         mutation: Mutation::Set {
-            payload: ProposalPayload::new(value),
+            payload: ProposalPayload::new(value).expect("bounded payload"),
         },
     }
 }

@@ -105,19 +105,45 @@ pub enum ExpectedState {
     },
 }
 
+/// The largest accepted payload, in canonical bytes.
+pub const MAX_PAYLOAD_BYTES: usize = 1 << 20;
+
+/// The deepest accepted payload nesting.
+pub const MAX_PAYLOAD_DEPTH: usize = 64;
+
 /// A bounded dynamic document at the proposal boundary.
 ///
 /// It is parsed into the target's typed representation before use, never
-/// applied as a raw JSON patch.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+/// applied as a raw JSON patch. Its size and nesting are bounded on
+/// construction and on deserialization, so a proposal cannot carry an
+/// arbitrarily large or deeply nested document.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, JsonSchema)]
 #[serde(transparent)]
 pub struct ProposalPayload(serde_json::Value);
 
 impl ProposalPayload {
     /// A payload from a JSON value.
-    #[must_use]
-    pub fn new(value: serde_json::Value) -> Self {
-        Self(value)
+    ///
+    /// # Errors
+    ///
+    /// Returns [`PayloadError`] when the value exceeds [`MAX_PAYLOAD_BYTES`]
+    /// or nests deeper than [`MAX_PAYLOAD_DEPTH`].
+    pub fn new(value: serde_json::Value) -> Result<Self, PayloadError> {
+        let size = value.to_string().len();
+        if size > MAX_PAYLOAD_BYTES {
+            return Err(PayloadError::TooLarge {
+                size,
+                limit: MAX_PAYLOAD_BYTES,
+            });
+        }
+        let depth = depth(&value, 0);
+        if depth > MAX_PAYLOAD_DEPTH {
+            return Err(PayloadError::TooDeep {
+                depth,
+                limit: MAX_PAYLOAD_DEPTH,
+            });
+        }
+        Ok(Self(value))
     }
 
     /// The wrapped value.
@@ -125,6 +151,54 @@ impl ProposalPayload {
     pub const fn as_value(&self) -> &serde_json::Value {
         &self.0
     }
+}
+
+impl<'de> Deserialize<'de> for ProposalPayload {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let value = serde_json::Value::deserialize(deserializer)?;
+        Self::new(value).map_err(serde::de::Error::custom)
+    }
+}
+
+/// The nesting depth of a JSON value, counting containers.
+fn depth(value: &serde_json::Value, current: usize) -> usize {
+    match value {
+        serde_json::Value::Array(items) => items
+            .iter()
+            .map(|item| depth(item, current.saturating_add(1)))
+            .max()
+            .unwrap_or(current),
+        serde_json::Value::Object(fields) => fields
+            .values()
+            .map(|field| depth(field, current.saturating_add(1)))
+            .max()
+            .unwrap_or(current),
+        serde_json::Value::Null
+        | serde_json::Value::Bool(_)
+        | serde_json::Value::Number(_)
+        | serde_json::Value::String(_) => current,
+    }
+}
+
+/// A payload outside its bounds.
+#[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
+pub enum PayloadError {
+    /// The payload is larger than accepted.
+    #[error("payload of {size} bytes exceeds the limit of {limit}")]
+    TooLarge {
+        /// Its size.
+        size: usize,
+        /// The limit.
+        limit: usize,
+    },
+    /// The payload nests deeper than accepted.
+    #[error("payload depth {depth} exceeds the limit of {limit}")]
+    TooDeep {
+        /// Its depth.
+        depth: usize,
+        /// The limit.
+        limit: usize,
+    },
 }
 
 /// One proposed mutation with its precondition.

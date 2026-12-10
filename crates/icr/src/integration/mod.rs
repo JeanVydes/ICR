@@ -30,7 +30,8 @@ pub use error::{ChangeDisposition, ChangeReport, IntegratedProposal, Integration
 pub use mutation::Mutation;
 pub use overlap::{Overlap, OverlapKind, overlaps};
 pub use proposal::{
-    CandidateState, ExpectedState, PROPOSAL_SCHEMA_VERSION, PropertyKnowledge, Proposal,
-    ProposalId, ProposalOrigin, ProposalPayload, ProposedChange,
+    CandidateState, ExpectedState, MAX_PAYLOAD_BYTES, MAX_PAYLOAD_DEPTH, PROPOSAL_SCHEMA_VERSION,
+    PayloadError, PropertyKnowledge, Proposal, ProposalId, ProposalOrigin, ProposalPayload,
+    ProposedChange,
 };
 pub use semantic::{KnowledgeOperation, apply as apply_knowledge_operation};

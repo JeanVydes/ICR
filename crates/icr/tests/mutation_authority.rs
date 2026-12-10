@@ -115,7 +115,8 @@ fn set_cannot_replace_a_knowledge_document() {
             payload: ProposalPayload::new(serde_json::json!({
                 "state": "established", "value": "retired",
                 "evidence": [common::evidence()]
-            })),
+            }))
+            .expect("bounded payload"),
         },
     );
     let error = run(&registry, &change).expect_err("refused");
@@ -154,7 +155,8 @@ fn nested_writes_cannot_modify_knowledge_internals() {
             pointer,
             ExpectedState::Absent,
             Mutation::Set {
-                payload: ProposalPayload::new(serde_json::json!("retired")),
+                payload: ProposalPayload::new(serde_json::json!("retired"))
+                    .expect("bounded payload"),
             },
         );
         let error = run(&registry, &change).expect_err("refused");
@@ -184,7 +186,7 @@ fn an_ancestor_replacement_cannot_bypass_knowledge() {
         "",
         state(&provider_record),
         Mutation::Set {
-            payload: ProposalPayload::new(replaced),
+            payload: ProposalPayload::new(replaced).expect("bounded payload"),
         },
     );
     let error = run(&registry, &change).expect_err("refused");
@@ -211,7 +213,7 @@ fn an_ancestor_replacement_that_preserves_knowledge_is_allowed() {
         "",
         state(&provider_record),
         Mutation::Set {
-            payload: ProposalPayload::new(replaced),
+            payload: ProposalPayload::new(replaced).expect("bounded payload"),
         },
     );
     let integrated = run(&registry, &change).expect("integrates");
@@ -286,7 +288,7 @@ fn establishing_over_a_different_established_value_is_refused() {
         "/lifecycle",
         state(&lifecycle(&registry)),
         Mutation::Establish {
-            payload: ProposalPayload::new(serde_json::json!("retired")),
+            payload: ProposalPayload::new(serde_json::json!("retired")).expect("bounded payload"),
             evidence: observation_evidence(),
         },
     );

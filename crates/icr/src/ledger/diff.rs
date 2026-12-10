@@ -176,9 +176,13 @@ trait CanonicalDocument {
 
 impl CanonicalDocument for Registry {
     fn canonical_document(&self) -> Result<serde_json::Value, CanonicalError> {
-        let value = serde_json::to_value(self).map_err(|_| CanonicalError::TooDeep { limit: 0 })?;
+        let value = serde_json::to_value(self).map_err(|error| CanonicalError::Serialize {
+            message: error.to_string(),
+        })?;
         // Normalizing through canonical text removes key order and formatting.
         let text = canonical_json(&value)?;
-        serde_json::from_str(&text).map_err(|_| CanonicalError::TooDeep { limit: 0 })
+        serde_json::from_str(&text).map_err(|error| CanonicalError::Decode {
+            message: error.to_string(),
+        })
     }
 }

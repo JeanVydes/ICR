@@ -262,9 +262,12 @@ fn resolve(
         .cloned()
         .ok_or_else(|| rejected("the alternative has no evidence list"))?;
     extend(&mut entries, evidence);
+    let value = selected
+        .get("value")
+        .ok_or_else(|| rejected("the alternative has no value"))?;
     Ok(serde_json::json!({
         "state": "established",
-        "value": selected.get("value").cloned().unwrap_or(Value::Null),
+        "value": value,
         "evidence": entries,
     }))
 }

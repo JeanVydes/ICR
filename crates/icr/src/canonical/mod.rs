@@ -34,6 +34,18 @@ pub enum CanonicalError {
         /// The depth limit.
         limit: usize,
     },
+    /// A value could not be serialized to JSON.
+    #[error("serializing a value: {message}")]
+    Serialize {
+        /// The serializer's message.
+        message: String,
+    },
+    /// Canonical JSON text could not be read back.
+    #[error("reading canonical JSON: {message}")]
+    Decode {
+        /// The parser's message.
+        message: String,
+    },
 }
 
 /// The greatest accepted nesting depth.

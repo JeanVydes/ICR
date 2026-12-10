@@ -44,7 +44,12 @@ where
 /// A value that cannot be serialized becomes `null` in the provenance listing;
 /// it is a presentation detail and never replaces the typed value elsewhere.
 pub fn to_canonical<T: Serialize>(value: &T) -> CanonicalValue {
-    CanonicalValue::new(serde_json::to_value(value).unwrap_or(serde_json::Value::Null))
+    // A value that cannot be serialized is represented as JSON null in this
+    // presentation listing only; the typed value itself is never replaced.
+    CanonicalValue::new(
+        serde_json::to_value(value)
+            .unwrap_or_else(|_| serde_json::Value::String("<unserializable>".to_owned())),
+    )
 }
 
 /// A structurally declared value: no evidence supports it, because none is

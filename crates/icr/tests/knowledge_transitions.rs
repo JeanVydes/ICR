@@ -132,7 +132,8 @@ fn a_human_and_an_automated_contribution_obey_the_same_authority() {
         "/lifecycle",
         state(&lifecycle(&registry)),
         Mutation::Set {
-            payload: ProposalPayload::new(serde_json::json!({ "state": "unknown" })),
+            payload: ProposalPayload::new(serde_json::json!({ "state": "unknown" }))
+                .expect("bounded payload"),
         },
     );
     let mut automated = base.clone();
@@ -160,7 +161,7 @@ fn superseding_an_established_value_is_explicit() {
         "/lifecycle",
         state(&lifecycle(&registry)),
         Mutation::Supersede {
-            payload: ProposalPayload::new(serde_json::json!("retired")),
+            payload: ProposalPayload::new(serde_json::json!("retired")).expect("bounded payload"),
             evidence: observation_evidence(),
         },
     );

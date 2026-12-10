@@ -112,7 +112,7 @@ fn a_contradictory_value_disputes_an_established_claim() {
     let base = registry();
     let before = provider_lifecycle(&base);
     let mutation = Mutation::Dispute {
-        payload: ProposalPayload::new(serde_json::json!("deprecated")),
+        payload: ProposalPayload::new(serde_json::json!("deprecated")).expect("bounded payload"),
         evidence: observation_evidence(),
     };
     let integrated =
@@ -141,7 +141,7 @@ fn a_contradictory_value_joins_an_existing_dispute() {
     let base = registry();
     let before = offering_lifecycle(&base);
     let mutation = Mutation::Dispute {
-        payload: ProposalPayload::new(serde_json::json!("deprecated")),
+        payload: ProposalPayload::new(serde_json::json!("deprecated")).expect("bounded payload"),
         evidence: observation_evidence(),
     };
     let integrated =
@@ -160,7 +160,7 @@ fn an_equal_value_consolidates_instead_of_disputing() {
     // The provider's evidence already cites the source, so the observation,
     // which is new for this claim, is what must consolidate.
     let mutation = Mutation::Dispute {
-        payload: ProposalPayload::new(serde_json::json!("active")),
+        payload: ProposalPayload::new(serde_json::json!("active")).expect("bounded payload"),
         evidence: observation_evidence(),
     };
     let integrated = integrate_now(
@@ -184,7 +184,7 @@ fn disputing_unknown_knowledge_is_an_invalid_mutation() {
     let entity = EntityRef::Model("example-lab/model-x".parse().expect("valid"));
     let unknown = serde_json::json!({ "state": "unknown" });
     let mutation = Mutation::Dispute {
-        payload: ProposalPayload::new(serde_json::json!("active")),
+        payload: ProposalPayload::new(serde_json::json!("active")).expect("bounded payload"),
         evidence: source_evidence(),
     };
     let error =
@@ -201,7 +201,7 @@ fn disputing_unknown_knowledge_is_an_invalid_mutation() {
 fn a_stale_precondition_is_not_a_dispute() {
     let base = registry();
     let mutation = Mutation::Dispute {
-        payload: ProposalPayload::new(serde_json::json!("deprecated")),
+        payload: ProposalPayload::new(serde_json::json!("deprecated")).expect("bounded payload"),
         evidence: observation_evidence(),
     };
     let stale = ExpectedState::Present {

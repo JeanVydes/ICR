@@ -119,11 +119,13 @@ pub fn evidence_entries<'a>(
 }
 
 /// Appends evidence entries that are not already present, in canonical order.
+///
+/// An evidence reference always serializes; if one ever did not, dropping it
+/// silently would lose evidence, so it is represented by its debug text.
 pub fn extend(entries: &mut Vec<Value>, evidence: &EvidenceRefs) {
     for reference in evidence.iter() {
-        let Ok(value) = serde_json::to_value(reference) else {
-            continue;
-        };
+        let value = serde_json::to_value(reference)
+            .unwrap_or_else(|_| Value::String(format!("unserializable evidence: {reference:?}")));
         if !entries.contains(&value) {
             entries.push(value);
         }

@@ -119,9 +119,11 @@ impl SnapshotManifest {
     ///
     /// Returns [`CanonicalError`] if the manifest has no canonical form.
     pub fn digest(&self) -> Result<Digest, CanonicalError> {
-        canonical_digest(
-            &serde_json::to_value(self).map_err(|_| CanonicalError::TooDeep { limit: 0 })?,
-        )
+        canonical_digest(&serde_json::to_value(self).map_err(|error| {
+            CanonicalError::Serialize {
+                message: error.to_string(),
+            }
+        })?)
     }
 
     /// Builds a manifest from a Registry and the exact artifact bytes.
@@ -134,8 +136,7 @@ impl SnapshotManifest {
         input: &SnapshotManifestInput<'_>,
         artifacts: &[SnapshotArtifact],
     ) -> Result<Self, ManifestError> {
-        let document = serde_json::to_value(input.registry)
-            .map_err(|_| ManifestError::Canonical(CanonicalError::TooDeep { limit: 0 }))?;
+        let document = serde_json::to_value(input.registry).map_err(ManifestError::Serialize)?;
         let dataset_digest = canonical_digest(&document)?;
         let mut seen = std::collections::BTreeSet::new();
         let mut digests = Vec::with_capacity(artifacts.len());
@@ -180,4 +181,7 @@ pub enum ManifestError {
     /// A value has no canonical representation.
     #[error(transparent)]
     Canonical(#[from] CanonicalError),
+    /// A value could not be serialized to JSON.
+    #[error("serializing a value: {0}")]
+    Serialize(serde_json::Error),
 }

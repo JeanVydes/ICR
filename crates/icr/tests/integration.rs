@@ -56,7 +56,7 @@ fn rename_provider(name: &str, expected: ExpectedState) -> ProposedChange {
         ),
         expected,
         mutation: Mutation::Set {
-            payload: ProposalPayload::new(serde_json::json!(name)),
+            payload: ProposalPayload::new(serde_json::json!(name)).expect("bounded payload"),
         },
     }
 }
@@ -107,7 +107,8 @@ fn a_failure_in_the_last_change_leaves_no_partial_mutation() {
             digest: "b".repeat(64).parse().expect("valid digest"),
         },
         mutation: Mutation::Set {
-            payload: ProposalPayload::new(serde_json::json!("https://changed.invalid")),
+            payload: ProposalPayload::new(serde_json::json!("https://changed.invalid"))
+                .expect("bounded payload"),
         },
     };
     let error = integrate_now(&base, &proposal(vec![good, bad])).expect_err("fails");
@@ -182,7 +183,8 @@ fn independent_changes_both_integrate() {
             digest: canonical_digest(&serde_json::json!("Model X")).expect("canonical"),
         },
         mutation: Mutation::Set {
-            payload: ProposalPayload::new(serde_json::json!("Model X Renamed")),
+            payload: ProposalPayload::new(serde_json::json!("Model X Renamed"))
+                .expect("bounded payload"),
         },
     };
     let integrated =

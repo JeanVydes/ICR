@@ -215,13 +215,18 @@ pub fn artifact_digests(snapshot: &Snapshot) -> Vec<ArtifactDigest> {
 
 /// Pretty JSON bytes with a trailing newline, in canonical key order.
 fn to_pretty_bytes<T: serde::Serialize>(value: &T) -> Result<Vec<u8>, PublicationError> {
-    let value = serde_json::to_value(value)
-        .map_err(|_| PublicationError::Canonical(CanonicalError::TooDeep { limit: 0 }))?;
+    let value = serde_json::to_value(value).map_err(|error| CanonicalError::Serialize {
+        message: error.to_string(),
+    })?;
     let text = canonical_json(&value)?;
-    let value: serde_json::Value = serde_json::from_str(&text)
-        .map_err(|_| PublicationError::Canonical(CanonicalError::TooDeep { limit: 0 }))?;
-    let mut bytes = serde_json::to_vec_pretty(&value)
-        .map_err(|_| PublicationError::Canonical(CanonicalError::TooDeep { limit: 0 }))?;
+    let value: serde_json::Value =
+        serde_json::from_str(&text).map_err(|error| CanonicalError::Decode {
+            message: error.to_string(),
+        })?;
+    let mut bytes =
+        serde_json::to_vec_pretty(&value).map_err(|error| CanonicalError::Serialize {
+            message: error.to_string(),
+        })?;
     bytes.push(b'\n');
     Ok(bytes)
 }

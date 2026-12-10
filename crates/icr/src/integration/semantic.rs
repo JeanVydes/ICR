@@ -1,19 +1,8 @@
 //! The semantic operations on knowledge documents.
 //!
-//! These are the only way knowledge changes. Each has an explicit transition,
-//! and none of them discards an alternative or its evidence silently:
-//!
-//! | Operation | From | To |
-//! | --- | --- | --- |
-//! | `Establish` | Unknown, or the same established value | Established |
-//! | `Dispute` | Established or Disputed | Disputed, keeping every alternative |
-//! | `AttachEvidence` | Established, or one named alternative | Same value, more evidence |
-//! | `Resolve` | Disputed, one named alternative | Established, with that evidence |
-//! | `Supersede` | Established or Disputed | Established, explicitly replacing |
-//! | `Correct` | Established | Established, explicitly corrected |
-//! | `Withdraw` | Established or Disputed | Unknown, explicitly |
-//!
-//! Supersede, Correct, Resolve and Withdraw are the authorized ways to discard
+//! These are the only way knowledge changes: each has an explicit transition,
+//! and none discards an alternative or its evidence silently. Superseding,
+//! correcting, resolving and withdrawing are the authorized ways to discard
 //! an alternative; a generic property write can never do it.
 
 use serde_json::Value;

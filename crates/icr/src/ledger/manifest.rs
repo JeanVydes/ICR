@@ -14,6 +14,7 @@ use crate::{
     Registry,
     canonical::{CanonicalError, canonical_digest},
     identity::RevisionId,
+    ledger::paths::is_safe_relative_path,
 };
 
 /// The version of the canonical Registry record format.
@@ -119,18 +120,6 @@ impl SnapshotArtifact {
     pub fn bytes(&self) -> &[u8] {
         &self.bytes
     }
-}
-
-/// Whether `path` is a relative, `/`-separated path that cannot escape its
-/// directory.
-#[must_use]
-pub fn is_safe_relative_path(path: &str) -> bool {
-    !path.is_empty()
-        && !path.starts_with('/')
-        && !path.contains('\\')
-        && path
-            .split('/')
-            .all(|segment| !segment.is_empty() && segment != "." && segment != "..")
 }
 
 /// The inputs of a published manifest.

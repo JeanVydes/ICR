@@ -19,10 +19,12 @@
 
 mod diff;
 mod manifest;
+mod paths;
 mod walk;
 
 pub use diff::{ChangeSet, SemanticChange, diff};
 pub use manifest::{
     ArtifactDigest, MANIFEST_VERSION, MAX_ARTIFACT_BYTES, ManifestError, RegistrySchemaVersion,
-    SnapshotArtifact, SnapshotManifest, SnapshotManifestInput, is_safe_relative_path,
+    SnapshotArtifact, SnapshotManifest, SnapshotManifestInput,
 };
+pub use paths::is_safe_relative_path;

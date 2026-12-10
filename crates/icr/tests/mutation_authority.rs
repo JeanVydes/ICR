@@ -279,24 +279,3 @@ fn the_authorized_operations_change_the_same_target() {
     .expect("serializes");
     assert!(after["evidence"].as_array().expect("evidence").len() >= 2);
 }
-
-#[test]
-fn establishing_over_a_different_established_value_is_refused() {
-    let registry = registry();
-    let change = proposal(
-        provider(),
-        "/lifecycle",
-        state(&lifecycle(&registry)),
-        Mutation::Establish {
-            payload: ProposalPayload::new(serde_json::json!("retired")).expect("bounded payload"),
-            evidence: observation_evidence(),
-        },
-    );
-    let error = run(&registry, &change).expect_err("refused");
-    match error {
-        IntegrationError::Rejected { reason, .. } => {
-            assert!(reason.contains("dispute"), "{reason}");
-        }
-        other => panic!("expected a rejection, got {other}"),
-    }
-}

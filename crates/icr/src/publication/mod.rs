@@ -13,10 +13,10 @@ use norte_core::Digest;
 
 use crate::{
     Registry,
-    canonical::{CanonicalError, canonical_json},
+    canonical::{CanonicalError, canonical_digest, canonical_json},
     ledger::{
-        ArtifactDigest, ManifestError, RegistrySchemaVersion, SnapshotArtifact, SnapshotManifest,
-        SnapshotManifestInput,
+        ArtifactDigest, MAX_ARTIFACT_BYTES, ManifestError, RegistrySchemaVersion, SnapshotArtifact,
+        SnapshotManifest, SnapshotManifestInput,
     },
 };
 
@@ -61,6 +61,14 @@ pub enum PublicationError {
         /// The path.
         path: PathBuf,
     },
+    /// A published Registry artifact fails graph validation.
+    #[error("{path} is not a valid Registry: {error}")]
+    InvalidRegistry {
+        /// The artifact path.
+        path: String,
+        /// The validation failure.
+        error: Box<crate::registry::RegistryError>,
+    },
 }
 
 /// Generates a snapshot deterministically.
@@ -74,10 +82,7 @@ pub fn generate(
     source_revision: Option<crate::identity::RevisionId>,
 ) -> Result<Snapshot, PublicationError> {
     let registry_bytes = to_pretty_bytes(registry)?;
-    let artifacts = vec![SnapshotArtifact {
-        path: "registry.json".to_owned(),
-        bytes: registry_bytes,
-    }];
+    let artifacts = vec![SnapshotArtifact::new("registry.json", registry_bytes)?];
     let input = SnapshotManifestInput {
         schema_version,
         registry,
@@ -86,11 +91,11 @@ pub fn generate(
     };
     let manifest = SnapshotManifest::build(&input, &artifacts)?;
     let mut all: Vec<SnapshotArtifact> = artifacts;
-    all.push(SnapshotArtifact {
-        path: "manifest.json".to_owned(),
-        bytes: to_pretty_bytes(&manifest)?,
-    });
-    all.sort_by(|left, right| left.path.cmp(&right.path));
+    all.push(SnapshotArtifact::new(
+        "manifest.json",
+        to_pretty_bytes(&manifest)?,
+    )?);
+    all.sort_by(|left, right| left.path().cmp(right.path()));
     Ok(Snapshot {
         manifest,
         artifacts: all,
@@ -118,18 +123,18 @@ pub fn publish(snapshot: &Snapshot, output: &Path) -> Result<(), PublicationErro
     remove_if_present(&staging)?;
     remove_if_present(&backup)?;
     for artifact in &snapshot.artifacts {
-        let path = staging.join(&artifact.path);
+        let path = staging.join(artifact.path());
         if let Some(directory) = path.parent() {
             std::fs::create_dir_all(directory).map_err(|source| PublicationError::Io {
                 path: directory.to_owned(),
                 source,
             })?;
         }
-        std::fs::write(&path, &artifact.bytes).map_err(|source| PublicationError::Io {
+        std::fs::write(&path, artifact.bytes()).map_err(|source| PublicationError::Io {
             path: path.clone(),
             source,
         })?;
-        if Digest::of(&artifact.bytes)
+        if Digest::of(artifact.bytes())
             != Digest::of(
                 &std::fs::read(&path).map_err(|source| PublicationError::Io {
                     path: path.clone(),
@@ -138,7 +143,7 @@ pub fn publish(snapshot: &Snapshot, output: &Path) -> Result<(), PublicationErro
             )
         {
             return Err(PublicationError::Corrupted {
-                path: artifact.path.clone(),
+                path: artifact.path().to_owned(),
             });
         }
     }
@@ -185,16 +190,71 @@ pub fn verify(output: &Path) -> Result<SnapshotManifest, PublicationError> {
         serde_json::from_slice(&manifest_bytes).map_err(|_| PublicationError::Corrupted {
             path: "manifest.json".to_owned(),
         })?;
+    // Structure first: a self-consistent but malformed manifest is still
+    // invalid, whatever its digests say.
+    manifest.check_structure()?;
     for artifact in &manifest.artifacts {
         let path = output.join(&artifact.path);
-        let bytes = std::fs::read(&path).map_err(|source| PublicationError::Io {
+        // An artifact path may not leave the distribution through a symlink.
+        let resolved = path.canonicalize().map_err(|source| PublicationError::Io {
             path: path.clone(),
             source,
         })?;
+        let root = output
+            .canonicalize()
+            .map_err(|source| PublicationError::Io {
+                path: output.to_owned(),
+                source,
+            })?;
+        if !resolved.starts_with(&root) {
+            return Err(PublicationError::Corrupted {
+                path: artifact.path.clone(),
+            });
+        }
+        let bytes = std::fs::read(&resolved).map_err(|source| PublicationError::Io {
+            path: resolved.clone(),
+            source,
+        })?;
+        if bytes.len() > MAX_ARTIFACT_BYTES {
+            return Err(PublicationError::Corrupted {
+                path: artifact.path.clone(),
+            });
+        }
         if Digest::of(&bytes) != artifact.digest {
             return Err(PublicationError::Corrupted {
                 path: artifact.path.clone(),
             });
+        }
+        // A semantic check: the Registry artifact must be a valid Registry
+        // whose canonical digest is the one the manifest records.
+        if artifact.path == "registry.json" {
+            let registry: Registry =
+                serde_json::from_slice(&bytes).map_err(|_| PublicationError::Corrupted {
+                    path: artifact.path.clone(),
+                })?;
+            // The graph itself must be valid, not merely well typed.
+            Registry::validate(
+                registry.providers().clone(),
+                registry.models().clone(),
+                registry.offerings().clone(),
+                registry.surfaces().clone(),
+                registry.contracts().clone(),
+                registry.evidence().clone(),
+            )
+            .map_err(|error| PublicationError::InvalidRegistry {
+                path: artifact.path.clone(),
+                error: Box::new(error),
+            })?;
+            let document = serde_json::to_value(&registry).map_err(|error| {
+                PublicationError::Canonical(CanonicalError::Serialize {
+                    message: error.to_string(),
+                })
+            })?;
+            if canonical_digest(&document)? != manifest.dataset_digest {
+                return Err(PublicationError::Corrupted {
+                    path: artifact.path.clone(),
+                });
+            }
         }
     }
     Ok(manifest)
@@ -207,8 +267,8 @@ pub fn artifact_digests(snapshot: &Snapshot) -> Vec<ArtifactDigest> {
         .artifacts
         .iter()
         .map(|artifact| ArtifactDigest {
-            path: artifact.path.clone(),
-            digest: Digest::of(&artifact.bytes),
+            path: artifact.path().to_owned(),
+            digest: Digest::of(artifact.bytes()),
         })
         .collect()
 }

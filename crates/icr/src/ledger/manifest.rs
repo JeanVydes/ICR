@@ -70,13 +70,67 @@ pub struct ArtifactDigest {
     pub digest: Digest,
 }
 
+/// The largest accepted artifact, in bytes.
+pub const MAX_ARTIFACT_BYTES: usize = 64 * 1024 * 1024;
+
+/// The manifest format this build writes and reads.
+pub const MANIFEST_VERSION: &str = "1";
+
 /// One artifact's path and exact bytes.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SnapshotArtifact {
-    /// The artifact's path within the distribution.
-    pub path: String,
+    /// The artifact's path within the distribution: relative, `/`-separated,
+    /// with no `.` or `..` segment.
+    path: String,
     /// Its exact bytes.
-    pub bytes: Vec<u8>,
+    bytes: Vec<u8>,
+}
+
+impl SnapshotArtifact {
+    /// An artifact at `path` with `bytes`.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ManifestError::UnsafePath`] when the path is absolute, empty,
+    /// or has a `.`/`..`/empty segment, and [`ManifestError::ArtifactTooLarge`]
+    /// beyond [`MAX_ARTIFACT_BYTES`].
+    pub fn new(path: impl Into<String>, bytes: Vec<u8>) -> Result<Self, ManifestError> {
+        let path = path.into();
+        if !is_safe_relative_path(&path) {
+            return Err(ManifestError::UnsafePath { path });
+        }
+        if bytes.len() > MAX_ARTIFACT_BYTES {
+            return Err(ManifestError::ArtifactTooLarge {
+                path,
+                size: bytes.len(),
+            });
+        }
+        Ok(Self { path, bytes })
+    }
+
+    /// The artifact's relative path.
+    #[must_use]
+    pub fn path(&self) -> &str {
+        &self.path
+    }
+
+    /// Its exact bytes.
+    #[must_use]
+    pub fn bytes(&self) -> &[u8] {
+        &self.bytes
+    }
+}
+
+/// Whether `path` is a relative, `/`-separated path that cannot escape its
+/// directory.
+#[must_use]
+pub fn is_safe_relative_path(path: &str) -> bool {
+    !path.is_empty()
+        && !path.starts_with('/')
+        && !path.contains('\\')
+        && path
+            .split('/')
+            .all(|segment| !segment.is_empty() && segment != "." && segment != "..")
 }
 
 /// The inputs of a published manifest.
@@ -126,6 +180,52 @@ impl SnapshotManifest {
         })?)
     }
 
+    /// Checks the manifest's structure: format version, schema version,
+    /// unique and safe artifact paths, and the presence of the required
+    /// artifacts.
+    ///
+    /// Integrity only: it says the manifest is well formed and consistent with
+    /// itself. It does not say who produced it. Authenticity (a signature or a
+    /// trusted transport) is a separate guarantee this check does not provide.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ManifestError`] describing the first violation.
+    pub fn check_structure(&self) -> Result<(), ManifestError> {
+        if self.manifest_version != MANIFEST_VERSION {
+            return Err(ManifestError::InvalidVersion {
+                value: self.manifest_version.clone(),
+            });
+        }
+        if self.schema_version.as_str() != RegistrySchemaVersion::CURRENT {
+            return Err(ManifestError::InvalidVersion {
+                value: self.schema_version.as_str().to_owned(),
+            });
+        }
+        let mut seen = std::collections::BTreeSet::new();
+        for artifact in &self.artifacts {
+            if !is_safe_relative_path(&artifact.path) {
+                return Err(ManifestError::UnsafePath {
+                    path: artifact.path.clone(),
+                });
+            }
+            if !seen.insert(artifact.path.as_str()) {
+                return Err(ManifestError::DuplicateArtifact {
+                    path: artifact.path.clone(),
+                });
+            }
+        }
+        // `manifest.json` is the entry point the reader opens first, so it is
+        // not an artifact it can list: listing itself would require its own
+        // digest inside its own content. The Registry artifact is required.
+        if !seen.contains("registry.json") {
+            return Err(ManifestError::MissingArtifact {
+                path: "registry.json".to_owned(),
+            });
+        }
+        Ok(())
+    }
+
     /// Builds a manifest from a Registry and the exact artifact bytes.
     ///
     /// # Errors
@@ -153,7 +253,7 @@ impl SnapshotManifest {
         }
         digests.sort_by(|left, right| left.path.cmp(&right.path));
         Ok(Self {
-            manifest_version: "1".to_owned(),
+            manifest_version: MANIFEST_VERSION.to_owned(),
             schema_version: input.schema_version.clone(),
             generator_version: input.generator_version.clone(),
             source_revision: input.source_revision.clone(),
@@ -176,6 +276,26 @@ pub enum ManifestError {
     #[error("duplicate artifact path: {path}")]
     DuplicateArtifact {
         /// The repeated path.
+        path: String,
+    },
+    /// An artifact path could escape the distribution directory.
+    #[error("unsafe artifact path: {path}")]
+    UnsafePath {
+        /// The rejected path.
+        path: String,
+    },
+    /// An artifact exceeds the accepted size.
+    #[error("artifact {path} is {size} bytes, over the limit")]
+    ArtifactTooLarge {
+        /// Its path.
+        path: String,
+        /// Its size.
+        size: usize,
+    },
+    /// A required artifact is absent from the manifest.
+    #[error("the manifest does not list the required artifact {path}")]
+    MissingArtifact {
+        /// The absent path.
         path: String,
     },
     /// A value has no canonical representation.

@@ -23,6 +23,6 @@ mod walk;
 
 pub use diff::{ChangeSet, SemanticChange, diff};
 pub use manifest::{
-    ArtifactDigest, ManifestError, RegistrySchemaVersion, SnapshotArtifact, SnapshotManifest,
-    SnapshotManifestInput,
+    ArtifactDigest, MANIFEST_VERSION, MAX_ARTIFACT_BYTES, ManifestError, RegistrySchemaVersion,
+    SnapshotArtifact, SnapshotManifest, SnapshotManifestInput, is_safe_relative_path,
 };

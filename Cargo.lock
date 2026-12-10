@@ -306,7 +306,6 @@ version = "0.1.0"
 dependencies = [
  "clap",
  "icr",
- "serde_json",
  "thiserror",
 ]
 

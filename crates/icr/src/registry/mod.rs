@@ -7,11 +7,13 @@
 
 mod error;
 mod loader;
+mod strict_json;
 mod validate;
 
 pub use error::RegistryError;
 pub use loader::{DatasetManifest, read_json};
-pub use validate::{check_model_knowledge, validate_offering};
+pub use strict_json::parse_unique;
+pub use validate::{check_evidence, check_evidence_ref, check_model_knowledge, validate_offering};
 
 use std::collections::BTreeMap;
 

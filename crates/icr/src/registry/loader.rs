@@ -66,7 +66,8 @@ pub(super) fn load(path: &Path) -> Result<Registry, RegistryError> {
 /// # Errors
 ///
 /// Returns [`RegistryError::Io`] when the record cannot be read,
-/// [`RegistryError::RecordTooLarge`] when it exceeds the accepted bound, and
+/// [`RegistryError::RecordTooLarge`] when it exceeds the accepted bound,
+/// [`RegistryError::DuplicateKey`] when an object repeats a key, and
 /// [`RegistryError::Malformed`] when it is not valid JSON of type `T`.
 pub fn read_json<T: for<'de> Deserialize<'de>>(path: &Path) -> Result<T, RegistryError> {
     let metadata = std::fs::metadata(path).map_err(|source| RegistryError::Io {
@@ -83,10 +84,7 @@ pub fn read_json<T: for<'de> Deserialize<'de>>(path: &Path) -> Result<T, Registr
         path: path.to_owned(),
         source,
     })?;
-    serde_json::from_slice(&bytes).map_err(|source| RegistryError::Malformed {
-        path: path.to_owned(),
-        source,
-    })
+    crate::registry::parse_unique(&bytes, path)
 }
 
 /// Reads every `*.json` record under `directory`, keyed by its identity field.

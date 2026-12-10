@@ -37,6 +37,97 @@
       ],
       "type": "object"
     },
+    "AssertionOutcome": {
+      "description": "The conclusion of one assertion.",
+      "oneOf": [
+        {
+          "description": "The expected structure was observed.",
+          "properties": {
+            "result": {
+              "const": "passed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The observation did not establish the assertion.",
+          "properties": {
+            "reason": {
+              "description": "Why it could not be decided.",
+              "type": "string"
+            },
+            "result": {
+              "const": "inconclusive",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Negative evidence under a recorded scope.",
+          "properties": {
+            "reason": {
+              "description": "What was observed.",
+              "type": "string"
+            },
+            "result": {
+              "const": "failed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The assertion was not executed.",
+          "properties": {
+            "reason": {
+              "description": "Why it was not executed.",
+              "type": "string"
+            },
+            "result": {
+              "const": "skipped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result",
+            "reason"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "AssertionRecord": {
+      "additionalProperties": false,
+      "description": "One evaluated assertion and its outcome.",
+      "properties": {
+        "id": {
+          "description": "The assertion identifier referenced by evidence.",
+          "type": "string"
+        },
+        "outcome": {
+          "$ref": "#/$defs/AssertionOutcome",
+          "description": "What was concluded."
+        }
+      },
+      "required": [
+        "id",
+        "outcome"
+      ],
+      "type": "object"
+    },
     "Claim": {
       "description": "One candidate value and the evidence supporting it.",
       "properties": {
@@ -141,6 +232,136 @@
       ],
       "type": "object"
     },
+    "Endpoint": {
+      "description": "One configurable protocol endpoint. Identity describes the wire\nresource, not the model's capability or a global vendor registry.",
+      "oneOf": [
+        {
+          "const": "chat_classification",
+          "description": "Classify an ordered chat.",
+          "type": "string"
+        },
+        {
+          "const": "chat_moderation",
+          "description": "Moderate an ordered chat.",
+          "type": "string"
+        },
+        {
+          "const": "speech_translation",
+          "description": "Translate spoken audio.",
+          "type": "string"
+        },
+        {
+          "const": "audio_generation",
+          "description": "Generate sound from a description.",
+          "type": "string"
+        },
+        {
+          "const": "music_generation",
+          "description": "Generate music.",
+          "type": "string"
+        },
+        {
+          "const": "video_generation",
+          "description": "Start a video job.",
+          "type": "string"
+        },
+        {
+          "const": "video_operation",
+          "description": "Retrieve a native video job snapshot.",
+          "type": "string"
+        },
+        {
+          "const": "classification",
+          "description": "Native classification.",
+          "type": "string"
+        },
+        {
+          "const": "moderation",
+          "description": "Score provider-native moderation categories.",
+          "type": "string"
+        },
+        {
+          "const": "decision",
+          "description": "Make a bounded native decision.",
+          "type": "string"
+        },
+        {
+          "const": "inference",
+          "description": "Streaming conversational generation.",
+          "type": "string"
+        },
+        {
+          "const": "responses",
+          "description": "Responses-style model generation.",
+          "type": "string"
+        },
+        {
+          "const": "inference_blocking",
+          "description": "Blocking generation.",
+          "type": "string"
+        },
+        {
+          "const": "count_tokens",
+          "description": "Native request token counting.",
+          "type": "string"
+        },
+        {
+          "const": "batch_submit",
+          "description": "Submit one native inference job on a dedicated route.",
+          "type": "string"
+        },
+        {
+          "const": "batch_list",
+          "description": "List native inference jobs on a dedicated route.",
+          "type": "string"
+        },
+        {
+          "const": "batch_jobs",
+          "description": "Native batch job collection.",
+          "type": "string"
+        },
+        {
+          "const": "rerank",
+          "description": "Rank documents relative to a query.",
+          "type": "string"
+        },
+        {
+          "const": "embedding",
+          "description": "Turn model input into vectors.",
+          "type": "string"
+        },
+        {
+          "const": "models",
+          "description": "List provider models.",
+          "type": "string"
+        },
+        {
+          "const": "image_generation",
+          "description": "Produce images from a prompt.",
+          "type": "string"
+        },
+        {
+          "const": "image_editing",
+          "description": "Transform existing images.",
+          "type": "string"
+        },
+        {
+          "const": "speech_recognition",
+          "description": "Transcribe speech.",
+          "type": "string"
+        },
+        {
+          "const": "speech_synthesis",
+          "description": "Synthesize speech.",
+          "type": "string"
+        },
+        {
+          "const": "realtime",
+          "description": "Establish a native bidirectional session.",
+          "type": "string"
+        }
+      ]
+    },
     "EvidenceIndex": {
       "additionalProperties": false,
       "description": "The evidence records a dataset can reference.",
@@ -164,9 +385,20 @@
             }
           },
           "type": "object"
+        },
+        "sources": {
+          "additionalProperties": false,
+          "description": "Known sources, keyed by identity.",
+          "patternProperties": {
+            "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$": {
+              "$ref": "#/$defs/Source"
+            }
+          },
+          "type": "object"
         }
       },
       "required": [
+        "sources",
         "revisions",
         "observations"
       ],
@@ -533,22 +765,45 @@
     },
     "ObservationRecord": {
       "additionalProperties": false,
-      "description": "A recorded observation, referenced by evidence.",
+      "description": "A recorded observation, referenced by evidence.\n\nObservations are produced by the verification executor, never asserted by\na research model.",
       "properties": {
-        "assertions": {
-          "description": "The assertions the observation evaluated.",
+        "artifacts": {
+          "description": "Sanitized artifact references.",
           "items": {
             "type": "string"
+          },
+          "type": "array"
+        },
+        "assertions": {
+          "description": "The assertions the observation evaluated, each with its outcome.",
+          "items": {
+            "$ref": "#/$defs/AssertionRecord"
           },
           "type": "array"
         },
         "id": {
           "$ref": "#/$defs/ObservationId",
           "description": "The observation identity."
+        },
+        "observed_at": {
+          "description": "When it was observed.",
+          "format": "date-time",
+          "type": "string"
+        },
+        "probe": {
+          "$ref": "#/$defs/ProbeId",
+          "description": "The probe that produced it."
+        },
+        "target": {
+          "$ref": "#/$defs/VerificationScope",
+          "description": "The provider, model identifier and surface it applied to."
         }
       },
       "required": [
         "id",
+        "probe",
+        "target",
+        "observed_at",
         "assertions"
       ],
       "type": "object"
@@ -621,6 +876,13 @@
       "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
       "type": "string"
     },
+    "ProbeId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
     "Provider": {
       "additionalProperties": false,
       "description": "A provider: a service identity, not a catalog owner holding model copies.",
@@ -667,6 +929,28 @@
       "pattern": "^[a-z0-9\\-_/]+$",
       "type": "string"
     },
+    "PublisherIdentity": {
+      "additionalProperties": false,
+      "description": "Who published a source.",
+      "properties": {
+        "name": {
+          "description": "The publisher's name.",
+          "type": "string"
+        },
+        "url": {
+          "description": "The publisher's site, when it has one.",
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
     "RevisionId": {
       "anyOf": [
         {
@@ -679,12 +963,107 @@
       "description": "A Git object identifier: 40 or 64 lowercase hexadecimal characters.",
       "type": "string"
     },
+    "Source": {
+      "additionalProperties": false,
+      "description": "A source: a publisher and a location, independent of when it was read.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/SourceId",
+          "description": "The source identity."
+        },
+        "location": {
+          "$ref": "#/$defs/SourceLocation",
+          "description": "Where it lives."
+        },
+        "publisher": {
+          "$ref": "#/$defs/PublisherIdentity",
+          "description": "Who published it."
+        }
+      },
+      "required": [
+        "id",
+        "publisher",
+        "location"
+      ],
+      "type": "object"
+    },
     "SourceId": {
       "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
       "maxLength": 192,
       "minLength": 1,
       "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
       "type": "string"
+    },
+    "SourceLocation": {
+      "description": "Where a source lives.",
+      "oneOf": [
+        {
+          "description": "A web page.",
+          "properties": {
+            "kind": {
+              "const": "web",
+              "type": "string"
+            },
+            "url": {
+              "description": "Its URL.",
+              "format": "uri",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "url"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A file in a repository.",
+          "properties": {
+            "kind": {
+              "const": "repository",
+              "type": "string"
+            },
+            "path": {
+              "description": "The path within it.",
+              "type": "string"
+            },
+            "repository": {
+              "description": "The repository URL.",
+              "format": "uri",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "repository",
+            "path"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A route of a provider API surface.",
+          "properties": {
+            "kind": {
+              "const": "api",
+              "type": "string"
+            },
+            "route": {
+              "$ref": "#/$defs/Endpoint",
+              "description": "The protocol endpoint."
+            },
+            "surface": {
+              "$ref": "#/$defs/SurfaceId",
+              "description": "The surface."
+            }
+          },
+          "required": [
+            "kind",
+            "surface",
+            "route"
+          ],
+          "type": "object"
+        }
+      ]
     },
     "SourceLocator": {
       "description": "Where inside a source revision an assertion was read.",
@@ -819,6 +1198,30 @@
       "minLength": 1,
       "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
       "type": "string"
+    },
+    "VerificationScope": {
+      "additionalProperties": false,
+      "description": "What one observation applied to.",
+      "properties": {
+        "model_id": {
+          "$ref": "#/$defs/ModelIdJson",
+          "description": "The provider's model identifier."
+        },
+        "provider": {
+          "$ref": "#/$defs/ProviderIdJson",
+          "description": "The provider."
+        },
+        "surface": {
+          "$ref": "#/$defs/SurfaceId",
+          "description": "The API surface."
+        }
+      },
+      "required": [
+        "provider",
+        "model_id",
+        "surface"
+      ],
+      "type": "object"
     },
     "WireFamilyJson": {
       "description": "A validated wire family name: ASCII letters, digits, '-', '_' or '.'.",

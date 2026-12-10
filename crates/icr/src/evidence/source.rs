@@ -75,19 +75,80 @@ pub struct SourceRevision {
 }
 
 /// A recorded observation, referenced by evidence.
+///
+/// Observations are produced by the verification executor, never asserted by
+/// a research model.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct ObservationRecord {
     /// The observation identity.
     pub id: crate::identity::ObservationId,
-    /// The assertions the observation evaluated.
-    pub assertions: Vec<String>,
+    /// The probe that produced it.
+    pub probe: crate::identity::ProbeId,
+    /// The provider, model identifier and surface it applied to.
+    pub target: VerificationScope,
+    /// When it was observed.
+    pub observed_at: jiff::Timestamp,
+    /// The assertions the observation evaluated, each with its outcome.
+    pub assertions: Vec<AssertionRecord>,
+    /// Sanitized artifact references.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub artifacts: Vec<String>,
+}
+
+/// What one observation applied to.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct VerificationScope {
+    /// The provider.
+    #[schemars(with = "crate::schema::ProviderIdJson")]
+    pub provider: norte_core::ProviderId,
+    /// The provider's model identifier.
+    #[schemars(with = "crate::schema::ModelIdJson")]
+    pub model_id: norte_core::ModelId,
+    /// The API surface.
+    pub surface: SurfaceId,
+}
+
+/// One evaluated assertion and its outcome.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct AssertionRecord {
+    /// The assertion identifier referenced by evidence.
+    pub id: String,
+    /// What was concluded.
+    pub outcome: AssertionOutcome,
+}
+
+/// The conclusion of one assertion.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(tag = "result", rename_all = "snake_case")]
+pub enum AssertionOutcome {
+    /// The expected structure was observed.
+    Passed,
+    /// The observation did not establish the assertion.
+    Inconclusive {
+        /// Why it could not be decided.
+        reason: String,
+    },
+    /// Negative evidence under a recorded scope.
+    Failed {
+        /// What was observed.
+        reason: String,
+    },
+    /// The assertion was not executed.
+    Skipped {
+        /// Why it was not executed.
+        reason: String,
+    },
 }
 
 /// The evidence records a dataset can reference.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct EvidenceIndex {
+    /// Known sources, keyed by identity.
+    pub sources: std::collections::BTreeMap<SourceId, Source>,
     /// Captured source revisions, keyed by identity.
     pub revisions: std::collections::BTreeMap<SourceRevisionId, SourceRevision>,
     /// Recorded observations, keyed by identity.

@@ -13,7 +13,10 @@
 use std::{collections::BTreeMap, path::PathBuf};
 
 use icr::{
-    evidence::{EvidenceIndex, SourceRevision},
+    evidence::{
+        AssertionOutcome, AssertionRecord, EvidenceIndex, ObservationRecord, PublisherIdentity,
+        Source, SourceLocation, SourceRevision, VerificationScope,
+    },
     records::{ApiSurface, Provider},
 };
 
@@ -40,10 +43,30 @@ pub fn evidence() -> serde_json::Value {
     })
 }
 
-pub fn source_revisions() -> serde_json::Value {
+pub fn observation_evidence() -> serde_json::Value {
+    serde_json::json!({
+        "kind": "observation",
+        "observation": "example-cloud/probe-1",
+        "assertion": "stream-termination"
+    })
+}
+
+pub fn evidence_index() -> EvidenceIndex {
+    let source = Source {
+        id: "example-cloud/docs".parse().expect("valid"),
+        publisher: PublisherIdentity {
+            name: "Example Cloud".to_owned(),
+            url: None,
+        },
+        location: SourceLocation::Web {
+            url: "https://docs.example.invalid/models"
+                .parse()
+                .expect("valid url"),
+        },
+    };
     let revision = SourceRevision {
         id: "example-cloud/docs-r1".parse().expect("valid"),
-        source: "example-cloud/docs".parse().expect("valid"),
+        source: source.id.clone(),
         retrieved_at: "2026-01-02T03:04:05Z".parse().expect("valid timestamp"),
         digest: "a".repeat(64).parse().expect("valid digest"),
         effective_url: "https://docs.example.invalid/models"
@@ -51,13 +74,36 @@ pub fn source_revisions() -> serde_json::Value {
             .expect("valid url"),
         upstream_revision: None,
     };
+    let observation = ObservationRecord {
+        id: "example-cloud/probe-1".parse().expect("valid"),
+        probe: "generation/stream".parse().expect("valid"),
+        target: VerificationScope {
+            provider: "example-cloud".parse().expect("valid"),
+            model_id: "model-x-2026-01-01".parse().expect("valid"),
+            surface: "example-cloud/chat".parse().expect("valid"),
+        },
+        observed_at: "2026-01-03T00:00:00Z".parse().expect("valid timestamp"),
+        assertions: vec![AssertionRecord {
+            id: "stream-termination".to_owned(),
+            outcome: AssertionOutcome::Passed,
+        }],
+        artifacts: Vec::new(),
+    };
+    let mut sources = BTreeMap::new();
+    sources.insert(source.id.clone(), source);
     let mut revisions = BTreeMap::new();
     revisions.insert(revision.id.clone(), revision);
-    serde_json::to_value(EvidenceIndex {
+    let mut observations = BTreeMap::new();
+    observations.insert(observation.id.clone(), observation);
+    EvidenceIndex {
+        sources,
         revisions,
-        observations: BTreeMap::new(),
-    })
-    .expect("serializes")
+        observations,
+    }
+}
+
+pub fn evidence_document() -> serde_json::Value {
+    serde_json::to_value(evidence_index()).expect("serializes")
 }
 
 pub fn valid_dataset(dir: &std::path::Path) {
@@ -114,10 +160,16 @@ pub fn valid_dataset(dir: &std::path::Path) {
                 "model_id": "model-x-2026-01-01",
                 "contract": "example-cloud/model-x-chat"
             }],
-            "lifecycle": { "state": "unknown" }
+            "lifecycle": {
+                "state": "disputed",
+                "alternatives": [
+                    { "value": "active", "evidence": [evidence()] },
+                    { "value": "preview", "evidence": [observation_evidence()] }
+                ]
+            }
         }),
     );
-    write(dir, "evidence.json", &source_revisions());
+    write(dir, "evidence.json", &evidence_document());
 }
 
 #[allow(dead_code, reason = "shared fixture used by some test binaries only")]

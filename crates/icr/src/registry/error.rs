@@ -4,7 +4,7 @@ use std::path::PathBuf;
 
 use thiserror::Error;
 
-use crate::identity::{OfferingId, SurfaceId};
+use crate::identity::{ObservationId, OfferingId, SourceRevisionId, SurfaceId};
 
 /// Why a dataset could not be loaded or validated.
 #[derive(Debug, Error)]
@@ -32,6 +32,14 @@ pub enum RegistryError {
         path: PathBuf,
         /// The parser's error.
         source: serde_json::Error,
+    },
+    /// A JSON object repeats a key, so its meaning would depend on order.
+    #[error("{path} repeats the object key `{key}`")]
+    DuplicateKey {
+        /// The record path.
+        path: PathBuf,
+        /// The repeated key.
+        key: String,
     },
     /// The dataset declares an unknown format.
     #[error("unsupported dataset format: {format}")]
@@ -88,5 +96,41 @@ pub enum RegistryError {
     DuplicateIdentity {
         /// The later record.
         path: String,
+    },
+    /// An offering binds no surface, so nothing can resolve it.
+    #[error("offering {offering} binds no surface")]
+    UnboundOffering {
+        /// The offering.
+        offering: OfferingId,
+    },
+    /// A record names an evidence source or observation the dataset lacks.
+    #[error("{from} references missing evidence {to}")]
+    MissingEvidence {
+        /// The referring record.
+        from: String,
+        /// The absent evidence.
+        to: String,
+    },
+    /// A source revision names a source the dataset lacks.
+    #[error("source revision {revision} references missing source {source_id}")]
+    MissingSource {
+        /// The revision.
+        revision: SourceRevisionId,
+        /// The absent source, as written.
+        source_id: String,
+    },
+    /// An observation assertion has an empty identifier.
+    #[error("observation {observation} has an assertion with an empty identifier")]
+    EmptyAssertion {
+        /// The observation.
+        observation: ObservationId,
+    },
+    /// An evidence index key disagrees with the record's own identity.
+    #[error("evidence record {path} declares a different identity: {declared}")]
+    EvidenceKeyMismatch {
+        /// The record location.
+        path: String,
+        /// The identity the record declares.
+        declared: String,
     },
 }

@@ -11,7 +11,8 @@
 
 use std::collections::BTreeMap;
 
-use common::{dataset_dir, provider_record, surface_record, valid_dataset, write};
+use common::records::{provider_record, surface_record};
+use common::{dataset_dir, valid_dataset, write};
 
 use icr::{Registry, evidence::EvidenceIndex, records::Offering, registry::RegistryError};
 

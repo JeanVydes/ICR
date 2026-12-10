@@ -51,10 +51,11 @@ pub type ContractIndex = BTreeMap<ContractId, Contract>;
 pub type ContextWindowKnowledge = Knowledge<u64>;
 
 /// A validated dataset, immutable after loading.
-#[derive(
-    Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize, schemars::JsonSchema,
-)]
-#[serde(deny_unknown_fields)]
+///
+/// It has no derived `Deserialize`: the only way to obtain one from JSON is
+/// [`Registry::try_from`], which rebuilds the graph through
+/// [`Registry::validate`]. Its serialized form is [`RegistryDocument`].
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, schemars::JsonSchema)]
 pub struct Registry {
     #[schemars(with = "std::collections::BTreeMap<crate::schema::ProviderIdJson, Provider>")]
     providers: ProviderIndex,
@@ -63,6 +64,35 @@ pub struct Registry {
     surfaces: SurfaceIndex,
     contracts: ContractIndex,
     evidence: EvidenceIndex,
+}
+
+/// The serialized form of a [`Registry`]: the same records, accepted only
+/// through graph validation.
+#[derive(serde::Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct RegistryDocument {
+    #[schemars(with = "std::collections::BTreeMap<crate::schema::ProviderIdJson, Provider>")]
+    providers: ProviderIndex,
+    models: ModelIndex,
+    offerings: OfferingIndex,
+    surfaces: SurfaceIndex,
+    contracts: ContractIndex,
+    evidence: EvidenceIndex,
+}
+
+impl<'de> serde::Deserialize<'de> for Registry {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let document = RegistryDocument::deserialize(deserializer)?;
+        Self::validate(
+            document.providers,
+            document.models,
+            document.offerings,
+            document.surfaces,
+            document.contracts,
+            document.evidence,
+        )
+        .map_err(serde::de::Error::custom)
+    }
 }
 
 impl Registry {

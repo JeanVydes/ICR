@@ -8,7 +8,8 @@
     reason = "integration test helpers may fail fast on invalid fixtures"
 )]
 
-use common::{dataset_dir, evidence, provider_record, valid_dataset, write};
+use common::records::provider_record;
+use common::{dataset_dir, evidence, valid_dataset, write};
 
 use icr::{
     Registry,

@@ -3285,8 +3285,7 @@
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
-  "description": "A validated dataset, immutable after loading.",
+  "description": "A validated dataset, immutable after loading.\n\nIt has no derived `Deserialize`: the only way to obtain one from JSON is\n[`Registry::try_from`], which rebuilds the graph through\n[`Registry::validate`]. Its serialized form is [`RegistryDocument`].",
   "properties": {
     "contracts": {
       "additionalProperties": false,

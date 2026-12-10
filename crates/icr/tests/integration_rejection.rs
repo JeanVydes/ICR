@@ -88,8 +88,13 @@ fn a_reference_to_a_nonexistent_entity_fails_the_candidate() {
         },
     };
     let error = integrate_now(&base, &proposal(vec![change])).expect_err("fails");
+    // The candidate is rejected: either while decoding (a referential error the
+    // typed records detect) or during graph validation.
     assert!(
-        matches!(error, IntegrationError::InvalidCandidate(_)),
+        matches!(
+            error,
+            IntegrationError::InvalidCandidate(_) | IntegrationError::Decode(_)
+        ),
         "{error}"
     );
 }

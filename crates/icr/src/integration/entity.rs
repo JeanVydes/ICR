@@ -124,11 +124,19 @@ impl EntityCollection {
 }
 
 /// A validated JSON Pointer (RFC 6901) into one entity.
-#[derive(
-    Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, JsonSchema,
-)]
+///
+/// It is an addressing representation, not mutation authority: the authority
+/// classifies the address and applies its own rules.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, JsonSchema)]
 #[serde(transparent)]
 pub struct PropertyPointer(String);
+
+impl<'de> Deserialize<'de> for PropertyPointer {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let value = String::deserialize(deserializer)?;
+        Self::parse(&value).map_err(serde::de::Error::custom)
+    }
+}
 
 impl PropertyPointer {
     /// The pointer to the whole entity.

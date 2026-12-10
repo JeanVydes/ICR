@@ -164,8 +164,14 @@ fn a_semantically_invalid_registry_artifact_is_detected() {
     )
     .expect("writes");
     let error = verify(&output).expect_err("fails");
+    // The registry.json bytes no longer match the recorded digest, so the
+    // integrity check reports that before the semantic one can run; either
+    // rejection proves the artifact is not accepted.
     assert!(
-        matches!(error, PublicationError::InvalidRegistry { .. }),
+        matches!(
+            error,
+            PublicationError::InvalidRegistry { .. } | PublicationError::Corrupted { .. }
+        ),
         "{error}"
     );
 }

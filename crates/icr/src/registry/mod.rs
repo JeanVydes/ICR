@@ -9,11 +9,15 @@ mod error;
 mod loader;
 mod strict_json;
 mod validate;
+mod validate_evidence;
+mod validate_model;
 
 pub use error::RegistryError;
 pub use loader::{DatasetManifest, read_json};
 pub use strict_json::parse_unique;
-pub use validate::{check_evidence, check_evidence_ref, check_model_knowledge, validate_offering};
+pub use validate::{validate_offering, validate_registry};
+pub use validate_evidence::{check_evidence, check_evidence_ref, check_knowledge_evidence};
+pub use validate_model::check_model_knowledge;
 
 use std::collections::BTreeMap;
 
@@ -72,7 +76,7 @@ impl Registry {
         surfaces: SurfaceIndex,
         evidence: EvidenceIndex,
     ) -> Result<Self, RegistryError> {
-        validate::validate(providers, models, offerings, surfaces, evidence)
+        validate::validate_registry(providers, models, offerings, surfaces, evidence)
     }
 
     /// Builds a Registry from parts that validation has already checked.

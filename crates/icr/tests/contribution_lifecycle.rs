@@ -132,6 +132,25 @@ fn an_accepted_review_cannot_hold_blocking_findings() {
 }
 
 #[test]
+fn an_accepted_review_cannot_hold_ambiguous_findings() {
+    let integrated = integrate_now(&registry(), &proposal()).expect("integrates");
+    let report = review(
+        &integrated.identity,
+        vec![ReviewFinding::Ambiguous {
+            detail: "two observations conflict".to_owned(),
+        }],
+        ReviewOutcome::Accepted {
+            reason: "accepted despite unresolved ambiguity".to_owned(),
+        },
+    );
+    assert!(matches!(
+        report.check(&integrated.identity),
+        Err(ReviewError::BlockingFindings(_))
+    ));
+    assert!(!report.accepts(&integrated.identity));
+}
+
+#[test]
 fn a_review_of_another_candidate_does_not_authorize_this_one() {
     let integrated = integrate_now(&registry(), &proposal()).expect("integrates");
     let elsewhere = CandidateId::new(current(), "c".repeat(64).parse().expect("valid"));

@@ -1,6 +1,7 @@
 //! The contribution commands: submit, integrate and review.
 
 use std::path::Path;
+use std::process::Command;
 
 use icr::{
     Registry,
@@ -39,6 +40,19 @@ pub(crate) fn integrate_proposal(
     let revision: RevisionId = revision
         .parse()
         .map_err(|_| CliError::Argument(format!("invalid revision: {revision}")))?;
+    let head = Command::new("git")
+        .arg("-C")
+        .arg(registry)
+        .args(["rev-parse", "HEAD"])
+        .output()
+        .map_err(|_| CliError::Argument("could not resolve the repository HEAD".to_owned()))?;
+    if !head.status.success()
+        || String::from_utf8_lossy(&head.stdout).trim() != revision.to_string()
+    {
+        return Err(CliError::Argument(
+            "the supplied revision does not match the repository HEAD".to_owned(),
+        ));
+    }
     let proposal = read_proposal(proposal)?;
     let mut semantics = Semantics::new();
     semantics.record_revision(revision.clone());

@@ -6,6 +6,7 @@
 use std::{path::PathBuf, process::ExitCode};
 
 mod contribution;
+mod subq_probe;
 
 use clap::{Parser, Subcommand};
 
@@ -107,6 +108,15 @@ enum Command {
         #[arg(long)]
         candidate: String,
     },
+    /// Executes bounded, synthetic `SubQ` raw protocol probes.
+    SubqProbe {
+        /// Local JSON secret store. Only its `subq` field is read.
+        #[arg(long, default_value = "/home/jean/.config/norte-code/secrets.json")]
+        credentials: PathBuf,
+        /// File receiving the evidence bundle (credentials are never included).
+        #[arg(long, default_value = "work/subq-probe-evidence.json")]
+        output: PathBuf,
+    },
 }
 
 fn main() -> ExitCode {
@@ -152,6 +162,9 @@ enum CliError {
     /// The review is not admissible.
     #[error(transparent)]
     Review(#[from] icr::review::ReviewError),
+    /// The live probe could not complete safely.
+    #[error(transparent)]
+    Probe(#[from] icr::probe::SubqProbeError),
 }
 
 /// Prints a value as pretty JSON.
@@ -278,5 +291,9 @@ fn execute(cli: Cli) -> Result<(), CliError> {
             proposal,
         } => contribution::integrate_proposal(&registry, &revision, &proposal),
         Command::Review { review, candidate } => contribution::check_review(&review, &candidate),
+        Command::SubqProbe {
+            credentials,
+            output,
+        } => subq_probe::execute(&credentials, &output).map_err(CliError::Argument),
     }
 }

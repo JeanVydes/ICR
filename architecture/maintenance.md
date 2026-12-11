@@ -160,9 +160,32 @@ before the work, not by the model; an unauthorized probe and an exhausted budget
 are typed refusals, cancellation takes effect immediately, and the run cannot
 extend its own policy. `tests/research_runner.rs` pins these.
 
-`TaskStore` is the in-memory model of the durable state; the storage engine
-behind it, the scheduler that drives claims, and live provider execution are
-still operational work. The contract they must satisfy is the one above.
+`TaskStore` remains the in-memory transition model. `SqliteTaskStore` is its
+durable adapter: it serializes updates with `BEGIN IMMEDIATE`, stores operational
+state in WAL mode, and atomically couples webhook replay admission to task
+admission. The API provides durable periodic schedules, bounded catch-up,
+restart recovery and fenced worker execution. `worker::run_due` is a scheduler
+poll primitive; a continuously supervised deployment loop and task-specific
+research policy still belong to the host.
+
+The runtime links system SQLite rather than bundling native SQLite because the
+patched `rusqlite` bundle currently requires a newer Rust compiler than ICR's
+1.85 MSRV. The ICR build script rejects system SQLite older than 3.54.0. CI
+builds the pinned 3.54.1 amalgamation and verifies its SHA-256 before linking.
+The cargo-deny exception for RUSTSEC-2026-0459 is limited to this non-bundled
+configuration; it is not permission to use a vulnerable system library.
+
+`contribution::github_server::serve_github_webhooks` is the HTTP ingress
+primitive. It accepts only authenticated, allowlisted pull-request events and
+uses durable idempotent admission. Production deployment must terminate TLS at
+the ingress proxy and provide a secret and repository allowlist explicitly.
+The GitHub REST client only creates branches and pull requests; it never merges.
+
+The SubQ CLI campaign uses an independent `reqwest` raw path and a separate
+Norte SDK path. It persists bounded synthetic request/response bodies and
+canonical observation metadata to a local evidence bundle. Probe reports do
+not themselves authorize accepted knowledge; proposal review and Git admission
+remain required.
 
 ## Configuration ownership
 

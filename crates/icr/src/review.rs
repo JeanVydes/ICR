@@ -82,7 +82,7 @@ impl ReviewFinding {
     /// acceptance. Every other finding names something to fix or justify.
     #[must_use]
     pub const fn is_blocking(&self) -> bool {
-        !matches!(self, Self::Ambiguous { .. })
+        true
     }
 
     /// The property or subject this finding is about.

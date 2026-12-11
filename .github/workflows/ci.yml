@@ -18,6 +18,18 @@ jobs:
           components: rustfmt, clippy
       - uses: dtolnay/rust-toolchain@1.85.0
       - uses: Swatinem/rust-cache@v2
+      - name: Install patched SQLite 3.54.1
+        run: |
+          curl -fsSLO https://www.sqlite.org/2026/sqlite-autoconf-3540100.tar.gz
+          echo "926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e  sqlite-autoconf-3540100.tar.gz" | sha256sum -c -
+          tar -xzf sqlite-autoconf-3540100.tar.gz
+          cd sqlite-autoconf-3540100
+          ./configure --prefix="$RUNNER_TEMP/sqlite"
+          make -j2
+          make install
+          echo "PKG_CONFIG_PATH=$RUNNER_TEMP/sqlite/lib/pkgconfig" >> "$GITHUB_ENV"
+          echo "LIBRARY_PATH=$RUNNER_TEMP/sqlite/lib" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$RUNNER_TEMP/sqlite/lib" >> "$GITHUB_ENV"
       - uses: taiki-e/install-action@cargo-deny
       - uses: taiki-e/install-action@cargo-machete
       - run: ./scripts/check.sh
@@ -32,6 +44,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+      - name: Install patched SQLite 3.54.1
+        run: |
+          curl -fsSLO https://www.sqlite.org/2026/sqlite-autoconf-3540100.tar.gz
+          echo "926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e  sqlite-autoconf-3540100.tar.gz" | sha256sum -c -
+          tar -xzf sqlite-autoconf-3540100.tar.gz
+          cd sqlite-autoconf-3540100
+          ./configure --prefix="$RUNNER_TEMP/sqlite"
+          make -j2
+          make install
+          echo "PKG_CONFIG_PATH=$RUNNER_TEMP/sqlite/lib/pkgconfig" >> "$GITHUB_ENV"
+          echo "LIBRARY_PATH=$RUNNER_TEMP/sqlite/lib" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$RUNNER_TEMP/sqlite/lib" >> "$GITHUB_ENV"
       - run: cargo run --locked --bin icr -- schema schema
       - run: git diff --exit-code -- schema/
 
@@ -41,4 +65,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+      - name: Install patched SQLite 3.54.1
+        run: |
+          curl -fsSLO https://www.sqlite.org/2026/sqlite-autoconf-3540100.tar.gz
+          echo "926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e  sqlite-autoconf-3540100.tar.gz" | sha256sum -c -
+          tar -xzf sqlite-autoconf-3540100.tar.gz
+          cd sqlite-autoconf-3540100
+          ./configure --prefix="$RUNNER_TEMP/sqlite"
+          make -j2
+          make install
+          echo "PKG_CONFIG_PATH=$RUNNER_TEMP/sqlite/lib/pkgconfig" >> "$GITHUB_ENV"
+          echo "LIBRARY_PATH=$RUNNER_TEMP/sqlite/lib" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$RUNNER_TEMP/sqlite/lib" >> "$GITHUB_ENV"
       - run: cargo run --locked --bin icr -- validate registry

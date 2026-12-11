@@ -12,6 +12,9 @@
 //! the Registry knows.
 
 pub mod github;
+pub mod github_pr;
+pub mod github_server;
+pub mod github_webhook;
 
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};

@@ -120,8 +120,41 @@ changes, validator or security changes, dispute resolution without sufficient
 evidence, identity reassignment and destructive removals always require
 maintainer authorization.
 
-## Invalidation
+## Implemented contract
 
-Whenever a PR changes, its previous acceptance is invalidated initially. Changes
-to relevant base knowledge, verification evidence or review policy may also
-invalidate it.
+The domain types live in `crates/icr/src/contribution.rs`,
+`contribution/github.rs` and `review.rs`; the candidate identity lives in
+`identity/candidate.rs`; the CLI exposes `icr integrate` and `icr review`.
+
+A candidate is identified by what it is: `CandidateId` is the base revision
+plus the canonical digest of the candidate dataset. An approval binds to that
+identity, so a candidate changed after review is a different candidate even
+under the same proposal id. `integrate()` returns the identity alongside the
+candidate, and `ReviewReport::accepts` checks it.
+
+A review is a separate artifact produced by a separate actor. `ReviewReport`
+carries the candidate it reviewed, `ReviewerIdentity` (with the model profile
+when the review was model-assisted), typed `ReviewFinding`s and a closed
+`ReviewOutcome`. `ReviewReport::check` refuses an acceptance that still holds a
+blocking finding, and refuses a report about another candidate. This is a
+controlled decision boundary, not a proof: machine-checkable properties are
+enforced by validation, and the reviewer's judgement covers what a validator
+cannot decide.
+
+A contribution has an explicit lifecycle, not a set of independent flags:
+`ContributionState` is `Submitted`, `Validated`, `UnderReview`, `Reviewed`,
+`Approved`, `Rejected`, `Conflicted`, `Integrated`, `Published` or `Superseded`.
+`ContributionState::integrate` only moves an approval of exactly that candidate,
+and `publish` only moves an integration of exactly that revision, so
+integration without review and publication without integration are
+unrepresentable.
+
+The GitHub adapter is an interface to this pipeline, never a second authority.
+`DeliveryLog::admit` makes a duplicate delivery idempotent, reports a replayed
+identity with different content as `Conflicting`, and refuses a proposal whose
+base is not the pull request's base. Attribution differs between a human and an
+automated actor; the proposal kind and the standard of evidence do not.
+
+Still not implemented: opening or merging pull requests from ICR, webhook
+authentication, and the contributor-side tooling. Those are operational work
+behind this contract, and none of them can bypass it.

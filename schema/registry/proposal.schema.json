@@ -1,0 +1,725 @@
+{
+  "$defs": {
+    "ContractId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "DigestJson": {
+      "description": "A 32-byte SHA-256 content hash in lowercase hexadecimal.",
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "EntityRef": {
+      "description": "The category of an entity a property belongs to.",
+      "oneOf": [
+        {
+          "description": "A provider record.",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/ProviderIdJson"
+            },
+            "kind": {
+              "const": "provider",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A global model record.",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/ModelKey"
+            },
+            "kind": {
+              "const": "model",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An offering.",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/OfferingId"
+            },
+            "kind": {
+              "const": "offering",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An API surface.",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/SurfaceId"
+            },
+            "kind": {
+              "const": "surface",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A descriptive contract.",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/ContractId"
+            },
+            "kind": {
+              "const": "contract",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A source.",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/SourceId"
+            },
+            "kind": {
+              "const": "source",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A source revision.",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/SourceRevisionId"
+            },
+            "kind": {
+              "const": "source_revision",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An observation.",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/ObservationId"
+            },
+            "kind": {
+              "const": "observation",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "EvidenceRef": {
+      "description": "A reference to the evidence supporting a claim.",
+      "oneOf": [
+        {
+          "description": "A specific location within a source revision.",
+          "properties": {
+            "kind": {
+              "const": "source",
+              "type": "string"
+            },
+            "locator": {
+              "$ref": "#/$defs/SourceLocator",
+              "description": "Location within that revision."
+            },
+            "revision": {
+              "$ref": "#/$defs/SourceRevisionId",
+              "description": "Captured source revision."
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "locator"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An assertion evaluated by a recorded observation.",
+          "properties": {
+            "assertion": {
+              "description": "Assertion identifier within the observation.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "observation",
+              "type": "string"
+            },
+            "observation": {
+              "$ref": "#/$defs/ObservationId",
+              "description": "Recorded experimental observation."
+            }
+          },
+          "required": [
+            "kind",
+            "observation",
+            "assertion"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "EvidenceRefs": {
+      "description": "A non-empty, deduplicated set of evidence references.\n\nOrdering is deterministic, so two collections of the same references are\nequal regardless of insertion order.",
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "ExpectedState": {
+      "description": "What a mutation expects to find at its target.",
+      "oneOf": [
+        {
+          "description": "The target did not exist in the base state.",
+          "properties": {
+            "state": {
+              "const": "absent",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The target held this value, identified by its canonical digest.",
+          "properties": {
+            "digest": {
+              "$ref": "#/$defs/DigestJson",
+              "description": "The digest of the base value."
+            },
+            "state": {
+              "const": "present",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "digest"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ModelKey": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "Mutation": {
+      "description": "A requested change to one property.\n\nA knowledge target accepts only the semantic operations: there is no\ngeneric `Set` or `Remove` that could replace disputed knowledge, discard an\nalternative's evidence, or edit a knowledge document's internals. A\nstructural target accepts `Set` and `Remove`; replacing an ancestor of\nknowledge is checked against every knowledge document below it.",
+      "oneOf": [
+        {
+          "description": "Add or replace a structural value, validated for the target.",
+          "properties": {
+            "mutation": {
+              "const": "set",
+              "type": "string"
+            },
+            "payload": {
+              "$ref": "#/$defs/ProposalPayload",
+              "description": "The replacement, validated for the target."
+            }
+          },
+          "required": [
+            "mutation",
+            "payload"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Remove a structural property, when its domain permits removal.",
+          "properties": {
+            "mutation": {
+              "const": "remove",
+              "type": "string"
+            }
+          },
+          "required": [
+            "mutation"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Establish knowledge that is unknown, or reaffirm it with more evidence.",
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs",
+              "description": "Its evidence."
+            },
+            "mutation": {
+              "const": "establish",
+              "type": "string"
+            },
+            "payload": {
+              "$ref": "#/$defs/ProposalPayload",
+              "description": "The value."
+            }
+          },
+          "required": [
+            "mutation",
+            "payload",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Record a contradictory value, keeping every existing alternative and\nits evidence.",
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs",
+              "description": "Its evidence."
+            },
+            "mutation": {
+              "const": "dispute",
+              "type": "string"
+            },
+            "payload": {
+              "$ref": "#/$defs/ProposalPayload",
+              "description": "The contradictory value."
+            }
+          },
+          "required": [
+            "mutation",
+            "payload",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Add evidence to a claim, or to one named alternative of a dispute.",
+          "properties": {
+            "alternative": {
+              "description": "The alternative, by canonical value text, when the target is\ndisputed.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs",
+              "description": "The additional evidence."
+            },
+            "mutation": {
+              "const": "attach_evidence",
+              "type": "string"
+            }
+          },
+          "required": [
+            "mutation",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "End a dispute by selecting one existing alternative, explicitly.",
+          "properties": {
+            "alternative": {
+              "description": "The canonical value text of the selected alternative.",
+              "type": "string"
+            },
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs",
+              "description": "Evidence for the decision."
+            },
+            "mutation": {
+              "const": "resolve_dispute",
+              "type": "string"
+            }
+          },
+          "required": [
+            "mutation",
+            "alternative",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Replace knowledge with a newer value, explicitly.",
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs",
+              "description": "Its evidence."
+            },
+            "mutation": {
+              "const": "supersede",
+              "type": "string"
+            },
+            "payload": {
+              "$ref": "#/$defs/ProposalPayload",
+              "description": "The new value."
+            }
+          },
+          "required": [
+            "mutation",
+            "payload",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Correct an established value, explicitly.",
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs",
+              "description": "Its evidence."
+            },
+            "mutation": {
+              "const": "correct",
+              "type": "string"
+            },
+            "payload": {
+              "$ref": "#/$defs/ProposalPayload",
+              "description": "The corrected value."
+            }
+          },
+          "required": [
+            "mutation",
+            "payload",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Withdraw knowledge, explicitly leaving it unknown.",
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs",
+              "description": "Evidence for the withdrawal."
+            },
+            "mutation": {
+              "const": "withdraw",
+              "type": "string"
+            }
+          },
+          "required": [
+            "mutation",
+            "evidence"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ObservationId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "OfferingId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "PropertyPointer": {
+      "description": "A validated JSON Pointer (RFC 6901) into one entity.\n\nIt is an addressing representation, not mutation authority: the authority\nclassifies the address and applies its own rules.",
+      "type": "string"
+    },
+    "PropertyRef": {
+      "additionalProperties": false,
+      "description": "A property address: one entity and a pointer inside it.",
+      "properties": {
+        "entity": {
+          "$ref": "#/$defs/EntityRef",
+          "description": "The entity category and identity."
+        },
+        "pointer": {
+          "$ref": "#/$defs/PropertyPointer",
+          "description": "The location inside it."
+        }
+      },
+      "required": [
+        "entity",
+        "pointer"
+      ],
+      "type": "object"
+    },
+    "ProposalId": {
+      "description": "The identity of a proposal, unique within one integration history.\n\nIdentities are opaque references to a proposal's content: the admission\nauthority binds each identity to the canonical digest of the proposal it\nfirst admitted, so an identity cannot be silently reused for different\ncontent.",
+      "type": "string"
+    },
+    "ProposalOrigin": {
+      "description": "Who or what produced a proposal.",
+      "oneOf": [
+        {
+          "description": "A research run.",
+          "properties": {
+            "agent": {
+              "description": "The agent that produced it.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "research",
+              "type": "string"
+            },
+            "run": {
+              "description": "The run's operational identity.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "agent",
+            "run"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A human contributor.",
+          "properties": {
+            "contributor": {
+              "description": "The contributor's identity.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "human",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "contributor"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ProposalPayload": {
+      "description": "A bounded dynamic document at the proposal boundary.\n\nIt is parsed into the target's typed representation before use, never\napplied as a raw JSON patch. Its size and nesting are bounded on\nconstruction and on deserialization, so a proposal cannot carry an\narbitrarily large or deeply nested document."
+    },
+    "ProposedChange": {
+      "additionalProperties": false,
+      "description": "One proposed mutation with its precondition.",
+      "properties": {
+        "expected": {
+          "$ref": "#/$defs/ExpectedState",
+          "description": "What the proposer observed at its base."
+        },
+        "mutation": {
+          "$ref": "#/$defs/Mutation",
+          "description": "What it asks to change."
+        },
+        "target": {
+          "$ref": "#/$defs/PropertyRef",
+          "description": "The target property."
+        }
+      },
+      "required": [
+        "target",
+        "expected",
+        "mutation"
+      ],
+      "type": "object"
+    },
+    "ProviderIdJson": {
+      "description": "A Norte provider name, as written.",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-z0-9\\-_/]+$",
+      "type": "string"
+    },
+    "RevisionId": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        {
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ],
+      "description": "A Git object identifier: 40 or 64 lowercase hexadecimal characters.",
+      "type": "string"
+    },
+    "SourceId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "SourceLocator": {
+      "description": "Where inside a source revision an assertion was read.",
+      "oneOf": [
+        {
+          "description": "A section, identified by its heading.",
+          "properties": {
+            "heading": {
+              "description": "The section heading.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "section",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "heading"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A location inside a JSON document, by RFC 6901 pointer.",
+          "properties": {
+            "kind": {
+              "const": "json_pointer",
+              "type": "string"
+            },
+            "pointer": {
+              "description": "The pointer, such as `/data/0/context_window`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "pointer"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A line range in a repository file.",
+          "properties": {
+            "end_line": {
+              "description": "The last line, 1-based and inclusive.",
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "repository_file",
+              "type": "string"
+            },
+            "path": {
+              "description": "The path within the repository.",
+              "type": "string"
+            },
+            "start_line": {
+              "description": "The first line, 1-based and inclusive.",
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "path",
+            "start_line",
+            "end_line"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SourceRevisionId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "SurfaceId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A proposed set of changes against one base revision.",
+  "properties": {
+    "base": {
+      "$ref": "#/$defs/RevisionId",
+      "description": "The Registry revision it was produced against."
+    },
+    "changes": {
+      "description": "What it asks to change.",
+      "items": {
+        "$ref": "#/$defs/ProposedChange"
+      },
+      "type": "array"
+    },
+    "created_at": {
+      "description": "When it was produced, as recorded by its author.",
+      "format": "date-time",
+      "type": "string"
+    },
+    "id": {
+      "$ref": "#/$defs/ProposalId",
+      "description": "Its identity, used for idempotency."
+    },
+    "origin": {
+      "$ref": "#/$defs/ProposalOrigin",
+      "description": "Where it came from."
+    },
+    "schema_version": {
+      "description": "The proposal format version.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "base",
+    "origin",
+    "created_at",
+    "changes"
+  ],
+  "title": "Proposal",
+  "type": "object"
+}

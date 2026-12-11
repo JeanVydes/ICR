@@ -7,8 +7,20 @@
 //! Comparison uses the resolved segment vectors of each address, so two
 //! encodings of the same pointer are the same target, and a trailing empty
 //! object key is not confused with `/`.
+//!
+//! Removing an array element shifts every later sibling, and everything nested
+//! inside them: `Remove /bindings/0` and `Set /bindings/1/contract` do not share
+//! a parent, but the second targets a descendant of the element the first moves.
+//! That relationship is resolved by array position, not by comparing the last
+//! segment alone, and the whole pass is bounded by [`MAX_CHANGES`].
 
 use crate::integration::{Mutation, ProposedChange};
+
+/// The number of changes one proposal may carry.
+///
+/// Overlap detection is bounded by this: its work is at most quadratic in the
+/// number of changes, so an unbounded proposal would be unbounded work.
+pub const MAX_CHANGES: usize = 1024;
 
 /// Two changes whose targets overlap.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -46,11 +58,15 @@ impl OverlapKind {
 }
 
 /// Every overlapping pair of changes, in proposal order.
+///
+/// At most [`MAX_CHANGES`] changes are examined; a longer list is rejected by
+/// the proposal's shape validation, since this returns no error.
 #[must_use]
 pub fn overlaps(changes: &[ProposedChange]) -> Vec<Overlap> {
     let mut found = Vec::new();
-    for (index, first) in changes.iter().enumerate() {
-        for second in changes.iter().skip(index.saturating_add(1)) {
+    let bounded = changes.get(..MAX_CHANGES).unwrap_or(changes);
+    for (index, first) in bounded.iter().enumerate() {
+        for second in bounded.iter().skip(index.saturating_add(1)) {
             if let Some(kind) = relate(first, second) {
                 found.push(Overlap {
                     first: first.target.address(),
@@ -77,8 +93,8 @@ pub fn relate(first: &ProposedChange, second: &ProposedChange) -> Option<Overlap
     if is_prefix(&left, &right) || is_prefix(&right, &left) {
         return Some(OverlapKind::Nested);
     }
-    if shifts_positions(&first.mutation) && removes_before(&left, &right)
-        || shifts_positions(&second.mutation) && removes_before(&right, &left)
+    if shifts_positions(&first.mutation) && removal_affects(&left, &right)
+        || shifts_positions(&second.mutation) && removal_affects(&right, &left)
     {
         return Some(OverlapKind::IndexShifting);
     }
@@ -91,23 +107,39 @@ pub const fn shifts_positions(mutation: &Mutation) -> bool {
     matches!(mutation, Mutation::Remove)
 }
 
-/// Whether `remover` addresses an array element at or before `other`'s.
-fn removes_before(remover: &[String], other: &[String]) -> bool {
-    let (Some((removed_index, removed_parent)), Some((target_index, target_parent))) =
-        (remover.split_last(), other.split_last())
-    else {
+/// Whether removing `remover` shifts the element `other` addresses, or one of
+/// its ancestors.
+///
+/// The paths must agree up to the array that holds the removed element: at that
+/// point `remover` ends in an index, and `other` continues into the same array
+/// at an index at least as large, so its element moves down by one. Comparing
+/// the shared prefix, not the whole parent, is what detects a descendant of a
+/// shifted element.
+fn removal_affects(remover: &[String], other: &[String]) -> bool {
+    let Some((removed_index, array_path)) = remover.split_last() else {
         return false;
     };
-    if removed_parent != target_parent {
+    let Some(removed_position) = parse_index(removed_index) else {
+        return false;
+    };
+    let Some(shared) = other.get(..array_path.len()) else {
+        return false;
+    };
+    if shared != array_path {
         return false;
     }
-    match (
-        removed_index.parse::<usize>(),
-        target_index.parse::<usize>(),
-    ) {
-        (Ok(earlier), Ok(later)) => earlier < later,
-        _ => false,
+    match other.get(array_path.len()) {
+        Some(segment) => parse_index(segment).is_some_and(|target| target >= removed_position),
+        // `other` is the array itself or an ancestor of it: already nested.
+        None => false,
     }
+}
+
+/// An array index in its canonical form, or `None`.
+///
+/// See [`crate::integration::document::parse_index`] for the grammar.
+fn parse_index(segment: &str) -> Option<usize> {
+    crate::integration::document::parse_index(segment)
 }
 
 /// Whether `prefix` is a proper prefix of `path`.

@@ -119,8 +119,10 @@ fn a_wrong_dataset_digest_is_detected_even_when_artifacts_match() {
     )
     .expect("writes");
     let error = verify(&output).expect_err("fails");
+    // The manifest is intact and every artifact matches its digest; only the
+    // recorded dataset digest disagrees with the Registry it describes.
     assert!(
-        matches!(error, PublicationError::Corrupted { .. }),
+        matches!(error, PublicationError::DatasetDigestMismatch { .. }),
         "{error}"
     );
 }
@@ -170,7 +172,7 @@ fn a_semantically_invalid_registry_artifact_is_detected() {
     assert!(
         matches!(
             error,
-            PublicationError::InvalidRegistry { .. } | PublicationError::Corrupted { .. }
+            PublicationError::Registry(_) | PublicationError::Corrupted { .. }
         ),
         "{error}"
     );

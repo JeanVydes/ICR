@@ -21,6 +21,8 @@ pub use outcome::{
     Ambiguity, BindingAmbiguity, NotApplicableReason, PropertyAmbiguity, QuirkAlternative,
     ResolutionOutcome, ResolvedContract,
 };
+pub use provenance::ProvenanceError;
+use provenance::provenance;
 pub use route::route_endpoint;
 
 use norte_types::InferenceOperation;
@@ -30,15 +32,17 @@ use crate::{
     knowledge::Knowledge,
     records::{Contract, QuirkAssertion},
     registry::Registry,
-    resolution::provenance::{declared, property},
 };
 
-/// An invalid resolution request.
+/// An invalid resolution request, or a provenance that cannot be built.
 #[derive(Clone, Debug, Error, PartialEq, Eq)]
 pub enum ResolutionError {
     /// The requested conditions form an empty validity interval.
     #[error("the requested conditions are invalid: {0}")]
     InvalidConditions(String),
+    /// A property's provenance is not representable.
+    #[error(transparent)]
+    Provenance(#[from] ProvenanceError),
 }
 
 /// Resolves one request against a validated Registry.
@@ -121,7 +125,13 @@ pub fn resolve(
             property_ambiguity(&binding.contract, &quirks, &conflict),
         )));
     }
-    let provenance = provenance(contract, surface, route.as_ref());
+    let provenance = provenance(
+        contract,
+        surface,
+        route.as_ref(),
+        &quirks,
+        generation.as_ref(),
+    )?;
     Ok(ResolutionOutcome::Resolved(Box::new(ResolvedContract {
         offering: request.offering.clone(),
         surface: request.surface.clone(),
@@ -190,51 +200,6 @@ fn applicable_binding<'a>(
         && request.conditions.is_valid_at(&request.as_of)
         && contract.applicability.is_valid_at(&request.as_of);
     applies.then_some((binding, contract))
-}
-
-/// The property-level provenance of a resolved contract, in canonical order.
-///
-/// Each entry is either supported by evidence of its own, or structurally
-/// declared by the records. Evidence attached to one property is never
-/// presented as support for another: the operations a contract lists are
-/// declarations of its structure, not claims inferred from quirk evidence.
-fn provenance(
-    contract: &Contract,
-    surface: &crate::records::ApiSurface,
-    route: Option<&Knowledge<String>>,
-) -> Vec<PropertyProvenance> {
-    let mut provenance = vec![
-        property("surface.base_url", surface.base_url.clone()),
-        declared(
-            "contract.operations",
-            serde_json::json!(
-                contract
-                    .operations
-                    .iter()
-                    .map(|operation| operation.as_str())
-                    .collect::<Vec<_>>()
-            ),
-        ),
-        declared("contract.surface", serde_json::json!(contract.surface)),
-        declared("contract.wire", serde_json::json!(contract.wire.family)),
-    ];
-    if let Some(route) = route {
-        provenance.push(property("surface.route", route.clone()));
-    }
-    for assertion in &contract.quirks.assertions {
-        provenance.push(property(
-            &format!(
-                "contract.quirks/{}",
-                crate::integration::knowledge_document::canonical_text(
-                    &serde_json::to_value(assertion.deviation.value())
-                        .unwrap_or(serde_json::Value::Null)
-                )
-            ),
-            Knowledge::Established(assertion.deviation.clone()),
-        ));
-    }
-    provenance.sort_by(|left, right| left.property.cmp(&right.property));
-    provenance
 }
 
 /// The quirks whose scope applies to this request.

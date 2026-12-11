@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The result of one probe, which is evidence of a specific kind.",
+  "oneOf": [
+    {
+      "description": "Every assertion held.",
+      "properties": {
+        "outcome": {
+          "const": "verified",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outcome"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "An assertion was evaluated and did not hold.",
+      "properties": {
+        "assertion": {
+          "description": "The failing assertion.",
+          "type": "string"
+        },
+        "observed": {
+          "description": "What was observed instead.",
+          "type": "string"
+        },
+        "outcome": {
+          "const": "contradicted",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outcome",
+        "assertion",
+        "observed"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The probe could not establish anything either way.",
+      "properties": {
+        "outcome": {
+          "const": "inconclusive",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outcome",
+        "reason"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The provider does not implement what the probe exercises.",
+      "properties": {
+        "outcome": {
+          "const": "unsupported_probe",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outcome"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The request itself was invalid.",
+      "properties": {
+        "outcome": {
+          "const": "invalid_request",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outcome",
+        "reason"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The provider rejected the credentials.",
+      "properties": {
+        "outcome": {
+          "const": "authentication_failure",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outcome"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The credentials are valid but not permitted for this operation.",
+      "properties": {
+        "outcome": {
+          "const": "permission_failure",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outcome"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The provider asked to slow down.",
+      "properties": {
+        "outcome": {
+          "const": "rate_limited",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outcome"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The network failed before an answer arrived.",
+      "properties": {
+        "outcome": {
+          "const": "network_failure",
+          "type": "string"
+        },
+        "reason": {
+          "description": "What failed.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outcome",
+        "reason"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "No answer arrived within the deadline.",
+      "properties": {
+        "outcome": {
+          "const": "timeout",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outcome"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The request budget was spent.",
+      "properties": {
+        "outcome": {
+          "const": "budget_exhausted",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outcome"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The provider is unavailable, which says nothing about the feature.",
+      "properties": {
+        "outcome": {
+          "const": "provider_unavailable",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outcome"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The provider answered in a way the specification does not describe.",
+      "properties": {
+        "detail": {
+          "description": "What was observed.",
+          "type": "string"
+        },
+        "outcome": {
+          "const": "unexpected_protocol_behavior",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outcome",
+        "detail"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "ProbeOutcome"
+}

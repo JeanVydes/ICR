@@ -59,6 +59,24 @@ fn contract_with(
     valid_dataset(&dir);
     let mut contract = fixture_contract(&dir);
     contract["operations"] = serde_json::json!(operations);
+    // The wire describes exactly the operations the contract exposes: a
+    // contract cannot list an operation it has no route or transport for.
+    let described = contract["wire"]["operations"]
+        .as_array()
+        .expect("operations")
+        .first()
+        .cloned()
+        .expect("one operation");
+    contract["wire"]["operations"] = serde_json::json!(
+        operations
+            .iter()
+            .map(|operation| {
+                let mut entry = described.clone();
+                entry["operation"] = serde_json::json!(operation);
+                entry
+            })
+            .collect::<Vec<_>>()
+    );
     contract["generation"] = generation;
     contract["quirks"]["assertions"] = quirks;
     contract

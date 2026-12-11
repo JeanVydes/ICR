@@ -1,0 +1,582 @@
+{
+  "$defs": {
+    "CandidateId": {
+      "additionalProperties": false,
+      "description": "The identity of an integrated candidate: its base revision and its canonical digest.",
+      "properties": {
+        "base": {
+          "$ref": "#/$defs/RevisionId"
+        },
+        "digest": {
+          "description": "The canonical digest of the candidate dataset.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "base",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "ProposalId": {
+      "description": "The identity of a proposal, unique within one integration history.\n\nIdentities are opaque references to a proposal's content: the admission\nauthority binds each identity to the canonical digest of the proposal it\nfirst admitted, so an identity cannot be silently reused for different\ncontent.",
+      "type": "string"
+    },
+    "ReviewFinding": {
+      "description": "What a review found.",
+      "oneOf": [
+        {
+          "description": "The cited evidence does not actually support the claim.",
+          "properties": {
+            "kind": {
+              "const": "evidence_irrelevant",
+              "type": "string"
+            },
+            "property": {
+              "description": "The property concerned.",
+              "type": "string"
+            },
+            "reason": {
+              "description": "Why the evidence does not apply.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "property",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The evidence is weak, indirect or of uncertain provenance.",
+          "properties": {
+            "assessment": {
+              "description": "The assessed quality.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "evidence_quality",
+              "type": "string"
+            },
+            "property": {
+              "description": "The property concerned.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "property",
+            "assessment"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A claim's scope exceeds what its evidence establishes.",
+          "properties": {
+            "kind": {
+              "const": "scope_inconsistent",
+              "type": "string"
+            },
+            "property": {
+              "description": "The property concerned.",
+              "type": "string"
+            },
+            "reason": {
+              "description": "Why the scope does not follow.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "property",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The contribution contradicts existing knowledge without addressing it.",
+          "properties": {
+            "existing": {
+              "description": "The existing knowledge it conflicts with.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "unaddressed_contradiction",
+              "type": "string"
+            },
+            "property": {
+              "description": "The property concerned.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "property",
+            "existing"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A conclusion is asserted but not supported by the material supplied.",
+          "properties": {
+            "conclusion": {
+              "description": "The asserted conclusion.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "unsupported_conclusion",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "conclusion"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The material is ambiguous and the reviewer cannot decide.",
+          "properties": {
+            "detail": {
+              "description": "What is ambiguous.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "ambiguous",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "detail"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Verification is missing for a property that requires it.",
+          "properties": {
+            "kind": {
+              "const": "missing_verification",
+              "type": "string"
+            },
+            "property": {
+              "description": "The property concerned.",
+              "type": "string"
+            },
+            "required": {
+              "description": "What verification is needed.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "property",
+            "required"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A concrete correction the contributor can apply.",
+          "properties": {
+            "correction": {
+              "description": "The correction.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "proposed_correction",
+              "type": "string"
+            },
+            "property": {
+              "description": "The property concerned.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "property",
+            "correction"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ReviewOutcome": {
+      "description": "How a review concluded.",
+      "oneOf": [
+        {
+          "description": "The candidate may proceed.",
+          "properties": {
+            "outcome": {
+              "const": "accepted",
+              "type": "string"
+            },
+            "reason": {
+              "description": "Why.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "outcome",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The candidate needs changes.",
+          "properties": {
+            "outcome": {
+              "const": "changes_requested",
+              "type": "string"
+            },
+            "reason": {
+              "description": "Why.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "outcome",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The reviewer could not decide with the material available.",
+          "properties": {
+            "outcome": {
+              "const": "inconclusive",
+              "type": "string"
+            },
+            "reason": {
+              "description": "Why.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "outcome",
+            "reason"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ReviewReport": {
+      "additionalProperties": false,
+      "description": "One completed review of one candidate.",
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/CandidateId",
+          "description": "The exact candidate reviewed."
+        },
+        "findings": {
+          "description": "What was found, in a deterministic order.",
+          "items": {
+            "$ref": "#/$defs/ReviewFinding"
+          },
+          "type": "array"
+        },
+        "outcome": {
+          "$ref": "#/$defs/ReviewOutcome",
+          "description": "How it concluded."
+        },
+        "reviewer": {
+          "$ref": "#/$defs/ReviewerIdentity",
+          "description": "Who reviewed it."
+        }
+      },
+      "required": [
+        "candidate",
+        "reviewer",
+        "findings",
+        "outcome"
+      ],
+      "type": "object"
+    },
+    "ReviewerIdentity": {
+      "additionalProperties": false,
+      "description": "Who performed the review, and with what.\n\nThe reviewer is never the researcher: identity is recorded so the separation\nis auditable, and a model-backed reviewer records its profile rather than an\nunverifiable claim of independence.",
+      "properties": {
+        "profile": {
+          "description": "The model or profile used, when the review was model-assisted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewer": {
+          "description": "The reviewer or reviewing service.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reviewer"
+      ],
+      "type": "object"
+    },
+    "RevisionId": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        {
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ],
+      "description": "A Git object identifier: 40 or 64 lowercase hexadecimal characters.",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Where a contribution stands.",
+  "oneOf": [
+    {
+      "description": "Received, not yet validated.",
+      "properties": {
+        "proposal": {
+          "$ref": "#/$defs/ProposalId",
+          "description": "The proposal identity."
+        },
+        "state": {
+          "const": "submitted",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "proposal"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Validated against its base; a candidate could be constructed.",
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/CandidateId",
+          "description": "The identity of the constructed candidate."
+        },
+        "proposal": {
+          "$ref": "#/$defs/ProposalId",
+          "description": "The proposal identity."
+        },
+        "state": {
+          "const": "validated",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "proposal",
+        "candidate"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "A candidate exists and is awaiting independent review.",
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/CandidateId",
+          "description": "The identity of the candidate under review."
+        },
+        "proposal": {
+          "$ref": "#/$defs/ProposalId",
+          "description": "The proposal identity."
+        },
+        "state": {
+          "const": "under_review",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "proposal",
+        "candidate"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Reviewed, with the recorded outcome.",
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/CandidateId",
+          "description": "The identity of the reviewed candidate."
+        },
+        "outcome": {
+          "$ref": "#/$defs/ReviewOutcome",
+          "description": "The review's conclusion."
+        },
+        "proposal": {
+          "$ref": "#/$defs/ProposalId",
+          "description": "The proposal identity."
+        },
+        "state": {
+          "const": "reviewed",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "proposal",
+        "candidate",
+        "outcome"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Accepted for integration: the review accepted exactly this candidate.",
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/CandidateId",
+          "description": "The approved candidate identity."
+        },
+        "proposal": {
+          "$ref": "#/$defs/ProposalId",
+          "description": "The proposal identity."
+        },
+        "review": {
+          "$ref": "#/$defs/ReviewReport",
+          "description": "The report that accepted it."
+        },
+        "state": {
+          "const": "approved",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "proposal",
+        "candidate",
+        "review"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The contribution was rejected.",
+      "properties": {
+        "proposal": {
+          "$ref": "#/$defs/ProposalId",
+          "description": "The proposal identity."
+        },
+        "reason": {
+          "description": "Why.",
+          "type": "string"
+        },
+        "state": {
+          "const": "rejected",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "proposal",
+        "reason"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The changes conflict and cannot be integrated together.",
+      "properties": {
+        "proposal": {
+          "$ref": "#/$defs/ProposalId",
+          "description": "The proposal identity."
+        },
+        "state": {
+          "const": "conflicted",
+          "type": "string"
+        },
+        "targets": {
+          "description": "The conflicting targets.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "state",
+        "proposal",
+        "targets"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Integrated into a Git revision.",
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/CandidateId",
+          "description": "The integrated candidate."
+        },
+        "proposal": {
+          "$ref": "#/$defs/ProposalId",
+          "description": "The proposal identity."
+        },
+        "revision": {
+          "$ref": "#/$defs/RevisionId",
+          "description": "The Git revision holding it."
+        },
+        "state": {
+          "const": "integrated",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "proposal",
+        "candidate",
+        "revision"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Published as a snapshot generation.",
+      "properties": {
+        "generation": {
+          "description": "The generation identity.",
+          "type": "string"
+        },
+        "proposal": {
+          "$ref": "#/$defs/ProposalId",
+          "description": "The proposal identity."
+        },
+        "revision": {
+          "$ref": "#/$defs/RevisionId",
+          "description": "The Git revision published."
+        },
+        "state": {
+          "const": "published",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "proposal",
+        "revision",
+        "generation"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Withdrawn by its contributor or superseded by another contribution.",
+      "properties": {
+        "proposal": {
+          "$ref": "#/$defs/ProposalId",
+          "description": "The proposal identity."
+        },
+        "reason": {
+          "description": "Why.",
+          "type": "string"
+        },
+        "state": {
+          "const": "superseded",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "proposal",
+        "reason"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "ContributionState"
+}

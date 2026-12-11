@@ -1,136 +1,40 @@
 //! Semantic differences between two validated Registries.
 //!
-//! A diff compares meaning, not text: it walks the canonical JSON of both
-//! documents, so reformatting, reordered object keys or reordered evidence
-//! cannot appear as a knowledge change. It distinguishes a changed value from
-//! added evidence, a new dispute from a resolved one, and a changed
-//! applicability from a changed value.
+//! A diff compares meaning, not text: it reads the typed [`Registry`] API
+//! rather than the keys of a serialized document. Reformatting, reordered
+//! object keys or reordered evidence therefore cannot appear as a change, and
+//! every difference is classified at the domain boundary that owns it:
+//!
+//! - entities are matched by identity key, never by position;
+//! - a knowledge property is compared as knowledge, so a state transition is
+//!   one change and a changed value is distinct from changed evidence;
+//! - evidence collections are compared as sets of references, keeping an
+//!   addition and a removal that happen together;
+//! - the `evidence` index is compared as sources, revisions and observations,
+//!   each keyed by identity.
+//!
+//! The result is a pure function of the two Registries, ordered by address.
 
-use serde::{Deserialize, Serialize};
+mod address;
+mod change;
+mod contract;
+mod evidence;
+mod generation;
+mod knowledge;
+mod records;
+mod scope;
+mod sink;
+mod wire;
 
-use crate::{
-    Registry,
-    canonical::{CanonicalError, canonical_json},
-    identity::RevisionId,
-};
+use crate::{Registry, canonical::CanonicalError, identity::RevisionId};
 
-/// One semantic change between two revisions.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "change", rename_all = "snake_case")]
-pub enum SemanticChange {
-    /// A record appeared.
-    EntityAdded {
-        /// Its address.
-        target: String,
-    },
-    /// A record disappeared.
-    EntityRemoved {
-        /// Its address.
-        target: String,
-    },
-    /// A property appeared.
-    PropertyAdded {
-        /// Its address.
-        target: String,
-        /// Its new value, canonicalized.
-        value: String,
-    },
-    /// A property disappeared.
-    PropertyRemoved {
-        /// Its address.
-        target: String,
-        /// Its previous value, canonicalized.
-        value: String,
-    },
-    /// An established value changed.
-    ValueChanged {
-        /// Its address.
-        target: String,
-        /// The previous value, canonicalized.
-        before: String,
-        /// The new value, canonicalized.
-        after: String,
-    },
-    /// Knowledge went from unknown to established.
-    UnknownToEstablished {
-        /// Its address.
-        target: String,
-        /// The established value, canonicalized.
-        value: String,
-    },
-    /// Knowledge went from established to disputed.
-    EstablishedToDisputed {
-        /// Its address.
-        target: String,
-    },
-    /// A dispute was resolved to one value.
-    DisputeResolved {
-        /// Its address.
-        target: String,
-        /// The resolved value, canonicalized.
-        value: String,
-    },
-    /// Only supporting evidence was added to an equal claim.
-    EvidenceAdded {
-        /// Its address.
-        target: String,
-        /// How many references were added.
-        added: usize,
-    },
-    /// Only supporting evidence was removed.
-    EvidenceRemoved {
-        /// Its address.
-        target: String,
-        /// How many references were removed.
-        removed: usize,
-    },
-    /// The applicability scope changed.
-    ApplicabilityChanged {
-        /// Its address.
-        target: String,
-    },
-    /// The validity interval changed.
-    ValidityChanged {
-        /// Its address.
-        target: String,
-    },
-    /// The commercial lifecycle changed.
-    LifecycleChanged {
-        /// Its address.
-        target: String,
-    },
-    /// Wire or operation support changed.
-    WireSupportChanged {
-        /// Its address.
-        target: String,
-    },
-}
+pub use address::ChangeAddress;
+pub use change::SemanticChange;
 
-impl SemanticChange {
-    /// The address this change concerns.
-    #[must_use]
-    pub fn target(&self) -> &str {
-        match self {
-            Self::EntityAdded { target }
-            | Self::EntityRemoved { target }
-            | Self::PropertyAdded { target, .. }
-            | Self::PropertyRemoved { target, .. }
-            | Self::ValueChanged { target, .. }
-            | Self::UnknownToEstablished { target, .. }
-            | Self::EstablishedToDisputed { target }
-            | Self::DisputeResolved { target, .. }
-            | Self::EvidenceAdded { target, .. }
-            | Self::EvidenceRemoved { target, .. }
-            | Self::ApplicabilityChanged { target }
-            | Self::ValidityChanged { target }
-            | Self::LifecycleChanged { target }
-            | Self::WireSupportChanged { target } => target,
-        }
-    }
-}
+use sink::ChangeSink;
 
 /// Every semantic change between two revisions.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct ChangeSet {
     /// The earlier revision.
     pub from: RevisionId,
@@ -152,37 +56,34 @@ pub fn diff(
     from: RevisionId,
     to: RevisionId,
 ) -> Result<ChangeSet, CanonicalError> {
-    let before = before.canonical_document()?;
-    let after = after.canonical_document()?;
-    let mut changes = Vec::new();
-    crate::ledger::walk::walk(&before, &after, &mut Vec::new(), &mut changes);
-    changes.sort_by(|left, right| {
-        left.target()
-            .cmp(right.target())
-            .then_with(|| format!("{left:?}").cmp(&format!("{right:?}")))
-    });
-    Ok(ChangeSet { from, to, changes })
+    let mut sink = ChangeSink::new();
+    records::compare_providers(before.providers(), after.providers(), &mut sink)?;
+    records::compare_models(before.models(), after.models(), &mut sink)?;
+    records::compare_offerings(before.offerings(), after.offerings(), &mut sink)?;
+    records::compare_surfaces(before.surfaces(), after.surfaces(), &mut sink)?;
+    contract::compare_contracts(before.contracts(), after.contracts(), &mut sink)?;
+    evidence::compare(before.evidence(), after.evidence(), &mut sink)?;
+    Ok(ChangeSet {
+        from,
+        to,
+        changes: sink.finish(),
+    })
 }
 
-/// The canonical JSON of a validated Registry.
-trait CanonicalDocument {
-    /// Its canonical JSON.
-    ///
-    /// # Errors
-    ///
-    /// Returns [`CanonicalError`] if a value has no canonical representation.
-    fn canonical_document(&self) -> Result<serde_json::Value, CanonicalError>;
-}
-
-impl CanonicalDocument for Registry {
-    fn canonical_document(&self) -> Result<serde_json::Value, CanonicalError> {
-        let value = serde_json::to_value(self).map_err(|error| CanonicalError::Serialize {
-            message: error.to_string(),
-        })?;
-        // Normalizing through canonical text removes key order and formatting.
-        let text = canonical_json(&value)?;
-        serde_json::from_str(&text).map_err(|error| CanonicalError::Decode {
-            message: error.to_string(),
-        })
+/// Reports an optional field that appeared, disappeared or changed.
+fn compare_optional<T: serde::Serialize + PartialEq>(
+    address: &ChangeAddress,
+    segment: &str,
+    before: Option<&T>,
+    after: Option<&T>,
+    sink: &mut ChangeSink,
+) -> Result<(), CanonicalError> {
+    if before != after {
+        sink.push(SemanticChange::ValueChanged {
+            target: address.with_segments(&[segment]),
+            before: before.map(sink::render).transpose()?,
+            after: after.map(sink::render).transpose()?,
+        });
     }
+    Ok(())
 }

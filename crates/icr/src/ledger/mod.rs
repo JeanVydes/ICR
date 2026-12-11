@@ -20,9 +20,8 @@
 mod diff;
 mod manifest;
 mod paths;
-mod walk;
 
-pub use diff::{ChangeSet, SemanticChange, diff};
+pub use diff::{ChangeAddress, ChangeSet, SemanticChange, diff};
 pub use manifest::{
     ArtifactDigest, MANIFEST_VERSION, MAX_ARTIFACT_BYTES, ManifestError, RegistrySchemaVersion,
     SnapshotArtifact, SnapshotManifest, SnapshotManifestInput,

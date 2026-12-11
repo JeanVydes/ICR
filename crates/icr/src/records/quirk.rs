@@ -210,6 +210,20 @@ impl QuirkKnowledge {
 /// Two quirks of the same variant share it; `Quirk` is `#[non_exhaustive]`, so
 /// the list is matched by variant rather than by an exhaustive enum.
 pub(crate) fn category_index(quirk: &Quirk) -> Option<usize> {
+    category_of(quirk)
+}
+
+/// The category index of `quirk`, for grouping assertions by what they assert.
+///
+/// Two quirks of the same variant share a category. It is not an identity by
+/// itself: an assertion is identified by its target, scope and category.
+#[must_use]
+pub fn quirk_category(quirk: &Quirk) -> Option<usize> {
+    category_of(quirk)
+}
+
+/// The variant index of `quirk`.
+fn category_of(quirk: &Quirk) -> Option<usize> {
     let categories: &[fn(&Quirk) -> bool] = &[
         |quirk| matches!(quirk, Quirk::NoStreamUsage),
         |quirk| matches!(quirk, Quirk::NoPromptCacheKey),

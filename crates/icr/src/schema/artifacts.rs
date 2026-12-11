@@ -9,19 +9,23 @@ use std::{path::Path, path::PathBuf};
 use thiserror::Error;
 
 use crate::{
+    contribution::ContributionState,
     evidence::{
         EvidenceIndex, EvidenceRef, EvidenceRefs, ObservationRecord, Source, SourceRevision,
     },
     identity::{
-        ContractId, ModelKey, ObservationId, OfferingId, ProbeId, RevisionId, SchemaId, SourceId,
-        SourceRevisionId, SurfaceId,
+        CandidateId, ContractId, ModelKey, ObservationId, OfferingId, ProbeId, RevisionId,
+        SchemaId, SourceId, SourceRevisionId, SurfaceId,
     },
+    integration::Proposal,
     knowledge::{Applicability, Knowledge, Lifecycle, ValidityInterval},
+    probe::{ProbeOutcome, ProbeSpec},
     records::{
         ApiSurface, Contract, GenerationContract, ModelRecord, Offering, Provider, QuirkAssertion,
         WireContract,
     },
     registry::{DatasetManifest, Registry},
+    review::ReviewReport,
 };
 
 /// One generated schema artifact.
@@ -99,6 +103,12 @@ fn artifacts() -> Vec<Artifact> {
         artifact!("registry/probe-id.schema.json", ProbeId),
         artifact!("registry/schema-id.schema.json", SchemaId),
         artifact!("registry/revision-id.schema.json", RevisionId),
+        artifact!("registry/candidate-id.schema.json", CandidateId),
+        artifact!("registry/proposal.schema.json", Proposal),
+        artifact!("registry/review-report.schema.json", ReviewReport),
+        artifact!("registry/contribution-state.schema.json", ContributionState),
+        artifact!("registry/probe-spec.schema.json", ProbeSpec),
+        artifact!("registry/probe-outcome.schema.json", ProbeOutcome),
     ]
 }
 

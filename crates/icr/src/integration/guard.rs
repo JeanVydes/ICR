@@ -23,6 +23,12 @@ pub(super) fn validate_shape(proposal: &Proposal) -> Result<(), IntegrationError
     if proposal.changes.is_empty() {
         return Err(IntegrationError::Empty);
     }
+    if proposal.changes.len() > crate::integration::MAX_CHANGES {
+        return Err(IntegrationError::TooManyChanges {
+            changes: proposal.changes.len(),
+            limit: crate::integration::MAX_CHANGES,
+        });
+    }
     // Overlap, not just equality: a parent and its child, or two encodings of
     // one address, would make the result depend on application order.
     if let Some(overlap) = crate::integration::overlaps(&proposal.changes)

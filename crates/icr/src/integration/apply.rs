@@ -18,10 +18,10 @@ use serde_json::Value;
 
 use crate::{
     integration::{
-        ChangeDisposition, ChangeReport, IntegrationError, KnowledgeOperation, Mutation, Proposal,
-        Semantics, admission, apply_ancestor, authority, document,
+        ChangeReport, IntegrationError, Mutation, Proposal, Semantics, admission, authority,
+        document,
         guard::{check_precondition, validate_candidate, validate_shape},
-        semantic,
+        mutation_apply,
     },
     registry::Registry,
 };
@@ -79,6 +79,21 @@ pub fn integrate(
         // Authority is decided before the precondition: an unauthorized
         // mutation is reported as such, never as a stale one.
         authorize(&target, &change.mutation)?;
+        authorize_creation(&target, &change.mutation)?;
+        // Captured evidence is immutable: it is the record a claim's meaning
+        // rests on. Rewriting it would silently reinterpret every claim that
+        // cites it, so a correction is a new record, never an edit in place.
+        let evidence_entity = matches!(
+            change.target.entity,
+            crate::integration::EntityRef::SourceRevision(_)
+                | crate::integration::EntityRef::Observation(_)
+        );
+        if evidence_entity {
+            return Err(IntegrationError::ImmutableEvidence {
+                target: change.target.address(),
+                mutation: format!("{:?}", change.mutation),
+            });
+        }
         let current = document::get_at(&candidate, &segments).cloned();
         check_precondition(current.as_ref(), &change.expected, &change.target.address()).map_err(
             |error| match error {
@@ -98,7 +113,7 @@ pub fn integrate(
                 other => other,
             },
         )?;
-        let disposition = apply(
+        let disposition = mutation_apply::apply(
             &mut candidate,
             &segments,
             current.as_ref(),
@@ -112,11 +127,20 @@ pub fn integrate(
     }
 
     let candidate = validate_candidate(candidate)?;
+    // The candidate is identified by what it is: the revision it was built
+    // against and its canonical content, so an approval cannot be reused for a
+    // different result under the same proposal id.
+    let document = serde_json::to_value(&candidate).map_err(IntegrationError::Encode)?;
+    let identity = crate::identity::CandidateId::new(
+        current_revision.clone(),
+        crate::canonical::canonical_digest(&document)?,
+    );
     Ok(crate::integration::IntegratedProposal {
         id: proposal.id.clone(),
         base_matched: base_matches,
         reports,
         candidate,
+        identity,
     })
 }
 
@@ -129,7 +153,8 @@ fn authorize(
         authority::SemanticTarget::Knowledge { .. } => mutation.is_knowledge_operation(),
         authority::SemanticTarget::KnowledgeInternal { .. } => false,
         authority::SemanticTarget::Ancestor { .. }
-        | authority::SemanticTarget::Structural { .. } => {
+        | authority::SemanticTarget::Structural { .. }
+        | authority::SemanticTarget::Absent { .. } => {
             matches!(mutation, Mutation::Set { .. } | Mutation::Remove)
         }
     };
@@ -143,101 +168,34 @@ fn authorize(
     }
 }
 
-/// Applies one mutation to the classified target and reports its effect.
-fn apply(
-    candidate: &mut Value,
-    segments: &[String],
-    current: Option<&Value>,
+/// The creation policy for a write to a location that does not exist yet.
+///
+/// Creating a record or an optional property is a legitimate structural
+/// operation, but it is not authority to establish knowledge. A payload that
+/// introduces a knowledge document, directly or anywhere below it, must go
+/// through the semantic operations instead: there is no existing document to
+/// establish over, and admitting it here would let a generic `Set` create
+/// established or disputed claims with no knowledge transition.
+fn authorize_creation(
     target: &authority::SemanticTarget,
     mutation: &Mutation,
-) -> Result<ChangeDisposition, IntegrationError> {
-    match target {
-        authority::SemanticTarget::Knowledge { path } => {
-            apply_knowledge(candidate, segments, current, path, mutation)
-        }
-        authority::SemanticTarget::KnowledgeInternal { .. } => {
-            Err(IntegrationError::UnauthorizedMutation {
-                target: target.address(),
-                mutation: format!("{mutation:?}"),
-            })
-        }
-        authority::SemanticTarget::Ancestor {
-            knowledge_below, ..
-        } => apply_ancestor(candidate, segments, current, knowledge_below, mutation)
-            .map(|()| ChangeDisposition::Applied),
-        authority::SemanticTarget::Structural { .. } => match mutation {
-            Mutation::Set { payload } => {
-                if current == Some(payload.as_value()) {
-                    return Ok(ChangeDisposition::AlreadyApplied);
-                }
-                document::set_at(candidate, segments, payload.as_value().clone())
-                    .map(|()| ChangeDisposition::Applied)
-                    .map_err(|error| IntegrationError::Rejected {
-                        target: segments.join("/"),
-                        reason: error.to_string(),
-                    })
-            }
-            Mutation::Remove => document::remove_at(candidate, segments)
-                .map(|_| ChangeDisposition::Applied)
-                .map_err(|error| IntegrationError::Rejected {
-                    target: segments.join("/"),
-                    reason: error.to_string(),
-                }),
-            other => Err(IntegrationError::UnauthorizedMutation {
-                target: segments.join("/"),
-                mutation: format!("{other:?}"),
-            }),
-        },
-    }
-}
-
-/// Applies a semantic operation to the knowledge document at `segments`.
-fn apply_knowledge(
-    candidate: &mut Value,
-    segments: &[String],
-    current: Option<&Value>,
-    path: &[String],
-    mutation: &Mutation,
-) -> Result<ChangeDisposition, IntegrationError> {
-    let value = current.ok_or_else(|| IntegrationError::Rejected {
-        target: path.join("/"),
-        reason: "the knowledge target does not exist".to_owned(),
-    })?;
-    let operation =
-        mutation
-            .knowledge_operation()
-            .ok_or_else(|| IntegrationError::UnauthorizedMutation {
-                target: format!("/{}", path.join("/")),
-                mutation: format!("{mutation:?}"),
-            })?;
-    let updated = semantic::apply(value, &operation)?;
-    let disposition = disposition(&operation, value, &updated);
-    document::set_at(candidate, segments, updated)
-        .map(|()| disposition)
-        .map_err(|error| IntegrationError::Rejected {
-            target: segments.join("/"),
-            reason: error.to_string(),
+) -> Result<(), IntegrationError> {
+    let authority::SemanticTarget::Absent { .. } = target else {
+        return Ok(());
+    };
+    let Mutation::Set { payload } = mutation else {
+        return Ok(());
+    };
+    let value = payload.as_value();
+    let mut knowledge = Vec::new();
+    authority::collect_knowledge_paths(value, &[], &mut knowledge);
+    if knowledge.is_empty() {
+        Ok(())
+    } else {
+        Err(IntegrationError::UnauthorizedMutation {
+            target: target.address(),
+            mutation: "creating a location that holds knowledge requires a semantic operation"
+                .to_owned(),
         })
-}
-
-/// The disposition of a completed semantic operation, from its actual effect.
-fn disposition(operation: &KnowledgeOperation, before: &Value, after: &Value) -> ChangeDisposition {
-    match operation {
-        KnowledgeOperation::Dispute { .. } if before == after => {
-            ChangeDisposition::EvidenceConsolidated
-        }
-        KnowledgeOperation::Dispute { .. } => ChangeDisposition::ConflictRecorded,
-        KnowledgeOperation::AttachEvidence { .. } | KnowledgeOperation::Establish { .. }
-            if before == after =>
-        {
-            ChangeDisposition::AlreadyApplied
-        }
-        KnowledgeOperation::AttachEvidence { .. } | KnowledgeOperation::Establish { .. } => {
-            ChangeDisposition::EvidenceConsolidated
-        }
-        KnowledgeOperation::Resolve { .. }
-        | KnowledgeOperation::Supersede { .. }
-        | KnowledgeOperation::Correct { .. }
-        | KnowledgeOperation::Withdraw { .. } => ChangeDisposition::Applied,
     }
 }

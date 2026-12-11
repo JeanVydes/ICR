@@ -141,4 +141,70 @@ pub enum RegistryError {
         /// The identity the record declares.
         declared: String,
     },
+    /// An offering binds a surface while referencing a contract for another.
+    #[error(
+        "offering {offering} binds surface {binding_surface} but contract {contract} describes surface {contract_surface}"
+    )]
+    ContractSurfaceMismatch {
+        /// The offering.
+        offering: OfferingId,
+        /// The surface the binding selects.
+        binding_surface: SurfaceId,
+        /// The referenced contract.
+        contract: crate::identity::ContractId,
+        /// The surface the contract describes.
+        contract_surface: SurfaceId,
+    },
+    /// A contract speaks a wire family the surface it describes does not.
+    #[error(
+        "contract {contract} describes wire {contract_wire} on surface {surface}, which speaks {surface_wire}"
+    )]
+    WireFamilyMismatch {
+        /// The contract.
+        contract: crate::identity::ContractId,
+        /// The surface it describes.
+        surface: SurfaceId,
+        /// The contract's wire family.
+        contract_wire: String,
+        /// The surface's wire family.
+        surface_wire: String,
+    },
+    /// One observation records the same assertion identifier twice.
+    #[error("observation {observation} records assertion `{assertion}` more than once")]
+    DuplicateAssertion {
+        /// The observation.
+        observation: ObservationId,
+        /// The repeated assertion identifier.
+        assertion: String,
+    },
+    /// A claim cites an assertion that did not pass as if it supported it.
+    #[error("{from} cites {to} as support, but its outcome was {outcome}")]
+    UnsupportedEvidence {
+        /// The referring record.
+        from: String,
+        /// The evidence reference.
+        to: String,
+        /// The recorded outcome.
+        outcome: String,
+    },
+    /// An observation names a provider or surface the dataset lacks.
+    #[error("observation {observation} targets missing {to}")]
+    MissingObservationTarget {
+        /// The observation.
+        observation: ObservationId,
+        /// The absent target.
+        to: String,
+    },
+    /// A contract's exposed operations disagree with the ones its wire describes.
+    #[error(
+        "contract {contract} lists operations its wire does not describe ({exposed_only:?}) or describes operations it does not list ({described_only:?})"
+    )]
+    OperationMismatch {
+        /// The contract.
+        contract: crate::identity::ContractId,
+        /// Operations it lists but does not describe.
+        exposed_only: Vec<String>,
+        /// Operations it describes but does not list.
+        described_only: Vec<String>,
+    },
 }

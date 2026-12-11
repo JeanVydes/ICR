@@ -1,8 +1,9 @@
-//! Deterministic, atomic snapshot publication.
+//! Deterministic publication into immutable generations.
 //!
-//! The same Registry produces the same bytes in independent runs; an
-//! interrupted publication leaves the previous distribution intact; a
-//! corrupted artifact is detected rather than served.
+//! The same Registry produces the same bytes in independent runs; publishing
+//! replaces one reference atomically, so a reader always sees a complete
+//! generation; the previous generation stays reachable after a republish; and
+//! generations are retained up to a bound.
 
 #![allow(
     clippy::expect_used,
@@ -18,7 +19,7 @@ use common::{dataset_dir, valid_dataset};
 use icr::{
     Registry,
     ledger::RegistrySchemaVersion,
-    publication::{PublicationError, generate, publish, verify},
+    publication::{RETAINED_GENERATIONS, generate, publish, verify},
 };
 
 /// The fixture Registry.
@@ -36,6 +37,21 @@ fn output(name: &str) -> std::path::PathBuf {
 /// The current schema version.
 fn version() -> RegistrySchemaVersion {
     RegistrySchemaVersion::new(RegistrySchemaVersion::CURRENT).expect("valid")
+}
+
+/// The generation directories below an output.
+fn generations(target: &std::path::Path) -> Vec<String> {
+    let root = target
+        .parent()
+        .expect("parent")
+        .join(".dist.icr/generations");
+    let mut names: Vec<String> = std::fs::read_dir(root)
+        .expect("reads")
+        .filter_map(Result::ok)
+        .map(|entry| entry.file_name().to_string_lossy().into_owned())
+        .collect();
+    names.sort();
+    names
 }
 
 #[test]
@@ -75,17 +91,18 @@ fn a_source_revision_changes_the_manifest_but_not_the_dataset_digest() {
 fn publishing_then_verifying_succeeds() {
     let snapshot = generate(&registry(), version(), None).expect("generates");
     let target = output("snapshot-publish");
-    publish(&snapshot, &target).expect("publishes");
+    let outcome = publish(&snapshot, &target).expect("publishes");
     let manifest = verify(&target).expect("verifies");
     assert_eq!(manifest, snapshot.manifest);
     assert!(target.join("registry.json").exists());
+    assert_eq!(generations(&target), vec![outcome.generation().to_string()]);
 }
 
 #[test]
-fn republishing_replaces_the_previous_distribution() {
+fn republishing_replaces_the_reference_and_keeps_the_previous_generation() {
     let target = output("snapshot-replace");
     let first = generate(&registry(), version(), None).expect("generates");
-    publish(&first, &target).expect("publishes");
+    let first_outcome = publish(&first, &target).expect("publishes");
     let dir = dataset_dir("snapshot-changed");
     valid_dataset(&dir);
     common::write(
@@ -100,18 +117,26 @@ fn republishing_replaces_the_previous_distribution() {
     );
     let changed = Registry::load(&dir).expect("loads");
     let second = generate(&changed, version(), None).expect("generates");
-    publish(&second, &target).expect("publishes again");
+    let second_outcome = publish(&second, &target).expect("publishes again");
     assert_ne!(first.manifest, second.manifest);
-    verify(&target).expect("verifies the replacement");
-    // No staging or backup directory is left behind.
-    let parent = target.parent().expect("has a parent");
-    let leftovers: Vec<_> = std::fs::read_dir(parent)
-        .expect("reads")
-        .filter_map(Result::ok)
-        .map(|entry| entry.file_name().to_string_lossy().into_owned())
-        .filter(|name| name.contains("staging") || name.contains("previous"))
-        .collect();
-    assert!(leftovers.is_empty(), "{leftovers:?}");
+    assert_eq!(
+        verify(&target).expect("verifies").dataset_digest,
+        second.manifest.dataset_digest
+    );
+    // The previous generation is still complete on disk, unreferenced.
+    let previous = target
+        .parent()
+        .expect("parent")
+        .join(".dist.icr/generations")
+        .join(first_outcome.generation().as_str());
+    assert!(previous.join("manifest.json").exists());
+    assert_eq!(
+        generations(&target),
+        vec![
+            first_outcome.generation().to_string(),
+            second_outcome.generation().to_string()
+        ]
+    );
 }
 
 #[test]
@@ -122,8 +147,11 @@ fn an_interrupted_publication_keeps_the_previous_distribution() {
     let before = std::fs::read(target.join("manifest.json")).expect("reads");
 
     // Simulate an interrupted run: a leftover staging directory with partial
-    // content, and the destination untouched.
-    let staging = target.parent().expect("parent").join(".dist.staging");
+    // content, and the reference untouched.
+    let staging = target
+        .parent()
+        .expect("parent")
+        .join(".dist.icr/staging/000-interrupted");
     std::fs::create_dir_all(&staging).expect("creates");
     std::fs::write(staging.join("manifest.json"), b"partial").expect("writes");
 
@@ -137,23 +165,64 @@ fn an_interrupted_publication_keeps_the_previous_distribution() {
 }
 
 #[test]
-fn a_corrupted_artifact_is_detected() {
-    let target = output("snapshot-corrupted");
+fn generations_are_retained_up_to_a_bound() {
+    let target = output("snapshot-retention");
     let snapshot = generate(&registry(), version(), None).expect("generates");
-    publish(&snapshot, &target).expect("publishes");
-    std::fs::write(target.join("registry.json"), b"{}").expect("corrupts");
-    let error = verify(&target).expect_err("fails");
-    assert!(
-        matches!(error, PublicationError::Corrupted { .. }),
-        "{error}"
-    );
+    let mut published = Vec::new();
+    for _ in 0..RETAINED_GENERATIONS + 2 {
+        let outcome = publish(&snapshot, &target).expect("publishes");
+        published.push(outcome.generation().as_str().to_owned());
+    }
+    // Retention keeps the newest generations, including every recent
+    // rollback target, and never the published one.
+    let expected: Vec<String> = published
+        .iter()
+        .rev()
+        .take(RETAINED_GENERATIONS)
+        .cloned()
+        .collect::<Vec<_>>()
+        .into_iter()
+        .rev()
+        .collect();
+    assert_eq!(generations(&target), {
+        let mut expected = expected;
+        expected.sort();
+        expected
+    });
+    verify(&target).expect("the published generation verifies");
 }
 
 #[test]
-fn a_corrupted_manifest_is_detected() {
-    let target = output("snapshot-corrupted-manifest");
+fn a_machine_crash_publication_synchronizes_and_verifies() {
+    let target = output("snapshot-durable");
     let snapshot = generate(&registry(), version(), None).expect("generates");
-    publish(&snapshot, &target).expect("publishes");
-    std::fs::write(target.join("manifest.json"), b"{ not json").expect("corrupts");
-    assert!(verify(&target).is_err());
+    let outcome = icr::publication::publish_with(
+        &snapshot,
+        &target,
+        icr::publication::Durability::MachineCrash,
+    )
+    .expect("publishes durably");
+    assert_eq!(verify(&target).expect("verifies"), snapshot.manifest);
+    assert_eq!(generations(&target), vec![outcome.generation().to_string()]);
+}
+
+#[test]
+fn two_concurrent_publishers_leave_one_complete_generation() {
+    let target = output("snapshot-concurrent");
+    let snapshot = generate(&registry(), version(), None).expect("generates");
+    let handles: Vec<_> = (0..2)
+        .map(|_| {
+            let target = target.clone();
+            let snapshot = snapshot.clone();
+            std::thread::spawn(move || publish(&snapshot, &target))
+        })
+        .collect();
+    for handle in handles {
+        handle
+            .join()
+            .expect("no panic")
+            .expect("both publishers succeed");
+    }
+    verify(&target).expect("the reference names a complete generation");
+    assert!(generations(&target).len() <= RETAINED_GENERATIONS);
 }

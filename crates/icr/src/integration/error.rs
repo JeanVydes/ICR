@@ -17,8 +17,18 @@ pub enum ChangeDisposition {
     AlreadyApplied,
     /// The value matched, so only the additional evidence was merged.
     EvidenceConsolidated,
+    /// Unknown knowledge became established.
+    Established,
     /// A contradictory value was recorded alongside the existing ones.
     ConflictRecorded,
+    /// A dispute was ended by selecting an existing alternative.
+    DisputeResolved,
+    /// Established or disputed knowledge was replaced by a newer value.
+    Superseded,
+    /// An established value was corrected.
+    Corrected,
+    /// Knowledge was withdrawn, leaving it unknown.
+    Withdrawn,
     /// The proposer's expected state no longer matches its base.
     StalePrecondition {
         /// What was expected.
@@ -55,6 +65,9 @@ pub struct IntegratedProposal {
     pub reports: Vec<ChangeReport>,
     /// The validated candidate Registry.
     pub candidate: crate::Registry,
+    /// The candidate's identity: the revision it was integrated against and
+    /// the canonical digest of its content.
+    pub identity: crate::identity::CandidateId,
 }
 
 /// Why a proposal could not be integrated.
@@ -69,6 +82,14 @@ pub enum IntegrationError {
     /// The proposal changes nothing.
     #[error("the proposal has no changes")]
     Empty,
+    /// The proposal carries more changes than one integration accepts.
+    #[error("the proposal has {changes} changes, more than the limit of {limit}")]
+    TooManyChanges {
+        /// Its change count.
+        changes: usize,
+        /// The accepted bound.
+        limit: usize,
+    },
     /// Two changes target the same or overlapping properties.
     #[error("the proposal targets overlapping properties ({kind}): {first} and {second}")]
     OverlappingTargets {
@@ -122,6 +143,17 @@ pub enum IntegrationError {
     #[error("{mutation} is not authorized for {target}")]
     UnauthorizedMutation {
         /// The target.
+        target: String,
+        /// The requested mutation.
+        mutation: String,
+    },
+    /// A mutation would change captured evidence in place.
+    ///
+    /// Evidence identities bind immutable content: a corrected source
+    /// revision or observation is a new record, superseding the old one.
+    #[error("{mutation} cannot change the captured evidence {target}: supersede it instead")]
+    ImmutableEvidence {
+        /// The evidence record.
         target: String,
         /// The requested mutation.
         mutation: String,

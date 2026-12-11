@@ -49,7 +49,26 @@ none of it is published. The integrator:
 - rejects stale proposals;
 - validates the complete candidate before returning it.
 
-A proposal's base is not assumed current.
+A proposal's base is not assumed current. The candidate carries an identity of
+its own: `CandidateId` is the revision it was integrated against plus the
+canonical digest of its content, so an approval cannot be reused for a
+different result under the same proposal id.
+
+Knowledge authority is not a property of the address. A JSON Pointer is only an
+address; `integration::authority` classifies it against the record and decides
+what may change it:
+
+- a knowledge document accepts only the semantic operations (`Establish`,
+  `Dispute`, `AttachEvidence`, `ResolveDispute`, `Supersede`, `Correct`,
+  `Withdraw`);
+- a path inside a knowledge document is refused outright;
+- a `Claim<T>` is knowledge even though its wire form has no `state` tag, and is
+  protected the same way;
+- an ancestor of knowledge accepts `Set` only when every knowledge document below
+  it survives unchanged, and refuses `Remove` when it holds any;
+- a location that does not exist yet is not structural authority: a payload that
+  introduces a knowledge document is refused, so a generic `Set` cannot establish
+  a claim.
 
 ## Single logical publisher
 
@@ -72,9 +91,18 @@ representation.
 
 ## Semantic diff
 
-Validated revisions are compared to produce a `ChangeSet` with categories such
-as `EntityAdded`, `EntityChanged`, `EntityRemoved`, `ClaimEstablished`,
-`ClaimChanged`, `ClaimDisputed`, `DisputeResolved`, `EvidenceAttached` and
-`LifecycleChanged`. The diff distinguishes a changed value from added supporting
-evidence, and removing a record from the current snapshot does not erase its
-historical existence.
+Validated revisions are compared at their domain boundaries, not by walking
+JSON. Each record type, each knowledge value, each scope and each evidence
+relation has one typed comparison, and the output is a `ChangeSet` of
+`SemanticChange` values addressed by `ChangeAddress`.
+
+Identity, not position, decides what is compared with what. A quirk assertion is
+identified by its surface, operation, applicability scope and quirk category,
+with its deviation and evidence compared as attributes: two assertions sharing
+one operation are distinct, an evidence-only change stays an evidence change,
+and reordering equivalent assertions reports nothing.
+
+A state comparison reports what changed between two datasets. It does not infer
+why: whether a value changed by correction, supersession or administrative
+repair is recorded by the accepted proposal and its integration, not
+deduced from two snapshots.

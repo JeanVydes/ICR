@@ -237,3 +237,6 @@ impl schemars::JsonSchema for RevisionId {
 #[derive(Clone, Copy, Debug, Error, PartialEq, Eq)]
 #[error("invalid revision id: expected 40 or 64 lowercase hexadecimal characters")]
 pub struct InvalidRevisionId;
+
+mod candidate;
+pub use candidate::CandidateId;

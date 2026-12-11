@@ -221,5 +221,6 @@ pub fn valid_dataset(dir: &std::path::Path) {
     write(dir, "evidence.json", &evidence_document());
 }
 
+pub mod diff;
 pub mod integration;
 pub mod records;

@@ -16,6 +16,7 @@ mod error;
 mod guard;
 pub mod knowledge_document;
 mod mutation;
+mod mutation_apply;
 mod overlap;
 mod proposal;
 mod semantic;
@@ -24,11 +25,11 @@ pub use admission::{Admission, Semantics};
 pub use ancestor::apply_ancestor;
 pub use apply::integrate;
 pub use authority::{SemanticTarget, classify, is_knowledge_document};
-pub use document::NavigationError;
+pub use document::{NavigationError, parse_index};
 pub use entity::{EntityCollection, EntityRef, InvalidPointer, PropertyPointer, PropertyRef};
 pub use error::{ChangeDisposition, ChangeReport, IntegratedProposal, IntegrationError};
 pub use mutation::Mutation;
-pub use overlap::{Overlap, OverlapKind, overlaps};
+pub use overlap::{MAX_CHANGES, Overlap, OverlapKind, overlaps};
 pub use proposal::{
     CandidateState, ExpectedState, MAX_PAYLOAD_BYTES, MAX_PAYLOAD_DEPTH, PROPOSAL_SCHEMA_VERSION,
     PayloadError, PropertyKnowledge, Proposal, ProposalId, ProposalOrigin, ProposalPayload,

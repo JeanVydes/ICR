@@ -120,17 +120,21 @@ pub fn evidence_entries<'a>(
 
 /// Appends evidence entries that are not already present, in canonical order.
 ///
-/// An evidence reference always serializes; if one ever did not, dropping it
-/// silently would lose evidence, so it is represented by its debug text.
-pub fn extend(entries: &mut Vec<Value>, evidence: &EvidenceRefs) {
+/// # Errors
+///
+/// Returns [`IntegrationError::Rejected`] when a reference cannot be encoded:
+/// dropping it would lose evidence, and inventing a placeholder would fabricate
+/// one.
+pub fn extend(entries: &mut Vec<Value>, evidence: &EvidenceRefs) -> Result<(), IntegrationError> {
     for reference in evidence.iter() {
         let value = serde_json::to_value(reference)
-            .unwrap_or_else(|_| Value::String(format!("unserializable evidence: {reference:?}")));
+            .map_err(|_| rejected("an evidence reference has no JSON form"))?;
         if !entries.contains(&value) {
             entries.push(value);
         }
     }
     entries.sort_by_key(canonical_text);
+    Ok(())
 }
 
 /// A rejection with a reason.

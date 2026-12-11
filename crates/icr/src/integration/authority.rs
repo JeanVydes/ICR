@@ -38,11 +38,17 @@ pub enum SemanticTarget {
     Ancestor {
         /// The path to the ancestor.
         path: Vec<String>,
-        /// The paths of the knowledge documents below it.
+        /// The paths of the knowledge documents below it, relative to the
+        /// ancestor value rather than to the record.
         knowledge_below: Vec<Vec<String>>,
     },
     /// A location with no knowledge inside it.
     Structural {
+        /// The path to it.
+        path: Vec<String>,
+    },
+    /// A location that does not exist yet in the record.
+    Absent {
         /// The path to it.
         path: Vec<String>,
     },
@@ -53,9 +59,10 @@ impl SemanticTarget {
     #[must_use]
     pub fn address(&self) -> String {
         match self {
-            Self::Knowledge { path } | Self::Ancestor { path, .. } | Self::Structural { path } => {
-                format!("/{}", path.join("/"))
-            }
+            Self::Knowledge { path }
+            | Self::Ancestor { path, .. }
+            | Self::Structural { path }
+            | Self::Absent { path } => format!("/{}", path.join("/")),
             Self::KnowledgeInternal { path, remainder } => {
                 format!("/{}/{}", path.join("/"), remainder.join("/"))
             }
@@ -92,9 +99,12 @@ pub fn classify(document: &Value, segments: &[String]) -> SemanticTarget {
             };
         }
         let Some(next) = descend(current, segment) else {
-            // The target does not exist yet; it cannot be an ancestor of
-            // existing knowledge, so it is structural by construction.
-            return SemanticTarget::Structural {
+            // The target does not exist yet, so it holds no knowledge to
+            // protect. Creating it is not automatically structural authority:
+            // the creation policy decides whether a write may introduce
+            // knowledge there, and a knowledge-shaped payload is refused by
+            // the caller rather than accepted as a plain property.
+            return SemanticTarget::Absent {
                 path: segments.to_vec(),
             };
         };
@@ -104,8 +114,16 @@ pub fn classify(document: &Value, segments: &[String]) -> SemanticTarget {
     if is_knowledge_document(current) {
         return SemanticTarget::Knowledge { path };
     }
+    // A `Claim<T>` is domain knowledge too, but it is not tagged by `state`:
+    // it serializes as a value with its evidence. Recognizing it here keeps a
+    // generic write from rewriting a claim and its support.
+    if is_claim_document(current) {
+        return SemanticTarget::Knowledge { path };
+    }
     let mut knowledge_below = Vec::new();
-    collect_knowledge_paths(current, &path, &mut knowledge_below);
+    // Relative to `current`, the value at `segments`: the caller compares them
+    // against that ancestor value, not against the whole record.
+    collect_knowledge_paths(current, &[], &mut knowledge_below);
     if knowledge_below.is_empty() {
         SemanticTarget::Structural { path }
     } else {
@@ -125,9 +143,25 @@ fn descend<'a>(value: &'a Value, segment: &str) -> Option<&'a Value> {
     }
 }
 
+/// Whether `value` is a claim document: a value with its evidence.
+///
+/// A claim is knowledge the knowledge module owns, even though its wire form
+/// has no `state` tag, so a structural write must not replace it.
+#[must_use]
+pub fn is_claim_document(value: &Value) -> bool {
+    let Some(object) = value.as_object() else {
+        return false;
+    };
+    object.len() == 2 && object.contains_key("value") && object.contains_key("evidence")
+}
+
 /// Every knowledge document path below `value`, prefixed by `prefix`.
-fn collect_knowledge_paths(value: &Value, prefix: &[String], found: &mut Vec<Vec<String>>) {
-    if is_knowledge_document(value) {
+pub(crate) fn collect_knowledge_paths(
+    value: &Value,
+    prefix: &[String],
+    found: &mut Vec<Vec<String>>,
+) {
+    if is_knowledge_document(value) || is_claim_document(value) {
         found.push(prefix.to_vec());
         return;
     }

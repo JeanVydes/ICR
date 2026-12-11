@@ -1,0 +1,34 @@
+{
+  "$defs": {
+    "RevisionId": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        {
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ],
+      "description": "A Git object identifier: 40 or 64 lowercase hexadecimal characters.",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The identity of an integrated candidate: its base revision and its canonical digest.",
+  "properties": {
+    "base": {
+      "$ref": "#/$defs/RevisionId"
+    },
+    "digest": {
+      "description": "The canonical digest of the candidate dataset.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "base",
+    "digest"
+  ],
+  "title": "CandidateId",
+  "type": "object"
+}

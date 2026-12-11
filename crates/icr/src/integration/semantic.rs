@@ -131,7 +131,7 @@ fn establish(
                 .get_mut("evidence")
                 .and_then(Value::as_array_mut)
                 .ok_or_else(|| rejected("the claim has no evidence list"))?;
-            extend(entries, evidence);
+            extend(entries, evidence)?;
             Ok(document)
         }
         "established" => Err(rejected(
@@ -171,14 +171,14 @@ fn dispute(
             .get_mut("evidence")
             .and_then(Value::as_array_mut)
             .ok_or_else(|| rejected("the alternative has no evidence list"))?;
-        extend(evidence_list, evidence);
+        extend(evidence_list, evidence)?;
         let mut document = knowledge.clone();
         if state == "established" {
             let entries = document
                 .get_mut("evidence")
                 .and_then(Value::as_array_mut)
                 .ok_or_else(|| rejected("the claim has no evidence list"))?;
-            extend(entries, evidence);
+            extend(entries, evidence)?;
         } else {
             let object = document
                 .as_object_mut()
@@ -215,7 +215,7 @@ fn attach(
                 ));
             }
             let entries = evidence_entries(&mut document, &["evidence"])?;
-            extend(entries, evidence);
+            extend(entries, evidence)?;
             Ok(document)
         }
         "disputed" => {
@@ -223,7 +223,7 @@ fn attach(
                 .ok_or_else(|| rejected("a disputed claim needs the alternative to attach to"))?;
             let index = alternative_index(&document, named)?.to_string();
             let entries = evidence_entries(&mut document, &["alternatives", &index, "evidence"])?;
-            extend(entries, evidence);
+            extend(entries, evidence)?;
             Ok(document)
         }
         other => Err(rejected(&format!("unknown knowledge state `{other}`"))),
@@ -250,7 +250,7 @@ fn resolve(
         .and_then(Value::as_array)
         .cloned()
         .ok_or_else(|| rejected("the alternative has no evidence list"))?;
-    extend(&mut entries, evidence);
+    extend(&mut entries, evidence)?;
     let value = selected
         .get("value")
         .ok_or_else(|| rejected("the alternative has no value"))?;

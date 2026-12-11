@@ -13,7 +13,7 @@ use crate::{
 };
 
 use super::validate_contract::validate_contract;
-use super::validate_evidence::check_evidence_index;
+use super::validate_evidence::{check_evidence_index, check_observation_targets};
 
 /// Validates parsed records as one coherent graph.
 ///
@@ -41,6 +41,7 @@ pub fn validate_registry(
     }
     check_provider_references(&providers, &surfaces, &evidence)?;
     check_evidence_index(&evidence)?;
+    check_observation_targets(&evidence, &providers, &surfaces)?;
     for (key, model) in &models {
         check_knowledge_evidence(
             &model.lifecycle,
@@ -122,6 +123,14 @@ fn check_keys(
             });
         }
     }
+    for (id, source) in &evidence.sources {
+        if id != &source.id {
+            return Err(RegistryError::EvidenceKeyMismatch {
+                path: format!("evidence sources/{id}"),
+                declared: source.id.to_string(),
+            });
+        }
+    }
     for (id, observation) in &evidence.observations {
         if id != &observation.id {
             return Err(RegistryError::EvidenceKeyMismatch {
@@ -198,10 +207,21 @@ pub fn validate_offering(
     // Referential checks follow the structural ones, so a malformed binding is
     // reported as malformed before its target is looked up.
     for binding in &offering.bindings {
-        if !contracts.contains_key(&binding.contract) {
+        let Some(contract) = contracts.get(&binding.contract) else {
             return Err(RegistryError::MissingReference {
                 from: format!("offering {id} binding"),
                 to: format!("contract {}", binding.contract),
+            });
+        };
+        // A binding selects a surface; the contract it names must describe
+        // that same surface, or the effective contract would combine routes,
+        // wire semantics and quirks of unrelated surfaces.
+        if contract.surface != binding.surface {
+            return Err(RegistryError::ContractSurfaceMismatch {
+                offering: id.clone(),
+                binding_surface: binding.surface.clone(),
+                contract: binding.contract.clone(),
+                contract_surface: contract.surface.clone(),
             });
         }
     }

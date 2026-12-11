@@ -5,6 +5,8 @@
 
 use std::{path::PathBuf, process::ExitCode};
 
+mod contribution;
+
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
@@ -80,6 +82,31 @@ enum Command {
         #[arg(long)]
         source_revision: Option<String>,
     },
+    /// Verifies a published distribution against its manifest.
+    Verify {
+        /// The published distribution directory.
+        #[arg(default_value = "dist")]
+        path: PathBuf,
+    },
+    /// Integrates a proposal into a candidate and prints its semantic changes.
+    Integrate {
+        /// Location of the Registry data.
+        #[arg(long, default_value = "registry")]
+        registry: PathBuf,
+        /// The Git revision the dataset is at.
+        #[arg(long)]
+        revision: String,
+        /// The proposal document.
+        proposal: PathBuf,
+    },
+    /// Checks a review report against a candidate identity.
+    Review {
+        /// The review report.
+        review: PathBuf,
+        /// The candidate, as `<base revision>@<digest>`.
+        #[arg(long)]
+        candidate: String,
+    },
 }
 
 fn main() -> ExitCode {
@@ -119,11 +146,50 @@ enum CliError {
     /// Output could not be encoded.
     #[error("encoding output: {0}")]
     Encoding(#[from] serde_json::Error),
+    /// The proposal could not be integrated.
+    #[error(transparent)]
+    Integration(#[from] icr::integration::IntegrationError),
+    /// The review is not admissible.
+    #[error(transparent)]
+    Review(#[from] icr::review::ReviewError),
 }
 
 /// Prints a value as pretty JSON.
 fn print_json<T: serde::Serialize>(value: &T) -> Result<(), CliError> {
     println!("{}", serde_json::to_string_pretty(value)?);
+    Ok(())
+}
+
+/// Publishes a snapshot and reports what happened.
+fn export(
+    output: &std::path::Path,
+    registry: &std::path::Path,
+    source_revision: Option<String>,
+) -> Result<(), CliError> {
+    let registry = icr::Registry::load(registry)?;
+    let source_revision = source_revision
+        .map(|revision| {
+            revision
+                .parse()
+                .map_err(|_| CliError::Argument(format!("invalid revision: {revision}")))
+        })
+        .transpose()?;
+    let schema_version =
+        icr::ledger::RegistrySchemaVersion::new(icr::ledger::RegistrySchemaVersion::CURRENT)?;
+    let snapshot = icr::publication::generate(&registry, schema_version, source_revision)?;
+    let outcome = icr::publication::publish(&snapshot, output)?;
+    println!(
+        "published {} artifacts to {} as generation {} (dataset digest {})",
+        snapshot.artifacts.len(),
+        output.display(),
+        outcome.generation(),
+        snapshot.manifest.dataset_digest
+    );
+    if let icr::publication::PublicationOutcome::PublishedWithCleanupFailure { error, .. } =
+        &outcome
+    {
+        eprintln!("warning: published, but cleanup failed: {error}");
+    }
     Ok(())
 }
 
@@ -196,27 +262,21 @@ fn execute(cli: Cli) -> Result<(), CliError> {
             output,
             registry,
             source_revision,
-        } => {
-            let registry = icr::Registry::load(&registry)?;
-            let source_revision = source_revision
-                .map(|revision| {
-                    revision
-                        .parse()
-                        .map_err(|_| CliError::Argument(format!("invalid revision: {revision}")))
-                })
-                .transpose()?;
-            let schema_version = icr::ledger::RegistrySchemaVersion::new(
-                icr::ledger::RegistrySchemaVersion::CURRENT,
-            )?;
-            let snapshot = icr::publication::generate(&registry, schema_version, source_revision)?;
-            icr::publication::publish(&snapshot, &output)?;
+        } => export(&output, &registry, source_revision),
+        Command::Verify { path } => {
+            let manifest = icr::publication::verify(&path)?;
             println!(
-                "published {} artifacts to {} (dataset digest {})",
-                snapshot.artifacts.len(),
-                output.display(),
-                snapshot.manifest.dataset_digest
+                "verified {} artifacts (dataset digest {})",
+                manifest.artifacts.len(),
+                manifest.dataset_digest
             );
             Ok(())
         }
+        Command::Integrate {
+            registry,
+            revision,
+            proposal,
+        } => contribution::integrate_proposal(&registry, &revision, &proposal),
+        Command::Review { review, candidate } => contribution::check_review(&review, &candidate),
     }
 }

@@ -1,9 +1,24 @@
 //! Checking evidence references against the evidence a dataset contains.
+//!
+//! Two different questions are answered here:
+//!
+//! - Does the reference resolve? A source revision, observation and assertion
+//!   must exist.
+//! - Does it actually support the claim? A machine-checkable mismatch, such as
+//!   citing an assertion that failed, is rejected. General semantic
+//!   entailment is not decidable here; it belongs to independent review.
 
-use crate::{evidence::EvidenceIndex, knowledge::Knowledge, registry::RegistryError};
+use std::collections::BTreeSet;
 
-/// Checks that every source revision names an existing source, and every
-/// recorded assertion is a non-empty name.
+use crate::{
+    evidence::{AssertionOutcome, EvidenceIndex},
+    knowledge::Knowledge,
+    registry::RegistryError,
+};
+
+/// Checks that every source revision names an existing source, every
+/// observation records unique assertion identifiers, and every index key
+/// matches its record.
 pub(super) fn check_evidence_index(evidence: &EvidenceIndex) -> Result<(), RegistryError> {
     for revision in evidence.revisions.values() {
         if !evidence.sources.contains_key(&revision.source) {
@@ -14,12 +29,47 @@ pub(super) fn check_evidence_index(evidence: &EvidenceIndex) -> Result<(), Regis
         }
     }
     for observation in evidence.observations.values() {
+        let mut seen: BTreeSet<&str> = BTreeSet::new();
         for assertion in &observation.assertions {
             if assertion.id.trim().is_empty() {
                 return Err(RegistryError::EmptyAssertion {
                     observation: observation.id.clone(),
                 });
             }
+            // A duplicate identifier makes every reference to it ambiguous.
+            if !seen.insert(assertion.id.as_str()) {
+                return Err(RegistryError::DuplicateAssertion {
+                    observation: observation.id.clone(),
+                    assertion: assertion.id.clone(),
+                });
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Checks that every observation targets a provider and surface the dataset
+/// contains.
+///
+/// An observation of one API surface must not silently become evidence for
+/// another, so its target is a real record rather than a free string.
+pub(super) fn check_observation_targets(
+    evidence: &EvidenceIndex,
+    providers: &crate::registry::ProviderIndex,
+    surfaces: &crate::registry::SurfaceIndex,
+) -> Result<(), RegistryError> {
+    for observation in evidence.observations.values() {
+        if !providers.contains_key(&observation.target.provider) {
+            return Err(RegistryError::MissingObservationTarget {
+                observation: observation.id.clone(),
+                to: format!("provider {}", observation.target.provider),
+            });
+        }
+        if !surfaces.contains_key(&observation.target.surface) {
+            return Err(RegistryError::MissingObservationTarget {
+                observation: observation.id.clone(),
+                to: format!("surface {}", observation.target.surface),
+            });
         }
     }
     Ok(())
@@ -30,7 +80,8 @@ pub(super) fn check_evidence_index(evidence: &EvidenceIndex) -> Result<(), Regis
 /// # Errors
 ///
 /// Returns [`RegistryError::MissingEvidence`] for the first reference that
-/// does not exist.
+/// does not exist, and [`RegistryError::UnsupportedEvidence`] for one that
+/// resolves to an assertion which did not pass.
 pub fn check_knowledge_evidence<T>(
     knowledge: &Knowledge<T>,
     index: &EvidenceIndex,
@@ -52,7 +103,8 @@ pub fn check_knowledge_evidence<T>(
 ///
 /// Returns [`RegistryError::MissingEvidence`] when the referenced source
 /// revision or observation, or the named assertion inside an observation, does
-/// not exist.
+/// not exist, and [`RegistryError::UnsupportedEvidence`] when the assertion
+/// exists but did not pass.
 pub fn check_evidence_ref(
     reference: &crate::evidence::EvidenceRef,
     evidence: &EvidenceIndex,
@@ -79,19 +131,39 @@ pub fn check_evidence_ref(
                     to: format!("observation {observation}"),
                 });
             };
-            if record
+            let Some(recorded) = record
                 .assertions
                 .iter()
-                .any(|recorded| &recorded.id == assertion)
-            {
-                Ok(())
-            } else {
-                Err(RegistryError::MissingEvidence {
+                .find(|recorded| &recorded.id == assertion)
+            else {
+                return Err(RegistryError::MissingEvidence {
                     from: context.to_owned(),
                     to: format!("assertion {assertion} of observation {observation}"),
-                })
+                });
+            };
+            // Only a passed assertion is positive evidence. An inconclusive,
+            // failed or skipped one is recorded, but it does not support a
+            // claim: citing it would turn a negative or absent result into
+            // apparent support.
+            match &recorded.outcome {
+                AssertionOutcome::Passed => Ok(()),
+                outcome => Err(RegistryError::UnsupportedEvidence {
+                    from: context.to_owned(),
+                    to: format!("assertion {assertion} of observation {observation}"),
+                    outcome: outcome_name(outcome).to_owned(),
+                }),
             }
         }
+    }
+}
+
+/// The recorded name of an assertion outcome.
+fn outcome_name(outcome: &AssertionOutcome) -> &'static str {
+    match outcome {
+        AssertionOutcome::Passed => "passed",
+        AssertionOutcome::Inconclusive { .. } => "inconclusive",
+        AssertionOutcome::Failed { .. } => "failed",
+        AssertionOutcome::Skipped { .. } => "skipped",
     }
 }
 
@@ -100,7 +172,8 @@ pub fn check_evidence_ref(
 /// # Errors
 ///
 /// Returns [`RegistryError::MissingEvidence`] for the first reference that
-/// does not exist.
+/// does not exist, and [`RegistryError::UnsupportedEvidence`] for one that
+/// resolves to an assertion which did not pass.
 pub fn check_evidence(
     evidence: &crate::evidence::EvidenceRefs,
     index: &EvidenceIndex,

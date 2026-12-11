@@ -128,6 +128,42 @@ published knowledge.
 preconditions so a stale worker cannot finalize a newer attempt, and an
 ambiguous external outcome is never automatically replayed.
 
+## Implemented contract
+
+The operational model lives in `crates/icr/src/maintenance.rs`; the bounded
+research run lives in `research.rs`.
+
+`TaskStore` holds one `TaskRecord` per task, whose `TaskState` is exactly one of
+`Pending`, `Claimed`, `Running`, `AwaitingReview`, `ReadyForIntegration`,
+`Completed`, `Failed`, `Cancelled`, `RetryScheduled`, `Blocked` or
+`Indeterminate`. There is no combination of booleans that could express
+"running and cancelled".
+
+Three properties are load-bearing and are pinned by
+`tests/maintenance_lifecycle.rs`:
+
+- **Atomic claim.** `claim(id, now, expires_at)` succeeds only from a pending,
+  finished or expired state and allocates a new `AttemptId`; a duplicate trigger
+  is harmless because admission is keyed by task identity.
+- **Fencing.** `start` and `settle` compare the attempt identity, so a worker
+  whose lease expired cannot settle a newer attempt, and `start` refuses once
+  the lease has ended.
+- **Recovery.** `recover(now)` turns an unsettled claim or run into
+  `Indeterminate` rather than retrying it: a crash mid-effect leaves external
+  effects unknown until they are reconciled, and an indeterminate task is not
+  silently claimable.
+
+A research run is `ResearchRun`, which borrows an immutable `Registry` and a
+host-controlled `ResearchPolicy`. It may charge steps, execute only the probes
+the host authorized, and submit exactly one proposal. The budget is checked
+before the work, not by the model; an unauthorized probe and an exhausted budget
+are typed refusals, cancellation takes effect immediately, and the run cannot
+extend its own policy. `tests/research_runner.rs` pins these.
+
+`TaskStore` is the in-memory model of the durable state; the storage engine
+behind it, the scheduler that drives claims, and live provider execution are
+still operational work. The contract they must satisfy is the one above.
+
 ## Configuration ownership
 
 | Configuration                   | Location                   |

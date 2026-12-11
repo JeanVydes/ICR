@@ -1,0 +1,249 @@
+{
+  "$defs": {
+    "Expectation": {
+      "description": "What one assertion expects.",
+      "oneOf": [
+        {
+          "description": "The response status is exactly this.",
+          "properties": {
+            "code": {
+              "description": "The expected status code.",
+              "format": "uint16",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "status",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The response body contains this JSON Pointer with this value.",
+          "properties": {
+            "kind": {
+              "const": "json_pointer",
+              "type": "string"
+            },
+            "pointer": {
+              "description": "The pointer, RFC 6901.",
+              "type": "string"
+            },
+            "value": {
+              "description": "The expected value."
+            }
+          },
+          "required": [
+            "kind",
+            "pointer",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The stream frames are delimited as declared.",
+          "properties": {
+            "framing": {
+              "description": "The expected framing name.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "stream_framing",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "framing"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "InferenceOperation": {
+      "description": "What inference the caller requested, distinct from its execution strategy.",
+      "oneOf": [
+        {
+          "const": "generation",
+          "description": "Produces a model turn.",
+          "type": "string"
+        },
+        {
+          "const": "embeddings",
+          "description": "Produces vectors for inputs.",
+          "type": "string"
+        },
+        {
+          "const": "batch",
+          "description": "Submits a native asynchronous collection of inference requests.",
+          "type": "string"
+        },
+        {
+          "const": "rerank",
+          "description": "Ranks documents relative to a query.",
+          "type": "string"
+        },
+        {
+          "const": "count_tokens",
+          "description": "Counts the supplied request at the provider.",
+          "type": "string"
+        },
+        {
+          "const": "image_generation",
+          "description": "Produces images from conditioning inputs.",
+          "type": "string"
+        },
+        {
+          "const": "image_editing",
+          "description": "Transforms supplied images.",
+          "type": "string"
+        },
+        {
+          "const": "transcription",
+          "description": "Recognizes speech.",
+          "type": "string"
+        },
+        {
+          "const": "speech_synthesis",
+          "description": "Synthesizes speech.",
+          "type": "string"
+        },
+        {
+          "const": "audio_generation",
+          "description": "Generates non-speech sounds.",
+          "type": "string"
+        },
+        {
+          "const": "music_generation",
+          "description": "Generates music.",
+          "type": "string"
+        },
+        {
+          "const": "video_generation",
+          "description": "Produces a video.",
+          "type": "string"
+        },
+        {
+          "const": "video_editing",
+          "description": "Transforms an existing video.",
+          "type": "string"
+        },
+        {
+          "const": "realtime",
+          "description": "Participates in a bidirectional inference session.",
+          "type": "string"
+        },
+        {
+          "const": "moderation",
+          "description": "Reports provider moderation categories and scores.",
+          "type": "string"
+        },
+        {
+          "const": "classification",
+          "description": "Assigns native labels to inputs.",
+          "type": "string"
+        },
+        {
+          "const": "decision",
+          "description": "Selects from bounded alternatives with an explicit mechanism.",
+          "type": "string"
+        }
+      ]
+    },
+    "ProbeClass": {
+      "description": "What class of evidence a probe produces.",
+      "oneOf": [
+        {
+          "const": "raw_protocol",
+          "description": "Observes the provider's wire directly.",
+          "type": "string"
+        },
+        {
+          "const": "sdk_integration",
+          "description": "Observes whether a client implementation interoperates.",
+          "type": "string"
+        }
+      ]
+    },
+    "ProbeId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A versioned, reproducible verification procedure.",
+  "properties": {
+    "class": {
+      "$ref": "#/$defs/ProbeClass",
+      "description": "What kind of evidence it produces."
+    },
+    "expectations": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Expectation"
+      },
+      "description": "What it asserts about the response, by assertion name.",
+      "type": "object"
+    },
+    "id": {
+      "$ref": "#/$defs/ProbeId",
+      "description": "The stable probe identity."
+    },
+    "max_requests": {
+      "description": "The most requests it may send.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "max_response_bytes": {
+      "description": "The most bytes it may read from one response.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "operation": {
+      "$ref": "#/$defs/InferenceOperation",
+      "description": "The operation it targets."
+    },
+    "request": {
+      "description": "The request it sends, as the wire document."
+    },
+    "surface": {
+      "description": "The API surface it targets, by identity.",
+      "type": "string"
+    },
+    "timeout_ms": {
+      "description": "How long one request may take, in milliseconds.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "version": {
+      "description": "The specification's own version.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "class",
+    "operation",
+    "surface",
+    "request",
+    "expectations",
+    "max_requests",
+    "max_response_bytes",
+    "timeout_ms"
+  ],
+  "title": "ProbeSpec",
+  "type": "object"
+}

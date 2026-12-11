@@ -20,10 +20,20 @@ pub fn validate_contract(
     surfaces: &SurfaceIndex,
     evidence: &EvidenceIndex,
 ) -> Result<(), RegistryError> {
-    if !surfaces.contains_key(&contract.surface) {
+    let Some(surface) = surfaces.get(&contract.surface) else {
         return Err(RegistryError::MissingReference {
             from: format!("contract {id}"),
             to: format!("surface {}", contract.surface),
+        });
+    };
+    // The contract describes one surface: it cannot speak a wire that surface
+    // does not.
+    if surface.wire != contract.wire.family {
+        return Err(RegistryError::WireFamilyMismatch {
+            contract: id.clone(),
+            surface: contract.surface.clone(),
+            contract_wire: contract.wire.family.to_string(),
+            surface_wire: surface.wire.to_string(),
         });
     }
     // Only a structurally inconsistent declaration is invalid. Overlapping
@@ -35,6 +45,31 @@ pub fn validate_contract(
         });
     }
     let context = format!("contract {id}");
+    // The operations a contract exposes and the ones its wire describes must
+    // agree: a listed operation with no route, transport or quirks described is
+    // a claim without a source, and a described operation the contract does not
+    // list can never be resolved.
+    let exposed: std::collections::BTreeSet<norte_types::InferenceOperation> =
+        contract.operations.iter().copied().collect();
+    let described: std::collections::BTreeSet<norte_types::InferenceOperation> = contract
+        .wire
+        .operations
+        .iter()
+        .map(|operation| operation.operation)
+        .collect();
+    if exposed != described {
+        return Err(RegistryError::OperationMismatch {
+            contract: id.clone(),
+            exposed_only: exposed
+                .difference(&described)
+                .map(|operation| operation.as_str().to_owned())
+                .collect(),
+            described_only: described
+                .difference(&exposed)
+                .map(|operation| operation.as_str().to_owned())
+                .collect(),
+        });
+    }
     for operation in &contract.wire.operations {
         check_knowledge_evidence(&operation.transport, evidence, &context)?;
         for mode in &operation.execution {

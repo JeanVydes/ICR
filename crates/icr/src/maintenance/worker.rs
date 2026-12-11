@@ -17,9 +17,8 @@ pub type WorkerBatch<T, E> = Vec<Result<WorkerResult<T>, WorkerError<E>>>;
 /// Run one task under an atomic lease.
 ///
 /// The callback receives the durable task record only after the lease is
-/// claimed and started. If it fails, the task remains running; after process
-/// restart `recover` moves it to indeterminate rather than silently repeating
-/// external effects.
+/// claimed and started. If it fails, the task is immediately marked
+/// indeterminate rather than silently repeated.
 ///
 /// # Errors
 /// Returns an error when durable transitions fail, the lease overflows, or the
@@ -37,7 +36,13 @@ pub fn run_one<T, E: std::fmt::Debug>(
     let attempt = store.claim(task_id, now_ms, expires_at)?;
     store.start(task_id, &attempt, now_ms)?;
     let record = store.get(task_id)?.ok_or(WorkerError::MissingAfterClaim)?;
-    let output = execute(&record).map_err(WorkerError::Execution)?;
+    let output = match execute(&record) {
+        Ok(output) => output,
+        Err(error) => {
+            store.fail_indeterminate(task_id, &attempt, "worker execution failed")?;
+            return Err(WorkerError::Execution(error));
+        }
+    };
     store.settle(task_id, &attempt)?;
     Ok(WorkerResult { attempt, output })
 }

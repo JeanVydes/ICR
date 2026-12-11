@@ -167,6 +167,31 @@ impl SqliteTaskStore {
         self.transition(id, |model| model.settle(id, attempt))
     }
 
+    /// Records a worker failure as indeterminate, fenced by the owning attempt.
+    ///
+    /// # Errors
+    /// Returns an error when storage fails or the attempt no longer owns the task.
+    pub fn fail_indeterminate(
+        &self,
+        id: &str,
+        attempt: &AttemptId,
+        reason: &str,
+    ) -> Result<(), StoreError> {
+        self.transition(id, |model| {
+            let record = model
+                .get(id)
+                .ok_or_else(|| TaskError::UnknownTask(id.to_owned()))?;
+            if !matches!(record.state, TaskState::Running { attempt: owner } if owner == *attempt) {
+                return Err(TaskError::StaleAttempt {
+                    task: id.to_owned(),
+                    attempt: attempt.as_u64(),
+                });
+            }
+            model.mark_indeterminate(id, reason);
+            Ok(())
+        })
+    }
+
     /// Makes unfinished work indeterminate after restart; it is never retried
     /// automatically because an external effect may already have happened.
     ///

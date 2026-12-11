@@ -15,7 +15,9 @@ use std::{
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use icr::maintenance::{ScheduleRecord, SqliteTaskStore, scheduler::run_scheduler};
+use icr::maintenance::{
+    ScheduleRecord, SqliteTaskStore, TaskState, scheduler::run_scheduler, worker::run_one,
+};
 
 #[tokio::test]
 async fn scheduler_recovers_and_executes_due_work_until_shutdown() {
@@ -62,5 +64,22 @@ async fn scheduler_recovers_and_executes_due_work_until_shutdown() {
         .expect("scheduler stops")
         .expect("join")
         .expect("scheduler result");
+    let _ = std::fs::remove_file(path);
+}
+
+#[test]
+fn a_failed_worker_is_settled_as_indeterminate() {
+    let path =
+        std::env::temp_dir().join(format!("icr-worker-failure-{}.sqlite", std::process::id()));
+    let store = SqliteTaskStore::open(&path).expect("open database");
+    store.admit("failed-task", None).expect("admit");
+    let result = run_one(&store, "failed-task", 10, 100, |_| {
+        Err::<(), _>("probe result cannot be determined")
+    });
+    assert!(result.is_err());
+    assert!(matches!(
+        store.get("failed-task").expect("read").expect("task").state,
+        TaskState::Indeterminate { .. }
+    ));
     let _ = std::fs::remove_file(path);
 }

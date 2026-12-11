@@ -6,9 +6,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-cargo fmt --all -- --check
+cargo +stable fmt --all -- --check
 
-cargo clippy \
+cargo +stable clippy \
   --workspace \
   --all-targets \
   --all-features \

@@ -1,6 +1,7 @@
 //! Durable operational state and worker scheduling for maintenance tasks.
 
 mod model;
+pub mod scheduler;
 mod sqlite;
 pub mod worker;
 

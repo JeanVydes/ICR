@@ -80,3 +80,43 @@ fn sparse_composite_array_updates_the_matching_operation() {
         "Generation must remain unchanged"
     );
 }
+
+#[test]
+fn partial_operation_update_preserves_existing_schema_ids() {
+    let existing = serde_json::json!({
+        "wire":{"operations":[{
+            "operation":"generation",
+            "transport":{
+                "state":"established",
+                "value":"http",
+                "evidence":[{"kind":"observation","observation":"subq/observation/old","assertion":"transport"}]
+            },
+            "execution":[],
+            "request_schema":"subq/schema/request-v1",
+            "response_schema":"subq/schema/response-v1"
+        }]}
+    });
+    let incoming = serde_json::json!({
+        "wire":{"operations":[{
+            "operation":"generation",
+            "transport":{
+                "state":"established",
+                "value":"http",
+                "evidence":[{"kind":"observation","observation":"subq/observation/new","assertion":"transport"}]
+            },
+            "execution":[]
+        }]}
+    });
+    let entity = EntityRef::Contract("subq/chat/generation".parse().expect("contract id"));
+    let mut changes = Vec::new();
+
+    merge_value(&existing, &incoming, &entity, &mut Vec::new(), &mut changes)
+        .expect("merge partial operation");
+
+    assert_eq!(changes.len(), 1);
+    assert_eq!(
+        changes[0].target.pointer.as_str(),
+        "/wire/operations/0/transport"
+    );
+    assert!(matches!(&changes[0].mutation, Mutation::Establish { .. }));
+}

@@ -112,12 +112,12 @@ fn merge_composite_knowledge(
     semantic: &mut Vec<ProposedChange>,
 ) -> Result<(), String> {
     for item in incoming {
-        let identity = structural_identity(item);
+        let identity = composite_identity(item, path);
         let matches: Vec<_> = proposed
             .iter()
             .enumerate()
             .filter_map(|(index, previous)| {
-                (structural_identity(previous) == identity).then_some(index)
+                (composite_identity(previous, path) == identity).then_some(index)
             })
             .collect();
         match matches.as_slice() {
@@ -134,6 +134,15 @@ fn merge_composite_knowledge(
         }
     }
     Ok(())
+}
+
+fn composite_identity(value: &Value, path: &[String]) -> Value {
+    if path.last().is_some_and(|segment| segment == "operations") {
+        if let Some(operation) = value.get("operation") {
+            return serde_json::json!({"operation":operation});
+        }
+    }
+    structural_identity(value)
 }
 
 fn append_with_semantics(

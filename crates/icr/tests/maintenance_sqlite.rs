@@ -46,7 +46,24 @@ fn leases_survive_reopen_and_fence_stale_workers() {
         .expect("current owner starts");
     drop(reopened);
     let recovered = SqliteTaskStore::open(&path).expect("reopen for recovery");
-    assert_eq!(recovered.recover(23).expect("recover"), vec!["task-1"]);
+    assert_eq!(
+        recovered
+            .recover(39)
+            .expect("live task survives another process startup"),
+        Vec::<String>::new()
+    );
+    assert!(matches!(
+        recovered
+            .get("task-1")
+            .expect("read")
+            .expect("record")
+            .state,
+        TaskState::Running { .. }
+    ));
+    assert_eq!(
+        recovered.recover(41).expect("expired task recovered"),
+        vec!["task-1"]
+    );
     assert!(matches!(
         recovered
             .get("task-1")
@@ -97,16 +114,21 @@ fn due_schedule_ticks_are_durable_and_idempotent() {
             next_due_ms: 10,
             base: None,
             enabled: true,
+            payload: None,
         })
         .expect("schedule");
+    let due = store.enqueue_due(35).expect("enqueue");
     assert_eq!(
-        store.enqueue_due(35).expect("enqueue"),
+        due,
         vec![
             "schedule:weekly:10",
             "schedule:weekly:20",
             "schedule:weekly:30"
         ]
     );
+    for task_id in due {
+        store.claim(&task_id, 35, 100).expect("claim queued work");
+    }
     drop(store);
     let reopened = SqliteTaskStore::open(&path).expect("reopen");
     assert_eq!(
@@ -119,7 +141,7 @@ fn due_schedule_ticks_are_durable_and_idempotent() {
             .expect("read")
             .expect("task")
             .next_attempt,
-        0
+        1
     );
     let _ = std::fs::remove_file(path);
 }
@@ -148,5 +170,103 @@ fn webhook_delivery_and_task_admission_are_one_idempotent_operation() {
         DeliveryAdmission::Conflict
     );
     assert!(store.get("webhook:delivery-1").expect("read").is_some());
+    let _ = std::fs::remove_file(path);
+}
+
+#[test]
+fn proposal_identity_is_durably_bound_to_its_fingerprint_and_candidate() {
+    let path = db_path("proposal-admission");
+    let store = SqliteTaskStore::open(&path).expect("open");
+    let revision = "a".repeat(40).parse().expect("revision");
+    assert_eq!(
+        store
+            .admit_proposal(
+                "example/proposal",
+                &"1".repeat(64),
+                &revision,
+                &"2".repeat(64)
+            )
+            .expect("first admission"),
+        DeliveryAdmission::Admitted
+    );
+    assert_eq!(
+        store
+            .admit_proposal(
+                "example/proposal",
+                &"1".repeat(64),
+                &revision,
+                &"2".repeat(64)
+            )
+            .expect("duplicate"),
+        DeliveryAdmission::Duplicate
+    );
+    assert!(
+        store
+            .candidate_was_admitted(&revision, &"2".repeat(64))
+            .expect("candidate admission lookup")
+    );
+    assert!(
+        !store
+            .candidate_was_admitted(&"b".repeat(40).parse().expect("revision"), &"2".repeat(64))
+            .expect("different base lookup")
+    );
+    assert_eq!(
+        store
+            .admit_proposal(
+                "example/proposal",
+                &"3".repeat(64),
+                &revision,
+                &"2".repeat(64)
+            )
+            .expect("conflict"),
+        DeliveryAdmission::Conflict
+    );
+    let _ = std::fs::remove_file(path);
+}
+
+#[test]
+fn github_candidate_ref_is_bound_to_exact_commits_and_candidate() {
+    let path = db_path("github-candidate-ref");
+    let store = SqliteTaskStore::open(&path).expect("open");
+    let revision = "a".repeat(40).parse().expect("revision");
+    let digest = "2".repeat(64);
+    store
+        .admit_proposal("example/pr-candidate", &"1".repeat(64), &revision, &digest)
+        .expect("admit proposal candidate");
+    assert_eq!(
+        store
+            .admit_candidate_ref(
+                "example/registry",
+                &format!("icr/candidate-{digest}"),
+                &"b".repeat(40),
+                &"a".repeat(40),
+                &revision,
+                &digest,
+            )
+            .expect("admit ref"),
+        DeliveryAdmission::Admitted
+    );
+    assert!(
+        store
+            .candidate_ref_matches(
+                "example/registry",
+                &"b".repeat(40),
+                &"a".repeat(40),
+                &revision,
+                &digest,
+            )
+            .expect("match exact ref")
+    );
+    assert!(
+        !store
+            .candidate_ref_matches(
+                "example/registry",
+                &"c".repeat(40),
+                &"a".repeat(40),
+                &revision,
+                &digest,
+            )
+            .expect("reject different head")
+    );
     let _ = std::fs::remove_file(path);
 }

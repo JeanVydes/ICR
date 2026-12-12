@@ -67,7 +67,6 @@ pub struct ArtifactDigest {
     /// The artifact's path within the distribution, always `/`-separated.
     pub path: String,
     /// The SHA-256 of its exact bytes.
-    #[schemars(with = "crate::schema::DigestJson")]
     pub digest: Digest,
 }
 
@@ -149,7 +148,6 @@ pub struct SnapshotManifest {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source_revision: Option<RevisionId>,
     /// The canonical digest of the Registry document.
-    #[schemars(with = "crate::schema::DigestJson")]
     pub dataset_digest: Digest,
     /// The published artifacts and their digests.
     pub artifacts: Vec<ArtifactDigest>,

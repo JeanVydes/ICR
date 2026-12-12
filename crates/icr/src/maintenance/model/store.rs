@@ -26,6 +26,16 @@ impl TaskStore {
     /// Returns `false` when a task with that identity already exists, which
     /// makes a duplicate trigger harmless.
     pub fn admit(&mut self, id: impl Into<String>, base: Option<RevisionId>) -> bool {
+        self.admit_with_payload(id, base, None)
+    }
+
+    /// Adds a pending task with immutable execution input, if its identity is new.
+    pub fn admit_with_payload(
+        &mut self,
+        id: impl Into<String>,
+        base: Option<RevisionId>,
+        payload: Option<serde_json::Value>,
+    ) -> bool {
         let id = id.into();
         if self.tasks.contains_key(&id) {
             return false;
@@ -37,6 +47,7 @@ impl TaskStore {
                 state: TaskState::Pending,
                 next_attempt: 0,
                 base,
+                payload,
             },
         );
         true
@@ -60,10 +71,12 @@ impl TaskStore {
             .get_mut(id)
             .ok_or_else(|| TaskError::UnknownTask(id.to_owned()))?;
         let claimable = match &record.state {
-            TaskState::Pending | TaskState::Completed | TaskState::Failed { .. } => true,
+            TaskState::Pending => true,
             TaskState::Claimed { expires_at, .. } => *expires_at <= now,
             TaskState::RetryScheduled { due_at } => *due_at <= now,
             TaskState::Running { .. }
+            | TaskState::Completed
+            | TaskState::Failed { .. }
             | TaskState::AwaitingReview { .. }
             | TaskState::ReadyForIntegration { .. }
             | TaskState::Cancelled
@@ -93,7 +106,7 @@ impl TaskStore {
             .tasks
             .get_mut(id)
             .ok_or_else(|| TaskError::UnknownTask(id.to_owned()))?;
-        match &record.state {
+        let expires_at = match &record.state {
             TaskState::Claimed {
                 attempt: owner,
                 expires_at,
@@ -104,10 +117,14 @@ impl TaskStore {
                         attempt: attempt.as_u64(),
                     });
                 }
+                *expires_at
             }
             _ => return Err(stale(id, *attempt)),
-        }
-        record.state = TaskState::Running { attempt: *attempt };
+        };
+        record.state = TaskState::Running {
+            attempt: *attempt,
+            expires_at,
+        };
         Ok(())
     }
 
@@ -115,18 +132,83 @@ impl TaskStore {
     ///
     /// # Errors
     ///
-    /// Returns [`TaskError::StaleAttempt`] when `attempt` does not own it.
-    pub fn settle(&mut self, id: &str, attempt: &AttemptId) -> Result<(), TaskError> {
+    /// Returns [`TaskError::StaleAttempt`] when `attempt` does not own it, or
+    /// [`TaskError::LeaseExpired`] after its lease deadline.
+    pub fn settle(&mut self, id: &str, attempt: &AttemptId, now: u64) -> Result<(), TaskError> {
         let record = self
             .tasks
             .get_mut(id)
             .ok_or_else(|| TaskError::UnknownTask(id.to_owned()))?;
         match &record.state {
-            TaskState::Running { attempt: owner } if owner == attempt => {}
+            TaskState::Running {
+                attempt: owner,
+                expires_at,
+            } if owner == attempt && *expires_at > now => {}
+            TaskState::Running { attempt: owner, .. } if owner == attempt => {
+                return Err(TaskError::LeaseExpired {
+                    task: id.to_owned(),
+                    attempt: attempt.as_u64(),
+                });
+            }
             _ => return Err(stale(id, *attempt)),
         }
         record.state = TaskState::AwaitingReview { attempt: *attempt };
         Ok(())
+    }
+
+    /// Schedules a retry only while the current attempt is still claimed and has not started.
+    ///
+    /// This supports safe preflight deferral; once execution starts, callers must
+    /// reconcile the external effect before attempting another run.
+    ///
+    /// # Errors
+    /// Returns [`TaskError::StaleAttempt`] for a different owner or
+    /// [`TaskError::NotClaimable`] if execution has started or the state changed.
+    pub fn schedule_retry(
+        &mut self,
+        id: &str,
+        attempt: &AttemptId,
+        due_at: u64,
+    ) -> Result<(), TaskError> {
+        let record = self
+            .tasks
+            .get_mut(id)
+            .ok_or_else(|| TaskError::UnknownTask(id.to_owned()))?;
+        match &record.state {
+            TaskState::Claimed { attempt: owner, .. } if owner == attempt => {
+                record.state = TaskState::RetryScheduled { due_at };
+                Ok(())
+            }
+            TaskState::Claimed { .. } => Err(stale(id, *attempt)),
+            _ => Err(TaskError::NotClaimable(id.to_owned())),
+        }
+    }
+
+    /// Fails a task after a rejected preflight, before execution can cause effects.
+    ///
+    /// # Errors
+    /// Returns [`TaskError::UnknownTask`] for an unknown identity or
+    /// [`TaskError::StaleAttempt`] when the caller does not own its claim.
+    pub fn fail_preflight(
+        &mut self,
+        id: &str,
+        attempt: &AttemptId,
+        reason: impl Into<String>,
+    ) -> Result<(), TaskError> {
+        let record = self
+            .tasks
+            .get_mut(id)
+            .ok_or_else(|| TaskError::UnknownTask(id.to_owned()))?;
+        match &record.state {
+            TaskState::Claimed { attempt: owner, .. } if owner == attempt => {
+                record.state = TaskState::Failed {
+                    reason: reason.into(),
+                };
+                Ok(())
+            }
+            TaskState::Claimed { .. } => Err(stale(id, *attempt)),
+            _ => Err(TaskError::NotClaimable(id.to_owned())),
+        }
     }
 
     /// Marks a task indeterminate after a restart with an unknown outcome.
@@ -156,8 +238,9 @@ impl TaskStore {
         let mut recovered = Vec::new();
         for (id, record) in &mut self.tasks {
             let expired = match &record.state {
-                TaskState::Claimed { expires_at, .. } => *expires_at <= now,
-                TaskState::Running { .. } => true,
+                TaskState::Claimed { expires_at, .. } | TaskState::Running { expires_at, .. } => {
+                    *expires_at <= now
+                }
                 _ => false,
             };
             if expired {

@@ -142,17 +142,18 @@ fn removing_a_structural_ancestor_is_allowed() {
 #[test]
 fn creating_a_location_that_holds_knowledge_needs_a_semantic_operation() {
     let registry = registry();
-    // `/extensions` is absent from the fixture provider; planting a knowledge
-    // document there through a generic Set would establish knowledge with no
-    // transition.
+    // `/extensions` is absent from the fixture provider; planting an
+    // established knowledge document there through generic Set must be refused.
     let provider = EntityRef::Provider("example-cloud".parse().expect("valid"));
     let change = proposal(
         provider,
-        "/extensions/vendor",
+        "/extensions",
         ExpectedState::Absent,
         Mutation::Set {
             payload: ProposalPayload::new(serde_json::json!({
-                "state": "unknown"
+                "state": "established",
+                "value": true,
+                "evidence": [common::evidence()]
             }))
             .expect("bounded payload"),
         },

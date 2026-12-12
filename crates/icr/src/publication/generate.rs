@@ -32,8 +32,43 @@ pub fn generate(
     schema_version: RegistrySchemaVersion,
     source_revision: Option<crate::identity::RevisionId>,
 ) -> Result<Snapshot, PublicationError> {
+    generate_with_artifacts(registry, schema_version, source_revision, Vec::new())
+}
+
+/// Generates a deterministic Registry snapshot with content-addressed sidecar evidence.
+///
+/// Additional artifacts are included in the signed-by-digest manifest and are
+/// verified with the Registry generation. They do not change the canonical
+/// Registry dataset digest.
+///
+/// # Errors
+/// Returns [`PublicationError`] for invalid/duplicate artifacts, unsafe paths,
+/// an oversized artifact set or a Registry without a canonical form.
+pub fn generate_with_artifacts(
+    registry: &Registry,
+    schema_version: RegistrySchemaVersion,
+    source_revision: Option<crate::identity::RevisionId>,
+    additional: impl IntoIterator<Item = (String, Vec<u8>)>,
+) -> Result<Snapshot, PublicationError> {
     let registry_bytes = to_pretty_bytes(registry)?;
-    let artifacts = vec![SnapshotArtifact::new(REGISTRY_ARTIFACT, registry_bytes)?];
+    let mut artifacts = vec![SnapshotArtifact::new(REGISTRY_ARTIFACT, registry_bytes)?];
+    for (path, bytes) in additional {
+        if artifacts.len() >= super::MAX_ARTIFACTS {
+            return Err(PublicationError::TooManyArtifacts {
+                count: artifacts.len().saturating_add(1),
+                limit: super::MAX_ARTIFACTS,
+            });
+        }
+        artifacts.push(SnapshotArtifact::new(path, bytes)?);
+    }
+    let total = artifacts.iter().try_fold(0_u64, |total, artifact| {
+        total.checked_add(u64::try_from(artifact.bytes().len()).ok()?)
+    });
+    if total.is_none_or(|size| size > super::MAX_DISTRIBUTION_BYTES) {
+        return Err(PublicationError::DistributionTooLarge {
+            limit: super::MAX_DISTRIBUTION_BYTES,
+        });
+    }
     let input = SnapshotManifestInput {
         schema_version,
         registry,

@@ -184,7 +184,7 @@ pub fn evidence_index() -> EvidenceIndex {
         probe: "generation/stream".parse().expect("valid"),
         target: VerificationScope {
             provider: "example-cloud".parse().expect("valid"),
-            model_id: "model-x-2026-01-01".parse().expect("valid"),
+            model_id: Some("model-x-2026-01-01".parse().expect("valid")),
             surface: "example-cloud/chat".parse().expect("valid"),
         },
         observed_at: "2026-01-03T00:00:00Z".parse().expect("valid timestamp"),

@@ -100,7 +100,6 @@ pub enum ExpectedState {
     /// The target held this value, identified by its canonical digest.
     Present {
         /// The digest of the base value.
-        #[schemars(with = "crate::schema::DigestJson")]
         digest: Digest,
     },
 }

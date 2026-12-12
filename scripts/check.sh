@@ -6,6 +6,8 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+eval "$(scripts/setup-sqlite.sh)"
+
 cargo +stable fmt --all -- --check
 
 cargo +stable clippy \

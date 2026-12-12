@@ -30,6 +30,8 @@ pub enum TaskState {
     Running {
         /// The owning attempt.
         attempt: AttemptId,
+        /// The owning lease deadline in milliseconds since the epoch.
+        expires_at: u64,
     },
     /// Produced a candidate awaiting review.
     AwaitingReview {
@@ -96,6 +98,9 @@ pub struct TaskRecord {
     pub next_attempt: u64,
     /// The Registry revision the task was admitted against.
     pub base: Option<RevisionId>,
+    /// Typed, host-authorized execution input; absence denotes a legacy task.
+    #[serde(default)]
+    pub payload: Option<serde_json::Value>,
 }
 
 /// Why an operational transition is not allowed.

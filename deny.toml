@@ -6,7 +6,7 @@
 [advisories]
 version = 2
 ignore = [
-    { id = "RUSTSEC-2026-0459", reason = "ICR disables rusqlite bundled SQLite and its build.rs rejects system SQLite older than 3.54.0; the advisory applies to bundled SQLite, and multi-process leasing requires SQLite rather than a single-process database." },
+    { id = "RUSTSEC-2026-0459", reason = "ICR disables the bundled SQLite copy, links the reproducibly pinned upstream SQLite 3.55.0 build, and rejects older system libraries; multi-process leases require SQLite." },
 ]
 
 [licenses]

@@ -3,6 +3,9 @@
 use serde::Deserialize;
 use serde::Serialize;
 
+mod validation;
+use validation::{parse_pull_request, valid_ref, valid_repository, valid_sha};
+
 /// Credentials and endpoint configuration for the authorized GitHub app/token.
 /// The token is intentionally neither serializable nor printable.
 pub struct GitHubPrClient {
@@ -33,6 +36,16 @@ struct CreatePullRequest<'a> {
 struct CreatedPullRequest {
     number: u64,
     html_url: String,
+}
+
+#[derive(Deserialize)]
+struct RefResponse {
+    object: RefObject,
+}
+
+#[derive(Deserialize)]
+struct RefObject {
+    sha: String,
 }
 
 #[derive(Serialize)]
@@ -110,7 +123,7 @@ impl GitHubPrClient {
             .map_err(|_| GitHubPrError::InvalidInput)?;
         let response = self
             .client
-            .post(endpoint)
+            .post(endpoint.clone())
             .bearer_auth(&self.token)
             .header(reqwest::header::ACCEPT, "application/vnd.github+json")
             .header("X-GitHub-Api-Version", "2022-11-28")
@@ -122,7 +135,34 @@ impl GitHubPrClient {
             .await
             .map_err(GitHubPrError::Transport)?;
         if !response.status().is_success() {
-            return Err(GitHubPrError::HttpStatus(response.status().as_u16()));
+            let status = response.status();
+            if status == reqwest::StatusCode::UNPROCESSABLE_ENTITY {
+                // Another attempt may have created this ref concurrently. Treat
+                // an identical ref as success; never silently reuse a branch
+                // that points at a different candidate.
+                let lookup = self
+                    .api_origin
+                    .join(&format!("repos/{repository}/git/ref/heads/{branch}"))
+                    .map_err(|_| GitHubPrError::InvalidInput)?;
+                let existing = self
+                    .client
+                    .get(lookup)
+                    .bearer_auth(&self.token)
+                    .header(reqwest::header::ACCEPT, "application/vnd.github+json")
+                    .header("X-GitHub-Api-Version", "2022-11-28")
+                    .send()
+                    .await
+                    .map_err(GitHubPrError::Transport)?;
+                if existing.status().is_success() {
+                    let existing: RefResponse =
+                        existing.json().await.map_err(GitHubPrError::Response)?;
+                    if existing.object.sha.eq_ignore_ascii_case(commit) {
+                        return Ok(());
+                    }
+                    return Err(GitHubPrError::InvalidInput);
+                }
+            }
+            return Err(GitHubPrError::HttpStatus(status.as_u16()));
         }
         Ok(())
     }
@@ -159,13 +199,18 @@ impl GitHubPrClient {
             .map_err(|_| GitHubPrError::InvalidInput)?;
         // Recover an already-created PR when a prior POST succeeded but its
         // response was lost. Branch and base together identify this candidate.
+        let owner = repository
+            .split_once('/')
+            .map(|(owner, _)| owner)
+            .ok_or(GitHubPrError::InvalidInput)?;
+        let head_filter = format!("{owner}:{head}");
         let existing = self
             .client
             .get(endpoint.clone())
             .bearer_auth(&self.token)
             .header(reqwest::header::ACCEPT, "application/vnd.github+json")
             .header("X-GitHub-Api-Version", "2022-11-28")
-            .query(&[("state", "all"), ("head", head), ("base", base)])
+            .query(&[("state", "open"), ("head", &head_filter), ("base", base)])
             .send()
             .await
             .map_err(GitHubPrError::Transport)?;
@@ -185,7 +230,7 @@ impl GitHubPrClient {
         }
         let response = self
             .client
-            .post(endpoint)
+            .post(endpoint.clone())
             .bearer_auth(&self.token)
             .header(reqwest::header::ACCEPT, "application/vnd.github+json")
             .header("X-GitHub-Api-Version", "2022-11-28")
@@ -201,44 +246,30 @@ impl GitHubPrClient {
             .map_err(GitHubPrError::Transport)?;
         let status = response.status();
         if !status.is_success() {
+            if status == reqwest::StatusCode::UNPROCESSABLE_ENTITY {
+                // Close the check-then-create race. GitHub rejects a duplicate
+                // open PR; the follow-up lookup recovers the winner.
+                let existing = self
+                    .client
+                    .get(endpoint)
+                    .bearer_auth(&self.token)
+                    .header(reqwest::header::ACCEPT, "application/vnd.github+json")
+                    .header("X-GitHub-Api-Version", "2022-11-28")
+                    .query(&[("state", "open"), ("head", &head_filter), ("base", base)])
+                    .send()
+                    .await
+                    .map_err(GitHubPrError::Transport)?;
+                if existing.status().is_success() {
+                    let existing: Vec<CreatedPullRequest> =
+                        existing.json().await.map_err(GitHubPrError::Response)?;
+                    if let Some(pull) = existing.first() {
+                        return parse_pull_request(pull.number, &pull.html_url);
+                    }
+                }
+            }
             return Err(GitHubPrError::HttpStatus(status.as_u16()));
         }
         let pull: CreatedPullRequest = response.json().await.map_err(GitHubPrError::Response)?;
-        if pull.number == 0 || !pull.html_url.starts_with("https://github.com/") {
-            return Err(GitHubPrError::InvalidInput);
-        }
-        Ok(PullRequestLink {
-            number: pull.number,
-            html_url: pull.html_url,
-        })
+        parse_pull_request(pull.number, &pull.html_url)
     }
-}
-
-fn valid_repository(repository: &str) -> bool {
-    let mut parts = repository.split('/');
-    matches!((parts.next(), parts.next(), parts.next()), (Some(owner), Some(name), None)
-        if valid_segment(owner) && valid_segment(name))
-}
-
-fn valid_ref(reference: &str) -> bool {
-    !reference.is_empty()
-        && reference.len() <= 255
-        && reference
-            .bytes()
-            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'-' | b'/' | b'.'))
-        && !reference.contains("..")
-        && !reference.starts_with('/')
-        && !reference.ends_with('/')
-}
-
-fn valid_sha(sha: &str) -> bool {
-    sha.len() == 40 && sha.bytes().all(|byte| byte.is_ascii_hexdigit())
-}
-
-fn valid_segment(segment: &str) -> bool {
-    !segment.is_empty()
-        && segment.len() <= 100
-        && segment
-            .bytes()
-            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_'))
 }

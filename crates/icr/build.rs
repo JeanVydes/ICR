@@ -1,4 +1,4 @@
-//! Enforces the patched system SQLite minimum for the non-bundled backend.
+//! Enforces the pinned secure SQLite minimum for the system-linked backend.
 
 use std::process::Command;
 
@@ -22,8 +22,8 @@ fn main() {
     let major = parts.next().unwrap_or_default();
     let minor = parts.next().unwrap_or_default();
     let patch = parts.next().unwrap_or_default();
-    if (major, minor, patch) < (3, 54, 0) {
-        eprintln!("SQLite >= 3.54.0 is required to avoid CVE-2026-119375");
+    if (major, minor, patch) < (3, 55, 0) {
+        eprintln!("SQLite >= 3.55.0 is required by the ICR SQLite security policy");
         std::process::exit(1);
     }
     println!("cargo:rerun-if-env-changed=PKG_CONFIG_PATH");

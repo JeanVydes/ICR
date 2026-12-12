@@ -18,14 +18,16 @@ norte-types = { git = "https://github.com/JeanVydes/Norte", rev = "71e2abba61e7b
 norte-core = { git = "https://github.com/JeanVydes/Norte", rev = "71e2abba61e7b8292f7e4f7255c76adfb86d272a", default-features = false, features = ["schema"] }
 norte-openai = { git = "https://github.com/JeanVydes/Norte", rev = "71e2abba61e7b8292f7e4f7255c76adfb86d272a", default-features = false }
 norte-http = { git = "https://github.com/JeanVydes/Norte", rev = "71e2abba61e7b8292f7e4f7255c76adfb86d272a", default-features = false }
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net", "signal", "sync"] }
 axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
 futures-util = "0.3"
 reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls-native-roots"] }
 
 serde = { version = "1", features = ["derive"] }
+base64 = "0.22.1"
 serde_json = "1"
 hmac = "0.12"
+sha2 = "0.10"
 schemars = "1"
 thiserror = "2"
 jiff = { version = "0.2", features = ["serde"] }

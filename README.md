@@ -51,9 +51,9 @@ harness.
 
 The workspace contains:
 
-- icr: the knowledge and integration core.
-- icr-maintenance: specialized research, verification and maintenance.
-- icr-cli: command-line composition and operational entry points.
+- `icr`: the knowledge, evidence, integration, publication, probe and durable
+  maintenance core.
+- `icr-cli`: the command-line composition and operational entry points.
 
 The canonical dataset is maintained in Git.
 
@@ -71,24 +71,25 @@ The scope and limitations of verification are preserved.
 
 ## Maintenance
 
-The intended maintenance pipeline combines source-change detection, scheduled
-reconciliation, bounded research agents, authorized probes, independent review
-and controlled integration.
+The maintenance runtime provides SQLite task admission, durable schedules,
+transactional webhook delivery tracking, fenced worker leases, restart recovery,
+raw SubQ probes, separate Norte SDK probes, evidence-backed candidates, GitHub
+review ingestion and approval-gated snapshot publication. The implemented CLI
+workflows and their operational limits are documented in [docs/operations.md](docs/operations.md).
 
-The specialized research harness uses Norte SDK.
-
-It does not implement a general-purpose agent runtime.
+The scheduler and worker dispatch through a provider-neutral task executor
+registry. Provider adapters own their credentials and wire details; the current
+SubQ adapter reads `SUBQ_API_KEY`, while the generic evidence, candidate and
+publication pipeline receives normalized probe reports. Provider observations
+remain pending review rather than automatically changing accepted knowledge.
 
 ## Project status
 
-Initial development.
-
-The architecture documents describe the intended contracts and boundaries. They
-must not be interpreted as claims that every capability is implemented or
-verified.
-
-Implemented commands and supported schemas are documented through generated
-reference material.
+Core Registry, durable maintenance and candidate contribution workflows are
+implemented. Live-provider behavior is verified only by explicit live runs;
+ordinary CI does not require provider credentials. Architecture documents
+remain normative for the trust boundaries, while [docs/operations.md](docs/operations.md)
+describes the current executable commands.
 
 ## Development
 

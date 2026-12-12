@@ -67,6 +67,34 @@ fn the_same_revision_produces_identical_bytes() {
 }
 
 #[test]
+fn native_evidence_sidecars_are_published_and_verified_with_the_candidate() {
+    let snapshot = icr::publication::generate_with_artifacts(
+        &registry(),
+        version(),
+        None,
+        vec![(
+            "evidence/sha256/request.bin".to_owned(),
+            b"synthetic request".to_vec(),
+        )],
+    )
+    .expect("snapshot with evidence");
+    let target = output("snapshot-evidence-sidecars");
+    publish(&snapshot, &target).expect("publishes");
+    let manifest = verify(&target).expect("verifies");
+    assert!(
+        manifest
+            .artifacts
+            .iter()
+            .any(|artifact| artifact.path == "evidence/sha256/request.bin")
+    );
+    let generation = std::fs::canonicalize(&target).expect("resolves current generation");
+    assert_eq!(
+        std::fs::read(generation.join("evidence/sha256/request.bin")).expect("reads evidence"),
+        b"synthetic request"
+    );
+}
+
+#[test]
 fn the_manifest_does_not_contain_its_own_digest() {
     let snapshot = generate(&registry(), version(), None).expect("generates");
     let manifest = serde_json::to_value(&snapshot.manifest).expect("serializes");

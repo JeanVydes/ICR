@@ -28,7 +28,7 @@ use crate::ledger::SnapshotArtifact;
 
 pub use durability::{Durability, sync_directory, sync_file};
 pub use error::PublicationError;
-pub use generate::{GENERATOR_VERSION, generate};
+pub use generate::{GENERATOR_VERSION, generate, generate_with_artifacts};
 pub use layout::GenerationId;
 pub use publish::{publish, publish_with};
 pub use retain::RETAINED_GENERATIONS;

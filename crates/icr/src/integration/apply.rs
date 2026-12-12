@@ -72,10 +72,14 @@ pub fn integrate(
     let mut reports: Vec<ChangeReport> = Vec::with_capacity(proposal.changes.len());
     for change in &proposal.changes {
         let segments = change.target.segments();
-        let record = document::get_at(&candidate, &change.target.entity.segments())
-            .cloned()
-            .unwrap_or(Value::Null);
-        let target = authority::classify(&record, &change.target.pointer.segments());
+        let entity_record = document::get_at(&candidate, &change.target.entity.segments());
+        let entity_exists = entity_record.is_some();
+        let record = entity_record.cloned().unwrap_or(Value::Null);
+        let target = if !entity_exists && change.target.pointer.segments().is_empty() {
+            authority::SemanticTarget::Absent { path: Vec::new() }
+        } else {
+            authority::classify(&record, &change.target.pointer.segments())
+        };
         // Authority is decided before the precondition: an unauthorized
         // mutation is reported as such, never as a stale one.
         authorize(&target, &change.mutation)?;
@@ -88,7 +92,7 @@ pub fn integrate(
             crate::integration::EntityRef::SourceRevision(_)
                 | crate::integration::EntityRef::Observation(_)
         );
-        if evidence_entity {
+        if evidence_entity && entity_exists {
             return Err(IntegrationError::ImmutableEvidence {
                 target: change.target.address(),
                 mutation: format!("{:?}", change.mutation),
@@ -187,15 +191,31 @@ fn authorize_creation(
         return Ok(());
     };
     let value = payload.as_value();
-    let mut knowledge = Vec::new();
-    authority::collect_knowledge_paths(value, &[], &mut knowledge);
-    if knowledge.is_empty() {
-        Ok(())
-    } else {
+    if contains_established_knowledge(value) {
         Err(IntegrationError::UnauthorizedMutation {
             target: target.address(),
             mutation: "creating a location that holds knowledge requires a semantic operation"
                 .to_owned(),
         })
+    } else {
+        Ok(())
+    }
+}
+
+/// Detects claims introduced by structural creation while allowing explicit unknown records.
+fn contains_established_knowledge(value: &Value) -> bool {
+    if authority::is_knowledge_document(value) {
+        return value
+            .get("state")
+            .and_then(Value::as_str)
+            .is_some_and(|state| state != "unknown");
+    }
+    if authority::is_claim_document(value) {
+        return true;
+    }
+    match value {
+        Value::Object(fields) => fields.values().any(contains_established_knowledge),
+        Value::Array(items) => items.iter().any(contains_established_knowledge),
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => false,
     }
 }

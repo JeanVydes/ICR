@@ -65,7 +65,6 @@ pub struct SourceRevision {
     /// When it was retrieved.
     pub retrieved_at: jiff::Timestamp,
     /// The SHA-256 of the captured artifact.
-    #[schemars(with = "crate::schema::DigestJson")]
     pub digest: Digest,
     /// The URL actually retrieved, after redirects.
     pub effective_url: url::Url,
@@ -101,11 +100,10 @@ pub struct ObservationRecord {
 #[serde(deny_unknown_fields)]
 pub struct VerificationScope {
     /// The provider.
-    #[schemars(with = "crate::schema::ProviderIdJson")]
     pub provider: norte_core::ProviderId,
     /// The provider's model identifier.
-    #[schemars(with = "crate::schema::ModelIdJson")]
-    pub model_id: norte_core::ModelId,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub model_id: Option<norte_core::ModelId>,
     /// The API surface.
     pub surface: SurfaceId,
 }

@@ -8,9 +8,12 @@ use std::{
 use rusqlite::{Connection, OptionalExtension, Transaction, TransactionBehavior, params};
 
 use super::{AttemptId, TaskError, TaskRecord, TaskState, TaskStore};
+mod admission;
+mod candidate_refs;
 mod helpers;
+mod retry;
+mod reviews;
 mod types;
-use crate::identity::RevisionId;
 use helpers::{enqueue_due_tx, load_model, validate_id};
 pub use types::{DeliveryAdmission, ScheduleRecord, StoreError};
 
@@ -21,7 +24,7 @@ pub use types::{DeliveryAdmission, ScheduleRecord, StoreError};
 /// processes. SQLite's WAL and synchronous FULL settings provide crash recovery.
 #[derive(Clone, Debug)]
 pub struct SqliteTaskStore {
-    path: PathBuf,
+    pub(super) path: PathBuf,
 }
 
 impl SqliteTaskStore {
@@ -44,14 +47,52 @@ impl SqliteTaskStore {
                  interval_ms INTEGER NOT NULL CHECK(interval_ms > 0),
                  next_due_ms INTEGER NOT NULL,
                  base_revision TEXT,
+                 payload_json TEXT,
                  enabled INTEGER NOT NULL CHECK(enabled IN (0, 1))
              );
              CREATE TABLE IF NOT EXISTS webhook_deliveries (
                  delivery_id TEXT PRIMARY KEY NOT NULL,
                  fingerprint BLOB NOT NULL,
                  task_id TEXT NOT NULL
+             );
+             CREATE TABLE IF NOT EXISTS proposal_admissions (
+                 proposal_id TEXT PRIMARY KEY NOT NULL,
+                 fingerprint TEXT NOT NULL,
+                 base_revision TEXT NOT NULL,
+                 candidate_digest TEXT NOT NULL
+             );
+             CREATE TABLE IF NOT EXISTS github_candidate_refs (
+                 repository TEXT NOT NULL,
+                 branch TEXT NOT NULL,
+                 head_sha TEXT NOT NULL,
+                 base_sha TEXT NOT NULL,
+                 candidate_base TEXT NOT NULL,
+                 candidate_digest TEXT NOT NULL,
+                 PRIMARY KEY(repository, branch)
+             );
+             CREATE TABLE IF NOT EXISTS github_review_events (
+                 repository TEXT NOT NULL,
+                 pull_request INTEGER NOT NULL CHECK(pull_request > 0),
+                 review_id INTEGER NOT NULL CHECK(review_id > 0),
+                 delivery_id TEXT NOT NULL UNIQUE,
+                 head_sha TEXT NOT NULL,
+                 base_sha TEXT NOT NULL,
+                 candidate_base TEXT NOT NULL,
+                 candidate_digest TEXT NOT NULL,
+                 reviewer TEXT NOT NULL,
+                 state TEXT NOT NULL,
+                 updated_at_ms INTEGER NOT NULL,
+                 PRIMARY KEY(repository, pull_request, review_id)
              );",
         )?;
+        let payload_column: i64 = connection.query_row(
+            "SELECT COUNT(*) FROM pragma_table_info('schedules') WHERE name='payload_json'",
+            [],
+            |row| row.get(0),
+        )?;
+        if payload_column == 0 {
+            connection.execute("ALTER TABLE schedules ADD COLUMN payload_json TEXT", [])?;
+        }
         Ok(store)
     }
 
@@ -59,75 +100,6 @@ impl SqliteTaskStore {
     ///
     /// # Errors
     /// Returns an error when persistent storage, input validation or a task transition fails.
-    pub fn admit(&self, id: &str, base: Option<RevisionId>) -> Result<bool, StoreError> {
-        validate_id(id)?;
-        let record = TaskRecord {
-            id: id.to_owned(),
-            state: TaskState::Pending,
-            next_attempt: 0,
-            base,
-        };
-        let json = serde_json::to_string(&record)?;
-        let connection = self.connect()?;
-        let changed = connection.execute(
-            "INSERT OR IGNORE INTO tasks(id, record_json) VALUES (?1, ?2)",
-            params![id, json],
-        )?;
-        Ok(changed == 1)
-    }
-
-    /// Records a webhook delivery and admits its task in one transaction.
-    /// The caller must authenticate and validate the event before calling.
-    ///
-    /// # Errors
-    /// Returns an error if the database operation fails or the identifiers are invalid.
-    pub fn admit_delivery(
-        &self,
-        delivery_id: &str,
-        fingerprint: &[u8],
-        task_id: &str,
-        base: Option<RevisionId>,
-    ) -> Result<DeliveryAdmission, StoreError> {
-        validate_id(delivery_id)?;
-        validate_id(task_id)?;
-        if fingerprint.len() != 32 {
-            return Err(StoreError::InvalidInput(
-                "webhook fingerprint must be SHA-256",
-            ));
-        }
-        self.with_tx(|tx| {
-            let existing: Option<Vec<u8>> = tx
-                .query_row(
-                    "SELECT fingerprint FROM webhook_deliveries WHERE delivery_id=?1",
-                    [delivery_id],
-                    |row| row.get(0),
-                )
-                .optional()?;
-            if let Some(existing) = existing {
-                return Ok(if existing == fingerprint {
-                    DeliveryAdmission::Duplicate
-                } else {
-                    DeliveryAdmission::Conflict
-                });
-            }
-            let record = TaskRecord {
-                id: task_id.to_owned(),
-                state: TaskState::Pending,
-                next_attempt: 0,
-                base,
-            };
-            tx.execute(
-                "INSERT INTO webhook_deliveries(delivery_id,fingerprint,task_id) VALUES (?1,?2,?3)",
-                params![delivery_id, fingerprint, task_id],
-            )?;
-            tx.execute(
-                "INSERT OR IGNORE INTO tasks(id,record_json) VALUES (?1,?2)",
-                params![task_id, serde_json::to_string(&record)?],
-            )?;
-            Ok(DeliveryAdmission::Admitted)
-        })
-    }
-
     /// Reads the latest persisted task record.
     ///
     /// # Errors
@@ -163,8 +135,25 @@ impl SqliteTaskStore {
     ///
     /// # Errors
     /// Returns an error when persistent storage, input validation or a task transition fails.
-    pub fn settle(&self, id: &str, attempt: &AttemptId) -> Result<(), StoreError> {
-        self.transition(id, |model| model.settle(id, attempt))
+    pub fn settle(&self, id: &str, attempt: &AttemptId, now: u64) -> Result<(), StoreError> {
+        self.transition(id, |model| model.settle(id, attempt, now))
+    }
+
+    /// Schedules a retry before an attempt starts, fenced by its claim identity.
+    ///
+    /// # Errors
+    /// Returns an error when storage fails, the deadline is out of range or the
+    /// claimed attempt no longer owns the task.
+    pub fn schedule_retry(
+        &self,
+        id: &str,
+        attempt: &AttemptId,
+        due_at: u64,
+    ) -> Result<(), StoreError> {
+        if due_at > i64::MAX as u64 {
+            return Err(StoreError::InvalidInput("retry time out of range"));
+        }
+        self.transition(id, |model| model.schedule_retry(id, attempt, due_at))
     }
 
     /// Records a worker failure as indeterminate, fenced by the owning attempt.
@@ -181,7 +170,7 @@ impl SqliteTaskStore {
             let record = model
                 .get(id)
                 .ok_or_else(|| TaskError::UnknownTask(id.to_owned()))?;
-            if !matches!(record.state, TaskState::Running { attempt: owner } if owner == *attempt) {
+            if !matches!(record.state, TaskState::Running { attempt: owner, .. } if owner == *attempt) {
                 return Err(TaskError::StaleAttempt {
                     task: id.to_owned(),
                     attempt: attempt.as_u64(),
@@ -208,8 +197,8 @@ impl SqliteTaskStore {
                 let (id, json) = row?;
                 let record: TaskRecord = serde_json::from_str(&json)?;
                 let expired = match record.state {
-                    TaskState::Claimed { expires_at, .. } => expires_at <= now,
-                    TaskState::Running { .. } => true,
+                    TaskState::Claimed { expires_at, .. }
+                    | TaskState::Running { expires_at, .. } => expires_at <= now,
                     _ => false,
                 };
                 if expired {
@@ -239,33 +228,6 @@ impl SqliteTaskStore {
     ///
     /// # Errors
     /// Returns an error when persistent storage, input validation or a task transition fails.
-    pub fn upsert_schedule(&self, schedule: &ScheduleRecord) -> Result<(), StoreError> {
-        validate_id(&schedule.id)?;
-        if schedule.id.len() > 220 {
-            return Err(StoreError::InvalidInput(
-                "schedule identity exceeds 220 bytes",
-            ));
-        }
-        if schedule.interval_ms == 0
-            || schedule.interval_ms > i64::MAX as u64
-            || schedule.next_due_ms > i64::MAX as u64
-        {
-            return Err(StoreError::InvalidInput(
-                "schedule interval or time out of range",
-            ));
-        }
-        let connection = self.connect()?;
-        connection.execute(
-            "INSERT INTO schedules(id, interval_ms, next_due_ms, base_revision, enabled)
-             VALUES (?1, ?2, ?3, ?4, ?5)
-             ON CONFLICT(id) DO UPDATE SET interval_ms=excluded.interval_ms,
-             next_due_ms=excluded.next_due_ms, base_revision=excluded.base_revision, enabled=excluded.enabled",
-            params![schedule.id, i64::try_from(schedule.interval_ms).map_err(|_| StoreError::InvalidInput("schedule interval out of range"))?, i64::try_from(schedule.next_due_ms).map_err(|_| StoreError::InvalidInput("schedule time out of range"))?,
-                schedule.base.as_ref().map(ToString::to_string), schedule.enabled],
-        )?;
-        Ok(())
-    }
-
     /// Atomically enqueues up to 1,000 due ticks and advances schedule cursors.
     /// Task ids include schedule identity and scheduled timestamp, so restarts
     /// and repeated polls cannot duplicate a scheduled run.
@@ -299,7 +261,7 @@ impl SqliteTaskStore {
         })
     }
 
-    fn with_tx<T>(
+    pub(super) fn with_tx<T>(
         &self,
         operation: impl FnOnce(&Transaction<'_>) -> Result<T, StoreError>,
     ) -> Result<T, StoreError> {
@@ -310,7 +272,7 @@ impl SqliteTaskStore {
         Ok(output)
     }
 
-    fn connect(&self) -> Result<Connection, StoreError> {
+    pub(super) fn connect(&self) -> Result<Connection, StoreError> {
         let connection = Connection::open(&self.path)?;
         connection.busy_timeout(Duration::from_secs(10))?;
         connection.execute_batch(

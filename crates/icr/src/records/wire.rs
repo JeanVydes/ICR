@@ -21,7 +21,6 @@ use crate::{
 #[serde(deny_unknown_fields)]
 pub struct WireContract {
     /// The wire family it describes.
-    #[schemars(with = "crate::schema::WireFamilyJson")]
     pub family: WireFamily,
     /// The operations it defines.
     pub operations: Vec<OperationDescription>,

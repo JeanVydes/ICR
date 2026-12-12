@@ -13,6 +13,7 @@
 
 pub mod github;
 pub mod github_pr;
+pub mod github_review_webhook;
 pub mod github_server;
 pub mod github_webhook;
 

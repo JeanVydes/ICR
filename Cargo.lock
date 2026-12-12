@@ -648,12 +648,10 @@ name = "icr"
 version = "0.1.0"
 dependencies = [
  "axum",
- "futures-util",
+ "base64 0.22.1",
  "hmac",
  "jiff",
  "norte-core",
- "norte-http",
- "norte-openai",
  "norte-types",
  "regex",
  "reqwest",
@@ -672,12 +670,22 @@ dependencies = [
 name = "icr-cli"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "clap",
+ "futures-util",
  "icr",
+ "jiff",
+ "norte-core",
+ "norte-http",
+ "norte-openai",
+ "norte-types",
+ "reqwest",
  "serde",
  "serde_json",
+ "sha2",
  "thiserror",
  "tokio",
+ "url",
 ]
 
 [[package]]

@@ -96,13 +96,55 @@ async fn probe(
         None
     };
     Ok(LiveProbeReport {
+        probe_id: if path == "/v1/responses" {
+            "subq/raw/responses/basic"
+        } else {
+            "subq/raw/chat/basic"
+        }
+        .to_owned(),
+        expected_assertions: if path == "/v1/responses" {
+            [
+                "response_has_id",
+                "model_identity",
+                "responses_output_array",
+                "responses_completed",
+                "usage_accounting",
+            ]
+            .map(str::to_owned)
+            .to_vec()
+        } else {
+            [
+                "response_has_id",
+                "model_identity",
+                "chat_message_shape",
+                "finish_reason",
+                "usage_accounting",
+            ]
+            .map(str::to_owned)
+            .to_vec()
+        },
         endpoint: path.to_owned(),
+        model_id: Some("subq-savant-1.4".to_owned()),
+        wire: if path == "/v1/responses" {
+            "openai.responses"
+        } else {
+            "openai.chat"
+        }
+        .to_owned(),
         status,
         classification,
         response_sha256: digest,
         request_sha256,
         request: body,
         response: parsed,
+        request_evidence_base64: base64::Engine::encode(
+            &base64::engine::general_purpose::STANDARD,
+            &request_bytes,
+        ),
+        response_evidence_base64: base64::Engine::encode(
+            &base64::engine::general_purpose::STANDARD,
+            &response_bytes,
+        ),
         scope: format!("subq.ai/subq-savant-1.4/{}", path.trim_start_matches('/')),
         observed_at: jiff::Timestamp::now().to_string(),
         checks,
@@ -252,35 +294,4 @@ fn classify(status: u16, checks: &[String]) -> String {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::{check_structure, classify};
-
-    #[test]
-    fn authentication_and_quota_failures_are_not_unsupported() {
-        assert_eq!(classify(401, &[]), "authentication_failure");
-        assert_eq!(classify(429, &[]), "rate_limited_indeterminate");
-    }
-
-    #[test]
-    fn successful_chat_shape_checks_message_and_usage_independently() {
-        let value = serde_json::json!({"id":"x","model":"subq-savant-1.4","choices":[{"finish_reason":"stop","message":{"role":"assistant","content":"ok"}}],"usage":{"prompt_tokens":2,"completion_tokens":2,"total_tokens":4}});
-        assert_eq!(
-            check_structure("/v1/chat/completions", 200, &value),
-            vec![
-                "response_has_id",
-                "model_identity",
-                "chat_message_shape",
-                "finish_reason",
-                "usage_accounting"
-            ]
-        );
-    }
-
-    #[test]
-    fn id_alone_is_never_a_successful_contract_observation() {
-        let value = serde_json::json!({"id":"x"});
-        let checks = check_structure("/v1/chat/completions", 200, &value);
-        assert_eq!(checks.len(), 1);
-        assert_eq!(classify(200, &checks), "observed_unexpected_shape");
-    }
-}
+mod tests;

@@ -29,7 +29,7 @@ pub struct ResearchBudget {
 }
 
 /// The resources a run has consumed so far.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize)]
 pub struct Spent {
     /// Steps taken.
     pub steps: u32,

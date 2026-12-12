@@ -28,7 +28,7 @@ pub struct RecordedResponse {
 }
 
 /// One assertion and what it concluded.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct ProbeAssertion {
     /// The assertion name from the specification.
     pub assertion: String,
@@ -37,7 +37,7 @@ pub struct ProbeAssertion {
 }
 
 /// The result of executing one probe.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct ProbeReport {
     /// The probe's identity.
     pub probe: crate::identity::ProbeId,

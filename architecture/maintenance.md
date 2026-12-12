@@ -131,7 +131,9 @@ ambiguous external outcome is never automatically replayed.
 ## Implemented contract
 
 The operational model lives in `crates/icr/src/maintenance.rs`; the bounded
-research run lives in `research.rs`.
+research run lives in `research.rs`. CLI task dispatch uses a provider-neutral
+executor registry. Provider adapters supply preflight and execution callbacks,
+while workers receive only an opaque prepared context and never persist it.
 
 `TaskStore` holds one `TaskRecord` per task, whose `TaskState` is exactly one of
 `Pending`, `Claimed`, `Running`, `AwaitingReview`, `ReadyForIntegration`,
@@ -164,28 +166,36 @@ extend its own policy. `tests/research_runner.rs` pins these.
 durable adapter: it serializes updates with `BEGIN IMMEDIATE`, stores operational
 state in WAL mode, and atomically couples webhook replay admission to task
 admission. The API provides durable periodic schedules, bounded catch-up,
-restart recovery and fenced worker execution. `worker::run_due` is a scheduler
-poll primitive; a continuously supervised deployment loop and task-specific
-research policy still belong to the host.
+restart recovery and fenced worker execution. `scheduler::run_scheduler` is the
+continuously supervised host loop used by the CLI. Live SubQ research is wired
+through that durable path; other payload kinds fail safely until a trusted task
+executor is configured. Expired work becomes indeterminate rather than being
+replayed when provider-side effects may already have happened.
 
-The runtime links system SQLite rather than bundling native SQLite because the
-patched `rusqlite` bundle currently requires a newer Rust compiler than ICR's
-1.85 MSRV. The ICR build script rejects system SQLite older than 3.54.0. CI
-builds the pinned 3.54.1 amalgamation and verifies its SHA-256 before linking.
-The cargo-deny exception for RUSTSEC-2026-0459 is limited to this non-bundled
-configuration; it is not permission to use a vulnerable system library.
+The runtime links system SQLite rather than `rusqlite`'s bundled copy to keep
+the declared Rust 1.85 MSRV and use an upstream security-fixed release.
+`scripts/setup-sqlite.sh` downloads SQLite 3.55.0, verifies its SHA-256, and
+builds it under a generated temporary prefix; local verification and CI use
+that same script. This checkout's host did not include SQLite development
+files, so a prior build used `work/sqlite-patched`; that ignored directory is
+not required after setup. The build script rejects system SQLite older than
+3.55.0. The cargo-deny exception for RUSTSEC-2026-0459 is limited to this
+non-bundled configuration; it is not permission to use a vulnerable library.
 
-`contribution::github_server::serve_github_webhooks` is the HTTP ingress
-primitive. It accepts only authenticated, allowlisted pull-request events and
-uses durable idempotent admission. Production deployment must terminate TLS at
-the ingress proxy and provide a secret and repository allowlist explicitly.
-The GitHub REST client only creates branches and pull requests; it never merges.
+`contribution::github_server::serve_github_webhooks` is the HTTP ingress.
+It authenticates bounded PR and PR-review events, checks repository/reviewer
+allowlists and candidate commit bindings, and persists replay-safe review state.
+The CLI can materialize and push an isolated candidate branch, open a draft PR,
+and publish a candidate snapshot only after an independent approval for its
+current head, base and digest. Production deployment must terminate TLS at the
+ingress proxy. The GitHub REST client never merges.
 
-The SubQ CLI campaign uses an independent `reqwest` raw path and a separate
-Norte SDK path. It persists bounded synthetic request/response bodies and
-canonical observation metadata to a local evidence bundle. Probe reports do
-not themselves authorize accepted knowledge; proposal review and Git admission
-remain required.
+The SubQ CLI campaign discovers official pages from the provider sitemap,
+fetches a bounded set of same-host documentation pages without credentials, and
+uses independent `reqwest` raw and Norte SDK paths. It persists synthetic
+request/response bytes, source revisions, scoped observations and canonical
+metadata in the candidate publication manifest. Probe reports do not authorize
+accepted knowledge; independent review and Git admission remain required.
 
 ## Configuration ownership
 

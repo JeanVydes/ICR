@@ -91,11 +91,11 @@
       ],
       "type": "object"
     },
-    "DigestJson": {
-      "description": "A 32-byte SHA-256 content hash in lowercase hexadecimal.",
+    "Digest": {
+      "description": "A 32-byte SHA-256 content hash in hex.",
       "maxLength": 64,
       "minLength": 64,
-      "pattern": "^[0-9a-f]{64}$",
+      "pattern": "^[0-9A-Fa-f]{64}$",
       "type": "string"
     },
     "Endpoint": {
@@ -228,11 +228,10 @@
         }
       ]
     },
-    "ModelIdJson": {
-      "description": "A model identifier accepted by a provider, as written.",
+    "ModelId": {
       "maxLength": 128,
       "minLength": 1,
-      "pattern": "^[A-Za-z0-9\\-_.:/@]+$",
+      "pattern": "^[A-Za-z0-9_.:/@-]+$",
       "type": "string"
     },
     "ObservationId": {
@@ -294,11 +293,10 @@
       "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
       "type": "string"
     },
-    "ProviderIdJson": {
-      "description": "A Norte provider name, as written.",
+    "ProviderId": {
       "maxLength": 128,
       "minLength": 1,
-      "pattern": "^[a-z0-9\\-_/]+$",
+      "pattern": "^[a-z0-9_/-]+$",
       "type": "string"
     },
     "PublisherIdentity": {
@@ -442,7 +440,7 @@
       "description": "An immutable capture of a source at one time.",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/DigestJson",
+          "$ref": "#/$defs/Digest",
           "description": "The SHA-256 of the captured artifact."
         },
         "effective_url": {
@@ -503,11 +501,18 @@
       "description": "What one observation applied to.",
       "properties": {
         "model_id": {
-          "$ref": "#/$defs/ModelIdJson",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModelId"
+            },
+            {
+              "type": "null"
+            }
+          ],
           "description": "The provider's model identifier."
         },
         "provider": {
-          "$ref": "#/$defs/ProviderIdJson",
+          "$ref": "#/$defs/ProviderId",
           "description": "The provider."
         },
         "surface": {
@@ -517,7 +522,6 @@
       },
       "required": [
         "provider",
-        "model_id",
         "surface"
       ],
       "type": "object"

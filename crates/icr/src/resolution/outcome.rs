@@ -31,10 +31,8 @@ pub struct ResolvedContract {
     /// The contract that describes it.
     pub contract: ContractId,
     /// The provider's model identifier on that surface.
-    #[schemars(with = "crate::schema::ModelIdJson")]
     pub model_id: norte_core::ModelId,
     /// The wire family.
-    #[schemars(with = "crate::schema::WireFamilyJson")]
     pub wire: norte_core::WireFamily,
     /// The operation.
     pub operation: InferenceOperation,

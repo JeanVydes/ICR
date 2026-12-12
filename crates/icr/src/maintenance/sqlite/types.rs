@@ -18,6 +18,12 @@ pub enum StoreError {
     /// An identifier or schedule interval is outside supported bounds.
     #[error("invalid task store input: {0}")]
     InvalidInput(&'static str),
+    /// A task identity was reused for different immutable input.
+    #[error("task identity {id} was reused with different input")]
+    TaskIdentityConflict {
+        /// Reused task identity.
+        id: String,
+    },
     /// A timestamp or sequence could not be incremented safely.
     #[error("task schedule timestamp overflow")]
     Overflow,
@@ -37,6 +43,9 @@ pub struct ScheduleRecord {
     pub base: Option<RevisionId>,
     /// Whether this schedule is active.
     pub enabled: bool,
+    /// Immutable typed research configuration copied to each admitted task.
+    #[serde(default)]
+    pub payload: Option<serde_json::Value>,
 }
 
 /// Result of idempotent authenticated webhook admission.

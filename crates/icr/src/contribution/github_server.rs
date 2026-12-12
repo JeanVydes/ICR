@@ -11,6 +11,7 @@ use axum::{
 };
 
 use crate::{
+    contribution::github_review_webhook::ingest_pull_request_review,
     contribution::github_webhook::ingest_pull_request,
     maintenance::{DeliveryAdmission, SqliteTaskStore},
 };
@@ -25,6 +26,7 @@ struct AppState {
     store: SqliteTaskStore,
     secret: Arc<[u8]>,
     allowed_repositories: Arc<[String]>,
+    allowed_reviewers: Arc<[String]>,
 }
 
 /// Runs the GitHub webhook HTTP endpoint until the listener exits.
@@ -40,6 +42,7 @@ pub async fn serve_github_webhooks(
     database: PathBuf,
     secret: impl Into<Vec<u8>>,
     allowed_repositories: Vec<String>,
+    allowed_reviewers: Vec<String>,
 ) -> std::io::Result<()> {
     let secret = secret.into();
     if secret.is_empty() || allowed_repositories.is_empty() {
@@ -52,6 +55,7 @@ pub async fn serve_github_webhooks(
         store: SqliteTaskStore::open(database).map_err(std::io::Error::other)?,
         secret: Arc::from(secret),
         allowed_repositories: Arc::from(allowed_repositories),
+        allowed_reviewers: Arc::from(allowed_reviewers),
     };
     let app = Router::new()
         .route("/github", post(handle_delivery))
@@ -59,6 +63,9 @@ pub async fn serve_github_webhooks(
         .with_state(state);
     let listener = tokio::net::TcpListener::bind(address).await?;
     axum::serve(listener, app)
+        .with_graceful_shutdown(async {
+            let _ = tokio::signal::ctrl_c().await;
+        })
         .await
         .map_err(std::io::Error::other)
 }
@@ -77,25 +84,47 @@ async fn handle_delivery(
     let Some(signature) = header(&headers, &SIGNATURE) else {
         return StatusCode::UNAUTHORIZED;
     };
-    let result = ingest_pull_request(
-        &state.store,
-        &body,
-        event,
-        signature,
-        delivery,
-        &state.secret,
-        &state.allowed_repositories,
-    );
-    match result {
-        Ok((_, DeliveryAdmission::Admitted | DeliveryAdmission::Duplicate)) => StatusCode::ACCEPTED,
-        Ok((_, DeliveryAdmission::Conflict)) => StatusCode::CONFLICT,
-        Err(crate::contribution::github_webhook::IngestError::Webhook(_)) => {
-            StatusCode::UNAUTHORIZED
-        }
-        Err(crate::contribution::github_webhook::IngestError::Store(_)) => {
-            StatusCode::SERVICE_UNAVAILABLE
-        }
+    if event == "pull_request" {
+        return match ingest_pull_request(
+            &state.store,
+            &body,
+            event,
+            signature,
+            delivery,
+            &state.secret,
+            &state.allowed_repositories,
+        ) {
+            Ok((_, DeliveryAdmission::Admitted | DeliveryAdmission::Duplicate)) => {
+                StatusCode::ACCEPTED
+            }
+            Ok((_, DeliveryAdmission::Conflict)) => StatusCode::CONFLICT,
+            Err(crate::contribution::github_webhook::IngestError::Webhook(_)) => {
+                StatusCode::UNAUTHORIZED
+            }
+            Err(crate::contribution::github_webhook::IngestError::Store(_)) => {
+                StatusCode::SERVICE_UNAVAILABLE
+            }
+        };
     }
+    if event == "pull_request_review" {
+        return match ingest_pull_request_review(
+            &state.store,
+            &body,
+            event,
+            signature,
+            delivery,
+            &state.secret,
+            &state.allowed_repositories,
+            &state.allowed_reviewers,
+        ) {
+            Ok((_, DeliveryAdmission::Admitted | DeliveryAdmission::Duplicate)) => {
+                StatusCode::ACCEPTED
+            }
+            Ok((_, DeliveryAdmission::Conflict)) => StatusCode::CONFLICT,
+            Err(_) => StatusCode::UNAUTHORIZED,
+        };
+    }
+    StatusCode::BAD_REQUEST
 }
 
 fn header<'a>(headers: &'a HeaderMap, name: &HeaderName) -> Option<&'a str> {
@@ -124,6 +153,7 @@ mod tests {
             database.clone(),
             b"test-only-secret".to_vec(),
             vec!["example/registry".to_owned()],
+            Vec::new(),
         ));
         let client = reqwest::Client::builder()
             .timeout(Duration::from_secs(2))

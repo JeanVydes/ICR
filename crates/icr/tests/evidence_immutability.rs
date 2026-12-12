@@ -19,6 +19,7 @@ use common::{dataset_dir, valid_dataset};
 use icr::{
     Registry,
     canonical::canonical_digest,
+    evidence::{PublisherIdentity, Source, SourceLocation},
     identity::RevisionId,
     integration::{
         EntityRef, ExpectedState, IntegrationError, Mutation, PROPOSAL_SCHEMA_VERSION,
@@ -182,5 +183,51 @@ fn a_source_revision_cannot_be_rewritten() {
     assert!(
         matches!(error, IntegrationError::ImmutableEvidence { .. }),
         "{error}"
+    );
+}
+
+#[test]
+fn a_new_source_can_be_admitted_but_existing_evidence_stays_immutable() {
+    let registry = registry();
+    let source = Source {
+        id: "example-cloud/docs-r2-source"
+            .parse()
+            .expect("valid source id"),
+        publisher: PublisherIdentity {
+            name: "Example Cloud".to_owned(),
+            url: Some("https://docs.example.invalid".parse().expect("valid URL")),
+        },
+        location: SourceLocation::Web {
+            url: "https://docs.example.invalid/changelog"
+                .parse()
+                .expect("valid URL"),
+        },
+    };
+    let create = Proposal {
+        schema_version: PROPOSAL_SCHEMA_VERSION.to_owned(),
+        id: "example/evidence-immutability-new-source"
+            .parse()
+            .expect("valid id"),
+        base: current(),
+        origin: ProposalOrigin::Human {
+            contributor: "auditor".to_owned(),
+        },
+        created_at: "2026-06-01T00:00:00Z".parse().expect("valid timestamp"),
+        changes: vec![ProposedChange {
+            target: PropertyRef::new(
+                EntityRef::Source(source.id.clone()),
+                PropertyPointer::parse("").expect("root pointer"),
+            ),
+            expected: ExpectedState::Absent,
+            mutation: Mutation::Set {
+                payload: ProposalPayload::new(serde_json::to_value(&source).expect("serializes"))
+                    .expect("bounded payload"),
+            },
+        }],
+    };
+    let integrated = run(&registry, &create).expect("a new evidence identity can be recorded");
+    assert_eq!(
+        integrated.candidate.evidence().sources.get(&source.id),
+        Some(&source)
     );
 }

@@ -48,11 +48,11 @@ fn an_expired_worker_cannot_settle_a_newer_attempt() {
     let stale = store.claim("task-1", 0, 10).expect("claims");
     let fresh = store.claim("task-1", 10, 20).expect("claims after expiry");
     assert!(matches!(
-        store.settle("task-1", &stale),
+        store.settle("task-1", &stale, 10),
         Err(TaskError::StaleAttempt { .. })
     ));
     store.start("task-1", &fresh, 11).expect("starts");
-    store.settle("task-1", &fresh).expect("settles");
+    store.settle("task-1", &fresh, 12).expect("settles");
 }
 
 #[test]
@@ -67,13 +67,30 @@ fn a_lease_expires_before_it_can_be_started() {
 }
 
 #[test]
+fn a_running_worker_cannot_settle_after_its_lease_expires() {
+    let mut store = TaskStore::new();
+    store.admit("task-late", None);
+    let attempt = store.claim("task-late", 0, 10).expect("claims");
+    store.start("task-late", &attempt, 1).expect("starts");
+    assert!(matches!(
+        store.settle("task-late", &attempt, 10),
+        Err(TaskError::LeaseExpired { .. })
+    ));
+    assert_eq!(store.recover(10), vec!["task-late".to_owned()]);
+    assert!(matches!(
+        store.get("task-late").expect("exists").state,
+        TaskState::Indeterminate { .. }
+    ));
+}
+
+#[test]
 fn a_restart_marks_unsettled_work_indeterminate_instead_of_retrying_it() {
     let mut store = TaskStore::new();
     store.admit("task-1", None);
     store.admit("task-2", None);
     let running = store.claim("task-2", 0, 100).expect("claims");
     store.start("task-2", &running, 1).expect("starts");
-    let recovered = store.recover(50);
+    let recovered = store.recover(100);
     assert_eq!(recovered, vec!["task-2".to_owned()]);
     assert!(matches!(
         store.get("task-2").expect("exists").state,
@@ -81,7 +98,7 @@ fn a_restart_marks_unsettled_work_indeterminate_instead_of_retrying_it() {
     ));
     // An indeterminate task is not silently claimable again.
     assert!(matches!(
-        store.claim("task-2", 50, 200),
+        store.claim("task-2", 100, 200),
         Err(TaskError::NotClaimable(_))
     ));
     // A pending task is untouched.
@@ -98,6 +115,27 @@ fn cancellation_is_terminal_for_claiming() {
     store.cancel("task-1");
     assert!(matches!(
         store.claim("task-1", 0, 10),
+        Err(TaskError::NotClaimable(_))
+    ));
+}
+
+#[test]
+fn only_a_claimed_preflight_can_schedule_a_retry() {
+    let mut store = TaskStore::new();
+    store.admit("retry-safe", None);
+    let first = store.claim("retry-safe", 0, 100).expect("claim");
+    store
+        .schedule_retry("retry-safe", &first, 50)
+        .expect("defer before execution");
+    assert!(matches!(
+        store.claim("retry-safe", 49, 200),
+        Err(TaskError::NotClaimable(_))
+    ));
+    let second = store.claim("retry-safe", 50, 200).expect("retry due");
+    assert_ne!(first, second);
+    store.start("retry-safe", &second, 51).expect("start");
+    assert!(matches!(
+        store.schedule_retry("retry-safe", &second, 60),
         Err(TaskError::NotClaimable(_))
     ));
 }

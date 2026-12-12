@@ -23,10 +23,7 @@ mod execute;
 mod live;
 
 pub use execute::{ProbeAssertion, ProbeReport, RecordedResponse, assertions_by_name, execute};
-pub use live::{
-    LiveProbeReport, SdkProbeReport, SubqProbeError, evidence_index, probe_subq_chat,
-    probe_subq_norte_chat, probe_subq_responses,
-};
+pub use live::{LiveProbeReport, SdkProbeReport};
 
 use crate::identity::ProbeId;
 

@@ -2139,7 +2139,7 @@
       "description": "A descriptive wire contract.",
       "properties": {
         "family": {
-          "$ref": "#/$defs/WireFamilyJson",
+          "$ref": "#/$defs/WireFamily",
           "description": "The wire family it describes."
         },
         "operations": {
@@ -2156,11 +2156,10 @@
       ],
       "type": "object"
     },
-    "WireFamilyJson": {
-      "description": "A validated wire family name: ASCII letters, digits, '-', '_' or '.'.",
+    "WireFamily": {
       "maxLength": 128,
       "minLength": 1,
-      "pattern": "^[A-Za-z0-9\\-_.]+$",
+      "pattern": "^[A-Za-z0-9_.-]+$",
       "type": "string"
     }
   },

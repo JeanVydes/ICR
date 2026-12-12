@@ -11,11 +11,9 @@ axum.workspace = true
 tokio.workspace = true
 norte-types.workspace = true
 norte-core.workspace = true
-norte-openai.workspace = true
-norte-http.workspace = true
-futures-util.workspace = true
 reqwest.workspace = true
 serde.workspace = true
+base64.workspace = true
 serde_json.workspace = true
 hmac.workspace = true
 schemars = { workspace = true, features = ["url2", "jiff02"] }
@@ -27,8 +25,7 @@ rusqlite.workspace = true
 [target.'cfg(any(unix, windows))'.dependencies]
 rustix = { version = "1.1", features = ["fs"] }
 
-[dependencies.sha2]
-version = "0.10"
+sha2.workspace = true
 
 [dev-dependencies]
 regex = "1"

@@ -16,10 +16,13 @@ use common::{dataset_dir, valid_dataset};
 use icr::{
     Registry,
     canonical::canonical_digest,
+    evidence::{EvidenceRef, EvidenceRefs, SourceLocator},
     integration::{
         EntityRef, ExpectedState, IntegrationError, Mutation, PROPOSAL_SCHEMA_VERSION,
         PropertyPointer, PropertyRef, Proposal, ProposalOrigin, ProposalPayload, ProposedChange,
     },
+    knowledge::{Claim, Knowledge, Lifecycle},
+    records::{Documentation, Provider},
 };
 
 /// A proposal with `changes` against the fixture.
@@ -70,6 +73,20 @@ fn provider_name_state(registry: &Registry) -> ExpectedState {
     }
 }
 
+fn create_provider(provider: Provider) -> ProposedChange {
+    ProposedChange {
+        target: PropertyRef::new(
+            EntityRef::Provider(provider.id.clone()),
+            PropertyPointer::parse("").expect("valid root pointer"),
+        ),
+        expected: ExpectedState::Absent,
+        mutation: Mutation::Set {
+            payload: ProposalPayload::new(serde_json::to_value(provider).expect("serializes"))
+                .expect("bounded payload"),
+        },
+    }
+}
+
 #[test]
 fn a_reference_to_a_nonexistent_entity_fails_the_candidate() {
     let base = registry();
@@ -95,6 +112,49 @@ fn a_reference_to_a_nonexistent_entity_fails_the_candidate() {
             error,
             IntegrationError::InvalidCandidate(_) | IntegrationError::Decode(_)
         ),
+        "{error}"
+    );
+}
+
+#[test]
+fn a_new_entity_may_contain_only_unknown_knowledge() {
+    let base = registry();
+    let provider = Provider {
+        id: "new-cloud".parse().expect("valid provider id"),
+        name: "New Cloud".to_owned(),
+        website: None,
+        documentation: Documentation::default(),
+        lifecycle: Knowledge::Unknown,
+    };
+    let integrated = integrate_now(&base, &proposal(vec![create_provider(provider.clone())]))
+        .expect("new provider with unknown lifecycle is valid");
+    assert_eq!(
+        integrated.candidate.providers().get(&provider.id),
+        Some(&provider)
+    );
+}
+
+#[test]
+fn a_structural_creation_cannot_invent_an_established_claim() {
+    let base = registry();
+    let evidence = EvidenceRefs::new([EvidenceRef::Source {
+        revision: "example-cloud/docs-r1".parse().expect("known revision"),
+        locator: SourceLocator::Section {
+            heading: "Availability".to_owned(),
+        },
+    }])
+    .expect("non-empty evidence");
+    let provider = Provider {
+        id: "new-cloud".parse().expect("valid provider id"),
+        name: "New Cloud".to_owned(),
+        website: None,
+        documentation: Documentation::default(),
+        lifecycle: Knowledge::Established(Claim::new(Lifecycle::Active, evidence)),
+    };
+    let error = integrate_now(&base, &proposal(vec![create_provider(provider)]))
+        .expect_err("structural creation cannot establish knowledge");
+    assert!(
+        matches!(error, IntegrationError::UnauthorizedMutation { .. }),
         "{error}"
     );
 }

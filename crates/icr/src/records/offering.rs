@@ -19,7 +19,6 @@ pub struct OfferingBinding {
     /// The surface the binding applies to.
     pub surface: SurfaceId,
     /// The model identifier that surface accepts.
-    #[schemars(with = "crate::schema::ModelIdJson")]
     pub model_id: ModelId,
     /// The contract describing the surface's behavior for this binding.
     pub contract: ContractId,
@@ -35,7 +34,6 @@ pub struct Offering {
     /// The offering identity.
     pub id: OfferingId,
     /// The provider offering it.
-    #[schemars(with = "crate::schema::ProviderIdJson")]
     pub provider: ProviderId,
     /// The global model it is believed to serve.
     pub model: Knowledge<ModelKey>,

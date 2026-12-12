@@ -85,8 +85,23 @@ pub fn ingest_pull_request(
     )?;
     let base = event.base.parse().map_err(|_| WebhookError::Payload)?;
     let task_id = format!("github/{}/{}", event.repository, event.delivery);
-    let admission =
-        store.admit_delivery(&event.delivery, &event.payload_digest, &task_id, Some(base))?;
+    let task_payload = serde_json::json!({
+        "kind": "github_pull_request",
+        "repository": &event.repository,
+        "delivery": &event.delivery,
+        "number": event.number,
+        "head": &event.head,
+        "base": &event.base,
+        "actor": &event.actor,
+        "action": &event.action,
+    });
+    let admission = store.admit_delivery_with_payload(
+        &event.delivery,
+        &event.payload_digest,
+        &task_id,
+        Some(base),
+        Some(task_payload),
+    )?;
     Ok((event, admission))
 }
 

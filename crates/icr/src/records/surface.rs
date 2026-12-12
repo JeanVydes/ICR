@@ -26,10 +26,8 @@ pub struct ApiSurface {
     /// The surface identity.
     pub id: SurfaceId,
     /// The provider that operates it.
-    #[schemars(with = "crate::schema::ProviderIdJson")]
     pub provider: ProviderId,
     /// The wire family it speaks.
-    #[schemars(with = "crate::schema::WireFamilyJson")]
     pub wire: WireFamily,
     /// The base URL requests are sent to.
     pub base_url: Knowledge<url::Url>,

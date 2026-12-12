@@ -1,20 +1,20 @@
-//! Live provider probes, evidence records, and SDK probe reports.
-
-mod evidence;
-mod raw;
-mod sdk;
-
-pub use evidence::evidence_index;
-pub use raw::{probe_subq_chat, probe_subq_responses};
-pub use sdk::probe_subq_norte_chat;
+//! Provider-neutral report shapes emitted by live raw and SDK probes.
 
 use serde::{Deserialize, Serialize};
 
 /// Direct synthetic provider response with native JSON bodies and no auth headers.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LiveProbeReport {
+    /// Stable identity of the probe case.
+    pub probe_id: String,
+    /// Assertions that were evaluated or left inconclusive.
+    pub expected_assertions: Vec<String>,
     /// The raw endpoint path.
     pub endpoint: String,
+    /// Model id when the operation is model-specific; absent for provider resources.
+    pub model_id: Option<String>,
+    /// Wire or API family observed.
+    pub wire: String,
     /// Provider status code.
     pub status: u16,
     /// Observation outcome classification.
@@ -27,6 +27,10 @@ pub struct LiveProbeReport {
     pub request: serde_json::Value,
     /// Native JSON response body before SDK decoding.
     pub response: serde_json::Value,
+    /// Base64-encoded request evidence bytes, without authentication headers.
+    pub request_evidence_base64: String,
+    /// Base64-encoded exact response body bytes, including stream framing when used.
+    pub response_evidence_base64: String,
     /// Provider, model and wire scope for this observation.
     pub scope: String,
     /// The UTC time the live request was executed.
@@ -39,42 +43,21 @@ pub struct LiveProbeReport {
     pub resource_cleanup: Option<String>,
 }
 
-/// Result of a separate Norte SDK integration probe. It is not a raw wire
-/// observation and carries no authority about provider behavior by itself.
+/// Result of a separate SDK integration probe; it is not wire evidence by itself.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SdkProbeReport {
-    /// The model and wire exercised through Norte.
+    /// The model and wire exercised through the SDK adapter.
     pub scope: String,
     /// Whether the SDK returned a complete stream.
     pub completed: bool,
+    /// Whether concatenated assistant text exactly matched the synthetic expected answer.
+    pub output_matches_expectation: bool,
     /// Number of accumulated output parts.
     pub output_parts: usize,
-    /// Token accounting provided by Norte's decoder, if present.
+    /// Token accounting provided by the SDK decoder, if present.
     pub input_tokens: Option<u64>,
-    /// Token accounting provided by Norte's decoder, if present.
+    /// Token accounting provided by the SDK decoder, if present.
     pub output_tokens: Option<u64>,
-}
-
-/// Errors from bounded raw provider probing. Error values never include request
-/// headers or credentials.
-#[derive(Debug, thiserror::Error)]
-pub enum SubqProbeError {
-    /// The configured credential is absent.
-    #[error("SubQ credential is empty")]
-    MissingCredential,
-    /// The fixed `SubQ` destination could not be built.
-    #[error("invalid fixed SubQ URL")]
-    Url,
-    /// Norte transport construction or execution failed.
-    #[error("SubQ transport failed")]
-    Transport,
-    /// Response body exceeded the probe's hard limit.
-    #[error("SubQ response exceeded the 1 MiB bound")]
-    ResponseTooLarge,
-    /// A successful response did not contain valid JSON.
-    #[error("SubQ returned malformed JSON")]
-    InvalidJson,
-    /// Norte could not configure or consume the SDK integration probe.
-    #[error("Norte SDK probe failed")]
-    Sdk,
+    /// Cleanup result for a provider resource created by the probe.
+    pub resource_cleanup: Option<String>,
 }

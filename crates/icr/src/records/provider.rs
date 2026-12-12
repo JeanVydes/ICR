@@ -22,7 +22,6 @@ pub struct Documentation {
 #[serde(deny_unknown_fields)]
 pub struct Provider {
     /// The provider identity, reused from Norte's validated provider name.
-    #[schemars(with = "crate::schema::ProviderIdJson")]
     pub id: ProviderId,
     /// The provider's public name.
     pub name: String,

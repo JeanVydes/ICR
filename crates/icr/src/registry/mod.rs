@@ -57,7 +57,6 @@ pub type ContextWindowKnowledge = Knowledge<u64>;
 /// [`Registry::validate`]. Its serialized form is [`RegistryDocument`].
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, schemars::JsonSchema)]
 pub struct Registry {
-    #[schemars(with = "std::collections::BTreeMap<crate::schema::ProviderIdJson, Provider>")]
     providers: ProviderIndex,
     models: ModelIndex,
     offerings: OfferingIndex,
@@ -71,7 +70,6 @@ pub struct Registry {
 #[derive(serde::Deserialize, schemars::JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct RegistryDocument {
-    #[schemars(with = "std::collections::BTreeMap<crate::schema::ProviderIdJson, Provider>")]
     providers: ProviderIndex,
     models: ModelIndex,
     offerings: OfferingIndex,

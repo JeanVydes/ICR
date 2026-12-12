@@ -47,54 +47,16 @@ pub(super) fn merge_array(
     let mut semantic = Vec::new();
     let mut proposed = existing.to_vec();
     if direct_knowledge {
-        for item in incoming {
-            let Some(value) = knowledge_value(item) else {
-                continue;
-            };
-            if let Some(index) = existing
-                .iter()
-                .position(|previous| knowledge_has_value(previous, value))
-            {
-                let Some(previous) = existing.get(index) else {
-                    return conflict(entity, path);
-                };
-                let mut item_path = path.to_vec();
-                item_path.push(index.to_string());
-                merge_knowledge(previous, item, entity, &item_path, &mut semantic)?;
-                continue;
-            }
-            let index = proposed.len();
-            let mut placeholder = item.clone();
-            let mut item_path = path.to_vec();
-            item_path.push(index.to_string());
-            extract_new_knowledge(
-                &mut placeholder,
-                entity,
-                &item_path,
-                &mut Vec::new(),
-                &mut semantic,
-            )?;
-            proposed.push(placeholder);
-        }
+        merge_direct_knowledge(
+            existing,
+            incoming,
+            entity,
+            path,
+            &mut proposed,
+            &mut semantic,
+        )?;
     } else {
-        for (index, (old, new)) in existing.iter().zip(incoming).enumerate() {
-            let mut item_path = path.to_vec();
-            item_path.push(index.to_string());
-            merge_value(old, new, entity, &mut item_path, &mut semantic)?;
-        }
-        for (index, item) in incoming.iter().enumerate().skip(existing.len()) {
-            let mut placeholder = item.clone();
-            let mut item_path = path.to_vec();
-            item_path.push(index.to_string());
-            extract_new_knowledge(
-                &mut placeholder,
-                entity,
-                &item_path,
-                &mut Vec::new(),
-                &mut semantic,
-            )?;
-            proposed.push(placeholder);
-        }
+        merge_composite_knowledge(incoming, entity, path, &mut proposed, &mut semantic)?;
     }
     if proposed != existing {
         changes.push(ProposedChange {
@@ -111,6 +73,115 @@ pub(super) fn merge_array(
     }
     changes.extend(semantic);
     Ok(())
+}
+
+fn merge_direct_knowledge(
+    existing: &[Value],
+    incoming: &[Value],
+    entity: &EntityRef,
+    path: &[String],
+    proposed: &mut Vec<Value>,
+    semantic: &mut Vec<ProposedChange>,
+) -> Result<(), String> {
+    for item in incoming {
+        let Some(value) = knowledge_value(item) else {
+            continue;
+        };
+        if let Some(index) = existing
+            .iter()
+            .position(|previous| knowledge_has_value(previous, value))
+        {
+            let Some(previous) = existing.get(index) else {
+                return conflict(entity, path);
+            };
+            let mut item_path = path.to_vec();
+            item_path.push(index.to_string());
+            merge_knowledge(previous, item, entity, &item_path, semantic)?;
+            continue;
+        }
+        append_with_semantics(item, entity, path, proposed, semantic)?;
+    }
+    Ok(())
+}
+
+fn merge_composite_knowledge(
+    incoming: &[Value],
+    entity: &EntityRef,
+    path: &[String],
+    proposed: &mut Vec<Value>,
+    semantic: &mut Vec<ProposedChange>,
+) -> Result<(), String> {
+    for item in incoming {
+        let identity = structural_identity(item);
+        let matches: Vec<_> = proposed
+            .iter()
+            .enumerate()
+            .filter_map(|(index, previous)| {
+                (structural_identity(previous) == identity).then_some(index)
+            })
+            .collect();
+        match matches.as_slice() {
+            [index] => {
+                let previous = proposed.get(*index).ok_or_else(|| {
+                    format!("{} has an invalid composite array index", entity.address())
+                })?;
+                let mut item_path = path.to_vec();
+                item_path.push(index.to_string());
+                merge_value(previous, item, entity, &mut item_path, semantic)?;
+            }
+            [] => append_with_semantics(item, entity, path, proposed, semantic)?,
+            _ => return conflict(entity, path),
+        }
+    }
+    Ok(())
+}
+
+fn append_with_semantics(
+    item: &Value,
+    entity: &EntityRef,
+    path: &[String],
+    proposed: &mut Vec<Value>,
+    semantic: &mut Vec<ProposedChange>,
+) -> Result<(), String> {
+    let index = proposed.len();
+    let mut placeholder = item.clone();
+    let mut item_path = path.to_vec();
+    item_path.push(index.to_string());
+    extract_new_knowledge(
+        &mut placeholder,
+        entity,
+        &item_path,
+        &mut Vec::new(),
+        semantic,
+    )?;
+    proposed.push(placeholder);
+    Ok(())
+}
+
+/// Clones a composite record and erases nested knowledge values to derive its
+/// stable structural identity independently of evidence and claim changes.
+fn structural_identity(value: &Value) -> Value {
+    let mut identity = value.clone();
+    normalize_knowledge(&mut identity);
+    identity
+}
+
+fn normalize_knowledge(value: &mut Value) {
+    if is_knowledge_document(value) {
+        *value = serde_json::json!({"state":"unknown"});
+        return;
+    }
+    match value {
+        Value::Object(fields) => fields.values_mut().for_each(normalize_knowledge),
+        Value::Array(items) => {
+            if items.iter().all(is_knowledge_document) {
+                *value = serde_json::json!({"icr_knowledge_array":true});
+            } else {
+                items.iter_mut().for_each(normalize_knowledge);
+            }
+        }
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => {}
+    }
 }
 
 fn knowledge_value(knowledge: &Value) -> Option<&Value> {

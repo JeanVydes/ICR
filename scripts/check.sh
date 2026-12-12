@@ -38,3 +38,4 @@ cargo deny check
 cargo machete
 
 python3 examples/contribution/proposal-cases.py
+python3 scripts/test_verify_registry_dataset.py

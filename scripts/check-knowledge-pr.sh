@@ -64,12 +64,6 @@ cargo run --quiet --manifest-path "$ROOT/Cargo.toml" --bin icr -- candidate-veri
 cargo run --quiet --manifest-path "$ROOT/Cargo.toml" --bin icr -- candidate-materialize \
   "$TMP/candidate.json" --registry "$TMP/base/registry" --output "$TMP/generated-registry" >/dev/null
 cargo run --quiet --manifest-path "$ROOT/Cargo.toml" --bin icr -- validate "$TMP/generated-registry" >/dev/null
-cargo run --quiet --manifest-path "$ROOT/Cargo.toml" --bin icr -- diff \
-  "$TMP/generated-registry" "$ROOT/registry" --from "$BASE" --to "$(git -C "$ROOT" rev-parse HEAD)" \
-  > "$TMP/materialized-diff.json"
-python3 - "$TMP/materialized-diff.json" <<'PY'
-import json,sys
-with open(sys.argv[1]) as f: diff=json.load(f)
-if diff.get('changes'):
-    raise SystemExit('checked-in registry differs from the proposal-derived candidate')
-PY
+git -C "$ROOT" ls-tree -r --name-only HEAD -- registry/ > "$TMP/allowed-registry-files.txt"
+python3 "$ROOT/scripts/verify_registry_dataset.py" \
+  "$TMP/generated-registry" "$ROOT/registry" "$TMP/allowed-registry-files.txt"

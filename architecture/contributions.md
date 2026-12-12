@@ -63,3 +63,8 @@ merge rights. Git hosting controls approval, branch protection and merge.
 
 Candidate export is for local inspection and reproducibility. Canonical
 publication derives only from accepted registry content at a Git revision.
+Integration and candidate verification require the Registry files on disk to
+match the declared Git revision exactly, including the complete file set; a
+locally edited or extra file cannot be attributed to that base. Candidate
+exports retain the proposal and candidate identity, then reproduce the
+candidate by replaying the proposal instead of embedding a second Registry.

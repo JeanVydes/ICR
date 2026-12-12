@@ -11,13 +11,13 @@ use serde::Serialize;
 
 use crate::cli::CliError;
 
-use super::{git, read_bounded, read_review};
+use super::{git, read_bounded, read_review, verify_registry_revision};
 
 #[derive(Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
 pub(super) struct CandidateExport {
     pub(super) candidate: CandidateId,
     pub(super) proposal: Proposal,
-    pub(super) registry: Registry,
 }
 
 pub(super) fn write_candidate(path: &Path, bytes: &[u8]) -> Result<(), CliError> {
@@ -63,25 +63,12 @@ pub(super) fn write_candidate(path: &Path, bytes: &[u8]) -> Result<(), CliError>
 fn read_candidate(
     path: &Path,
     registry_path: &Path,
-) -> Result<(CandidateExport, icr::ledger::ChangeSet), CliError> {
+) -> Result<(CandidateExport, Registry, icr::ledger::ChangeSet), CliError> {
     let bytes = read_bounded(path)?;
     let candidate: CandidateExport = serde_json::from_slice(&bytes)?;
-    let actual = icr::canonical::canonical_digest(&serde_json::to_value(&candidate.registry)?)?;
-    if candidate.candidate.digest != actual {
-        return Err(CliError::Argument(
-            "candidate dataset digest does not match its identity".to_owned(),
-        ));
-    }
     let base = Registry::load(registry_path)?;
     let revision = candidate.candidate.base.clone();
-    let repository = registry_path
-        .canonicalize()
-        .map_err(|error| CliError::Argument(format!("could not resolve Registry path: {error}")))?;
-    if git(&repository, ["rev-parse", "HEAD"])? != revision.to_string() {
-        return Err(CliError::Argument(
-            "candidate base revision does not match the checked out Git revision".to_owned(),
-        ));
-    }
+    let repository = verify_registry_revision(registry_path, &revision)?;
     let mut semantics = Semantics::new();
     for value in git(&repository, ["rev-list", "--all"])?.lines() {
         if let Ok(known) = value.parse::<RevisionId>() {
@@ -90,18 +77,18 @@ fn read_candidate(
     }
     semantics.record_revision(revision.clone());
     let replay = integrate(&base, &candidate.proposal, &revision, &semantics)?;
-    if replay.identity != candidate.candidate || replay.candidate != candidate.registry {
+    if replay.identity != candidate.candidate {
         return Err(CliError::Argument(
             "candidate export does not match the result of integrating its proposal".to_owned(),
         ));
     }
-    let diff = icr::ledger::diff(&base, &candidate.registry, revision.clone(), revision)?;
-    Ok((candidate, diff))
+    let diff = icr::ledger::diff(&base, &replay.candidate, revision.clone(), revision)?;
+    Ok((candidate, replay.candidate, diff))
 }
 
 /// Verifies a candidate export's typed dataset and content identity.
 pub(crate) fn verify_candidate(path: &Path, registry: &Path) -> Result<(), CliError> {
-    let (candidate, diff) = read_candidate(path, registry)?;
+    let (candidate, _, diff) = read_candidate(path, registry)?;
     println!(
         "{}",
         serde_json::to_string_pretty(&serde_json::json!({
@@ -116,7 +103,7 @@ pub(crate) fn verify_candidate(path: &Path, registry: &Path) -> Result<(), CliEr
 
 /// Prints the semantic diff attached to a verified candidate export.
 pub(crate) fn diff_candidate(path: &Path, registry: &Path) -> Result<(), CliError> {
-    let (_, diff) = read_candidate(path, registry)?;
+    let (_, _, diff) = read_candidate(path, registry)?;
     println!("{}", serde_json::to_string_pretty(&diff)?);
     Ok(())
 }
@@ -127,7 +114,7 @@ pub(crate) fn materialize_candidate(
     output: &Path,
     registry: &Path,
 ) -> Result<(), CliError> {
-    let (candidate, _) = read_candidate(path, registry)?;
+    let (candidate, registry_candidate, _) = read_candidate(path, registry)?;
     let parent = output.parent().unwrap_or_else(|| Path::new("."));
     std::fs::create_dir_all(parent)
         .map_err(|error| CliError::Argument(format!("creating output parent: {error}")))?;
@@ -139,7 +126,7 @@ pub(crate) fn materialize_candidate(
     let staging = parent.join(temporary_name);
     std::fs::create_dir(&staging)
         .map_err(|error| CliError::Argument(format!("staging candidate Registry: {error}")))?;
-    let result = write_registry(&candidate.registry, &staging)
+    let result = write_registry(&registry_candidate, &staging)
         .and_then(|()| Registry::load(&staging).map(|_| ()).map_err(CliError::from))
         .and_then(|()| {
             activate_directory(&staging, output)
@@ -221,7 +208,7 @@ pub(crate) fn check_review(
         .parse()
         .map_err(|_| CliError::Argument(format!("invalid digest: {digest}")))?;
     let identity = CandidateId::new(base, digest);
-    let (verified, _) = read_candidate(candidate_file, registry)?;
+    let (verified, _, _) = read_candidate(candidate_file, registry)?;
     if verified.candidate != identity {
         return Err(CliError::Argument(
             "review identity does not match the verified candidate export".to_owned(),
@@ -240,4 +227,57 @@ pub(crate) fn check_review(
         }))?
     );
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::CandidateExport;
+    use crate::contribution::ensure_candidate_size;
+
+    fn sample() -> CandidateExport {
+        serde_json::from_value(serde_json::json!({
+            "candidate": {
+                "base": "0000000000000000000000000000000000000000",
+                "digest": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "proposal": {
+                "schema_version": "1",
+                "id": "fixture/proposal",
+                "base": "0000000000000000000000000000000000000000",
+                "origin": {"kind": "contributor", "contributor": "fixture"},
+                "created_at": "2026-01-01T00:00:00Z",
+                "changes": []
+            }
+        }))
+        .expect("deserializes candidate export")
+    }
+
+    #[test]
+    fn candidate_export_contains_the_replay_input_without_a_registry_copy() {
+        let document = serde_json::to_value(sample()).expect("serializes");
+        assert!(document.get("proposal").is_some());
+        assert!(document.get("candidate").is_some());
+        assert!(document.get("registry").is_none());
+    }
+
+    #[test]
+    fn rejects_an_oversized_candidate_before_it_can_be_written() {
+        let oversized = vec![0; 4 * 1024 * 1024 + 1];
+        let error = ensure_candidate_size(&oversized)
+            .expect_err("oversized candidate must fail at production time");
+        assert!(error.to_string().contains("candidate export exceeds"));
+    }
+
+    #[test]
+    fn candidate_export_stays_within_the_verification_input_limit() {
+        let bytes = serde_json::to_vec(&sample()).expect("serializes compact candidate");
+        ensure_candidate_size(&bytes).expect("produced export is consumable");
+    }
+
+    #[test]
+    fn rejects_the_legacy_full_registry_candidate_shape() {
+        let mut document = serde_json::to_value(sample()).expect("serializes");
+        document["registry"] = serde_json::json!({});
+        assert!(serde_json::from_value::<CandidateExport>(document).is_err());
+    }
 }

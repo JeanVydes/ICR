@@ -26,14 +26,15 @@ icr review <review.json> --candidate <base-revision>@<digest> \
   --candidate-file <candidate.json> --registry <base-registry>
 ```
 
-Integration writes a private candidate JSON export containing the complete
-proposal and validated Registry. Candidate verification re-runs that proposal
-against the supplied base Registry and requires the checked-out Git revision to
-match the candidate base. Candidate diff is recomputed from that base. Candidate
-materialization writes a new Registry directory and refuses to replace an
-existing destination. `review` verifies the candidate export and binds the
-report to that exact candidate identity. The caller must check out the declared
-base revision before candidate verification, diff, materialization or review.
+Integration writes a private candidate JSON export containing the proposal and
+candidate identity. Verification replays the proposal against the supplied base
+Registry, so the export does not duplicate the full dataset. The CLI requires
+the checked-out revision and the complete Registry file set and contents on
+disk to match the declared Git base. Candidate diff is recomputed from that
+base. Candidate materialization writes a new Registry directory and refuses to
+replace an existing destination. `review` verifies the candidate export and
+binds the report to that exact candidate identity. Candidate inputs and exports
+are limited to 4 MiB; oversized exports are rejected before they are written.
 These operations create no canonical publication. No command starts an
 investigator, sends provider requests, schedules work, serves a webhook or
 administers a pull request.

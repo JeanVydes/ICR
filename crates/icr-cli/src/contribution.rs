@@ -14,7 +14,9 @@ use crate::cli::CliError;
 const MAX_INPUT_BYTES: u64 = 4 * 1024 * 1024;
 
 mod candidate;
+mod provenance;
 pub(crate) use candidate::{check_review, diff_candidate, materialize_candidate, verify_candidate};
+pub(crate) use provenance::verify_registry_revision;
 
 /// Reads a proposal from a JSON file.
 fn read_proposal(path: &Path) -> Result<Proposal, CliError> {
@@ -53,15 +55,7 @@ pub(crate) fn integrate_proposal(
     let revision: RevisionId = revision
         .parse()
         .map_err(|_| CliError::Argument(format!("invalid revision: {revision}")))?;
-    let repository = registry
-        .canonicalize()
-        .map_err(|error| CliError::Argument(format!("could not resolve Registry path: {error}")))?;
-    let head = git(&repository, ["rev-parse", "HEAD"])?;
-    if head != revision.to_string() {
-        return Err(CliError::Argument(
-            "the supplied revision does not match the repository HEAD".to_owned(),
-        ));
-    }
+    let repository = verify_registry_revision(registry, &revision)?;
     let proposal = read_proposal(proposal_path)?;
     let history_text = git(&repository, ["rev-list", "--all"])?;
     let mut semantics = Semantics::new();
@@ -76,9 +70,9 @@ pub(crate) fn integrate_proposal(
     let document = candidate::CandidateExport {
         candidate: integrated.identity.clone(),
         proposal: proposal.clone(),
-        registry: integrated.candidate.clone(),
     };
-    let bytes = serde_json::to_vec_pretty(&document)?;
+    let bytes = serde_json::to_vec(&document)?;
+    ensure_candidate_size(&bytes)?;
     let default_output = Path::new(".icr")
         .join("candidates")
         .join(format!("{}.json", integrated.identity.digest.to_hex()));
@@ -108,14 +102,7 @@ pub(crate) fn validate_proposal(
     let revision: RevisionId = revision
         .parse()
         .map_err(|_| CliError::Argument(format!("invalid revision: {revision}")))?;
-    let repository = registry
-        .canonicalize()
-        .map_err(|error| CliError::Argument(format!("could not resolve Registry path: {error}")))?;
-    if git(&repository, ["rev-parse", "HEAD"])? != revision.to_string() {
-        return Err(CliError::Argument(
-            "the supplied revision does not match the repository HEAD".to_owned(),
-        ));
-    }
+    let repository = verify_registry_revision(registry, &revision)?;
     let history_text = git(&repository, ["rev-list", "--all"])?;
     let mut semantics = Semantics::new();
     for value in history_text.lines() {
@@ -156,4 +143,13 @@ pub(super) fn git<const N: usize>(
         )));
     }
     Ok(String::from_utf8_lossy(&output.stdout).trim().to_owned())
+}
+
+fn ensure_candidate_size(bytes: &[u8]) -> Result<(), CliError> {
+    if bytes.len() as u64 > MAX_INPUT_BYTES {
+        return Err(CliError::Argument(format!(
+            "candidate export exceeds the {MAX_INPUT_BYTES}-byte input limit"
+        )));
+    }
+    Ok(())
 }

@@ -243,6 +243,8 @@ def main():
                 binary + ["candidate-diff", str(output), "--registry", str(registry)],
                 cwd=work, text=True,
             ))
+            candidate_registry = work / f"candidate-registry-{index:02}"
+            subprocess.run(binary + ["candidate-materialize", str(output), "--registry", str(registry), "--output", str(candidate_registry)], check=True, cwd=work, stdout=subprocess.DEVNULL)
             entity = change["target"]["entity"]
             expected_change = {
                 "new-provider": "entity_added", "new-model": "entity_added",
@@ -257,10 +259,9 @@ def main():
             if not relevant or expected_change not in {item["change"] for item in relevant}:
                 raise AssertionError(f"{name}: unexpected semantic diff {diff['changes']}")
 
-            result = json.loads(output.read_text())["registry"]
             collection = {"provider": "providers", "model": "models", "offering": "offerings",
                           "surface": "surfaces", "contract": "contracts"}[entity["kind"]]
-            result = result[collection][entity["id"]]
+            result = json.loads((candidate_registry / collection / f"{entity['id']}.json").read_text())
             pointer = change["target"]["pointer"]
             for segment in pointer.strip("/").split("/") if pointer else []:
                 segment = segment.replace("~1", "/").replace("~0", "~")
@@ -282,8 +283,7 @@ def main():
             else:
                 assert result["state"] == "established" and result["value"] == mutation["payload"], f"{name}: claim result differs"
             if name == "resolve-dispute":
-                materialized = work / "resolved-registry"
-                subprocess.run(binary + ["candidate-materialize", str(output), "--registry", str(registry), "--output", str(materialized)], check=True, cwd=work, stdout=subprocess.DEVNULL)
+                materialized = candidate_registry
                 subprocess.run(binary + ["resolve", "--registry", str(materialized), "--offering", "fixture/model-1", "--surface", "fixture/chat"], check=True, cwd=work, stdout=subprocess.DEVNULL)
                 snapshot = work / "snapshot"
                 subprocess.run(binary + ["export", "--registry", str(materialized), "--source-revision", base, "--output", str(snapshot)], check=True, cwd=work, stdout=subprocess.DEVNULL)

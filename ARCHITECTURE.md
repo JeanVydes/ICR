@@ -104,11 +104,14 @@ Resolution is a pure operation over a validated registry and a request
 containing offering, surface, operation, applicability and time. It returns the
 effective supported knowledge with uncertainty and conflict information intact.
 
-Candidate export is a private/local representation for inspection and
-verification. Canonical publication is generated only from an accepted Git
-revision. Both use canonical serialization, manifests, version identifiers and
-digests; publication verification needs no harness. The standard publication
-path does not require a server or operational database.
+Candidate export is a private/local representation containing the proposal and
+its resulting identity; verification replays the proposal against the base
+rather than duplicating the full Registry. The CLI checks that the Registry
+file set and contents on disk match that Git base. Canonical publication is
+generated only from an accepted Git revision. Both use canonical
+serialization, manifests, version identifiers and digests; publication
+verification needs no harness. The standard publication path does not require
+a server or operational database.
 
 ## Authority and integrations
 

@@ -14,7 +14,7 @@ pub use sdk::{probe_subq_norte_chat, probe_subq_norte_responses};
 
 pub use icr::probe::{LiveProbeReport, SdkProbeReport};
 
-/// Errors from bounded SubQ probes; values never include credentials or bodies.
+/// Errors from bounded `SubQ` probes; values never include credentials or bodies.
 #[derive(Debug, thiserror::Error)]
 pub enum SubqProbeError {
     /// The configured credential is absent.

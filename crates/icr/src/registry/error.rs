@@ -187,6 +187,21 @@ pub enum RegistryError {
         /// The recorded outcome.
         outcome: String,
     },
+    /// A passing observation is for a different provider, model, or API
+    /// surface than the contract or offering that cites it.
+    #[error(
+        "{from} cites observation {observation} with scope {actual}, expected one of {expected:?}"
+    )]
+    EvidenceScopeMismatch {
+        /// The claim that cites the observation.
+        from: String,
+        /// The observation whose scope differs.
+        observation: ObservationId,
+        /// The applicable scope or scopes for the claim.
+        expected: Vec<String>,
+        /// The scope recorded by the observation.
+        actual: String,
+    },
     /// An observation names a provider or surface the dataset lacks.
     #[error("observation {observation} targets missing {to}")]
     MissingObservationTarget {

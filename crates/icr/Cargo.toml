@@ -13,7 +13,6 @@ norte-types.workspace = true
 norte-core.workspace = true
 reqwest.workspace = true
 serde.workspace = true
-base64.workspace = true
 serde_json.workspace = true
 hmac.workspace = true
 schemars = { workspace = true, features = ["url2", "jiff02"] }

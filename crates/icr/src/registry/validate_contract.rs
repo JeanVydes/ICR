@@ -4,7 +4,10 @@ use crate::{
     evidence::EvidenceIndex,
     identity::ContractId,
     records::{Contract, GenerationContract},
-    registry::{RegistryError, SurfaceIndex, check_evidence, check_knowledge_evidence},
+    registry::{
+        OfferingIndex, RegistryError, SurfaceIndex, check_evidence, check_knowledge_evidence,
+        validate_evidence::EvidenceScope,
+    },
 };
 
 /// Checks one descriptive contract: its surface exists, its quirks are
@@ -85,6 +88,63 @@ pub fn validate_contract(
     Ok(())
 }
 
+pub(super) fn validate_contract_evidence_scopes(
+    id: &ContractId,
+    contract: &Contract,
+    offerings: &OfferingIndex,
+    surfaces: &SurfaceIndex,
+    evidence: &EvidenceIndex,
+) -> Result<(), RegistryError> {
+    use crate::registry::validate_evidence::{
+        check_evidence_scope, check_knowledge_evidence_scope,
+    };
+    let evidence_context = format!("contract {id}");
+    let scopes = contract_scopes(id, contract, offerings, surfaces);
+    for operation in &contract.wire.operations {
+        check_knowledge_evidence_scope(&operation.transport, evidence, &evidence_context, &scopes)?;
+        for mode in &operation.execution {
+            check_knowledge_evidence_scope(mode, evidence, &evidence_context, &scopes)?;
+        }
+    }
+    for assertion in &contract.quirks.assertions {
+        check_evidence_scope(
+            assertion.deviation.evidence(),
+            evidence,
+            &evidence_context,
+            &scopes,
+        )?;
+    }
+    if let Some(generation) = &contract.generation {
+        check_generation_evidence_scope(generation, evidence, &evidence_context, &scopes)?;
+    }
+    Ok(())
+}
+
+fn contract_scopes(
+    id: &ContractId,
+    contract: &Contract,
+    offerings: &OfferingIndex,
+    surfaces: &SurfaceIndex,
+) -> Vec<EvidenceScope> {
+    let mut scopes = Vec::new();
+    for offering in offerings.values() {
+        for binding in &offering.bindings {
+            if &binding.contract == id {
+                scopes.push(EvidenceScope::for_binding(&offering.provider, binding));
+            }
+        }
+    }
+    if scopes.is_empty() {
+        if let Some(surface) = surfaces.get(&contract.surface) {
+            scopes.push(EvidenceScope::for_surface(
+                &surface.provider,
+                &contract.surface,
+            ));
+        }
+    }
+    scopes
+}
+
 /// Checks the evidence of every knowledge value in a generation contract.
 fn check_generation_evidence(
     generation: &GenerationContract,
@@ -105,5 +165,34 @@ fn check_generation_evidence(
     check_knowledge_evidence(&generation.streaming.usage, evidence, context)?;
     check_knowledge_evidence(&generation.limits.context_window, evidence, context)?;
     check_knowledge_evidence(&generation.limits.max_output_tokens, evidence, context)?;
+    Ok(())
+}
+
+fn check_generation_evidence_scope(
+    generation: &GenerationContract,
+    evidence: &EvidenceIndex,
+    context: &str,
+    scopes: &[EvidenceScope],
+) -> Result<(), RegistryError> {
+    use crate::registry::validate_evidence::check_knowledge_evidence_scope as check;
+    for value in generation.input.values().chain(generation.output.values()) {
+        check(value, evidence, context, scopes)?;
+    }
+    check(&generation.tools.calling, evidence, context, scopes)?;
+    check(&generation.tools.parallel_calls, evidence, context, scopes)?;
+    check(&generation.tools.arguments, evidence, context, scopes)?;
+    check(&generation.reasoning.format, evidence, context, scopes)?;
+    check(&generation.reasoning.replay, evidence, context, scopes)?;
+    check(&generation.reasoning.control, evidence, context, scopes)?;
+    check(&generation.streaming.framing, evidence, context, scopes)?;
+    check(&generation.streaming.termination, evidence, context, scopes)?;
+    check(&generation.streaming.usage, evidence, context, scopes)?;
+    check(&generation.limits.context_window, evidence, context, scopes)?;
+    check(
+        &generation.limits.max_output_tokens,
+        evidence,
+        context,
+        scopes,
+    )?;
     Ok(())
 }

@@ -12,8 +12,10 @@ use crate::{
     },
 };
 
-use super::validate_contract::validate_contract;
-use super::validate_evidence::{check_evidence_index, check_observation_targets};
+use super::validate_contract::{validate_contract, validate_contract_evidence_scopes};
+use super::validate_evidence::{
+    EvidenceScope, check_evidence_index, check_knowledge_evidence_scope, check_observation_targets,
+};
 
 /// Validates parsed records as one coherent graph.
 ///
@@ -42,6 +44,28 @@ pub fn validate_registry(
     check_provider_references(&providers, &surfaces, &evidence)?;
     check_evidence_index(&evidence)?;
     check_observation_targets(&evidence, &providers, &surfaces)?;
+    for (id, offering) in &offerings {
+        let scopes: Vec<_> = offering
+            .bindings
+            .iter()
+            .map(|binding| EvidenceScope::for_binding(&offering.provider, binding))
+            .collect();
+        check_knowledge_evidence_scope(
+            &offering.model,
+            &evidence,
+            &format!("offering {id} model"),
+            &scopes,
+        )?;
+        check_knowledge_evidence_scope(
+            &offering.lifecycle,
+            &evidence,
+            &format!("offering {id} lifecycle"),
+            &scopes,
+        )?;
+    }
+    for (id, contract) in &contracts {
+        validate_contract_evidence_scopes(id, contract, &offerings, &surfaces, &evidence)?;
+    }
     for (key, model) in &models {
         check_knowledge_evidence(
             &model.lifecycle,
@@ -62,11 +86,24 @@ pub fn validate_registry(
             &evidence,
             &format!("surface {id} base url"),
         )?;
+        let scope = [EvidenceScope::for_surface(&surface.provider, id)];
+        check_knowledge_evidence_scope(
+            &surface.base_url,
+            &evidence,
+            &format!("surface {id} base url"),
+            &scope,
+        )?;
         for (endpoint, route) in &surface.routes {
             check_knowledge_evidence(
                 route,
                 &evidence,
                 &format!("surface {id} route {}", endpoint.as_str()),
+            )?;
+            check_knowledge_evidence_scope(
+                route,
+                &evidence,
+                &format!("surface {id} route {}", endpoint.as_str()),
+                &scope,
             )?;
         }
     }

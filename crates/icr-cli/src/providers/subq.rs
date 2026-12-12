@@ -1,4 +1,4 @@
-//! SubQ's provider-specific live research task adapter.
+//! `SubQ`'s provider-specific live research task adapter.
 
 use std::{path::PathBuf, process::Command};
 
@@ -18,7 +18,7 @@ pub(crate) fn research_payload() -> serde_json::Value {
     serde_json::json!({"kind":KIND,"scope":"subq-savant-1.4"})
 }
 
-/// Bounded SubQ executor registered by the CLI host.
+/// Bounded `SubQ` executor registered by the CLI host.
 pub(crate) struct SubqResearchExecutor {
     registry: PathBuf,
     database: PathBuf,

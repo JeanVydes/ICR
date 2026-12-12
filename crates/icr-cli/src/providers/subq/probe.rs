@@ -12,10 +12,11 @@ struct ProbeEvidenceBundle {
     workflow_status: &'static str,
     knowledge_effect: &'static str,
     proposal: Option<icr::integration::Proposal>,
+    proposal_phases: Option<Vec<icr::integration::Proposal>>,
     candidate: Option<serde_json::Value>,
 }
 
-/// Runs the bounded SubQ probes using the explicit provider environment variable.
+/// Runs the bounded `SubQ` probes using the explicit provider environment variable.
 pub fn execute_from_env(output: &Path) -> Result<(), String> {
     let token = std::env::var("SUBQ_API_KEY")
         .map_err(|_| "SUBQ_API_KEY is required for live provider probes".to_owned())?;
@@ -53,36 +54,7 @@ fn execute_bundle_with_token(
         .enable_all()
         .build()
         .map_err(|_| "could not initialize probe runtime".to_owned())?;
-    let (raw, sdk, errors) = runtime.block_on(async {
-        let mut raw = Vec::new();
-        let mut sdk = Vec::new();
-        let mut errors = Vec::new();
-        match super::probe_live::probe_subq_chat(token).await {
-            Ok(report) => raw.push(report),
-            Err(error) => errors.push(format!("raw_chat:{error:?}")),
-        }
-        match super::probe_live::probe_subq_responses(token).await {
-            Ok(report) => raw.push(report),
-            Err(error) => errors.push(format!("raw_responses:{error:?}")),
-        }
-        match super::probe_live::probe_subq_documentation().await {
-            Ok(reports) => raw.extend(reports),
-            Err(error) => errors.push(format!("documentation:{error:?}")),
-        }
-        match super::probe_live::probe_subq_extended(token).await {
-            Ok(reports) => raw.extend(reports),
-            Err(error) => errors.push(format!("raw_extended:{error:?}")),
-        }
-        match super::probe_live::probe_subq_norte_chat(token).await {
-            Ok(report) => sdk.push(report),
-            Err(error) => errors.push(format!("norte_chat:{error:?}")),
-        }
-        match super::probe_live::probe_subq_norte_responses(token).await {
-            Ok(report) => sdk.push(report),
-            Err(error) => errors.push(format!("norte_responses:{error:?}")),
-        }
-        (raw, sdk, errors)
-    });
+    let (raw, sdk, errors) = runtime.block_on(collect_probe_reports(token));
     if raw.is_empty() {
         return Err(format!(
             "no raw provider observations were captured; errors: {}",
@@ -91,27 +63,35 @@ fn execute_bundle_with_token(
     }
     let evidence_index = super::probe_live::evidence_index(&raw)
         .map_err(|error| format!("evidence conversion failed: {error:?}"))?;
-    let (proposal, candidate) = if let Some((database, registry_path, base, run_id)) = context {
-        let candidate = crate::research_candidate::integrate_live_evidence(
-            database,
-            registry_path,
-            &base,
-            run_id,
-            &evidence_index,
-            &raw,
-            &crate::providers::subq::proposal::SubqProposalBuilder,
-        )?;
-        let proposal = serde_json::from_value(
-            candidate
-                .get("proposal")
-                .cloned()
-                .ok_or_else(|| "candidate result omitted its proposal".to_owned())?,
-        )
-        .map_err(|error| format!("decoding generated proposal: {error}"))?;
-        (Some(proposal), Some(candidate))
-    } else {
-        (None, None)
-    };
+    let (proposal, proposal_phases, candidate) =
+        if let Some((database, registry_path, base, run_id)) = context {
+            let candidate = crate::research_candidate::integrate_live_evidence(
+                database,
+                registry_path,
+                &base,
+                run_id,
+                &evidence_index,
+                &raw,
+                &crate::providers::subq::proposal::SubqProposalBuilder,
+            )?;
+            let proposal = serde_json::from_value(
+                candidate
+                    .get("proposal")
+                    .cloned()
+                    .ok_or_else(|| "candidate result omitted its proposal".to_owned())?,
+            )
+            .map_err(|error| format!("decoding generated proposal: {error}"))?;
+            let phases = serde_json::from_value(
+                candidate
+                    .get("proposal_phases")
+                    .cloned()
+                    .ok_or_else(|| "candidate result omitted proposal phases".to_owned())?,
+            )
+            .map_err(|error| format!("decoding generated proposal phases: {error}"))?;
+            (Some(proposal), Some(phases), Some(candidate))
+        } else {
+            (None, None, None)
+        };
     let bundle = ProbeEvidenceBundle {
         raw_observations: raw,
         norte_sdk_probes: sdk,
@@ -124,6 +104,7 @@ fn execute_bundle_with_token(
         },
         knowledge_effect: "no_claims_promoted",
         proposal,
+        proposal_phases,
         candidate,
     };
     let report = serde_json::to_vec_pretty(&bundle)
@@ -141,4 +122,41 @@ fn execute_bundle_with_token(
         output.display()
     );
     Ok(())
+}
+
+async fn collect_probe_reports(
+    token: &str,
+) -> (
+    Vec<icr::probe::LiveProbeReport>,
+    Vec<icr::probe::SdkProbeReport>,
+    Vec<String>,
+) {
+    let mut raw = Vec::new();
+    let mut sdk = Vec::new();
+    let mut errors = Vec::new();
+    match super::probe_live::probe_subq_chat(token).await {
+        Ok(report) => raw.push(report),
+        Err(error) => errors.push(format!("raw_chat:{error:?}")),
+    }
+    match super::probe_live::probe_subq_responses(token).await {
+        Ok(report) => raw.push(report),
+        Err(error) => errors.push(format!("raw_responses:{error:?}")),
+    }
+    match super::probe_live::probe_subq_documentation().await {
+        Ok(reports) => raw.extend(reports),
+        Err(error) => errors.push(format!("documentation:{error:?}")),
+    }
+    match super::probe_live::probe_subq_extended(token).await {
+        Ok(reports) => raw.extend(reports),
+        Err(error) => errors.push(format!("raw_extended:{error:?}")),
+    }
+    match super::probe_live::probe_subq_norte_chat(token).await {
+        Ok(report) => sdk.push(report),
+        Err(error) => errors.push(format!("norte_chat:{error:?}")),
+    }
+    match super::probe_live::probe_subq_norte_responses(token).await {
+        Ok(report) => sdk.push(report),
+        Err(error) => errors.push(format!("norte_responses:{error:?}")),
+    }
+    (raw, sdk, errors)
 }

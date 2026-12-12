@@ -4,13 +4,13 @@ use std::collections::BTreeMap;
 
 use icr::{
     evidence::{AssertionOutcome, EvidenceIndex, EvidenceRef, EvidenceRefs},
-    identity::SurfaceId,
+    identity::{OfferingId, SurfaceId},
     integration::{
         EntityRef, ExpectedState, Mutation, PropertyPointer, PropertyRef, ProposalPayload,
         ProposedChange,
     },
     knowledge::{Claim, Knowledge},
-    records::ApiSurface,
+    records::{ApiSurface, Offering, OfferingBinding},
 };
 use norte_core::WireFamily;
 use norte_types::Endpoint;
@@ -34,7 +34,7 @@ pub(super) fn append_observed_records(
         let entry = surfaces
             .entry(surface.id.clone())
             .or_insert_with(|| surface.clone());
-        if let Some(route) = route {
+        if let Some(route) = route.filter(|_| surface_scoped_observation(report, evidence)) {
             let reference = passing_evidence(report, evidence, assertions)
                 .ok_or_else(|| "validated route lost its passing evidence".to_owned())?;
             entry.routes.insert(
@@ -51,7 +51,37 @@ pub(super) fn append_observed_records(
             &surface,
         )?;
     }
-    for contract in generation::generation_contracts(reports, evidence)? {
+    let contracts = generation::generation_contracts(reports, evidence)?;
+    let mut offerings = BTreeMap::<OfferingId, Offering>::new();
+    for contract in &contracts {
+        let model_ids = generation::bound_model_ids(contract, reports, evidence);
+        for model_id in model_ids {
+            let offering_id: OfferingId = format!("subq/{model_id}")
+                .parse()
+                .map_err(|_| "invalid SubQ offering identity".to_owned())?;
+            let offering = offerings.entry(offering_id.clone()).or_insert(Offering {
+                id: offering_id,
+                provider: "subq"
+                    .parse()
+                    .map_err(|_| "invalid SubQ provider identity".to_owned())?,
+                model: Knowledge::Unknown,
+                bindings: Vec::new(),
+                lifecycle: Knowledge::Unknown,
+            });
+            let binding = OfferingBinding {
+                surface: contract.surface.clone(),
+                model_id,
+                contract: contract.id.clone(),
+            };
+            if !offering.bindings.contains(&binding) {
+                offering.bindings.push(binding);
+            }
+        }
+    }
+    for (offering_id, offering) in offerings {
+        add_record_if_missing(base, changes, EntityRef::Offering(offering_id), &offering)?;
+    }
+    for contract in contracts {
         add_record_if_missing(
             base,
             changes,
@@ -60,6 +90,15 @@ pub(super) fn append_observed_records(
         )?;
     }
     Ok(())
+}
+
+fn surface_scoped_observation(
+    report: &icr::probe::LiveProbeReport,
+    evidence: &EvidenceIndex,
+) -> bool {
+    evidence.observations.values().any(|observation| {
+        observation.probe.as_str() == report.probe_id && observation.target.model_id.is_none()
+    })
 }
 
 #[allow(

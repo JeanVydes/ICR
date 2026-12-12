@@ -71,11 +71,14 @@ fn an_additional_provider_is_introduced_through_data_alone() {
             "lifecycle": { "state": "unknown" }
         }),
     );
-    write(
+    let contract = contract_for(
         &dir,
-        "contracts/other-cloud/model-y-chat.json",
-        &contract_for("other-cloud/model-y-chat", "other-cloud/chat"),
+        "other-cloud/model-y-chat",
+        "other-cloud/chat",
+        "other-cloud",
+        "model-y-1",
     );
+    write(&dir, "contracts/other-cloud/model-y-chat.json", &contract);
 
     let registry = Registry::load(&dir).expect("loads without code changes");
     let outcome = resolve(
@@ -130,11 +133,14 @@ fn the_same_model_through_two_providers_is_two_offerings() {
             "lifecycle": { "state": "unknown" }
         }),
     );
-    write(
+    let contract = contract_for(
         &dir,
-        "contracts/other-cloud/model-x-chat.json",
-        &contract_for("other-cloud/model-x-chat", "other-cloud/chat"),
+        "other-cloud/model-x-chat",
+        "other-cloud/chat",
+        "other-cloud",
+        "mx",
     );
+    write(&dir, "contracts/other-cloud/model-x-chat.json", &contract);
     let registry = Registry::load(&dir).expect("loads");
     let first = resolve(
         &registry,
@@ -152,12 +158,18 @@ fn the_same_model_through_two_providers_is_two_offerings() {
     );
 }
 
-/// A contract for `id` on `surface`, sharing the fixture's wire description.
-fn contract_for(id: &str, surface: &str) -> serde_json::Value {
-    let dir = dataset_dir("contract-base");
-    valid_dataset(&dir);
+/// A contract for one provider/model/surface, sharing the fixture's wire description.
+fn contract_for(
+    dataset: &std::path::Path,
+    id: &str,
+    surface: &str,
+    provider: &str,
+    model_id: &str,
+) -> serde_json::Value {
+    let base = dataset_dir("contract-base");
+    valid_dataset(&base);
     let mut contract: serde_json::Value = serde_json::from_str(
-        &std::fs::read_to_string(dir.join("contracts/example-cloud/model-x-chat.json"))
+        &std::fs::read_to_string(base.join("contracts/example-cloud/model-x-chat.json"))
             .expect("reads"),
     )
     .expect("parses");
@@ -165,5 +177,50 @@ fn contract_for(id: &str, surface: &str) -> serde_json::Value {
     contract["surface"] = serde_json::json!(surface);
     contract["applicability"] = serde_json::json!({});
     contract["quirks"]["assertions"] = serde_json::json!([]);
+    let observation_id = format!("{provider}/fixture-probe");
+    rewrite_observation_refs(&mut contract, &observation_id);
+    let mut evidence = common::evidence_index();
+    let mut observation = evidence
+        .observations
+        .get(&"example-cloud/probe-1".parse().expect("valid"))
+        .cloned()
+        .expect("fixture observation exists");
+    observation.id = observation_id.parse().expect("valid observation id");
+    observation.target.provider = provider.parse().expect("valid provider id");
+    observation.target.surface = surface.parse().expect("valid surface id");
+    observation.target.model_id = Some(model_id.parse().expect("valid model id"));
+    evidence
+        .observations
+        .insert(observation.id.clone(), observation);
+    write(
+        dataset,
+        "evidence.json",
+        &serde_json::to_value(evidence).expect("serializes evidence"),
+    );
     contract
+}
+
+fn rewrite_observation_refs(value: &mut serde_json::Value, observation_id: &str) {
+    match value {
+        serde_json::Value::Array(items) => {
+            for item in items {
+                rewrite_observation_refs(item, observation_id);
+            }
+        }
+        serde_json::Value::Object(fields) => {
+            if fields.get("kind").and_then(serde_json::Value::as_str) == Some("observation") {
+                fields.insert(
+                    "observation".to_owned(),
+                    serde_json::Value::String(observation_id.to_owned()),
+                );
+            }
+            for value in fields.values_mut() {
+                rewrite_observation_refs(value, observation_id);
+            }
+        }
+        serde_json::Value::Null
+        | serde_json::Value::Bool(_)
+        | serde_json::Value::Number(_)
+        | serde_json::Value::String(_) => {}
+    }
 }

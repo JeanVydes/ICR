@@ -80,10 +80,7 @@ fn established_to_disputed_is_one_transition_not_field_noise() {
                 surface,
                 &[
                     ("https://api.example.invalid/v1", common::evidence()),
-                    (
-                        "https://alt.example.invalid/v1",
-                        common::observation_evidence(),
-                    ),
+                    ("https://alt.example.invalid/v1", common::evidence()),
                 ],
             );
         },
@@ -111,10 +108,7 @@ fn disputed_to_established_is_a_resolution() {
                 surface,
                 &[
                     ("https://api.example.invalid/v1", common::evidence()),
-                    (
-                        "https://alt.example.invalid/v1",
-                        common::observation_evidence(),
-                    ),
+                    ("https://alt.example.invalid/v1", common::evidence()),
                 ],
             );
         },

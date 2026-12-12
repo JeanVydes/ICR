@@ -11,7 +11,7 @@ use icr::{
         QuirkKnowledge, ReasoningKnowledge, StreamingKnowledge, ToolKnowledge, WireContract,
     },
 };
-use norte_core::WireFamily;
+use norte_core::{ModelId, WireFamily};
 use norte_types::{
     ExecutionMode, InferenceOperation, Modality, OperationTransport, ReasoningFormat,
     ReasoningReplay, StreamFraming, StreamTermination, StreamUsageMode, ThinkingControl,
@@ -19,6 +19,28 @@ use norte_types::{
 };
 
 use super::passing_evidence;
+
+pub(super) fn bound_model_ids(
+    contract: &Contract,
+    reports: &[icr::probe::LiveProbeReport],
+    evidence: &EvidenceIndex,
+) -> std::collections::BTreeSet<ModelId> {
+    let (endpoint, assertions): (&str, &[&str]) = match contract.surface.as_str() {
+        "subq/chat" => ("/v1/chat/completions", &["chat_message_shape"]),
+        "subq/responses" => (
+            "/v1/responses",
+            &["responses_output_array", "responses_completed"],
+        ),
+        _ => return std::collections::BTreeSet::new(),
+    };
+    reports
+        .iter()
+        .filter(|report| {
+            report.endpoint == endpoint && passing_evidence(report, evidence, assertions).is_some()
+        })
+        .filter_map(|report| report.model_id.as_deref()?.parse().ok())
+        .collect()
+}
 
 pub(super) fn generation_contracts(
     reports: &[icr::probe::LiveProbeReport],

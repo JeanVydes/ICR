@@ -89,6 +89,129 @@ fn contract_payload(
 }
 
 #[test]
+fn observed_knowledge_is_integrated_after_structural_creation()
+-> Result<(), Box<dyn std::error::Error>> {
+    let reports = vec![report(
+        10,
+        "subq/raw/chat/basic",
+        "/v1/chat/completions",
+        "openai.chat",
+        Some("subq-savant-1.4"),
+        &["chat_message_shape"],
+        &["chat_message_shape"],
+        "observed_expected_shape",
+        200,
+    )];
+    let evidence = evidence_index(&reports)?;
+    let base = empty_registry()?;
+    let revision: RevisionId = "a".repeat(40).parse()?;
+    let phases = SubqProposalBuilder.build_phases(
+        &base,
+        &revision,
+        "synthetic-phased-run",
+        &evidence,
+        &reports,
+    )?;
+    assert_eq!(phases.len(), 2);
+    assert!(phases[0].changes.iter().all(|change| matches!(
+        &change.mutation,
+        Mutation::Set { payload } if !contains_established(payload.as_value())
+    )));
+    assert!(phases[1].changes.iter().all(|change| matches!(
+        (&change.expected, &change.mutation),
+        (
+            icr::integration::ExpectedState::Present { .. },
+            Mutation::Establish { .. }
+        )
+    )));
+    assert!(phases[0].changes.iter().all(|structural| {
+        phases[1]
+            .changes
+            .iter()
+            .all(|semantic| structural.target.address() != semantic.target.address())
+    }));
+
+    let mut history = icr::integration::Semantics::new();
+    history.record_revision(revision.clone());
+    let first = icr::integration::integrate(&base, &phases[0], &revision, &history)?;
+    history.admit(&phases[0])?;
+    let final_state =
+        icr::integration::integrate(&first.candidate, &phases[1], &revision, &history)?;
+    let final_document = serde_json::to_value(&final_state.candidate)?;
+    assert_eq!(
+        final_document["contracts"]["subq/chat/generation"]["generation"]["input"]["text"]["state"],
+        "established"
+    );
+    Ok(())
+}
+
+#[test]
+fn one_model_offering_binds_chat_and_responses_contracts() -> Result<(), Box<dyn std::error::Error>>
+{
+    let reports = vec![
+        report(
+            20,
+            "subq/raw/chat/basic",
+            "/v1/chat/completions",
+            "openai.chat",
+            Some("subq-savant-1.4"),
+            &["chat_message_shape"],
+            &["chat_message_shape"],
+            "observed_expected_shape",
+            200,
+        ),
+        report(
+            21,
+            "subq/raw/responses/basic",
+            "/v1/responses",
+            "openai.responses",
+            Some("subq-savant-1.4"),
+            &["responses_output_array", "responses_completed"],
+            &["responses_output_array", "responses_completed"],
+            "observed_expected_shape",
+            200,
+        ),
+    ];
+    let evidence = evidence_index(&reports)?;
+    let base = empty_registry()?;
+    let revision: RevisionId = "a".repeat(40).parse()?;
+    let phases = SubqProposalBuilder.build_phases(
+        &base,
+        &revision,
+        "synthetic-two-surface-run",
+        &evidence,
+        &reports,
+    )?;
+    let mut history = icr::integration::Semantics::new();
+    history.record_revision(revision.clone());
+    let first = icr::integration::integrate(&base, &phases[0], &revision, &history)?;
+    history.admit(&phases[0])?;
+    let final_state =
+        icr::integration::integrate(&first.candidate, &phases[1], &revision, &history)?;
+    let offering = final_state
+        .candidate
+        .offerings()
+        .get(&"subq/subq-savant-1.4".parse()?)
+        .ok_or("model offering missing")?;
+    assert_eq!(offering.bindings.len(), 2);
+    Ok(())
+}
+
+fn contains_established(value: &serde_json::Value) -> bool {
+    if value.get("state").and_then(serde_json::Value::as_str) == Some("established") {
+        return true;
+    }
+    match value {
+        serde_json::Value::Object(fields) => fields.values().any(contains_established),
+        serde_json::Value::Array(items) => items.iter().any(contains_established),
+        serde_json::Value::Null
+        | serde_json::Value::Bool(_)
+        | serde_json::Value::Number(_)
+        | serde_json::Value::String(_) => false,
+    }
+}
+
+#[test]
 fn candidate_capabilities_use_only_passed_raw_assertions() -> Result<(), Box<dyn std::error::Error>>
 {
     let reports = vec![

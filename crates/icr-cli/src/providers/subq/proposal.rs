@@ -94,6 +94,55 @@ impl crate::research_candidate::ProposalBuilder for SubqProposalBuilder {
             changes,
         })
     }
+
+    fn build_phases(
+        &self,
+        base: &Registry,
+        revision: &RevisionId,
+        run_id: &str,
+        evidence: &EvidenceIndex,
+        reports: &[icr::probe::LiveProbeReport],
+    ) -> Result<Vec<Proposal>, String> {
+        let mut structural = self.build_proposal(base, revision, run_id, evidence, reports)?;
+        let mut semantic_changes = Vec::new();
+        for change in &mut structural.changes {
+            let Mutation::Set { payload } = &change.mutation else {
+                continue;
+            };
+            if !matches!(&change.expected, ExpectedState::Absent)
+                || !change.target.pointer.segments().is_empty()
+            {
+                continue;
+            }
+            let mut value = payload.as_value().clone();
+            let mut path = Vec::new();
+            split_established_knowledge(
+                &mut value,
+                &change.target.entity,
+                &mut path,
+                &mut semantic_changes,
+            )?;
+            change.mutation = Mutation::Set {
+                payload: ProposalPayload::new(value).map_err(|error| error.to_string())?,
+            };
+        }
+        if semantic_changes.is_empty() {
+            return Ok(vec![structural]);
+        }
+        let knowledge_id = ProposalId::new(format!("{}-knowledge", structural.id))
+            .map_err(|_| "could not create semantic proposal identity".to_owned())?;
+        structural.id = ProposalId::new(format!("{}-structure", structural.id))
+            .map_err(|_| "could not create structural proposal identity".to_owned())?;
+        let semantic = Proposal {
+            schema_version: structural.schema_version.clone(),
+            id: knowledge_id,
+            base: structural.base.clone(),
+            origin: structural.origin.clone(),
+            created_at: structural.created_at,
+            changes: semantic_changes,
+        };
+        Ok(vec![structural, semantic])
+    }
 }
 
 #[cfg(test)]
@@ -129,5 +178,63 @@ fn add_record_if_missing<T: serde::Serialize>(
             payload: ProposalPayload::new(encoded).map_err(|error| error.to_string())?,
         },
     });
+    Ok(())
+}
+
+/// Replaces newly created established knowledge with `Unknown` and records a
+/// guarded semantic transition that can run after the containing record exists.
+fn split_established_knowledge(
+    value: &mut serde_json::Value,
+    entity: &EntityRef,
+    path: &mut Vec<String>,
+    semantic_changes: &mut Vec<ProposedChange>,
+) -> Result<(), String> {
+    if value.get("state").and_then(serde_json::Value::as_str) == Some("established") {
+        let claim_value = value
+            .get("value")
+            .cloned()
+            .ok_or_else(|| "established knowledge has no value".to_owned())?;
+        let evidence: icr::evidence::EvidenceRefs = serde_json::from_value(
+            value
+                .get("evidence")
+                .cloned()
+                .ok_or_else(|| "established knowledge has no evidence".to_owned())?,
+        )
+        .map_err(|error| format!("invalid knowledge evidence: {error}"))?;
+        let unknown = serde_json::json!({"state":"unknown"});
+        let digest =
+            icr::canonical::canonical_digest(&unknown).map_err(|error| error.to_string())?;
+        let segments: Vec<&str> = path.iter().map(String::as_str).collect();
+        semantic_changes.push(ProposedChange {
+            target: PropertyRef::new(entity.clone(), PropertyPointer::from_segments(&segments)),
+            expected: ExpectedState::Present { digest },
+            mutation: Mutation::Establish {
+                payload: ProposalPayload::new(claim_value).map_err(|error| error.to_string())?,
+                evidence,
+            },
+        });
+        *value = unknown;
+        return Ok(());
+    }
+    match value {
+        serde_json::Value::Object(fields) => {
+            for (key, child) in fields {
+                path.push(key.clone());
+                split_established_knowledge(child, entity, path, semantic_changes)?;
+                path.pop();
+            }
+        }
+        serde_json::Value::Array(items) => {
+            for (index, child) in items.iter_mut().enumerate() {
+                path.push(index.to_string());
+                split_established_knowledge(child, entity, path, semantic_changes)?;
+                path.pop();
+            }
+        }
+        serde_json::Value::Null
+        | serde_json::Value::Bool(_)
+        | serde_json::Value::Number(_)
+        | serde_json::Value::String(_) => {}
+    }
     Ok(())
 }

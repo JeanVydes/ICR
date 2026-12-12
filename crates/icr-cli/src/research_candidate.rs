@@ -26,6 +26,22 @@ pub(crate) trait ProposalBuilder: Send + Sync {
         evidence: &EvidenceIndex,
         reports: &[icr::probe::LiveProbeReport],
     ) -> Result<Proposal, String>;
+
+    /// Builds ordered proposals when the research requires structural and
+    /// semantic changes to be admitted separately. Existing builders can keep
+    /// returning one atomic proposal.
+    fn build_phases(
+        &self,
+        base: &Registry,
+        revision: &RevisionId,
+        run_id: &str,
+        evidence: &EvidenceIndex,
+        reports: &[icr::probe::LiveProbeReport],
+    ) -> Result<Vec<Proposal>, String> {
+        Ok(vec![self.build_proposal(
+            base, revision, run_id, evidence, reports,
+        )?])
+    }
 }
 
 /// Integrates live evidence, persists the candidate, and verifies a publication snapshot.
@@ -42,11 +58,29 @@ pub(crate) fn integrate_live_evidence(
     if evidence.observations.is_empty() || reports.is_empty() {
         return Err("live research produced no observations".to_owned());
     }
-    let proposal = builder.build_proposal(&base, revision, run_id, evidence, reports)?;
+    let proposals = builder.build_phases(&base, revision, run_id, evidence, reports)?;
+    let proposal = proposals
+        .first()
+        .ok_or_else(|| "research builder returned no proposal phases".to_owned())?;
     let mut history = Semantics::new();
     history.record_revision(revision.clone());
-    let integrated = integrate(&base, &proposal, revision, &history)
-        .map_err(|error| format!("candidate integration failed: {error}"))?;
+    let mut candidate = base.clone();
+    let mut integrated = None;
+    for phase in &proposals {
+        let result = integrate(&candidate, phase, revision, &history).map_err(|error| {
+            format!(
+                "candidate integration failed in phase {}: {error}",
+                phase.id
+            )
+        })?;
+        history
+            .admit(phase)
+            .map_err(|error| format!("admitting proposal phase in memory: {error}"))?;
+        candidate = result.candidate.clone();
+        integrated = Some(result);
+    }
+    let integrated =
+        integrated.ok_or_else(|| "research builder returned no proposal phases".to_owned())?;
 
     let operation_root = registry_path.parent().unwrap_or_else(|| Path::new("."));
     let operation_dir = operation_root.join(".icr");
@@ -54,40 +88,36 @@ pub(crate) fn integrate_live_evidence(
     std::fs::create_dir_all(&candidate_dir)
         .map_err(|error| format!("creating candidate store: {error}"))?;
     let candidate_path = candidate_dir.join(format!("{}.json", integrated.identity.digest));
-    let candidate_bytes = serde_json::to_vec_pretty(&integrated.candidate)
-        .map_err(|error| format!("encoding candidate: {error}"))?;
-    write_immutable(&candidate_path, &candidate_bytes)?;
-
-    let fingerprint = icr::canonical::canonical_digest(
-        &serde_json::to_value(&proposal).map_err(|error| error.to_string())?,
-    )
-    .map_err(|error| error.to_string())?
-    .to_hex();
     let store = icr::maintenance::SqliteTaskStore::open(database)
         .map_err(|error| format!("opening operational store: {error}"))?;
-    match store
-        .admit_proposal(
-            proposal.id.as_str(),
-            &fingerprint,
-            revision,
-            &integrated.identity.digest.to_hex(),
+    let candidate_digest = integrated.identity.digest.to_hex();
+    for phase in &proposals {
+        let fingerprint = icr::canonical::canonical_digest(
+            &serde_json::to_value(phase).map_err(|error| error.to_string())?,
         )
-        .map_err(|error| format!("admitting proposal: {error}"))?
-    {
-        icr::maintenance::DeliveryAdmission::Admitted
-        | icr::maintenance::DeliveryAdmission::Duplicate => {}
-        icr::maintenance::DeliveryAdmission::Conflict => {
-            return Err("proposal identity conflicts with its previous admission".to_owned());
+        .map_err(|error| error.to_string())?
+        .to_hex();
+        match store
+            .admit_proposal(phase.id.as_str(), &fingerprint, revision, &candidate_digest)
+            .map_err(|error| format!("admitting proposal phase: {error}"))?
+        {
+            icr::maintenance::DeliveryAdmission::Admitted
+            | icr::maintenance::DeliveryAdmission::Duplicate => {}
+            icr::maintenance::DeliveryAdmission::Conflict => {
+                return Err(format!(
+                    "proposal phase {} conflicts with its previous admission",
+                    phase.id
+                ));
+            }
         }
     }
 
-    let delta = icr::ledger::diff(
-        &base,
-        &integrated.candidate,
-        revision.clone(),
-        revision.clone(),
-    )
-    .map_err(|error| error.to_string())?;
+    let candidate_bytes = serde_json::to_vec_pretty(&candidate)
+        .map_err(|error| format!("encoding candidate: {error}"))?;
+    write_immutable(&candidate_path, &candidate_bytes)?;
+
+    let delta = icr::ledger::diff(&base, &candidate, revision.clone(), revision.clone())
+        .map_err(|error| error.to_string())?;
     let schema_version =
         icr::ledger::RegistrySchemaVersion::new(icr::ledger::RegistrySchemaVersion::CURRENT)
             .map_err(|error| error.to_string())?;
@@ -109,6 +139,7 @@ pub(crate) fn integrate_live_evidence(
         .map_err(|error| format!("verifying candidate snapshot: {error}"))?;
     Ok(serde_json::json!({
         "proposal": proposal,
+        "proposal_phases": proposals,
         "candidate_identity": integrated.identity,
         "candidate_artifact": candidate_path,
         "semantic_changes": delta.changes,

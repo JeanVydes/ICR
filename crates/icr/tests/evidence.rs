@@ -11,8 +11,40 @@
 
 mod common;
 
-use common::{dataset_dir, valid_dataset, write};
+use common::{dataset_dir, observation_evidence, valid_dataset, write};
 use icr::{Registry, registry::RegistryError};
+
+fn write_observation_scope_mismatch(dir: &std::path::Path, field: &str, value: serde_json::Value) {
+    valid_dataset(dir);
+    if field == "provider" {
+        write(
+            dir,
+            "providers/other-cloud.json",
+            &serde_json::json!({
+                "id": "other-cloud",
+                "name": "Other Cloud",
+                "documentation": { "sources": [] },
+                "lifecycle": { "state": "unknown" }
+            }),
+        );
+    }
+    if field == "surface" {
+        write(
+            dir,
+            "surfaces/example-cloud/responses.json",
+            &serde_json::json!({
+                "id": "example-cloud/responses",
+                "provider": "example-cloud",
+                "wire": "example-chat",
+                "base_url": { "state": "unknown" },
+                "routes": {}
+            }),
+        );
+    }
+    let mut evidence = common::evidence_document();
+    evidence["observations"]["example-cloud/probe-1"]["target"][field] = value;
+    write(dir, "evidence.json", &evidence);
+}
 
 #[test]
 fn an_unknown_source_revision_is_rejected() {
@@ -148,6 +180,78 @@ fn observations_keep_scope_and_outcomes() {
     assert_eq!(
         observation.assertions.first().expect("one").outcome,
         icr::evidence::AssertionOutcome::Passed
+    );
+}
+
+#[test]
+fn an_observation_from_another_provider_cannot_support_an_offering_claim() {
+    let dir = dataset_dir("observation-provider-mismatch");
+    write_observation_scope_mismatch(&dir, "provider", serde_json::json!("other-cloud"));
+    let error = Registry::load(&dir).expect_err("cross-provider evidence is rejected");
+    assert!(
+        matches!(error, RegistryError::EvidenceScopeMismatch { .. }),
+        "{error}"
+    );
+}
+
+#[test]
+fn an_observation_from_another_surface_cannot_support_a_contract_claim() {
+    let dir = dataset_dir("observation-surface-mismatch");
+    write_observation_scope_mismatch(
+        &dir,
+        "surface",
+        serde_json::json!("example-cloud/responses"),
+    );
+    let error = Registry::load(&dir).expect_err("cross-surface evidence is rejected");
+    assert!(
+        matches!(error, RegistryError::EvidenceScopeMismatch { .. }),
+        "{error}"
+    );
+}
+
+#[test]
+fn an_observation_for_another_model_cannot_support_an_offering_claim() {
+    let dir = dataset_dir("observation-model-mismatch");
+    write_observation_scope_mismatch(&dir, "model_id", serde_json::json!("model-y-2026-01-01"));
+    let error = Registry::load(&dir).expect_err("cross-model evidence is rejected");
+    assert!(
+        matches!(error, RegistryError::EvidenceScopeMismatch { .. }),
+        "{error}"
+    );
+}
+
+#[test]
+fn model_scoped_observations_cannot_support_surface_route_claims() {
+    let dir = dataset_dir("observation-model-to-surface-route");
+    valid_dataset(&dir);
+    let mut surface = serde_json::from_slice::<serde_json::Value>(
+        &std::fs::read(dir.join("surfaces/example-cloud/chat.json")).expect("reads surface"),
+    )
+    .expect("parses surface");
+    surface["routes"]["inference"]["evidence"] = serde_json::json!([observation_evidence()]);
+    write(&dir, "surfaces/example-cloud/chat.json", &surface);
+    let error = Registry::load(&dir).expect_err("model evidence cannot prove a general route");
+    assert!(
+        matches!(error, RegistryError::EvidenceScopeMismatch { .. }),
+        "{error}"
+    );
+}
+
+#[test]
+fn model_scoped_observations_cannot_support_unbound_contract_claims() {
+    let dir = dataset_dir("observation-model-to-unbound-contract");
+    valid_dataset(&dir);
+    let mut contract = serde_json::from_slice::<serde_json::Value>(
+        &std::fs::read(dir.join("contracts/example-cloud/model-x-chat.json"))
+            .expect("reads contract"),
+    )
+    .expect("parses contract");
+    contract["id"] = serde_json::json!("example-cloud/general-chat");
+    write(&dir, "contracts/example-cloud/general-chat.json", &contract);
+    let error = Registry::load(&dir).expect_err("model evidence cannot prove an unbound contract");
+    assert!(
+        matches!(error, RegistryError::EvidenceScopeMismatch { .. }),
+        "{error}"
     );
 }
 

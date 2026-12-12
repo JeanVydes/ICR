@@ -67,22 +67,19 @@ pub(crate) fn verify_registry_revision(
             "the Registry files on disk do not match the declared Git revision".to_owned(),
         ));
     }
-    let diff = Command::new("git")
-        .arg("-C")
-        .arg(&repository)
-        .args(["diff", "--quiet", &revision.to_string(), "--", relative])
-        .output()
-        .map_err(|error| CliError::Argument(format!("could not run git: {error}")))?;
-    if !diff.status.success() {
-        if diff.status.code() == Some(1) {
+    let git_registry = relative.replace(std::path::MAIN_SEPARATOR, "/");
+    for file in &expected {
+        let working_path = registry.join(file);
+        let working_bytes = std::fs::read(&working_path).map_err(|error| {
+            CliError::Argument(format!("reading {}: {error}", working_path.display()))
+        })?;
+        let object = format!("{revision}:{git_registry}/{file}");
+        let committed_bytes = git_bytes(&repository, &["cat-file", "blob", &object])?;
+        if working_bytes != committed_bytes {
             return Err(CliError::Argument(
                 "the Registry content on disk does not match the declared Git revision".to_owned(),
             ));
         }
-        return Err(CliError::Argument(format!(
-            "git diff failed: {}",
-            String::from_utf8_lossy(&diff.stderr).trim()
-        )));
     }
     Ok(repository)
 }
@@ -143,100 +140,4 @@ fn git_bytes(repository: &Path, arguments: &[&str]) -> Result<Vec<u8>, CliError>
 }
 
 #[cfg(test)]
-mod tests {
-    use std::{
-        fs,
-        path::{Path, PathBuf},
-        process::Command,
-        sync::atomic::{AtomicUsize, Ordering},
-    };
-
-    use icr::identity::RevisionId;
-
-    use super::verify_registry_revision;
-
-    static NEXT: AtomicUsize = AtomicUsize::new(0);
-
-    struct TestRepo(PathBuf);
-
-    impl TestRepo {
-        fn new() -> Self {
-            let id = NEXT.fetch_add(1, Ordering::Relaxed);
-            let root = std::env::temp_dir().join(format!(
-                "icr-registry-provenance-{}-{id}",
-                std::process::id()
-            ));
-            let _ = fs::remove_dir_all(&root);
-            fs::create_dir_all(root.join("registry")).expect("creates test repo");
-            run(&root, &["init", "-q"]);
-            run(&root, &["config", "user.name", "ICR test"]);
-            run(&root, &["config", "user.email", "icr@example.invalid"]);
-            fs::write(root.join("registry/manifest.json"), b"{}\n").expect("writes manifest");
-            run(&root, &["add", "registry/manifest.json"]);
-            run(&root, &["commit", "-qm", "fixture"]);
-            Self(root)
-        }
-
-        fn revision(&self) -> RevisionId {
-            let output = Command::new("git")
-                .arg("-C")
-                .arg(&self.0)
-                .args(["rev-parse", "HEAD"])
-                .output()
-                .expect("reads revision");
-            String::from_utf8(output.stdout)
-                .expect("UTF-8 revision")
-                .trim()
-                .parse()
-                .expect("valid revision")
-        }
-    }
-
-    impl Drop for TestRepo {
-        fn drop(&mut self) {
-            let _ = fs::remove_dir_all(&self.0);
-        }
-    }
-
-    fn run(root: &Path, args: &[&str]) {
-        assert!(
-            Command::new("git")
-                .arg("-C")
-                .arg(root)
-                .args(args)
-                .status()
-                .expect("runs Git")
-                .success()
-        );
-    }
-
-    #[test]
-    fn rejects_a_modified_tracked_registry_file_for_the_declared_base() {
-        let repo = TestRepo::new();
-        fs::write(
-            repo.0.join("registry/manifest.json"),
-            b"{\"edited\":true}\n",
-        )
-        .expect("edits manifest");
-        let error = verify_registry_revision(&repo.0.join("registry"), &repo.revision())
-            .expect_err("must reject content not present at the base revision");
-        assert!(
-            error
-                .to_string()
-                .contains("does not match the declared Git revision")
-        );
-    }
-
-    #[test]
-    fn rejects_an_untracked_file_inside_the_registry_dataset() {
-        let repo = TestRepo::new();
-        fs::write(repo.0.join("registry/extra.json"), b"{}\n").expect("adds extra file");
-        let error = verify_registry_revision(&repo.0.join("registry"), &repo.revision())
-            .expect_err("must reject an untracked dataset file");
-        assert!(
-            error
-                .to_string()
-                .contains("Registry files on disk do not match")
-        );
-    }
-}
+mod tests;

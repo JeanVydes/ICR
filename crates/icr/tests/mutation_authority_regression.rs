@@ -49,7 +49,7 @@ fn proposal(
         schema_version: PROPOSAL_SCHEMA_VERSION.to_owned(),
         id: "example/authority-regression-1".parse().expect("valid"),
         base: current(),
-        origin: ProposalOrigin::Human {
+        origin: ProposalOrigin::Contributor {
             contributor: "auditor".to_owned(),
         },
         created_at: "2026-06-01T00:00:00Z".parse().expect("valid"),

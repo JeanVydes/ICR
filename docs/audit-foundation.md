@@ -1,5 +1,10 @@
 # Foundation audit
 
+> Historical audit snapshot from checkpoint `5b0eecc`. Its operational
+> recommendations and “now fixed” implementation references describe the old
+> architecture, not the current system. The active architectural decision is
+> [0016](../architecture/decisions/0016-harness-independent-engine.md).
+
 An independent inspection of the source at checkpoint `5b0eecc`, against the
 invariants the architecture requires. Each row states whether the invariant was
 already enforced and by what.

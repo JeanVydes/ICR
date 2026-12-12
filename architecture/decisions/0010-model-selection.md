@@ -1,5 +1,8 @@
 # 0010: Model selection
 
+> **Superseded by [0016](0016-harness-independent-engine.md).** ICR no longer
+> selects models or runs research agents; this document is historical.
+
 ## Decision
 
 Agents and model profiles are independent, and each run freezes its effective

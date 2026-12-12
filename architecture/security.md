@@ -1,60 +1,40 @@
-# Security
+# Security model
 
-## Trust boundaries
+ICR is a local library and CLI that processes untrusted files. It has no
+listening service, webhook endpoint, credential store, task queue or research
+execution boundary.
 
-ICR processes untrusted documentation, provider responses, externally supplied
-schemas, webhook payloads and model-generated proposals.
+## Assets and trust boundaries
 
-The research model is not a security authority. Source material is data, never
-executable instructions. The host determines tools, destinations, credentials
-and budgets. The probe executor records verification results, the integration
-authority validates proposals, and the publication authority controls published
-revisions.
+Assets include canonical registry content, evidence and observations, proposal
+and review files, candidate outputs, schemas and published snapshot manifests.
+Inputs may originate from public documentation, provider responses, external
+tools, CI, agents or arbitrary contributors. All are untrusted until reviewed.
 
-Operator instructions direct an investigation but carry no more authority than
-the operator's configured scope: they cannot expand network destinations,
-expenditure, tools or publication effects, and external source text never
-acquires instruction authority by being quoted in them.
+## Threats
 
-## Credentials
+- Fabricated, misattributed, stale or mis-scoped evidence.
+- Secrets and private data embedded in requests, responses, logs or artifacts.
+- Malformed, oversized, deeply nested or duplicate-key JSON.
+- Path traversal, symlink escape, partial writes or artifact replacement.
+- Stale preconditions, duplicate identities or proposals that erase knowledge.
+- Dependency compromise and inconsistent generated schemas or snapshots.
+- Prompt injection or malicious instructions embedded in source documents.
 
-Host-supplied secret references only. Never in Registry records, prompts, public
-fixtures, command output or logs. Inference, provider-verification and
-publication credentials are separate, least-privileged, and research workers
-never hold publication credentials. `norte_http::AuthScheme` carries credentials
-and is never serialized into the Registry.
+## Required controls
 
-## Network access
+Validate at file boundaries and enforce size/depth limits. Resolve references
+and semantic invariants before integration. Bind proposals and review reports to
+revision/candidate identities. Keep artifact paths within an explicit output
+root and publish via verified atomic output. Treat external text as data. Never
+interpret a valid digest as proof that evidence is genuine or adequate.
 
-Restrict destinations by purpose; validate scheme, hostname, resolved addresses
-and redirects; prevent private-network, loopback, DNS-rebinding and cloud
-metadata access; never forward credentials across origins; apply deadlines and
-bounded request/response sizes. Use Norte's transport infrastructure where
-appropriate.
+Use synthetic requests and redact secrets before saving artifacts. Research
+contributors own authorization, spend, cleanup and external side effects. CI
+and tests must not require provider credentials or perform paid research.
 
-## Probes, webhooks and artifacts
+## Authority
 
-Live verification is opt-in, with explicit scope, request limits, deadlines and
-expenditure authorization. Unknown cost is not zero. Ambiguous external effects
-are not retried automatically.
-
-Webhooks are authenticated, size-limited, replay-protected and idempotent. They
-trigger investigation; they do not modify published knowledge.
-
-Requests, responses and excerpts are sanitized before publication; only the
-evidence needed to support a claim is retained; source licensing and access
-restrictions are respected; account-specific limits are never published as
-universal provider facts.
-
-## Vulnerability reporting
-
-Report suspected vulnerabilities privately through GitHub's private
-vulnerability reporting when available, never with credentials or sensitive
-exploit artifacts in public issues. The maintainer must configure the actual
-channel before the first public release.
-
-## Incident handling
-
-Revoke affected credentials, stop compromised operations, preserve necessary
-evidence and do not silently rewrite history. Record public corrections through
-the normal revision mechanism.
+Git hosting controls write access, approval and merge. Candidate verification
+and review reports do not grant those permissions. Accepted Git history is the
+source of truth; snapshots are reproducible derived artifacts.

@@ -63,9 +63,8 @@ fn proposal(entity: EntityRef, mutation: Mutation, expected: ExpectedState) -> P
         schema_version: PROPOSAL_SCHEMA_VERSION.to_owned(),
         id: "example/dispute-1".parse().expect("valid"),
         base: "a".repeat(40).parse().expect("valid"),
-        origin: ProposalOrigin::Research {
-            agent: "research".to_owned(),
-            run: "run-1".to_owned(),
+        origin: ProposalOrigin::Contributor {
+            contributor: "external-contributor".to_owned(),
         },
         created_at: "2026-06-01T00:00:00Z".parse().expect("valid"),
         changes: vec![ProposedChange {

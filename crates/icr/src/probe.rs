@@ -20,10 +20,8 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 mod execute;
-mod live;
 
 pub use execute::{ProbeAssertion, ProbeReport, RecordedResponse, assertions_by_name, execute};
-pub use live::{LiveProbeReport, SdkProbeReport};
 
 use crate::identity::ProbeId;
 

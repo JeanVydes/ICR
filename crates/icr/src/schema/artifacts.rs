@@ -9,7 +9,6 @@ use std::{path::Path, path::PathBuf};
 use thiserror::Error;
 
 use crate::{
-    contribution::ContributionState,
     evidence::{
         EvidenceIndex, EvidenceRef, EvidenceRefs, ObservationRecord, Source, SourceRevision,
     },
@@ -106,7 +105,6 @@ fn artifacts() -> Vec<Artifact> {
         artifact!("registry/candidate-id.schema.json", CandidateId),
         artifact!("registry/proposal.schema.json", Proposal),
         artifact!("registry/review-report.schema.json", ReviewReport),
-        artifact!("registry/contribution-state.schema.json", ContributionState),
         artifact!("registry/probe-spec.schema.json", ProbeSpec),
         artifact!("registry/probe-outcome.schema.json", ProbeOutcome),
     ]

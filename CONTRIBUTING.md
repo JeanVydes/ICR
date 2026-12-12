@@ -1,194 +1,83 @@
 # Contributing
 
-ICR separates software contributions from knowledge contributions.
-
-Both use the same authoritative repository and validation pipeline, but they
-have different security and review requirements.
-
-## 1. Integration line
-
-main is the sole permanent integration branch.
-
-Do not introduce dev, staging or maintenance as permanent development branches.
-
-Published revisions are identified through commits and release manifests, not
-long-lived branches.
-
-## 2. Software contributions
-
-Start from current origin/main.
-
-Create one temporary branch for a coherent objective:
-
-- feat/\<objective>
-- fix/\<objective>
-- refactor/\<objective>
-- docs/\<objective>
-- ci/\<objective>
-
-Inspect existing active workstreams before creating another branch.
-
-Coordinate overlapping changes.
-
-Run the applicable verification gates.
-
-Open a reviewed PR against main.
-
-Do not push directly to protected main.
-
-Merging requires maintainer authorization.
-
-## 3. Knowledge contributions
-
-Knowledge changes require evidence, explicit applicability and schema
-validation.
-
-Human contributors may propose data changes through pull requests.
-
-Research automation produces structured proposals and submits them to the
-integration authority.
-
-Automated researchers do not receive direct repository write access.
-
-The integrator groups compatible proposals into a temporary maintenance branch.
-
-Do not create one PR for every discovered property, agent or probe.
-
-Do not group unrelated changes merely to reduce PR count.
-
-## Unified knowledge contribution process
-
-All published knowledge changes enter main through pull requests.
-
-Human contributors edit canonical Registry records and provide supporting
-evidence.
-
-Automated researchers submit structured proposals. The integration authority
-validates their preconditions and materializes accepted candidate changes
-through pull requests.
-
-Both origins use the same semantic diff, deterministic checks, evidence review
-and verification requirements.
-
-Contributors are not required to use the research harness or manually create
-internal proposal records.
-
-Independent review runs against the exact candidate revision. Changes to the
-candidate invalidate earlier acceptance unless an explicitly verified
-review-reuse policy applies.
-
-Draft pull requests cannot be merged. Manual report-only and proposal-only runs
-do not create pull requests.
-
-Automatic merging is disabled by default. If explicitly authorized later, it
-applies only to eligible contributions that satisfy all required checks,
-reviews and publication preconditions.
-
-No researcher may bypass this process or directly publish changes to main.
-
-## 4. Review requirements
-
-Review the semantic diff, not only the textual diff.
-
-Confirm that:
-
-- Entities and references are valid.
-- Sources are traceable.
-- Claims match their evidence and applicability.
-- Unknown values have not been invented.
-- Contradictions have not been silently overwritten.
-- No secrets or private data are published.
-- Generated artifacts remain reproducible.
-- Historical states remain reconstructible.
-
-Software changes, schema changes, new wire semantics and security changes
-require explicit architectural review.
-
-## 5. Automated publication
-
-Automated data publication is disabled until the maintainer explicitly
-authorizes a defined policy.
-
-A successful agent run does not authorize publication.
-
-A successful CI run does not replace review of epistemic correctness.
-
-Automation may subsequently integrate eligible low-risk data changes under a
-narrowly scoped policy.
-
-The policy must not permit changes to executable code, schemas, validation
-rules, CI, credentials or security configuration.
-
-Publication credentials are not available to research agents or untrusted CI
-jobs.
-
-## 6. Concurrent development
-
-The orchestrator owns remote branch publication and pull requests.
-
-Subagents may use local worktrees or temporary integration branches when
-necessary.
-
-Do not publish every subagent's branch.
-
-Integrate accepted work into the authoritative branch for the objective.
-
-Resolve shared contracts before parallel implementation.
-
-## 7. Interruption safety
-
-Commit coherent checkpoints.
-
-Push accepted work to the active remote branch regularly.
-
-Record the exact published commit, unfinished objectives and verification
-status.
-
-Do not preserve unfinished work by merging it prematurely into main.
-
-Do not rely on stashes or detached HEADs as the sole record of implementation
-progress.
-
-## 8. Branch retirement
-
-After a successful merge:
-
-- Verify the resulting main and CI.
-- Confirm that meaningful changes are preserved.
-- Delete redundant temporary remote branches.
-- Remove clean, unnecessary worktrees.
-- Prune stale references.
-- Update the local integration reference.
-
-Before deleting a historical branch, verify ancestry, patch equivalence or
-semantic supersession as appropriate.
-
-Check whether the repository is shallow before relying on ancestry.
-
-Do not restore historical branches solely because their original commit IDs
-are absent after a squash or rebase.
-
-Do not use force pushes or destructive resets as routine recovery.
-
-## 9. Releases
-
-Registry data releases and software releases have independent version
-lifecycles.
-
-A release manifest identifies the schema version, exact dataset revision,
-artifact digests and relevant upstream semantic version.
-
-All published artifacts must be reproducible from their recorded inputs.
-
-Do not publish a snapshot from dirty or uncommitted source files.
-
-## 10. Architectural changes
-
-Significant changes to package boundaries, canonical types, durable formats,
-authority, security or resolution semantics require an architectural decision
-record.
-
-Do not introduce another framework or authority to simplify one implementation
-task.
-
-Read AGENTS.md and the relevant architecture specification before contributing.
+ICR accepts software, documentation, schema and knowledge contributions.
+Knowledge changes have evidence and semantic validation requirements; code and
+documentation changes use the ordinary Git workflow. Read [AGENTS.md](AGENTS.md)
+and [ARCHITECTURE.md](ARCHITECTURE.md) first.
+
+## Knowledge contribution workflow
+
+1. Start from a clean Git revision and record its full commit ID as the base.
+2. Inspect the relevant registry records and public schemas.
+3. Gather sources or externally executed observations. Preserve provenance,
+   applicable scope, times and limitations. Never store credentials.
+4. Create a proposal JSON using the public schema. Declare target identities,
+   base revision, preconditions and explicit mutations.
+5. Run proposal integration against that exact registry and revision. Resolve
+   validation errors; do not weaken the validator.
+6. Inspect the candidate identity and semantic diff. Check that prior claims,
+   schema IDs and evidence survive partial updates.
+7. Materialize the validated candidate explicitly and verify it by reloading
+   and validating the result.
+8. Include the proposal/evidence artifacts needed to reproduce the change in
+   the pull request. Explain evidence quality, scope, unknowns and conflicts.
+9. Rebase or reformulate if the base changed. Revalidate after any change to
+   the proposal or candidate.
+10. Request normal Git-host review. ICR does not create, approve or merge the
+    pull request.
+
+The CLI and Rust library call the same domain integration engine. The schemas
+are public so contributors using Python, shell, CI, another harness or a human
+editor can construct the same documents. See the [proposal guide](guide/src/contribution/proposals.md)
+and [external integration guide](guide/src/integrations/overview.md).
+
+## Evidence and research
+
+Research may be probabilistic and performed by any external method. The record
+ICR receives must distinguish what a source states, what an experiment
+observed, what can be concluded and what remains unknown. State whether a
+result came from documentation, raw protocol, a named SDK/version, semantic
+verification, transport testing or fixtures. Fixtures do not prove current
+remote behavior; a valid digest does not prove evidence authenticity.
+
+Use synthetic data. Do not expose credentials, private user data or unapproved
+provider responses. Avoid unapproved spend and destructive requests. Sanitize
+artifacts before contribution. Do not repeat an ambiguous non-idempotent action
+just to obtain a cleaner result. See the [evidence](guide/src/contribution/evidence.md)
+and [probe](guide/src/contribution/probes.md) guides.
+
+## Software and documentation contributions
+
+Use a focused branch and submit a reviewable pull request. Keep changes scoped,
+preserve the library/CLI boundary and avoid adding execution, scheduling,
+provider clients, daemon services, credentials or harness-specific APIs.
+
+For code, reuse domain primitives, use typed errors and add regression tests.
+For schemas, change the normative type and regenerate; do not hand-edit a
+generated schema. For documentation, verify links and commands against the
+actual CLI. Run formatting, lint, unit/integration/doctests, schema drift,
+registry validation, example checks, documentation build and dependency/security
+gates required by CI.
+
+## Review
+
+Reviewers inspect both textual and semantic diffs. Confirm the base/candidate
+identity, preconditions, references, source locators, evidence quality, scope,
+interpretation, conflicts, preservation of prior knowledge, secret handling and
+reproducibility. A review report may record findings against a candidate; Git
+hosting retains approval and merge authority. See the [review checklist](guide/src/contribution/reviewing.md).
+
+## Releases and publication
+
+Candidate exports are local/review artifacts and do not mean knowledge is
+published. Canonical snapshots are generated reproducibly from accepted Git
+revisions. Do not publish from dirty or uncommitted inputs. Verify manifests,
+schema version, source revision and artifact digests before distribution.
+
+## Architectural changes
+
+Changes to canonical types, integration semantics, source-of-truth boundaries,
+security or package responsibilities require an architecture decision. Update
+normative documentation and examples with the implementation. Do not introduce
+a parallel store, lifecycle, framework or compatibility wrapper for removed
+runtime behavior.

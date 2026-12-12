@@ -1,5 +1,8 @@
 # 0005: Specialized maintenance
 
+> **Superseded by [0016](0016-harness-independent-engine.md).** Retained only
+> as decision history; its maintenance harness is not current architecture.
+
 ## Decision
 
 Maintenance is a bounded, specialized research harness built directly on

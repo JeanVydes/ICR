@@ -59,7 +59,7 @@ fn proposal(pointer: &str, expected: ExpectedState, mutation: Mutation) -> Propo
         schema_version: PROPOSAL_SCHEMA_VERSION.to_owned(),
         id: "example/evidence-immutability-1".parse().expect("valid"),
         base: current(),
-        origin: ProposalOrigin::Human {
+        origin: ProposalOrigin::Contributor {
             contributor: "auditor".to_owned(),
         },
         created_at: "2026-06-01T00:00:00Z".parse().expect("valid"),
@@ -161,7 +161,7 @@ fn a_source_revision_cannot_be_rewritten() {
         schema_version: PROPOSAL_SCHEMA_VERSION.to_owned(),
         id: "example/evidence-immutability-2".parse().expect("valid"),
         base: current(),
-        origin: ProposalOrigin::Human {
+        origin: ProposalOrigin::Contributor {
             contributor: "auditor".to_owned(),
         },
         created_at: "2026-06-01T00:00:00Z".parse().expect("valid"),
@@ -209,7 +209,7 @@ fn a_new_source_can_be_admitted_but_existing_evidence_stays_immutable() {
             .parse()
             .expect("valid id"),
         base: current(),
-        origin: ProposalOrigin::Human {
+        origin: ProposalOrigin::Contributor {
             contributor: "auditor".to_owned(),
         },
         created_at: "2026-06-01T00:00:00Z".parse().expect("valid timestamp"),

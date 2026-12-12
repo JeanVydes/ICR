@@ -41,7 +41,7 @@ fn proposal(pointer: &str, expected: ExpectedState, mutation: Mutation) -> Propo
         schema_version: PROPOSAL_SCHEMA_VERSION.to_owned(),
         id: "example/transitions-1".parse().expect("valid"),
         base: current(),
-        origin: ProposalOrigin::Human {
+        origin: ProposalOrigin::Contributor {
             contributor: "auditor".to_owned(),
         },
         created_at: "2026-06-01T00:00:00Z".parse().expect("valid"),
@@ -122,9 +122,8 @@ fn establishing_unknown_knowledge_is_reported_as_establishment() {
         schema_version: PROPOSAL_SCHEMA_VERSION.to_owned(),
         id: "example/transitions-2".parse().expect("valid"),
         base: current(),
-        origin: ProposalOrigin::Research {
-            agent: "research".to_owned(),
-            run: "run-1".to_owned(),
+        origin: ProposalOrigin::Contributor {
+            contributor: "external-contributor".to_owned(),
         },
         created_at: "2026-06-01T00:00:00Z".parse().expect("valid"),
         changes: vec![ProposedChange {

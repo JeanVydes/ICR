@@ -493,40 +493,17 @@
       "type": "string"
     },
     "ProposalOrigin": {
-      "description": "Who or what produced a proposal.",
+      "description": "Who or what produced a proposal. The registry records attribution only; it\ndoes not identify or depend on the contributor's execution harness.",
       "oneOf": [
         {
-          "description": "A research run.",
-          "properties": {
-            "agent": {
-              "description": "The agent that produced it.",
-              "type": "string"
-            },
-            "kind": {
-              "const": "research",
-              "type": "string"
-            },
-            "run": {
-              "description": "The run's operational identity.",
-              "type": "string"
-            }
-          },
-          "required": [
-            "kind",
-            "agent",
-            "run"
-          ],
-          "type": "object"
-        },
-        {
-          "description": "A human contributor.",
+          "description": "A contributor, regardless of whether the work was manual or automated.",
           "properties": {
             "contributor": {
-              "description": "The contributor's identity.",
+              "description": "The contributor's attribution label.",
               "type": "string"
             },
             "kind": {
-              "const": "human",
+              "const": "contributor",
               "type": "string"
             }
           },

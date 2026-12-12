@@ -94,6 +94,31 @@ impl<'de> serde::Deserialize<'de> for Registry {
 }
 
 impl Registry {
+    /// Serializes a validated Registry into its canonical dataset file layout.
+    ///
+    /// The returned relative paths and pretty-printed JSON bytes are stable
+    /// for the same Registry and can be written by Rust consumers without
+    /// depending on the CLI.
+    ///
+    /// # Errors
+    ///
+    /// Returns the first JSON serialization error.
+    pub fn materialized_files(&self) -> Result<BTreeMap<String, Vec<u8>>, serde_json::Error> {
+        let mut files = BTreeMap::new();
+        insert_json(
+            &mut files,
+            "manifest.json",
+            &serde_json::json!({"schema_version":"0.1.0","format":"icr"}),
+        )?;
+        insert_records(&mut files, "providers", &self.providers)?;
+        insert_records(&mut files, "models", &self.models)?;
+        insert_records(&mut files, "offerings", &self.offerings)?;
+        insert_records(&mut files, "surfaces", &self.surfaces)?;
+        insert_records(&mut files, "contracts", &self.contracts)?;
+        insert_json(&mut files, "evidence.json", &self.evidence)?;
+        Ok(files)
+    }
+
     /// Loads and validates the dataset rooted at `path`.
     ///
     /// # Errors
@@ -188,6 +213,30 @@ impl Registry {
             observations: self.evidence.observations.len(),
         }
     }
+}
+
+fn insert_records<K, T>(
+    files: &mut BTreeMap<String, Vec<u8>>,
+    directory: &str,
+    records: &BTreeMap<K, T>,
+) -> Result<(), serde_json::Error>
+where
+    K: std::fmt::Display + Ord,
+    T: serde::Serialize,
+{
+    for (id, record) in records {
+        insert_json(files, &format!("{directory}/{id}.json"), record)?;
+    }
+    Ok(())
+}
+
+fn insert_json<T: serde::Serialize>(
+    files: &mut BTreeMap<String, Vec<u8>>,
+    path: &str,
+    value: &T,
+) -> Result<(), serde_json::Error> {
+    files.insert(path.to_owned(), serde_json::to_vec_pretty(value)?);
+    Ok(())
 }
 
 /// The counts a successful validation reports.

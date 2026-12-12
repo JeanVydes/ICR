@@ -1,0 +1,8 @@
+[book]
+title = "ICR Contributor Guide"
+authors = ["ICR contributors"]
+language = "en"
+src = "src"
+
+[build]
+build-dir = "../../target/guide"

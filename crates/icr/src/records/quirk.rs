@@ -52,6 +52,9 @@ pub enum QuirkRelation {
 /// The relation between two assertions.
 #[must_use]
 pub fn relate(left: &QuirkAssertion, right: &QuirkAssertion) -> QuirkRelation {
+    if left.surface != right.surface || left.operation != right.operation {
+        return QuirkRelation::Compatible;
+    }
     let first = left.deviation.value();
     let second = right.deviation.value();
     if category_index(first) != category_index(second) || first == second {

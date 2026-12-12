@@ -1,5 +1,9 @@
 # 0014: Directed research
 
+> **Superseded by [0016](0016-harness-independent-engine.md).** Research
+> direction and execution belong to external contributors; this document is
+> historical.
+
 ## Decision
 
 Research supports operator-directed natural-language instructions and

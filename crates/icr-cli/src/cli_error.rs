@@ -31,10 +31,4 @@ pub(crate) enum CliError {
     /// The review is not admissible.
     #[error(transparent)]
     Review(#[from] icr::review::ReviewError),
-    /// Persistent operational storage failed.
-    #[error(transparent)]
-    Store(#[from] icr::maintenance::StoreError),
-    /// Persistent scheduler failed.
-    #[error(transparent)]
-    Scheduler(#[from] icr::maintenance::scheduler::SchedulerError),
 }

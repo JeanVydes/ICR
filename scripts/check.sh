@@ -6,8 +6,6 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-eval "$(scripts/setup-sqlite.sh)"
-
 cargo +stable fmt --all -- --check
 
 cargo +stable clippy \
@@ -38,3 +36,5 @@ cargo +1.85.0 build --workspace --locked
 
 cargo deny check
 cargo machete
+
+python3 examples/contribution/proposal-cases.py

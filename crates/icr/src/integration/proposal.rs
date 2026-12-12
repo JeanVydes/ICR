@@ -73,20 +73,14 @@ impl FromStr for ProposalId {
     }
 }
 
-/// Who or what produced a proposal.
+/// Who or what produced a proposal. The registry records attribution only; it
+/// does not identify or depend on the contributor's execution harness.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum ProposalOrigin {
-    /// A research run.
-    Research {
-        /// The agent that produced it.
-        agent: String,
-        /// The run's operational identity.
-        run: String,
-    },
-    /// A human contributor.
-    Human {
-        /// The contributor's identity.
+    /// A contributor, regardless of whether the work was manual or automated.
+    Contributor {
+        /// The contributor's attribution label.
         contributor: String,
     },
 }

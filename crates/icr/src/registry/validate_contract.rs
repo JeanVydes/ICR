@@ -52,14 +52,26 @@ pub fn validate_contract(
     // agree: a listed operation with no route, transport or quirks described is
     // a claim without a source, and a described operation the contract does not
     // list can never be resolved.
-    let exposed: std::collections::BTreeSet<norte_types::InferenceOperation> =
-        contract.operations.iter().copied().collect();
-    let described: std::collections::BTreeSet<norte_types::InferenceOperation> = contract
-        .wire
-        .operations
-        .iter()
-        .map(|operation| operation.operation)
-        .collect();
+    let mut exposed = std::collections::BTreeSet::new();
+    for operation in &contract.operations {
+        if !exposed.insert(*operation) {
+            return Err(RegistryError::DuplicateOperation {
+                contract: id.clone(),
+                operation: operation.as_str().to_owned(),
+                collection: "operations",
+            });
+        }
+    }
+    let mut described = std::collections::BTreeSet::new();
+    for operation in &contract.wire.operations {
+        if !described.insert(operation.operation) {
+            return Err(RegistryError::DuplicateOperation {
+                contract: id.clone(),
+                operation: operation.operation.as_str().to_owned(),
+                collection: "wire.operations",
+            });
+        }
+    }
     if exposed != described {
         return Err(RegistryError::OperationMismatch {
             contract: id.clone(),

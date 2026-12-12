@@ -7,22 +7,17 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
-axum.workspace = true
-tokio.workspace = true
 norte-types.workspace = true
 norte-core.workspace = true
-reqwest.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-hmac.workspace = true
 schemars = { workspace = true, features = ["url2", "jiff02"] }
 thiserror.workspace = true
 url.workspace = true
 jiff.workspace = true
-rusqlite.workspace = true
 
 [target.'cfg(any(unix, windows))'.dependencies]
-rustix = { version = "1.1", features = ["fs"] }
+rustix.workspace = true
 
 sha2.workspace = true
 

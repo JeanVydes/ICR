@@ -1,13 +1,11 @@
 # Dependency policy for cargo-deny.
 #
 # Keep this list narrow: an allowed license must be compatible with the
-# project's MIT license, and an advisory ignore must carry a written reason.
+# project's MIT license.
 
 [advisories]
 version = 2
-ignore = [
-    { id = "RUSTSEC-2026-0459", reason = "ICR disables the bundled SQLite copy, links the reproducibly pinned upstream SQLite 3.55.0 build, and rejects older system libraries; multi-process leases require SQLite." },
-]
+ignore = []
 
 [licenses]
 version = 2

@@ -46,7 +46,7 @@ fn proposal(
         schema_version: PROPOSAL_SCHEMA_VERSION.to_owned(),
         id: "example/transitions-1".parse().expect("valid"),
         base: current(),
-        origin: ProposalOrigin::Human {
+        origin: ProposalOrigin::Contributor {
             contributor: "auditor".to_owned(),
         },
         created_at: "2026-06-01T00:00:00Z".parse().expect("valid"),
@@ -137,9 +137,8 @@ fn a_human_and_an_automated_contribution_obey_the_same_authority() {
         },
     );
     let mut automated = base.clone();
-    automated.origin = ProposalOrigin::Research {
-        agent: "research".to_owned(),
-        run: "run-1".to_owned(),
+    automated.origin = ProposalOrigin::Contributor {
+        contributor: "external-contributor".to_owned(),
     };
     let human_error = run(&registry, &base).expect_err("refused");
     let automated_error = run(&registry, &automated).expect_err("refused");

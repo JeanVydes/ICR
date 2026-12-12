@@ -111,7 +111,7 @@ fn overlap_work_is_bounded_by_the_change_limit() {
         schema_version: PROPOSAL_SCHEMA_VERSION.to_owned(),
         id: "example/overlap-bound-1".parse().expect("valid"),
         base: "a".repeat(40).parse().expect("valid"),
-        origin: ProposalOrigin::Human {
+        origin: ProposalOrigin::Contributor {
             contributor: "auditor".to_owned(),
         },
         created_at: "2026-06-01T00:00:00Z".parse().expect("valid"),

@@ -1,9 +1,6 @@
 use crate::{
     cli::{Cli, CliError, Command},
-    contribution, operations,
-    providers::subq::{self, SubqResearchExecutor},
-    research_runtime,
-    task_executor::TaskExecutorRegistry,
+    contribution,
 };
 
 /// Prints a value as pretty JSON.
@@ -49,7 +46,7 @@ fn export(
     clippy::too_many_lines,
     reason = "this is the exhaustive CLI command dispatch and delegates every operation"
 )]
-pub(crate) async fn execute(cli: Cli) -> Result<(), CliError> {
+pub(crate) fn execute(cli: Cli) -> Result<(), CliError> {
     match cli.command {
         Command::Validate { path } => {
             let registry = icr::Registry::load(&path)?;
@@ -132,121 +129,31 @@ pub(crate) async fn execute(cli: Cli) -> Result<(), CliError> {
             registry,
             revision,
             proposal,
-        } => contribution::integrate_proposal(&registry, &revision, &proposal),
-        Command::Review { review, candidate } => contribution::check_review(&review, &candidate),
-        Command::OpenPullRequest {
-            repository,
-            repo_path,
-            registry_dir,
-            remote,
-            base,
-            title,
-            body,
-            candidate,
-        } => contribution::open_github_pr(
-            &repository,
-            &repo_path,
-            &registry_dir,
-            &remote,
-            &base,
-            &title,
-            &body,
-            &candidate,
-        ),
-        Command::PublishCandidate {
-            repository,
-            repo_path,
-            registry_dir,
-            remote,
-            base,
-            pull_request,
-            candidate,
-            evidence_bundle,
             output,
-        } => contribution::publish_candidate_snapshot(
-            &repository,
-            &repo_path,
-            &registry_dir,
-            &remote,
-            &base,
-            pull_request,
-            &candidate,
-            &evidence_bundle,
-            &output,
-        ),
-        Command::SubqProbe { output } => {
-            tokio::task::spawn_blocking(move || subq::probe::execute_from_env(&output))
-                .await
-                .map_err(|error| CliError::Argument(format!("probe task failed: {error}")))?
-                .map_err(CliError::Argument)
-        }
-        Command::Schedule {
-            database,
-            id,
-            every_seconds,
-            base_revision,
-            registry,
-            payload,
-        } => operations::configure_schedule(
-            &database,
-            &id,
-            every_seconds,
-            &base_revision,
-            &registry,
-            &payload,
-        ),
-        Command::SubqResearch {
-            database,
-            id,
-            base_revision,
-            registry,
-        } => operations::enqueue_task(
-            &database,
-            &id,
-            &base_revision,
-            &registry,
-            subq::research_payload(),
-        ),
-        Command::Scheduler {
-            database,
-            registry,
-            output_dir,
-            poll_seconds,
-            lease_seconds,
-            workers,
-        } => {
-            let mut executors = TaskExecutorRegistry::default();
-            executors.register(SubqResearchExecutor::new(
-                registry,
-                database.clone(),
-                output_dir,
-            ));
-            operations::run_scheduler(database, poll_seconds, lease_seconds, workers, executors)
-                .await
-        }
-        Command::ServeWebhook {
-            listen,
-            database,
-            allowed_repositories,
-            allowed_reviewers,
-        } => {
-            let secret = std::env::var("GITHUB_WEBHOOK_SECRET")
-                .map_err(|_| CliError::Argument("GITHUB_WEBHOOK_SECRET is required".to_owned()))?;
-            operations::serve_webhook(
-                listen,
-                database,
-                secret,
-                allowed_repositories,
-                allowed_reviewers,
-            )
-            .await
-        }
-        Command::Research {
+        } => contribution::integrate_proposal(&registry, &revision, &proposal, output.as_deref()),
+        Command::ProposalValidate {
             registry,
             revision,
-            config,
+            proposal,
+        } => contribution::validate_proposal(&registry, &revision, &proposal),
+        Command::CandidateVerify {
+            candidate,
+            registry,
+        } => contribution::verify_candidate(&candidate, &registry),
+        Command::CandidateDiff {
+            candidate,
+            registry,
+        } => contribution::diff_candidate(&candidate, &registry),
+        Command::CandidateMaterialize {
+            candidate,
             output,
-        } => research_runtime::execute(&registry, &revision, &config, &output)
-            .map_err(CliError::Argument),
+            registry,
+        } => contribution::materialize_candidate(&candidate, &output, &registry),
+        Command::Review {
+            review,
+            candidate,
+            candidate_file,
+            registry,
+        } => contribution::check_review(&review, &candidate, &candidate_file, &registry),
     }
 }

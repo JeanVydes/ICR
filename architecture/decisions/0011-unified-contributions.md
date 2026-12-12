@@ -1,5 +1,9 @@
 # 0011: Unified contributions
 
+> **Partially superseded by [0016](0016-harness-independent-engine.md).** The
+> single proposal/candidate path remains; any internal researcher or automatic
+> GitHub lifecycle described below is historical.
+
 ## Decision
 
 Every authoritative knowledge change enters `main` through a pull request,

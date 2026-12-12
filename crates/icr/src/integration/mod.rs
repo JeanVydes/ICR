@@ -18,6 +18,7 @@ pub mod knowledge_document;
 mod mutation;
 mod mutation_apply;
 mod overlap;
+mod partial;
 mod proposal;
 mod semantic;
 
@@ -30,6 +31,7 @@ pub use entity::{EntityCollection, EntityRef, InvalidPointer, PropertyPointer, P
 pub use error::{ChangeDisposition, ChangeReport, IntegratedProposal, IntegrationError};
 pub use mutation::Mutation;
 pub use overlap::{MAX_CHANGES, Overlap, OverlapKind, overlaps};
+pub use partial::merge_partial;
 pub use proposal::{
     CandidateState, ExpectedState, MAX_PAYLOAD_BYTES, MAX_PAYLOAD_DEPTH, PROPOSAL_SCHEMA_VERSION,
     PayloadError, PropertyKnowledge, Proposal, ProposalId, ProposalOrigin, ProposalPayload,

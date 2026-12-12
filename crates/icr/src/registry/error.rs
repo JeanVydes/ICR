@@ -222,4 +222,14 @@ pub enum RegistryError {
         /// Operations it describes but does not list.
         described_only: Vec<String>,
     },
+    /// A contract repeats an operation in its exposed or wire descriptions.
+    #[error("contract {contract} describes operation `{operation}` more than once in {collection}")]
+    DuplicateOperation {
+        /// The contract.
+        contract: crate::identity::ContractId,
+        /// The repeated operation.
+        operation: String,
+        /// The collection containing the duplicate (`operations` or `wire.operations`).
+        collection: &'static str,
+    },
 }

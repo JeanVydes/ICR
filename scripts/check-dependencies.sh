@@ -27,10 +27,8 @@ by_name = {packages[member]["name"]: packages[member] for member in members}
 problems = []
 
 FORBIDDEN_REACHABLE = {"norte-code", "norte-code-cli", "terminalui", "raep"}
-# The ICR core now owns narrowly scoped operational adapters: SQLite stores
-# execution state, reqwest performs bounded live probes, and Axum accepts
-# authenticated GitHub events. These do not own accepted Registry knowledge.
-FORBIDDEN_CORE_DIRECT = {"icr-maintenance", "sqlx", "hyper"}
+# The core is a deterministic knowledge engine, not an operational service.
+FORBIDDEN_CORE_DIRECT = {"rusqlite", "sqlx", "hyper", "axum", "reqwest", "tokio"}
 APPROVED_MEMBERS = {"icr", "icr-cli"}
 NORTE_ORIGIN = "https://github.com/JeanVydes/Norte"
 

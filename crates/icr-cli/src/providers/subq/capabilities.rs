@@ -26,21 +26,21 @@ pub(super) fn append_observed_records(
 ) -> Result<(), String> {
     let mut surfaces = BTreeMap::<SurfaceId, ApiSurface>::new();
     for report in reports {
-        let Some((surface, route, route_value, assertions)) =
-            surface_observation(report, evidence)?
-        else {
+        let Some((surface, route, route_value, assertions)) = surface_observation(report)? else {
             continue;
         };
         let entry = surfaces
             .entry(surface.id.clone())
             .or_insert_with(|| surface.clone());
-        if let Some(route) = route.filter(|_| surface_scoped_observation(report, evidence)) {
-            let reference = passing_evidence(report, evidence, assertions)
-                .ok_or_else(|| "validated route lost its passing evidence".to_owned())?;
-            entry.routes.insert(
-                route,
-                Knowledge::Established(Claim::new(route_value.to_owned(), reference)),
-            );
+        if surface_scoped_observation(report, evidence) {
+            if let Some(route) = route {
+                if let Some(reference) = passing_evidence(report, evidence, assertions) {
+                    entry.routes.insert(
+                        route,
+                        Knowledge::Established(Claim::new(route_value.to_owned(), reference)),
+                    );
+                }
+            }
         }
     }
     for surface in surfaces.into_values() {
@@ -107,7 +107,6 @@ fn surface_scoped_observation(
 )]
 fn surface_observation(
     report: &icr::probe::LiveProbeReport,
-    evidence: &EvidenceIndex,
 ) -> Result<
     Option<(
         ApiSurface,
@@ -117,36 +116,36 @@ fn surface_observation(
     )>,
     String,
 > {
-    let (surface_id, endpoint, route, required) = match report.endpoint.as_str() {
+    let (surface_id, endpoint, route, required, wire) = match report.endpoint.as_str() {
         "/v1/chat/completions" => (
             "subq/chat",
             Some(Endpoint::Inference),
             "chat/completions",
             &["chat_message_shape"][..],
+            "openai.chat",
         ),
         "/v1/responses" => (
             "subq/responses",
             Some(Endpoint::Responses),
             "responses",
             &["responses_output_array", "responses_completed"][..],
+            "openai.responses",
         ),
         "/v1/systemone" => (
             "subq/systemone",
             Some(Endpoint::Decision),
             "systemone",
             &["named_choice"][..],
+            "subq.systemone",
         ),
-        "/v1/files" => ("subq/files", None, "", &["file_deleted"][..]),
+        "/v1/files" => ("subq/files", None, "", &["file_deleted"][..], "subq.files"),
         _ => return Ok(None),
     };
-    if passing_evidence(report, evidence, required).is_none() {
-        return Ok(None);
-    }
     let surface: SurfaceId = surface_id
         .parse()
         .map_err(|_| "invalid SubQ surface identity".to_owned())?;
     let wire =
-        WireFamily::new(report.wire.clone()).map_err(|_| "invalid probe wire family".to_owned())?;
+        WireFamily::new(wire.to_owned()).map_err(|_| "invalid SubQ wire family".to_owned())?;
     Ok(Some((
         ApiSurface {
             id: surface,

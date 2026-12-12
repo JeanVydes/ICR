@@ -8,6 +8,8 @@ use super::{
     git::{remote_ref, validate_relative_path},
 };
 
+const EVIDENCE_BUNDLE_LIMIT: usize = 64 * 1024 * 1024;
+
 /// Publishes a deterministic snapshot only after a current exact-candidate GitHub approval.
 #[allow(
     clippy::too_many_arguments,
@@ -69,7 +71,7 @@ pub(crate) fn publish_reviewed_snapshot(
     )?;
     let evidence_bytes = std::fs::read(evidence_bundle)
         .map_err(|_| argument("candidate evidence bundle is unavailable"))?;
-    if evidence_bytes.len() > 4 * 1024 * 1024 {
+    if evidence_bytes.len() > EVIDENCE_BUNDLE_LIMIT {
         return Err(argument("candidate evidence bundle exceeds the size limit"));
     }
     let mut artifacts = evidence_artifacts(&registry, &evidence_bytes)?;

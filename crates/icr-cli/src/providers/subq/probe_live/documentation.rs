@@ -105,7 +105,7 @@ async fn fetch_page(
     let request_bytes = serde_json::to_vec(&request).map_err(|_| SubqProbeError::InvalidJson)?;
     let response_sha256 = format!("{:x}", Sha256::digest(&bytes));
     let request_sha256 = format!("{:x}", Sha256::digest(&request_bytes));
-    let checks = if status == 200 && !bytes.is_empty() {
+    let checks = if status == 200 && valid_document(kind, content_type.as_deref(), &bytes) {
         vec![
             "official_docs_host".to_owned(),
             "nonempty_document".to_owned(),
@@ -167,6 +167,27 @@ async fn fetch_page(
         resource_cleanup: None,
     };
     Ok((report, bytes))
+}
+
+fn valid_document(kind: PageKind, content_type: Option<&str>, bytes: &[u8]) -> bool {
+    let is_html = content_type
+        .and_then(|value| value.split(';').next())
+        .is_some_and(|mime| {
+            matches!(
+                mime.trim().to_ascii_lowercase().as_str(),
+                "text/html" | "application/xhtml+xml"
+            )
+        });
+    if !is_html || bytes.is_empty() {
+        return false;
+    }
+    let body = String::from_utf8_lossy(bytes).to_ascii_lowercase();
+    let has_document_markup = ["<!doctype html", "<html", "<main", "<article"]
+        .iter()
+        .any(|marker| body.contains(marker));
+    let page_matches =
+        kind.matches.is_empty() || kind.matches.iter().any(|marker| body.contains(marker));
+    has_document_markup && page_matches
 }
 
 fn select_pages(urls: &[Url]) -> Vec<(PageKind, Url)> {

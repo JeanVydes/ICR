@@ -4,6 +4,8 @@ use super::{LiveProbeReport, SubqProbeError};
 use sha2::{Digest as _, Sha256};
 use url::Url;
 
+mod metadata;
+
 /// Builds canonical ICR evidence records from direct live responses.
 ///
 /// # Errors
@@ -215,7 +217,7 @@ fn make_assertions(report: &LiveProbeReport) -> Vec<icr::evidence::AssertionReco
     use icr::evidence::{AssertionOutcome, AssertionRecord};
     use std::collections::BTreeSet;
     let checks: BTreeSet<&str> = report.checks.iter().map(String::as_str).collect();
-    report
+    let mut assertions: Vec<_> = report
         .expected_assertions
         .iter()
         .map(|name| AssertionRecord {
@@ -241,7 +243,9 @@ fn make_assertions(report: &LiveProbeReport) -> Vec<icr::evidence::AssertionReco
                 }
             },
         })
-        .collect()
+        .collect();
+    assertions.extend(metadata::metadata_assertions(report));
+    assertions
 }
 
 fn stable_identity(parts: &[&str]) -> String {

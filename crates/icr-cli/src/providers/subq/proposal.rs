@@ -23,6 +23,8 @@ impl crate::research_candidate::ProposalBuilder for SubqProposalBuilder {
         evidence: &EvidenceIndex,
         reports: &[icr::probe::LiveProbeReport],
     ) -> Result<Proposal, String> {
+        let candidate_evidence = super::capabilities::candidate_evidence(base, evidence, reports)?;
+        let evidence = &candidate_evidence;
         let provider_id: norte_core::ProviderId = "subq"
             .parse()
             .map_err(|_| "invalid SubQ provider identity".to_owned())?;

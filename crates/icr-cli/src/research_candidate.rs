@@ -141,6 +141,7 @@ pub(crate) fn integrate_live_evidence(
         "proposal": proposal,
         "proposal_phases": proposals,
         "candidate_identity": integrated.identity,
+        "candidate_evidence_index": integrated.candidate.evidence(),
         "candidate_artifact": candidate_path,
         "semantic_changes": delta.changes,
         "native_evidence_artifacts": artifact_index,

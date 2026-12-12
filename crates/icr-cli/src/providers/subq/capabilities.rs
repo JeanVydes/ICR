@@ -17,6 +17,44 @@ use norte_types::Endpoint;
 
 mod generation;
 
+pub(super) fn candidate_evidence(
+    base: &icr::Registry,
+    evidence: &EvidenceIndex,
+    reports: &[icr::probe::LiveProbeReport],
+) -> Result<EvidenceIndex, String> {
+    let mut selected = base.evidence().clone();
+    let mut supported_surfaces: std::collections::BTreeSet<_> =
+        base.surfaces().keys().cloned().collect();
+    for report in reports {
+        if surface_observation(report, evidence)?.is_some() {
+            let report_evidence =
+                super::probe_live::evidence_index(std::slice::from_ref(report))
+                    .map_err(|error| format!("candidate evidence conversion failed: {error:?}"))?;
+            let observation = report_evidence
+                .observations
+                .values()
+                .next()
+                .ok_or_else(|| "report evidence omitted its observation".to_owned())?;
+            supported_surfaces.insert(observation.target.surface.clone());
+        }
+    }
+    for report in reports {
+        let report_evidence = super::probe_live::evidence_index(std::slice::from_ref(report))
+            .map_err(|error| format!("candidate evidence conversion failed: {error:?}"))?;
+        let observation = report_evidence
+            .observations
+            .values()
+            .next()
+            .ok_or_else(|| "report evidence omitted its observation".to_owned())?;
+        if supported_surfaces.contains(&observation.target.surface) {
+            selected.sources.extend(report_evidence.sources);
+            selected.revisions.extend(report_evidence.revisions);
+            selected.observations.extend(report_evidence.observations);
+        }
+    }
+    Ok(selected)
+}
+
 /// Adds surfaces and generation contracts whose supporting assertions passed.
 pub(super) fn append_observed_records(
     changes: &mut Vec<ProposedChange>,
@@ -26,7 +64,9 @@ pub(super) fn append_observed_records(
 ) -> Result<(), String> {
     let mut surfaces = BTreeMap::<SurfaceId, ApiSurface>::new();
     for report in reports {
-        let Some((surface, route, route_value, assertions)) = surface_observation(report)? else {
+        let Some((surface, route, route_value, assertions)) =
+            surface_observation(report, evidence)?
+        else {
             continue;
         };
         let entry = surfaces
@@ -107,6 +147,7 @@ fn surface_scoped_observation(
 )]
 fn surface_observation(
     report: &icr::probe::LiveProbeReport,
+    evidence: &EvidenceIndex,
 ) -> Result<
     Option<(
         ApiSurface,
@@ -141,6 +182,9 @@ fn surface_observation(
         "/v1/files" => ("subq/files", None, "", &["file_deleted"][..], "subq.files"),
         _ => return Ok(None),
     };
+    if passing_evidence(report, evidence, required).is_none() {
+        return Ok(None);
+    }
     let surface: SurfaceId = surface_id
         .parse()
         .map_err(|_| "invalid SubQ surface identity".to_owned())?;

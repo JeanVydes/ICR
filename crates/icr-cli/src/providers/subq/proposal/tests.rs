@@ -272,7 +272,7 @@ fn responses_capability_and_sdk_report_keep_distinct_scopes()
         200,
     )];
     let incomplete_proposal = candidate_proposal(&incomplete)?;
-    assert!(incomplete_proposal.changes.iter().any(|change| matches!(
+    assert!(!incomplete_proposal.changes.iter().any(|change| matches!(
         &change.target.entity,
         EntityRef::Surface(id) if id.as_str() == "subq/responses"
     )));

@@ -61,7 +61,7 @@ fn execute_bundle_with_token(
             errors.join(", ")
         ));
     }
-    let evidence_index = super::probe_live::evidence_index(&raw)
+    let mut evidence_index = super::probe_live::evidence_index(&raw)
         .map_err(|error| format!("evidence conversion failed: {error:?}"))?;
     let (proposal, proposal_phases, candidate) =
         if let Some((database, registry_path, base, run_id)) = context {
@@ -88,6 +88,13 @@ fn execute_bundle_with_token(
                     .ok_or_else(|| "candidate result omitted proposal phases".to_owned())?,
             )
             .map_err(|error| format!("decoding generated proposal phases: {error}"))?;
+            evidence_index = serde_json::from_value(
+                candidate
+                    .get("candidate_evidence_index")
+                    .cloned()
+                    .ok_or_else(|| "candidate result omitted its evidence index".to_owned())?,
+            )
+            .map_err(|error| format!("decoding candidate evidence index: {error}"))?;
             (Some(proposal), Some(phases), Some(candidate))
         } else {
             (None, None, None)

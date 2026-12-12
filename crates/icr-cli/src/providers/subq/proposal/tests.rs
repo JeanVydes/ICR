@@ -160,64 +160,6 @@ fn contains_established(value: &serde_json::Value) -> bool {
 }
 
 #[test]
-fn unsupported_and_indeterminate_assertions_remain_distinct_and_unclaimed()
--> Result<(), Box<dyn std::error::Error>> {
-    let reports = vec![
-        report(
-            4,
-            "subq/raw/chat/unsupported-temperature",
-            "/v1/chat/completions",
-            "openai.chat",
-            Some("subq-savant-1.4"),
-            &["precise_rejection:temperature"],
-            &["parameter_supported:temperature"],
-            "observed_unsupported_parameter",
-            400,
-        ),
-        report(
-            5,
-            "subq/raw/chat/authentication",
-            "/v1/chat/completions",
-            "openai.chat",
-            Some("subq-savant-1.4"),
-            &[],
-            &["response_has_id"],
-            "authentication_failure",
-            401,
-        ),
-    ];
-    let evidence = evidence_index(&reports)?;
-    let outcomes: Vec<_> = evidence
-        .observations
-        .values()
-        .flat_map(|observation| {
-            observation
-                .assertions
-                .iter()
-                .map(|assertion| &assertion.outcome)
-        })
-        .collect();
-    assert!(
-        outcomes
-            .iter()
-            .any(|outcome| matches!(outcome, AssertionOutcome::Failed { .. }))
-    );
-    assert!(
-        outcomes
-            .iter()
-            .any(|outcome| matches!(outcome, AssertionOutcome::Inconclusive { .. }))
-    );
-    let proposal = candidate_proposal(&reports)?;
-    assert!(
-        !proposal
-            .changes
-            .iter()
-            .any(|change| matches!(&change.target.entity, EntityRef::Contract(_)))
-    );
-    Ok(())
-}
-
-#[test]
 fn responses_capability_and_sdk_report_keep_distinct_scopes()
 -> Result<(), Box<dyn std::error::Error>> {
     let reports = vec![report(
@@ -291,3 +233,6 @@ mod candidate_capabilities;
 
 #[path = "tests/repeat_runs.rs"]
 mod repeat_runs;
+
+#[path = "tests/probe_failures.rs"]
+mod probe_failures;

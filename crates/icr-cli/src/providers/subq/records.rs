@@ -10,7 +10,9 @@ use icr::{
 };
 use serde_json::Value;
 
+mod array_merge;
 mod knowledge;
+use array_merge::merge_array;
 
 pub(super) fn add_or_merge_record<T: serde::Serialize>(
     base: &Value,
@@ -69,71 +71,6 @@ fn merge_value(
         (Value::Array(old), Value::Array(new)) => merge_array(old, new, entity, path, changes),
         _ => push_structural_set(existing, incoming, entity, path, changes),
     }
-}
-
-fn merge_array(
-    existing: &[Value],
-    incoming: &[Value],
-    entity: &EntityRef,
-    path: &[String],
-    changes: &mut Vec<ProposedChange>,
-) -> Result<(), String> {
-    if existing.len() == incoming.len() {
-        for (index, (old, new)) in existing.iter().zip(incoming).enumerate() {
-            let mut item_path = path.to_vec();
-            item_path.push(index.to_string());
-            merge_value(old, new, entity, &mut item_path, changes)?;
-        }
-        return Ok(());
-    }
-    if !existing.iter().any(contains_knowledge) && !incoming.iter().any(contains_knowledge) {
-        return push_structural_set(
-            &Value::Array(existing.to_vec()),
-            &Value::Array(incoming.to_vec()),
-            entity,
-            path,
-            changes,
-        );
-    }
-    if existing.len() > incoming.len()
-        || !existing.iter().all(is_knowledge_document)
-        || !incoming.iter().all(is_knowledge_document)
-    {
-        return conflict(entity, path);
-    }
-    let mut proposed = existing.to_vec();
-    let mut semantic = Vec::new();
-    for (index, (old, new)) in existing.iter().zip(incoming).enumerate() {
-        let mut item_path = path.to_vec();
-        item_path.push(index.to_string());
-        merge_knowledge(old, new, entity, &item_path, &mut semantic)?;
-    }
-    for (index, item) in incoming.iter().enumerate().skip(existing.len()) {
-        let mut placeholder = item.clone();
-        let mut item_path = path.to_vec();
-        item_path.push(index.to_string());
-        extract_new_knowledge(
-            &mut placeholder,
-            entity,
-            &item_path,
-            &mut Vec::new(),
-            &mut semantic,
-        )?;
-        proposed.push(placeholder);
-    }
-    changes.push(ProposedChange {
-        target: target(entity.clone(), path),
-        expected: ExpectedState::Present {
-            digest: canonical_digest(&Value::Array(existing.to_vec()))
-                .map_err(|error| error.to_string())?,
-        },
-        mutation: Mutation::Set {
-            payload: ProposalPayload::new(Value::Array(proposed))
-                .map_err(|error| error.to_string())?,
-        },
-    });
-    changes.extend(semantic);
-    Ok(())
 }
 
 fn set_new_value(

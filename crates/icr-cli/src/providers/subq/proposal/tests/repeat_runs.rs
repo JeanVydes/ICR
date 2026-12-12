@@ -210,3 +210,6 @@ fn integrate_phases(
     }
     Ok(current)
 }
+
+#[path = "repeat_runs/partial.rs"]
+mod partial;

@@ -35,4 +35,18 @@ pub enum SubqProbeError {
     /// Norte could not configure or consume the SDK integration probe.
     #[error("Norte SDK probe failed")]
     Sdk,
+    /// Norte reached the provider, which returned a normalized error.
+    #[error("Norte SDK provider response: {kind}, HTTP {status:?}")]
+    SdkProvider {
+        /// The safe, normalized Norte provider error category.
+        kind: String,
+        /// The provider's HTTP status, if one was received.
+        status: Option<u16>,
+    },
+    /// Norte refused the request before sending it.
+    #[error("Norte SDK rejected the probe request")]
+    SdkRequest,
+    /// The Norte transport or response decoder failed.
+    #[error("Norte SDK transport or decoding failed")]
+    SdkTransport,
 }

@@ -122,10 +122,7 @@ async fn consume_stream<M: norte_core::Model>(
         max_continuity_bytes: 16_384,
     };
     request.limits = limits;
-    let mut stream = adapter
-        .stream(request)
-        .await
-        .map_err(|_| SubqProbeError::Sdk)?;
+    let mut stream = adapter.stream(request).await.map_err(classify_sdk_error)?;
     let mut accumulator = StreamAccumulator::new(limits);
     let mut conversation_id = None;
     let mut stream_failed = false;
@@ -173,6 +170,20 @@ async fn consume_stream<M: norte_core::Model>(
         output_tokens: result.usage.output_tokens,
         resource_cleanup,
     })
+}
+
+fn classify_sdk_error(error: norte_core::Error) -> SubqProbeError {
+    match error {
+        norte_core::Error::Provider(provider) => SubqProbeError::SdkProvider {
+            kind: format!("{:?}", provider.kind),
+            status: provider.status,
+        },
+        norte_core::Error::InvalidInput(_)
+        | norte_core::Error::Capability { .. }
+        | norte_core::Error::Unsupported { .. }
+        | norte_core::Error::InvalidId(_) => SubqProbeError::SdkRequest,
+        _ => SubqProbeError::SdkTransport,
+    }
 }
 
 fn incomplete_report(scope: &str, resource_cleanup: Option<String>) -> SdkProbeReport {
@@ -226,7 +237,9 @@ fn classify_cleanup_status(status: reqwest::StatusCode) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{classify_cleanup_status, incomplete_report, safe_conversation_id};
+    use super::{
+        classify_cleanup_status, classify_sdk_error, incomplete_report, safe_conversation_id,
+    };
     use reqwest::StatusCode;
 
     #[test]
@@ -264,5 +277,26 @@ mod tests {
             report.resource_cleanup.as_deref(),
             Some("conversation_deleted_or_absent")
         );
+    }
+
+    #[test]
+    fn sdk_provider_error_is_classified_without_retaining_provider_message() {
+        let error = norte_core::Error::provider(
+            norte_core::ProviderError::new(
+                norte_core::ProviderErrorKind::InvalidRequest,
+                "sensitive provider response detail",
+            )
+            .with_status(400),
+        );
+        let classified = classify_sdk_error(error);
+        let display = classified.to_string();
+        assert!(matches!(
+            classified,
+            super::SubqProbeError::SdkProvider {
+                kind,
+                status: Some(400)
+            } if kind == "InvalidRequest"
+        ));
+        assert!(!display.contains("sensitive provider response detail"));
     }
 }

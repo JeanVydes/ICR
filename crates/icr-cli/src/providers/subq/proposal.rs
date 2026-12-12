@@ -1,5 +1,6 @@
 //! SubQ-specific evidence mapping into the provider-neutral proposal model.
 
+use super::records::add_or_merge_record;
 use icr::{
     Registry,
     evidence::EvidenceIndex,
@@ -43,7 +44,7 @@ impl crate::research_candidate::ProposalBuilder for SubqProposalBuilder {
             },
             lifecycle: Knowledge::Unknown,
         };
-        add_record_if_missing(
+        add_or_merge_record(
             &base_value,
             &mut changes,
             EntityRef::Provider(provider_id),
@@ -52,7 +53,7 @@ impl crate::research_candidate::ProposalBuilder for SubqProposalBuilder {
 
         super::capabilities::append_observed_records(&mut changes, &base_value, evidence, reports)?;
         for source in evidence.sources.values() {
-            add_record_if_missing(
+            add_or_merge_record(
                 &base_value,
                 &mut changes,
                 EntityRef::Source(source.id.clone()),
@@ -60,7 +61,7 @@ impl crate::research_candidate::ProposalBuilder for SubqProposalBuilder {
             )?;
         }
         for source_revision in evidence.revisions.values() {
-            add_record_if_missing(
+            add_or_merge_record(
                 &base_value,
                 &mut changes,
                 EntityRef::SourceRevision(source_revision.id.clone()),
@@ -68,7 +69,7 @@ impl crate::research_candidate::ProposalBuilder for SubqProposalBuilder {
             )?;
         }
         for observation in evidence.observations.values() {
-            add_record_if_missing(
+            add_or_merge_record(
                 &base_value,
                 &mut changes,
                 EntityRef::Observation(observation.id.clone()),
@@ -107,13 +108,20 @@ impl crate::research_candidate::ProposalBuilder for SubqProposalBuilder {
     ) -> Result<Vec<Proposal>, String> {
         let mut structural = self.build_proposal(base, revision, run_id, evidence, reports)?;
         let mut semantic_changes = Vec::new();
-        for change in &mut structural.changes {
+        let mut structural_changes = Vec::new();
+        for mut change in structural.changes.drain(..) {
+            if change.mutation.is_knowledge_operation() {
+                semantic_changes.push(change);
+                continue;
+            }
             let Mutation::Set { payload } = &change.mutation else {
+                structural_changes.push(change);
                 continue;
             };
             if !matches!(&change.expected, ExpectedState::Absent)
                 || !change.target.pointer.segments().is_empty()
             {
+                structural_changes.push(change);
                 continue;
             }
             let mut value = payload.as_value().clone();
@@ -127,6 +135,12 @@ impl crate::research_candidate::ProposalBuilder for SubqProposalBuilder {
             change.mutation = Mutation::Set {
                 payload: ProposalPayload::new(value).map_err(|error| error.to_string())?,
             };
+            structural_changes.push(change);
+        }
+        structural.changes = structural_changes;
+        if structural.changes.is_empty() {
+            structural.changes = semantic_changes;
+            return Ok(vec![structural]);
         }
         if semantic_changes.is_empty() {
             return Ok(vec![structural]);
@@ -149,39 +163,6 @@ impl crate::research_candidate::ProposalBuilder for SubqProposalBuilder {
 
 #[cfg(test)]
 mod tests;
-
-fn add_record_if_missing<T: serde::Serialize>(
-    base: &serde_json::Value,
-    changes: &mut Vec<ProposedChange>,
-    entity: EntityRef,
-    value: &T,
-) -> Result<(), String> {
-    let encoded = serde_json::to_value(value).map_err(|error| error.to_string())?;
-    let existing = entity
-        .segments()
-        .iter()
-        .try_fold(base, |value, segment| value.as_object()?.get(segment));
-    if let Some(existing) = existing {
-        if existing == &encoded {
-            return Ok(());
-        }
-        return Err(format!(
-            "existing {} conflicts with live research",
-            entity.address()
-        ));
-    }
-    changes.push(ProposedChange {
-        target: PropertyRef::new(
-            entity,
-            PropertyPointer::parse("").map_err(|_| "invalid root pointer".to_owned())?,
-        ),
-        expected: ExpectedState::Absent,
-        mutation: Mutation::Set {
-            payload: ProposalPayload::new(encoded).map_err(|error| error.to_string())?,
-        },
-    });
-    Ok(())
-}
 
 /// Replaces newly created established knowledge with `Unknown` and records a
 /// guarded semantic transition that can run after the containing record exists.

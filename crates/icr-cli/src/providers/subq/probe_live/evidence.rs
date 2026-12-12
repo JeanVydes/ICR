@@ -129,6 +129,7 @@ fn record_report(
         &report.scope,
         &report.request_sha256,
         &report.response_sha256,
+        &report.observed_at,
     ]);
     let observation_id: ObservationId = format!("subq/observation/{observation_identity}")
         .parse()

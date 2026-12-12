@@ -288,3 +288,6 @@ mod multisurface;
 
 #[path = "tests/candidate_capabilities.rs"]
 mod candidate_capabilities;
+
+#[path = "tests/repeat_runs.rs"]
+mod repeat_runs;

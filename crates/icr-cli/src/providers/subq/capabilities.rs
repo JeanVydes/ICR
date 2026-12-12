@@ -2,13 +2,11 @@
 
 use std::collections::BTreeMap;
 
+use super::records::add_or_merge_record;
 use icr::{
     evidence::{AssertionOutcome, EvidenceIndex, EvidenceRef, EvidenceRefs},
     identity::{OfferingId, SurfaceId},
-    integration::{
-        EntityRef, ExpectedState, Mutation, PropertyPointer, PropertyRef, ProposalPayload,
-        ProposedChange,
-    },
+    integration::{EntityRef, ProposedChange},
     knowledge::{Claim, Knowledge},
     records::{ApiSurface, Offering, OfferingBinding},
 };
@@ -84,7 +82,7 @@ pub(super) fn append_observed_records(
         }
     }
     for surface in surfaces.into_values() {
-        add_record_if_missing(
+        add_or_merge_record(
             base,
             changes,
             EntityRef::Surface(surface.id.clone()),
@@ -119,10 +117,10 @@ pub(super) fn append_observed_records(
         }
     }
     for (offering_id, offering) in offerings {
-        add_record_if_missing(base, changes, EntityRef::Offering(offering_id), &offering)?;
+        add_or_merge_record(base, changes, EntityRef::Offering(offering_id), &offering)?;
     }
     for contract in contracts {
-        add_record_if_missing(
+        add_or_merge_record(
             base,
             changes,
             EntityRef::Contract(contract.id.clone()),
@@ -215,6 +213,7 @@ fn passing_evidence(
     let response_artifact = format!("sha256:{}", report.response_sha256);
     let observation = evidence.observations.values().find(|observation| {
         observation.probe.as_str() == report.probe_id
+            && observation.observed_at.to_string() == report.observed_at
             && observation.artifacts.contains(&request_artifact)
             && observation.artifacts.contains(&response_artifact)
     })?;
@@ -237,37 +236,4 @@ fn passing_evidence(
     });
     let references = references.collect::<Option<Vec<_>>>()?;
     EvidenceRefs::new(references).ok()
-}
-
-fn add_record_if_missing<T: serde::Serialize>(
-    base: &serde_json::Value,
-    changes: &mut Vec<ProposedChange>,
-    entity: EntityRef,
-    value: &T,
-) -> Result<(), String> {
-    let encoded = serde_json::to_value(value).map_err(|error| error.to_string())?;
-    let existing = entity
-        .segments()
-        .iter()
-        .try_fold(base, |document, segment| document.as_object()?.get(segment));
-    if let Some(existing) = existing {
-        if existing == &encoded {
-            return Ok(());
-        }
-        return Err(format!(
-            "existing {} conflicts with live research",
-            entity.address()
-        ));
-    }
-    changes.push(ProposedChange {
-        target: PropertyRef::new(
-            entity,
-            PropertyPointer::parse("").map_err(|_| "invalid root pointer".to_owned())?,
-        ),
-        expected: ExpectedState::Absent,
-        mutation: Mutation::Set {
-            payload: ProposalPayload::new(encoded).map_err(|error| error.to_string())?,
-        },
-    });
-    Ok(())
 }

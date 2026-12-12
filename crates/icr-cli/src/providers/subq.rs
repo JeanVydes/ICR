@@ -10,6 +10,7 @@ mod capabilities;
 pub(crate) mod probe;
 pub(crate) mod probe_live;
 pub(crate) mod proposal;
+mod records;
 
 const KIND: &str = "subq_live";
 

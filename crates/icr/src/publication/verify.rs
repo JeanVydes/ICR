@@ -8,10 +8,9 @@
 //! Registry is a valid Registry graph, and that the manifest's dataset digest is
 //! the canonical digest of that Registry.
 //!
-//! Every input is bounded while it is read, not after: the manifest, the
-//! artifact count and the aggregate bytes all have limits, and each artifact is
-//! digested as it streams. Only the Registry bytes are retained for parsing.
-//! Only the Registry's bytes are retained, because they are parsed again.
+//! Every input is bounded while it is read: the manifest, artifact count,
+//! individual artifacts and aggregate artifact bytes all have limits. Only the
+//! Registry bytes are retained for parsing after their digest is checked.
 //!
 //! It does **not** establish authenticity. A manifest carries no signature and
 //! no publisher identity, so a snapshot that someone else produced
@@ -80,7 +79,12 @@ pub fn verify(output: &Path) -> Result<SnapshotManifest, PublicationError> {
             path: MANIFEST_ARTIFACT.to_owned(),
         });
     }
-    let manifest_bytes = read_bounded(&resolved_manifest, MAX_MANIFEST_BYTES)?;
+    let manifest_bytes = read_bounded(
+        &resolved_manifest,
+        MANIFEST_ARTIFACT,
+        MAX_MANIFEST_BYTES,
+        None,
+    )?;
     let manifest: SnapshotManifest =
         parse_unique(&manifest_bytes, Path::new(MANIFEST_ARTIFACT)).map_err(manifest_error)?;
     check_versions(&manifest)?;
@@ -123,9 +127,9 @@ fn check_versions(manifest: &SnapshotManifest) -> Result<(), PublicationError> {
 ///
 /// `manifest.json` is required at the root of the distribution and is read
 /// directly: it cannot list itself, because a manifest never contains its own
-/// digest. `registry.json` is required to be listed with a matching digest; its
-/// bytes are kept in `registry_bytes`, while every other artifact is only
-/// streamed through its digest.
+/// digest. `registry.json` is required to be listed with a matching digest; the
+/// bytes returned by that read are kept in `registry_bytes` for parsing, while
+/// other artifact bytes are dropped after digest verification.
 fn check_artifacts(
     manifest: &SnapshotManifest,
     directory: &Path,
@@ -145,17 +149,14 @@ fn check_artifacts(
                 path: artifact.path.clone(),
             });
         }
-        let digest = read_artifact(directory, &artifact.path, &mut total)?;
+        let (digest, bytes) = read_artifact(directory, &artifact.path, &mut total)?;
         if digest != artifact.digest {
             return Err(PublicationError::Corrupted {
                 path: artifact.path.clone(),
             });
         }
         if artifact.path == REGISTRY_ARTIFACT {
-            *registry_bytes = Some(read_bounded(
-                &directory.join(REGISTRY_ARTIFACT),
-                MAX_ARTIFACT_BYTES,
-            )?);
+            *registry_bytes = Some(bytes);
         }
     }
     if !seen.contains(REGISTRY_ARTIFACT) {

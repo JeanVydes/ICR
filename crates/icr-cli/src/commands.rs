@@ -9,7 +9,7 @@ pub(crate) fn print_json<T: serde::Serialize>(value: &T) -> Result<(), CliError>
     Ok(())
 }
 
-/// Publishes a snapshot and reports what happened.
+/// Exports the snapshot as ordinary files in a new directory.
 fn export(
     output: &std::path::Path,
     registry: &std::path::Path,
@@ -26,19 +26,42 @@ fn export(
     let schema_version =
         icr::ledger::RegistrySchemaVersion::new(icr::ledger::RegistrySchemaVersion::CURRENT)?;
     let snapshot = icr::publication::generate(&registry, schema_version, source_revision)?;
-    let outcome = icr::publication::publish(&snapshot, output)?;
+    std::fs::create_dir(output).map_err(|error| {
+        CliError::Argument(format!(
+            "creating snapshot directory {}: {error}",
+            output.display()
+        ))
+    })?;
+    let result: Result<(), CliError> = (|| {
+        for artifact in &snapshot.artifacts {
+            let path = output.join(artifact.path());
+            if let Some(parent) = path.parent() {
+                std::fs::create_dir_all(parent).map_err(|error| {
+                    CliError::Argument(format!(
+                        "creating snapshot directory {}: {error}",
+                        parent.display()
+                    ))
+                })?;
+            }
+            std::fs::write(&path, artifact.bytes()).map_err(|error| {
+                CliError::Argument(format!(
+                    "writing snapshot artifact {}: {error}",
+                    path.display()
+                ))
+            })?;
+        }
+        Ok(())
+    })();
+    if result.is_err() {
+        let _ = std::fs::remove_dir_all(output);
+    }
+    result?;
     println!(
-        "published {} artifacts to {} as generation {} (dataset digest {})",
+        "exported {} artifacts to {} (dataset digest {})",
         snapshot.artifacts.len(),
         output.display(),
-        outcome.generation(),
         snapshot.manifest.dataset_digest
     );
-    if let icr::publication::PublicationOutcome::PublishedWithCleanupFailure { error, .. } =
-        &outcome
-    {
-        eprintln!("warning: published, but cleanup failed: {error}");
-    }
     Ok(())
 }
 

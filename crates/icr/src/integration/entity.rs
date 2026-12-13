@@ -17,7 +17,7 @@ use crate::identity::{
 #[serde(tag = "kind", content = "id", rename_all = "snake_case")]
 pub enum EntityRef {
     /// A provider record.
-    Provider(norte_core::ProviderId),
+    Provider(norte::ProviderId),
     /// A global model record.
     Model(ModelKey),
     /// An offering.

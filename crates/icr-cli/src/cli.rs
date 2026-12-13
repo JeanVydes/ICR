@@ -59,7 +59,7 @@ pub(crate) enum Command {
         #[arg(long)]
         source_revision: Option<String>,
     },
-    /// Verifies a published distribution against its manifest.
+    /// Verifies a generated snapshot directory against its manifest.
     Verify {
         #[arg(default_value = "dist")]
         path: PathBuf,

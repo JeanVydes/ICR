@@ -9,15 +9,16 @@ Schemars from the canonical Rust types in one schema module.
 
 A handwritten schema drifts from the type it describes. Generating it from the
 representation makes drift a compile-and-CI failure instead of a silent
-publication defect.
+contract defect.
 
 ## Consequences
 
 - The dialect is spelled explicitly (Draft 2020-12) rather than inherited from a
   library default.
 - CI regenerates and compares committed artifacts.
-- Where a shared Norte type lacks `JsonSchema`, a narrow annotation describes
-  the existing serializer with round-trip tests, rather than duplicating it.
+- Shared Norte types that cross the JSON boundary use the schema support at the
+  pinned SDK revision; ICR does not define substitute schema types or
+  serialization annotations for them.
 - Schema generation and schema validation remain separate responsibilities.
 
 ## Invariants

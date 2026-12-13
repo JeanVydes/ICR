@@ -1,8 +1,7 @@
 # 0011: Unified contributions
 
 > **Partially superseded by [0016](0016-harness-independent-engine.md).** The
-> single proposal/candidate path remains; any internal researcher or automatic
-> GitHub lifecycle described below is historical.
+> shared proposal and Git review path remains current.
 
 ## Decision
 
@@ -17,11 +16,11 @@ different standards.
 
 ## Consequences
 
-- Human edits and agent proposals converge on the same candidate dataset.
-- `Proposal` remains an internal primitive for concurrency, not a second
-  publication mechanism.
-- Contribution policy (`ReportOnly`, `ProposalOnly`, `DraftPullRequest`,
-  `ReviewPullRequest`) has no direct-publication variant.
+- Human edits and externally prepared proposals converge on the same candidate
+  dataset.
+- `Proposal` is an input to deterministic integration, not a publication
+  mechanism or authority separate from Git.
+- Git hosting controls approval and merge.
 
 ## Invariants
 

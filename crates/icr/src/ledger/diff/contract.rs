@@ -81,14 +81,12 @@ fn compare_contract(
 /// Compares the supported operation list as a set.
 fn compare_operations(
     address: &ChangeAddress,
-    before: &[norte_types::InferenceOperation],
-    after: &[norte_types::InferenceOperation],
+    before: &[norte::InferenceOperation],
+    after: &[norte::InferenceOperation],
     sink: &mut ChangeSink,
 ) {
-    let first: std::collections::BTreeSet<&norte_types::InferenceOperation> =
-        before.iter().collect();
-    let second: std::collections::BTreeSet<&norte_types::InferenceOperation> =
-        after.iter().collect();
+    let first: std::collections::BTreeSet<&norte::InferenceOperation> = before.iter().collect();
+    let second: std::collections::BTreeSet<&norte::InferenceOperation> = after.iter().collect();
     for operation in second.difference(&first) {
         sink.push(SemanticChange::OperationSupportChanged {
             target: address.with_segments(&["operations"]),

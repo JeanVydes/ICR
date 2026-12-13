@@ -88,7 +88,7 @@ fn bindings_remain_per_surface() {
         "lifecycle": { "state": "unknown" }
     }))
     .expect("parses");
-    let model_ids: Vec<&norte_core::ModelId> = offering
+    let model_ids: Vec<&norte::ModelId> = offering
         .bindings
         .iter()
         .map(|binding: &OfferingBinding| &binding.model_id)

@@ -29,7 +29,7 @@ ICR does not acquire evidence or execute experiments. It does not manage model
 credentials, choose research models, run agents, schedule work, receive
 webhooks, create pull requests or authorize Git merges. External contributors
 own those activities. Git is the canonical authority for accepted knowledge;
-candidate and publication artifacts are derived from a declared revision.
+candidate and snapshot artifacts are derived from a declared revision.
 
 ## Principles
 
@@ -48,7 +48,7 @@ cargo run --locked -p icr-cli -- inspect --offering <offering-id>
 cargo run --locked -p icr-cli -- resolve --offering <offering-id> \
   --surface <surface-id> --operation generation --as-of 2026-01-01T00:00:00Z
 cargo run --locked -p icr-cli -- schema schema
-cargo run --locked -p icr-cli -- export --registry registry --output dist
+cargo run --locked -p icr-cli -- export --registry registry --output dist  # dist must not exist
 cargo run --locked -p icr-cli -- verify dist
 ```
 
@@ -64,7 +64,8 @@ available operations.
 ## Repository map
 
 - `crates/icr/`: typed knowledge, evidence, validation, resolution, proposal
-  integration, semantic diff and deterministic publication.
+  integration, semantic diff, and deterministic snapshot generation and
+  verification.
 - `crates/icr-cli/`: CLI composition over the public domain library.
 - `registry/`: canonical dataset, versioned only through Git.
 - `schema/`: public language-independent JSON Schemas generated from domain

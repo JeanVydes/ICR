@@ -20,8 +20,8 @@ icr candidate-materialize <candidate.json> --registry <base-registry> \
   --output <new-registry-directory>
 icr diff <before> <after> --from <revision> --to <revision>
 icr schema [output-directory]
-icr export --registry <path> --output <directory> [--source-revision <revision>]
-icr verify [distribution-directory]
+icr export --registry <path> --output <new-directory> [--source-revision <revision>]
+icr verify [snapshot-directory]
 icr review <review.json> --candidate <base-revision>@<digest> \
   --candidate-file <candidate.json> --registry <base-registry>
 ```
@@ -35,7 +35,9 @@ base. Candidate materialization writes a new Registry directory and refuses to
 replace an existing destination. `review` verifies the candidate export and
 binds the report to that exact candidate identity. Candidate inputs and exports
 are limited to 4 MiB; oversized exports are rejected before they are written.
-These operations create no canonical publication. No command starts an
+Snapshot export writes ordinary files; it does not coordinate writers, readers,
+retention or crash durability. These operations create no canonical authority.
+No command starts an
 investigator, sends provider requests, schedules work, serves a webhook or
 administers a pull request.
 

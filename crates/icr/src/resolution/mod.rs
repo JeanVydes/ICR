@@ -25,7 +25,7 @@ pub use provenance::ProvenanceError;
 use provenance::provenance;
 pub use route::route_endpoint;
 
-use norte_types::InferenceOperation;
+use norte::InferenceOperation;
 use thiserror::Error;
 
 use crate::{

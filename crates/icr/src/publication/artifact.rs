@@ -1,7 +1,7 @@
-//! Bounded reading of published artifacts.
+//! Bounded reading of snapshot artifacts.
 //!
 //! Every read is bounded while it happens, not after: an artifact's digest is
-//! computed as it streams, and no distribution is ever held in memory at once.
+//! computed as it streams, and the snapshot is never held in memory at once.
 
 use std::{
     fmt::Write as _,
@@ -9,7 +9,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use norte_core::Digest;
+use norte::Digest;
 use sha2::{Digest as _, Sha256};
 
 use super::{
@@ -17,10 +17,10 @@ use super::{
     verify::{MAX_ARTIFACT_BYTES, MAX_DISTRIBUTION_BYTES},
 };
 
-/// Digests one artifact, refusing anything outside the generation or
+/// Digests one artifact, refusing anything outside the directory or
 /// unbounded, and accounting its bytes against the distribution total.
 pub(super) fn read_artifact(
-    generation: &Path,
+    directory: &Path,
     path: &str,
     total: &mut u64,
 ) -> Result<Digest, PublicationError> {
@@ -34,16 +34,16 @@ pub(super) fn read_artifact(
             path: path.to_owned(),
         });
     }
-    let full = generation.join(relative);
-    // The path as it resolves must stay inside the pinned generation: a
+    let full = directory.join(relative);
+    // The path as it resolves must stay inside the snapshot directory: a
     // symlink to elsewhere is rejected rather than followed, even if its
     // content would digest correctly.
     let resolved = std::fs::canonicalize(&full).map_err(|source| PublicationError::Io {
         path: full.clone(),
         source,
     })?;
-    let root = std::fs::canonicalize(generation).map_err(|source| PublicationError::Io {
-        path: generation.to_owned(),
+    let root = std::fs::canonicalize(directory).map_err(|source| PublicationError::Io {
+        path: directory.to_owned(),
         source,
     })?;
     if !resolved.starts_with(&root) {

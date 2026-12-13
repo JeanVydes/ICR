@@ -1,6 +1,6 @@
 //! A descriptive contract: what one offering on one surface is known to do.
 
-use norte_types::InferenceOperation;
+use norte::InferenceOperation;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 

@@ -226,7 +226,7 @@ fn request() -> ResolutionRequest {
     ResolutionRequest {
         offering: "example-cloud/model-x".parse().expect("valid"),
         surface: "example-cloud/chat".parse().expect("valid"),
-        operation: norte_types::InferenceOperation::Generation,
+        operation: norte::InferenceOperation::Generation,
         conditions: Applicability::unrestricted(),
         as_of: "2026-06-01T00:00:00Z".parse().expect("valid"),
     }

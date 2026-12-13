@@ -162,13 +162,13 @@ pub(super) fn provenance(
 }
 
 /// The wire name of a modality, as the Registry spells it.
-fn modality_str(modality: norte_types::Modality) -> &'static str {
+fn modality_str(modality: norte::Modality) -> &'static str {
     match modality {
-        norte_types::Modality::Text => "text",
-        norte_types::Modality::Image => "image",
-        norte_types::Modality::Audio => "audio",
-        norte_types::Modality::Video => "video",
-        norte_types::Modality::Document => "document",
+        norte::Modality::Text => "text",
+        norte::Modality::Image => "image",
+        norte::Modality::Audio => "audio",
+        norte::Modality::Video => "video",
+        norte::Modality::Document => "document",
         // Norte's modality set is open: a new one is spelled by its JSON form.
         _ => "other",
     }

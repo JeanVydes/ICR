@@ -23,7 +23,7 @@ pub use validate_model::check_model_knowledge;
 
 use std::collections::BTreeMap;
 
-use norte_core::ProviderId;
+use norte::ProviderId;
 
 use crate::{
     evidence::EvidenceIndex,

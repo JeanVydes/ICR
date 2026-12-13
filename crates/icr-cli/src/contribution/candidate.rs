@@ -11,7 +11,7 @@ use serde::Serialize;
 
 use crate::cli::CliError;
 
-use super::{git, read_bounded, read_review, verify_registry_revision};
+use super::{read_bounded, read_review, verify_registry_revision};
 
 #[derive(Serialize, serde::Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -68,14 +68,8 @@ fn read_candidate(
     let candidate: CandidateExport = serde_json::from_slice(&bytes)?;
     let base = Registry::load(registry_path)?;
     let revision = candidate.candidate.base.clone();
-    let repository = verify_registry_revision(registry_path, &revision)?;
-    let mut semantics = Semantics::new();
-    for value in git(&repository, ["rev-list", "--all"])?.lines() {
-        if let Ok(known) = value.parse::<RevisionId>() {
-            semantics.record_revision(known);
-        }
-    }
-    semantics.record_revision(revision.clone());
+    verify_registry_revision(registry_path, &revision)?;
+    let semantics = Semantics::new();
     let replay = integrate(&base, &candidate.proposal, &revision, &semantics)?;
     if replay.identity != candidate.candidate {
         return Err(CliError::Argument(

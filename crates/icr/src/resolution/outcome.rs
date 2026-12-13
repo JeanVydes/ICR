@@ -6,7 +6,7 @@
 //! property remain applicable, and it says which property, which alternatives,
 //! under which scopes, with which evidence, and why.
 
-use norte_types::InferenceOperation;
+use norte::InferenceOperation;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
@@ -31,9 +31,9 @@ pub struct ResolvedContract {
     /// The contract that describes it.
     pub contract: ContractId,
     /// The provider's model identifier on that surface.
-    pub model_id: norte_core::ModelId,
+    pub model_id: norte::ModelId,
     /// The wire family.
-    pub wire: norte_core::WireFamily,
+    pub wire: norte::WireFamily,
     /// The operation.
     pub operation: InferenceOperation,
     /// The base URL, when known.

@@ -2,8 +2,9 @@
 
 use std::collections::BTreeMap;
 
+use norte::Modality;
 use norte_types::{
-    Modality, ReasoningFormat, ReasoningReplay, StreamFraming, StreamTermination, StreamUsageMode,
+    ReasoningFormat, ReasoningReplay, StreamFraming, StreamTermination, StreamUsageMode,
     ThinkingControl, ToolArgumentsFormat,
 };
 use schemars::JsonSchema;

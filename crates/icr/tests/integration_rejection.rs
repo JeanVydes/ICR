@@ -87,6 +87,41 @@ fn create_provider(provider: Provider) -> ProposedChange {
 }
 
 #[test]
+fn proposal_base_must_be_the_current_git_revision() {
+    let base = registry();
+    let mut stale = proposal(vec![rename_provider(
+        "stale base proposal",
+        provider_name_state(&base),
+    )]);
+    stale.base = "b".repeat(40).parse().expect("valid revision id");
+    let semantics = icr::integration::Semantics::new();
+    let error = icr::integration::integrate(
+        &base,
+        &stale,
+        &common::integration::fixture_revision(),
+        &semantics,
+    )
+    .expect_err("a process-local admission set cannot authorize a historic Git base");
+    assert!(
+        matches!(error, IntegrationError::UnknownBase { .. }),
+        "{error}"
+    );
+}
+
+#[test]
+fn changing_the_git_base_reuses_neither_a_proposal_identity_nor_admission() {
+    let first = proposal(vec![rename_provider("new base", ExpectedState::Absent)]);
+    let mut changed_base = first.clone();
+    changed_base.base = "b".repeat(40).parse().expect("valid revision id");
+    let mut admissions = icr::integration::Semantics::new();
+    admissions.admit(&first).expect("admits the first proposal");
+    assert!(matches!(
+        admissions.admit(&changed_base),
+        Err(IntegrationError::ProposalIdentityReused { .. })
+    ));
+}
+
+#[test]
 fn a_reference_to_a_nonexistent_entity_fails_the_candidate() {
     let base = registry();
     let change = ProposedChange {

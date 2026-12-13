@@ -17,8 +17,7 @@ pub fn integrate_now(
     base: &icr::Registry,
     proposal: &icr::integration::Proposal,
 ) -> Result<icr::integration::IntegratedProposal, icr::integration::IntegrationError> {
-    let mut semantics = icr::integration::Semantics::new();
-    semantics.record_revision(fixture_revision());
+    let semantics = icr::integration::Semantics::new();
     icr::integration::integrate(base, proposal, &fixture_revision(), &semantics)
 }
 
@@ -29,7 +28,6 @@ pub fn integrate_replay(
     proposal: &icr::integration::Proposal,
 ) -> Result<icr::integration::IntegratedProposal, icr::integration::IntegrationError> {
     let mut semantics = icr::integration::Semantics::new();
-    semantics.record_revision(fixture_revision());
     semantics.admit(proposal)?;
     icr::integration::integrate(base, proposal, &fixture_revision(), &semantics)
 }

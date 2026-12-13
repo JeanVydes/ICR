@@ -1,6 +1,6 @@
-//! Executing a probe against a local fixture.
+//! Evaluating a recorded observation against a probe specification.
 //!
-//! The executor evaluates a [`ProbeSpec`] against a recorded response and
+//! The evaluator compares a [`ProbeSpec`] with an observed response and
 //! produces an outcome that says exactly what was established. It never
 //! upgrades a failure into support: an authentication failure, a rate limit, a
 //! timeout or an unexpected shape is reported as itself.
@@ -16,9 +16,9 @@ use crate::{
     probe::{Expectation, ProbeOutcome, ProbeSpec},
 };
 
-/// One recorded response, as a probe consumes it.
+/// An observed provider response recorded for later evaluation.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct RecordedResponse {
+pub struct Observation {
     /// The HTTP status.
     pub status: u16,
     /// The parsed body, when it is JSON.
@@ -29,30 +29,30 @@ pub struct RecordedResponse {
 
 /// One assertion and what it concluded.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
-pub struct ProbeAssertion {
+pub struct EvaluatedAssertion {
     /// The assertion name from the specification.
     pub assertion: String,
     /// What was concluded.
     pub outcome: AssertionOutcome,
 }
 
-/// The result of executing one probe.
+/// The evaluation of a probe specification against one observation.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
-pub struct ProbeReport {
+pub struct ObservationEvaluation {
     /// The probe's identity.
     pub probe: crate::identity::ProbeId,
     /// The overall outcome.
     pub outcome: ProbeOutcome,
     /// Every assertion that was evaluated, in name order.
-    pub assertions: Vec<ProbeAssertion>,
+    pub assertions: Vec<EvaluatedAssertion>,
 }
 
-/// Executes `spec` against `response`.
+/// Evaluates `spec` against `response` without performing network activity.
 ///
 /// Every declared assertion is evaluated; the first contradiction decides the
 /// outcome, since one failing assertion already refutes the expectation.
 #[must_use]
-pub fn execute(spec: &ProbeSpec, response: &RecordedResponse) -> ProbeReport {
+pub fn evaluate_observation(spec: &ProbeSpec, response: &Observation) -> ObservationEvaluation {
     let mut assertions = Vec::new();
     let mut outcome = ProbeOutcome::Verified;
     for (name, expectation) in &spec.expectations {
@@ -60,12 +60,12 @@ pub fn execute(spec: &ProbeSpec, response: &RecordedResponse) -> ProbeReport {
         if overall != ProbeOutcome::Verified && outcome == ProbeOutcome::Verified {
             outcome = overall;
         }
-        assertions.push(ProbeAssertion {
+        assertions.push(EvaluatedAssertion {
             assertion: name.clone(),
             outcome: assertion_outcome,
         });
     }
-    ProbeReport {
+    ObservationEvaluation {
         probe: spec.id.clone(),
         outcome,
         assertions,
@@ -74,10 +74,7 @@ pub fn execute(spec: &ProbeSpec, response: &RecordedResponse) -> ProbeReport {
 
 /// Evaluates one expectation, returning its assertion outcome and any
 /// overall outcome it establishes.
-fn evaluate(
-    expectation: &Expectation,
-    response: &RecordedResponse,
-) -> (AssertionOutcome, ProbeOutcome) {
+fn evaluate(expectation: &Expectation, response: &Observation) -> (AssertionOutcome, ProbeOutcome) {
     match expectation {
         Expectation::Status { code } => {
             if response.status == *code {
@@ -180,7 +177,7 @@ fn resolve<'a>(document: &'a serde_json::Value, pointer: &str) -> Option<&'a ser
 
 /// The assertions of a report keyed by name, for lookup in tests and callers.
 #[must_use]
-pub fn assertions_by_name(report: &ProbeReport) -> BTreeMap<&str, &AssertionOutcome> {
+pub fn evaluations_by_name(report: &ObservationEvaluation) -> BTreeMap<&str, &AssertionOutcome> {
     report
         .assertions
         .iter()

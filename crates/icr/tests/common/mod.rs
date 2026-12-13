@@ -224,3 +224,19 @@ pub fn valid_dataset(dir: &std::path::Path) {
 pub mod diff;
 pub mod integration;
 pub mod records;
+
+/// Writes a generated snapshot as ordinary files for verification tests.
+#[allow(
+    dead_code,
+    reason = "shared helper is used by separate integration test binaries"
+)]
+pub fn write_snapshot(snapshot: &icr::publication::Snapshot, output: &std::path::Path) {
+    std::fs::create_dir_all(output).expect("creates snapshot directory");
+    for artifact in &snapshot.artifacts {
+        let path = output.join(artifact.path());
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent).expect("creates artifact directory");
+        }
+        std::fs::write(path, artifact.bytes()).expect("writes snapshot artifact");
+    }
+}

@@ -55,16 +55,9 @@ pub(crate) fn integrate_proposal(
     let revision: RevisionId = revision
         .parse()
         .map_err(|_| CliError::Argument(format!("invalid revision: {revision}")))?;
-    let repository = verify_registry_revision(registry, &revision)?;
+    verify_registry_revision(registry, &revision)?;
     let proposal = read_proposal(proposal_path)?;
-    let history_text = git(&repository, ["rev-list", "--all"])?;
-    let mut semantics = Semantics::new();
-    for value in history_text.lines() {
-        if let Ok(known) = value.parse::<RevisionId>() {
-            semantics.record_revision(known);
-        }
-    }
-    semantics.record_revision(revision.clone());
+    let semantics = Semantics::new();
     let integrated = integrate(&base, &proposal, &revision, &semantics)?;
     let diff = icr::ledger::diff(&base, &integrated.candidate, revision.clone(), revision)?;
     let document = candidate::CandidateExport {
@@ -84,7 +77,6 @@ pub(crate) fn integrate_proposal(
             "proposal": integrated.id,
             "candidate": integrated.identity,
             "candidate_export": output,
-            "base_matched": integrated.base_matched,
             "changes": integrated.reports.len(),
             "semantic_diff": diff,
         }))?
@@ -102,15 +94,8 @@ pub(crate) fn validate_proposal(
     let revision: RevisionId = revision
         .parse()
         .map_err(|_| CliError::Argument(format!("invalid revision: {revision}")))?;
-    let repository = verify_registry_revision(registry, &revision)?;
-    let history_text = git(&repository, ["rev-list", "--all"])?;
-    let mut semantics = Semantics::new();
-    for value in history_text.lines() {
-        if let Ok(known) = value.parse::<RevisionId>() {
-            semantics.record_revision(known);
-        }
-    }
-    semantics.record_revision(revision.clone());
+    verify_registry_revision(registry, &revision)?;
+    let semantics = Semantics::new();
     let proposal = read_proposal(proposal_path)?;
     let integrated = integrate(&base, &proposal, &revision, &semantics)?;
     println!(
@@ -119,7 +104,6 @@ pub(crate) fn validate_proposal(
             "valid": true,
             "proposal": integrated.id,
             "candidate": integrated.identity,
-            "base_matched": integrated.base_matched,
             "changes": integrated.reports.len(),
         }))?
     );

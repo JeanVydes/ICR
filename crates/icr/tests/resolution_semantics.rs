@@ -30,7 +30,7 @@ fn registry() -> Registry {
 }
 
 /// A request for `operation` on the fixture offering and surface.
-fn request(operation: norte_types::InferenceOperation) -> ResolutionRequest {
+fn request(operation: norte::InferenceOperation) -> ResolutionRequest {
     ResolutionRequest {
         offering: "example-cloud/model-x".parse().expect("valid"),
         surface: "example-cloud/chat".parse().expect("valid"),
@@ -109,18 +109,12 @@ fn a_non_generation_operation_resolves_without_generation_knowledge() {
         ),
     );
     let registry = Registry::load(&dir).expect("loads");
-    let outcome = resolve(
-        &registry,
-        &request(norte_types::InferenceOperation::Embeddings),
-    )
-    .expect("well formed");
+    let outcome =
+        resolve(&registry, &request(norte::InferenceOperation::Embeddings)).expect("well formed");
     let ResolutionOutcome::Resolved(contract) = outcome else {
         panic!("expected a resolved contract, got {outcome:?}");
     };
-    assert_eq!(
-        contract.operation,
-        norte_types::InferenceOperation::Embeddings
-    );
+    assert_eq!(contract.operation, norte::InferenceOperation::Embeddings);
     assert!(
         contract.generation.is_none(),
         "nothing is fabricated for a non-generation operation"
@@ -141,11 +135,8 @@ fn generation_still_requires_generation_knowledge() {
         ),
     );
     let registry = Registry::load(&dir).expect("loads");
-    let outcome = resolve(
-        &registry,
-        &request(norte_types::InferenceOperation::Generation),
-    )
-    .expect("well formed");
+    let outcome =
+        resolve(&registry, &request(norte::InferenceOperation::Generation)).expect("well formed");
     assert!(matches!(
         outcome,
         ResolutionOutcome::NotApplicable(NotApplicableReason::UnsupportedOperation { .. })
@@ -155,11 +146,8 @@ fn generation_still_requires_generation_knowledge() {
 #[test]
 fn provenance_does_not_lend_evidence_between_properties() {
     let registry = registry();
-    let outcome = resolve(
-        &registry,
-        &request(norte_types::InferenceOperation::Generation),
-    )
-    .expect("well formed");
+    let outcome =
+        resolve(&registry, &request(norte::InferenceOperation::Generation)).expect("well formed");
     let ResolutionOutcome::Resolved(contract) = outcome else {
         panic!("expected a resolved contract, got {outcome:?}");
     };
@@ -200,11 +188,8 @@ fn incompatible_applicable_quirks_are_a_typed_property_ambiguity() {
         ),
     );
     let registry = Registry::load(&dir).expect("loads: the conflict is knowledge");
-    let outcome = resolve(
-        &registry,
-        &request(norte_types::InferenceOperation::Generation),
-    )
-    .expect("well formed");
+    let outcome =
+        resolve(&registry, &request(norte::InferenceOperation::Generation)).expect("well formed");
     let ResolutionOutcome::Ambiguous(Ambiguity::Property(ambiguity)) = outcome else {
         panic!("expected a property ambiguity, got {outcome:?}");
     };
@@ -232,11 +217,8 @@ fn incompatible_applicable_quirks_are_a_typed_property_ambiguity() {
 #[test]
 fn a_disputed_knowledge_property_still_resolves_descriptively() {
     let registry = registry();
-    let outcome = resolve(
-        &registry,
-        &request(norte_types::InferenceOperation::Generation),
-    )
-    .expect("well formed");
+    let outcome =
+        resolve(&registry, &request(norte::InferenceOperation::Generation)).expect("well formed");
     let ResolutionOutcome::Resolved(contract) = outcome else {
         panic!("expected a resolved contract, got {outcome:?}");
     };

@@ -29,30 +29,28 @@ use crate::{
 /// Integrates `proposal` against `base`, which is the content of
 /// `current_revision`.
 ///
-/// The proposal's declared base may be an earlier known revision: independent
-/// changes are then rebased, and each change's own precondition decides whether
-/// it still applies.
+/// The declared base must be the current Git revision supplied by the caller.
+/// Integration does not maintain a parallel revision history.
 ///
 /// # Errors
 ///
-/// Returns [`IntegrationError`] for a malformed proposal, an unknown base, a
+/// Returns [`IntegrationError`] for a malformed proposal, a base mismatch, a
 /// reused identity, a failed precondition, an unauthorized mutation or an
 /// invalid candidate. Nothing is applied in any of those cases.
 pub fn integrate(
     base: &Registry,
     proposal: &Proposal,
     current_revision: &crate::identity::RevisionId,
-    history: &Semantics,
+    admissions: &Semantics,
 ) -> Result<crate::integration::IntegratedProposal, IntegrationError> {
     validate_shape(proposal)?;
-    let base_matches = &proposal.base == current_revision;
-    if !base_matches && !history.knows(&proposal.base) {
+    if &proposal.base != current_revision {
         return Err(IntegrationError::UnknownBase {
             base: proposal.base.to_string(),
             current: current_revision.to_string(),
         });
     }
-    match admission::decide(history, proposal)? {
+    match admission::decide(admissions, proposal)? {
         admission::Admission::First => {}
         admission::Admission::ExactReplay => {
             return Err(IntegrationError::AlreadyIntegrated {
@@ -63,7 +61,7 @@ pub fn integrate(
             return Err(IntegrationError::ProposalIdentityReused {
                 id: proposal.id.clone(),
                 admitted,
-                received: history.digest(proposal)?,
+                received: admissions.digest(proposal)?,
             });
         }
     }
@@ -141,7 +139,6 @@ pub fn integrate(
     );
     Ok(crate::integration::IntegratedProposal {
         id: proposal.id.clone(),
-        base_matched: base_matches,
         reports,
         candidate,
         identity,

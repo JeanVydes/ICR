@@ -8,7 +8,7 @@ Turning validated knowledge into an effective descriptive contract.
 pub struct ResolutionRequest {
     offering: OfferingId,
     surface: SurfaceId,
-    operation: norte_types::InferenceOperation,
+    operation: norte::InferenceOperation,
     conditions: ResolutionConditions,
     as_of: jiff::Timestamp,
 }

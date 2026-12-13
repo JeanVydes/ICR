@@ -99,6 +99,21 @@
           "type": "string"
         },
         {
+          "const": "files",
+          "description": "Manage provider files.",
+          "type": "string"
+        },
+        {
+          "const": "uploads",
+          "description": "Manage a provider file upload session.",
+          "type": "string"
+        },
+        {
+          "const": "batch_embedding",
+          "description": "Embed multiple inputs synchronously through a batch method.",
+          "type": "string"
+        },
+        {
           "const": "models",
           "description": "List provider models.",
           "type": "string"

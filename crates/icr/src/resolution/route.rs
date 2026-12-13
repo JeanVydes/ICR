@@ -1,6 +1,6 @@
 //! Mapping Norte operations onto its protocol route vocabulary.
 
-use norte_types::InferenceOperation;
+use norte::InferenceOperation;
 
 /// The endpoint a Norte operation is routed through, when it has one.
 ///

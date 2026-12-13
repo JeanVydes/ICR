@@ -14,7 +14,7 @@ pub(super) fn composite_identity(
     let path: Vec<_> = path.iter().map(String::as_str).collect();
     match (entity, path.as_slice()) {
         (EntityRef::Contract(_), ["wire", "operations"]) => {
-            let operation: norte_types::InferenceOperation = serde_json::from_value(
+            let operation: norte::InferenceOperation = serde_json::from_value(
                 value
                     .get("operation")
                     .cloned()

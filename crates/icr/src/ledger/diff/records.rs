@@ -21,8 +21,8 @@ use super::{
 
 /// Compares the providers by identity.
 pub(super) fn compare_providers(
-    before: &BTreeMap<norte_core::ProviderId, Provider>,
-    after: &BTreeMap<norte_core::ProviderId, Provider>,
+    before: &BTreeMap<norte::ProviderId, Provider>,
+    after: &BTreeMap<norte::ProviderId, Provider>,
     sink: &mut ChangeSink,
 ) -> Result<(), CanonicalError> {
     for (id, provider) in after {

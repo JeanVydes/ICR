@@ -2,23 +2,24 @@
 
 ## Decision
 
-The Registry owns knowledge; Norte owns inference execution and general
+The Registry owns provider knowledge; Norte owns inference execution and general
 semantics.
 
 ## Reason
 
-A registry of contracts describes what providers do. Executing inference,
-modeling messages, streaming and tool calls is Norte's responsibility. Mixing
-them would make the knowledge product depend on an execution stack and force
-duplicate vocabulary.
+The Registry describes provider behavior. Executing inference, modeling messages,
+streaming and tool calls belong to Norte. Keeping these responsibilities separate
+lets consumers use the knowledge engine without depending on an execution stack
+or copying shared vocabulary.
 
 ## Consequences
 
-- `icr` depends only on the smallest Norte semantic packages.
-- Execution integration, credentials and transport live outside `icr`.
+- `icr` consumes Norte's public facade for shared inference types and the
+  `norte-types` package only for shared vocabulary not exposed by that facade.
+- Execution adapters, credentials and transport live outside ICR.
 - General inference concepts are contributed upstream in Norte, not redefined.
 
 ## Invariants
 
-Published knowledge is consumable without the maintenance system, and no Norte
+Published knowledge is consumable without operational services, and no Norte
 package depends on ICR.

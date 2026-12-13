@@ -17,8 +17,8 @@ use std::collections::BTreeMap;
 use icr::{
     evidence::AssertionOutcome,
     probe::{
-        Expectation, ProbeClass, ProbeOutcome, ProbeSpec, RecordedResponse, assertions_by_name,
-        execute,
+        Expectation, Observation, ProbeClass, ProbeOutcome, ProbeSpec, evaluate_observation,
+        evaluations_by_name,
     },
 };
 
@@ -28,7 +28,7 @@ fn spec(expectations: BTreeMap<String, Expectation>) -> ProbeSpec {
         id: "generation/stream".parse().expect("valid"),
         version: "1".to_owned(),
         class: ProbeClass::RawProtocol,
-        operation: norte_types::InferenceOperation::Generation,
+        operation: norte::InferenceOperation::Generation,
         surface: "example-cloud/chat".to_owned(),
         request: serde_json::json!({}),
         expectations,
@@ -44,8 +44,8 @@ fn status(code: u16) -> BTreeMap<String, Expectation> {
 }
 
 /// A recorded response with `status`.
-fn response(status: u16) -> RecordedResponse {
-    RecordedResponse {
+fn response(status: u16) -> Observation {
+    Observation {
         status,
         body: serde_json::json!({}),
         framing: None,
@@ -54,14 +54,14 @@ fn response(status: u16) -> RecordedResponse {
 
 #[test]
 fn a_matching_response_is_verified() {
-    let report = execute(&spec(status(200)), &response(200));
+    let report = evaluate_observation(&spec(status(200)), &response(200));
     assert_eq!(report.outcome, ProbeOutcome::Verified);
     assert!(report.outcome.is_positive_evidence());
 }
 
 #[test]
 fn a_rate_limit_is_not_an_unsupported_capability() {
-    let report = execute(&spec(status(200)), &response(429));
+    let report = evaluate_observation(&spec(status(200)), &response(429));
     assert_eq!(report.outcome, ProbeOutcome::RateLimited);
     assert!(!report.outcome.says_unsupported());
     assert!(!report.outcome.is_positive_evidence());
@@ -69,28 +69,28 @@ fn a_rate_limit_is_not_an_unsupported_capability() {
 
 #[test]
 fn an_authentication_failure_is_not_an_unsupported_capability() {
-    let report = execute(&spec(status(200)), &response(401));
+    let report = evaluate_observation(&spec(status(200)), &response(401));
     assert_eq!(report.outcome, ProbeOutcome::AuthenticationFailure);
     assert!(!report.outcome.says_unsupported());
 }
 
 #[test]
 fn a_provider_outage_is_not_an_unsupported_capability() {
-    let report = execute(&spec(status(200)), &response(503));
+    let report = evaluate_observation(&spec(status(200)), &response(503));
     assert_eq!(report.outcome, ProbeOutcome::ProviderUnavailable);
     assert!(!report.outcome.says_unsupported());
 }
 
 #[test]
 fn an_explicit_refusal_of_the_route_is_unsupported() {
-    let report = execute(&spec(status(200)), &response(404));
+    let report = evaluate_observation(&spec(status(200)), &response(404));
     assert_eq!(report.outcome, ProbeOutcome::UnsupportedProbe);
     assert!(report.outcome.says_unsupported());
 }
 
 #[test]
 fn a_timeout_is_not_a_contradiction() {
-    let report = execute(&spec(status(200)), &response(408));
+    let report = evaluate_observation(&spec(status(200)), &response(408));
     assert_eq!(report.outcome, ProbeOutcome::Timeout);
     assert!(!matches!(report.outcome, ProbeOutcome::Contradicted { .. }));
 }
@@ -106,10 +106,10 @@ fn a_different_value_contradicts_the_expectation() {
     )]);
     let mut recorded = response(200);
     recorded.body = serde_json::json!({ "data": { "context_window": 65536 } });
-    let report = execute(&spec(expectations), &recorded);
+    let report = evaluate_observation(&spec(expectations), &recorded);
     assert!(matches!(report.outcome, ProbeOutcome::Contradicted { .. }));
     assert!(matches!(
-        assertions_by_name(&report).get("context"),
+        evaluations_by_name(&report).get("context"),
         Some(AssertionOutcome::Failed { .. })
     ));
 }
@@ -123,10 +123,10 @@ fn an_absent_value_is_inconclusive_not_a_contradiction() {
             value: serde_json::json!(131_072),
         },
     )]);
-    let report = execute(&spec(expectations), &response(200));
+    let report = evaluate_observation(&spec(expectations), &response(200));
     assert!(matches!(report.outcome, ProbeOutcome::Inconclusive { .. }));
     assert!(matches!(
-        assertions_by_name(&report).get("context"),
+        evaluations_by_name(&report).get("context"),
         Some(AssertionOutcome::Inconclusive { .. })
     ));
 }
@@ -139,9 +139,9 @@ fn a_non_streamed_response_skips_the_framing_assertion() {
             framing: "sse".to_owned(),
         },
     )]);
-    let report = execute(&spec(expectations), &response(200));
+    let report = evaluate_observation(&spec(expectations), &response(200));
     assert!(matches!(
-        assertions_by_name(&report).get("framing"),
+        evaluations_by_name(&report).get("framing"),
         Some(AssertionOutcome::Skipped { .. })
     ));
 }

@@ -1,6 +1,6 @@
 //! Commercial offerings and their per-surface bindings.
 
-use norte_core::{ModelId, ProviderId};
+use norte::{ModelId, ProviderId};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 

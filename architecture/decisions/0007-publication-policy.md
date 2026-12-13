@@ -1,5 +1,9 @@
 # 0007: Publication policy
 
+> **Superseded in its automation details by [0016](0016-harness-independent-engine.md).**
+> The enduring rule is that review and merge authority belong to Git hosting;
+> this record's research-run publication policy is historical.
+
 ## Decision
 
 Automated data changes and software modification have separate authorities.

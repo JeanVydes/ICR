@@ -16,8 +16,14 @@ thiserror.workspace = true
 url.workspace = true
 jiff.workspace = true
 
+[target.'cfg(any(unix, windows))'.dependencies]
+rustix.workspace = true
+
+sha2.workspace = true
+
 [dev-dependencies]
 regex = "1"
+
 
 [lints]
 workspace = true

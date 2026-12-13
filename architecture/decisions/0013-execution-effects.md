@@ -1,5 +1,8 @@
 # 0013: Execution effects
 
+> **Superseded by [0016](0016-harness-independent-engine.md).** ICR no longer
+> performs external research effects; this document is historical.
+
 ## Decision
 
 Research external effects and contribution policy are authorized independently.

@@ -9,14 +9,22 @@ use std::{path::Path, path::PathBuf};
 use thiserror::Error;
 
 use crate::{
-    evidence::{EvidenceIndex, EvidenceRef, EvidenceRefs, SourceRevision},
-    identity::{
-        ContractId, ModelKey, ObservationId, OfferingId, ProbeId, RevisionId, SchemaId, SourceId,
-        SourceRevisionId, SurfaceId,
+    evidence::{
+        EvidenceIndex, EvidenceRef, EvidenceRefs, ObservationRecord, Source, SourceRevision,
     },
-    knowledge::{Knowledge, Lifecycle},
-    records::{ApiSurface, ModelRecord, Offering, Provider},
+    identity::{
+        CandidateId, ContractId, ModelKey, ObservationId, OfferingId, ProbeId, RevisionId,
+        SchemaId, SourceId, SourceRevisionId, SurfaceId,
+    },
+    integration::Proposal,
+    knowledge::{Applicability, Knowledge, Lifecycle, ValidityInterval},
+    probe::{ProbeOutcome, ProbeSpec},
+    records::{
+        ApiSurface, Contract, GenerationContract, ModelRecord, Offering, Provider, QuirkAssertion,
+        WireContract,
+    },
     registry::{DatasetManifest, Registry},
+    review::ReviewReport,
 };
 
 /// One generated schema artifact.
@@ -65,6 +73,17 @@ fn artifacts() -> Vec<Artifact> {
         artifact!("registry/model.schema.json", ModelRecord),
         artifact!("registry/offering.schema.json", Offering),
         artifact!("registry/surface.schema.json", ApiSurface),
+        artifact!("registry/contract.schema.json", Contract),
+        artifact!("registry/wire.schema.json", WireContract),
+        artifact!("registry/quirk-assertion.schema.json", QuirkAssertion),
+        artifact!(
+            "registry/generation-contract.schema.json",
+            GenerationContract
+        ),
+        artifact!("registry/applicability.schema.json", Applicability),
+        artifact!("registry/validity-interval.schema.json", ValidityInterval),
+        artifact!("registry/source.schema.json", Source),
+        artifact!("registry/observation.schema.json", ObservationRecord),
         artifact!("registry/evidence.schema.json", EvidenceIndex),
         artifact!("registry/source-revision.schema.json", SourceRevision),
         artifact!("registry/dataset-manifest.schema.json", DatasetManifest),
@@ -83,6 +102,11 @@ fn artifacts() -> Vec<Artifact> {
         artifact!("registry/probe-id.schema.json", ProbeId),
         artifact!("registry/schema-id.schema.json", SchemaId),
         artifact!("registry/revision-id.schema.json", RevisionId),
+        artifact!("registry/candidate-id.schema.json", CandidateId),
+        artifact!("registry/proposal.schema.json", Proposal),
+        artifact!("registry/review-report.schema.json", ReviewReport),
+        artifact!("registry/probe-spec.schema.json", ProbeSpec),
+        artifact!("registry/probe-outcome.schema.json", ProbeOutcome),
     ]
 }
 

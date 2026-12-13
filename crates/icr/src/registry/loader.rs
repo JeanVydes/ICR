@@ -9,7 +9,7 @@ use serde::Deserialize;
 
 use crate::{
     evidence::EvidenceIndex,
-    registry::{ApiSurface, ModelRecord, Offering, Provider, Registry, RegistryError},
+    registry::{ApiSurface, Contract, ModelRecord, Offering, Provider, Registry, RegistryError},
 };
 
 /// The largest dataset file accepted, in bytes.
@@ -51,6 +51,9 @@ pub(super) fn load(path: &Path) -> Result<Registry, RegistryError> {
     let surfaces = collect(&path.join("surfaces"), |record: &ApiSurface| {
         record.id.clone()
     })?;
+    let contracts = collect(&path.join("contracts"), |record: &Contract| {
+        record.id.clone()
+    })?;
     let evidence_path = path.join("evidence.json");
     let evidence = if evidence_path.exists() {
         read_json::<EvidenceIndex>(&evidence_path)?
@@ -58,7 +61,7 @@ pub(super) fn load(path: &Path) -> Result<Registry, RegistryError> {
         EvidenceIndex::default()
     };
 
-    Registry::validate(providers, models, offerings, surfaces, evidence)
+    Registry::validate(providers, models, offerings, surfaces, contracts, evidence)
 }
 
 /// Reads one bounded JSON record.
@@ -66,7 +69,8 @@ pub(super) fn load(path: &Path) -> Result<Registry, RegistryError> {
 /// # Errors
 ///
 /// Returns [`RegistryError::Io`] when the record cannot be read,
-/// [`RegistryError::RecordTooLarge`] when it exceeds the accepted bound, and
+/// [`RegistryError::RecordTooLarge`] when it exceeds the accepted bound,
+/// [`RegistryError::DuplicateKey`] when an object repeats a key, and
 /// [`RegistryError::Malformed`] when it is not valid JSON of type `T`.
 pub fn read_json<T: for<'de> Deserialize<'de>>(path: &Path) -> Result<T, RegistryError> {
     let metadata = std::fs::metadata(path).map_err(|source| RegistryError::Io {
@@ -83,10 +87,7 @@ pub fn read_json<T: for<'de> Deserialize<'de>>(path: &Path) -> Result<T, Registr
         path: path.to_owned(),
         source,
     })?;
-    serde_json::from_slice(&bytes).map_err(|source| RegistryError::Malformed {
-        path: path.to_owned(),
-        source,
-    })
+    crate::registry::parse_unique(&bytes, path)
 }
 
 /// Reads every `*.json` record under `directory`, keyed by its identity field.

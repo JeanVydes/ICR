@@ -4,27 +4,111 @@ use std::collections::BTreeSet;
 
 use crate::{
     evidence::EvidenceIndex,
-    identity::{ModelKey, OfferingId, SurfaceId},
-    knowledge::Knowledge,
+    identity::{OfferingId, SurfaceId},
     records::Offering,
-    registry::{ModelIndex, OfferingIndex, ProviderIndex, Registry, RegistryError, SurfaceIndex},
+    registry::{
+        ContractIndex, ModelIndex, OfferingIndex, ProviderIndex, Registry, RegistryError,
+        SurfaceIndex, check_knowledge_evidence, check_model_knowledge,
+    },
+};
+
+use super::validate_contract::{validate_contract, validate_contract_evidence_scopes};
+use super::validate_evidence::{
+    EvidenceScope, check_evidence_index, check_knowledge_evidence_scope, check_observation_targets,
 };
 
 /// Validates parsed records as one coherent graph.
-pub(super) fn validate(
+///
+/// # Errors
+///
+/// Returns the first [`RegistryError`] found: an identity mismatch, a dangling
+/// or inconsistent reference, a duplicate binding, an unbound offering, or an
+/// evidence reference that does not exist.
+pub fn validate_registry(
     providers: ProviderIndex,
     models: ModelIndex,
     offerings: OfferingIndex,
     surfaces: SurfaceIndex,
+    contracts: ContractIndex,
     evidence: EvidenceIndex,
 ) -> Result<Registry, RegistryError> {
-    check_keys(&providers, &models, &surfaces)?;
+    check_keys(&providers, &models, &surfaces, &contracts, &evidence)?;
     for (id, offering) in &offerings {
-        validate_offering(id, offering, &providers, &models, &surfaces)?;
+        validate_offering(
+            id, offering, &providers, &models, &surfaces, &contracts, &evidence,
+        )?;
+    }
+    for (id, contract) in &contracts {
+        validate_contract(id, contract, &surfaces, &evidence)?;
     }
     check_provider_references(&providers, &surfaces, &evidence)?;
+    check_evidence_index(&evidence)?;
+    check_observation_targets(&evidence, &providers, &surfaces)?;
+    for (id, offering) in &offerings {
+        let scopes: Vec<_> = offering
+            .bindings
+            .iter()
+            .map(|binding| EvidenceScope::for_binding(&offering.provider, binding))
+            .collect();
+        check_knowledge_evidence_scope(
+            &offering.model,
+            &evidence,
+            &format!("offering {id} model"),
+            &scopes,
+        )?;
+        check_knowledge_evidence_scope(
+            &offering.lifecycle,
+            &evidence,
+            &format!("offering {id} lifecycle"),
+            &scopes,
+        )?;
+    }
+    for (id, contract) in &contracts {
+        validate_contract_evidence_scopes(id, contract, &offerings, &surfaces, &evidence)?;
+    }
+    for (key, model) in &models {
+        check_knowledge_evidence(
+            &model.lifecycle,
+            &evidence,
+            &format!("model {key} lifecycle"),
+        )?;
+    }
+    for (id, provider) in &providers {
+        check_knowledge_evidence(
+            &provider.lifecycle,
+            &evidence,
+            &format!("provider {id} lifecycle"),
+        )?;
+    }
+    for (id, surface) in &surfaces {
+        check_knowledge_evidence(
+            &surface.base_url,
+            &evidence,
+            &format!("surface {id} base url"),
+        )?;
+        let scope = [EvidenceScope::for_surface(&surface.provider, id)];
+        check_knowledge_evidence_scope(
+            &surface.base_url,
+            &evidence,
+            &format!("surface {id} base url"),
+            &scope,
+        )?;
+        for (endpoint, route) in &surface.routes {
+            check_knowledge_evidence(
+                route,
+                &evidence,
+                &format!("surface {id} route {}", endpoint.as_str()),
+            )?;
+            check_knowledge_evidence_scope(
+                route,
+                &evidence,
+                &format!("surface {id} route {}", endpoint.as_str()),
+                &scope,
+            )?;
+        }
+    }
     Ok(Registry::from_validated(
-        providers, models, offerings, surfaces, evidence,
+        providers, models, offerings, surfaces, contracts, evidence,
     ))
 }
 
@@ -33,6 +117,8 @@ fn check_keys(
     providers: &ProviderIndex,
     models: &ModelIndex,
     surfaces: &SurfaceIndex,
+    contracts: &ContractIndex,
+    evidence: &EvidenceIndex,
 ) -> Result<(), RegistryError> {
     for (key, provider) in providers {
         if key != &provider.id {
@@ -58,6 +144,38 @@ fn check_keys(
             });
         }
     }
+    for (id, contract) in contracts {
+        if id != &contract.id {
+            return Err(RegistryError::KeyMismatch {
+                path: format!("contracts/{id}"),
+                declared: contract.id.to_string(),
+            });
+        }
+    }
+    for (id, revision) in &evidence.revisions {
+        if id != &revision.id {
+            return Err(RegistryError::EvidenceKeyMismatch {
+                path: format!("evidence revisions/{id}"),
+                declared: revision.id.to_string(),
+            });
+        }
+    }
+    for (id, source) in &evidence.sources {
+        if id != &source.id {
+            return Err(RegistryError::EvidenceKeyMismatch {
+                path: format!("evidence sources/{id}"),
+                declared: source.id.to_string(),
+            });
+        }
+    }
+    for (id, observation) in &evidence.observations {
+        if id != &observation.id {
+            return Err(RegistryError::EvidenceKeyMismatch {
+                path: format!("evidence observations/{id}"),
+                declared: observation.id.to_string(),
+            });
+        }
+    }
     Ok(())
 }
 
@@ -73,6 +191,8 @@ pub fn validate_offering(
     providers: &ProviderIndex,
     models: &ModelIndex,
     surfaces: &SurfaceIndex,
+    contracts: &ContractIndex,
+    evidence: &EvidenceIndex,
 ) -> Result<(), RegistryError> {
     if id != &offering.id {
         return Err(RegistryError::KeyMismatch {
@@ -87,6 +207,17 @@ pub fn validate_offering(
         });
     }
     check_model_knowledge(&offering.model, models, &format!("offering {id} model"))?;
+    check_knowledge_evidence(&offering.model, evidence, &format!("offering {id} model"))?;
+    check_knowledge_evidence(
+        &offering.lifecycle,
+        evidence,
+        &format!("offering {id} lifecycle"),
+    )?;
+    if offering.bindings.is_empty() {
+        return Err(RegistryError::UnboundOffering {
+            offering: id.clone(),
+        });
+    }
     let mut bound: BTreeSet<&SurfaceId> = BTreeSet::new();
     for binding in &offering.bindings {
         let Some(surface) = surfaces.get(&binding.surface) else {
@@ -110,11 +241,30 @@ pub fn validate_offering(
             });
         }
     }
+    // Referential checks follow the structural ones, so a malformed binding is
+    // reported as malformed before its target is looked up.
+    for binding in &offering.bindings {
+        let Some(contract) = contracts.get(&binding.contract) else {
+            return Err(RegistryError::MissingReference {
+                from: format!("offering {id} binding"),
+                to: format!("contract {}", binding.contract),
+            });
+        };
+        // A binding selects a surface; the contract it names must describe
+        // that same surface, or the effective contract would combine routes,
+        // wire semantics and quirks of unrelated surfaces.
+        if contract.surface != binding.surface {
+            return Err(RegistryError::ContractSurfaceMismatch {
+                offering: id.clone(),
+                binding_surface: binding.surface.clone(),
+                contract: binding.contract.clone(),
+                contract_surface: contract.surface.clone(),
+            });
+        }
+    }
     Ok(())
 }
 
-/// Checks that surfaces and documentation belong to existing providers and
-/// sources.
 fn check_provider_references(
     providers: &ProviderIndex,
     surfaces: &SurfaceIndex,
@@ -143,39 +293,4 @@ fn check_provider_references(
         }
     }
     Ok(())
-}
-
-/// Checks every established or disputed model reference of a knowledge value.
-///
-/// # Errors
-///
-/// Returns [`RegistryError::MissingReference`] when a referenced model is not in
-/// the dataset.
-pub fn check_model_knowledge(
-    knowledge: &Knowledge<ModelKey>,
-    models: &ModelIndex,
-    context: &str,
-) -> Result<(), RegistryError> {
-    match knowledge {
-        Knowledge::Unknown => Ok(()),
-        Knowledge::Established(claim) => check_model(claim.value(), models, context),
-        Knowledge::Disputed(dispute) => {
-            for alternative in dispute.alternatives() {
-                check_model(alternative.value(), models, context)?;
-            }
-            Ok(())
-        }
-    }
-}
-
-/// Checks one model key reference.
-fn check_model(key: &ModelKey, models: &ModelIndex, context: &str) -> Result<(), RegistryError> {
-    if models.contains_key(key) {
-        Ok(())
-    } else {
-        Err(RegistryError::MissingReference {
-            from: context.to_owned(),
-            to: format!("model {key}"),
-        })
-    }
 }

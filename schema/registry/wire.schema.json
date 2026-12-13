@@ -1,0 +1,586 @@
+{
+  "$defs": {
+    "Claim": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "$ref": "#/$defs/OperationTransport",
+          "description": "The candidate value."
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Claim2": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "$ref": "#/$defs/ExecutionMode",
+          "description": "The candidate value."
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "description": "A reference to the evidence supporting a claim.",
+      "oneOf": [
+        {
+          "description": "A specific location within a source revision.",
+          "properties": {
+            "kind": {
+              "const": "source",
+              "type": "string"
+            },
+            "locator": {
+              "$ref": "#/$defs/SourceLocator",
+              "description": "Location within that revision."
+            },
+            "revision": {
+              "$ref": "#/$defs/SourceRevisionId",
+              "description": "Captured source revision."
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "locator"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An assertion evaluated by a recorded observation.",
+          "properties": {
+            "assertion": {
+              "description": "Assertion identifier within the observation.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "observation",
+              "type": "string"
+            },
+            "observation": {
+              "$ref": "#/$defs/ObservationId",
+              "description": "Recorded experimental observation."
+            }
+          },
+          "required": [
+            "kind",
+            "observation",
+            "assertion"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "EvidenceRefs": {
+      "description": "A non-empty, deduplicated set of evidence references.\n\nOrdering is deterministic, so two collections of the same references are\nequal regardless of insertion order.",
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "ExecutionMode": {
+      "description": "A distinct way to execute an operation, not a property of every model call.",
+      "oneOf": [
+        {
+          "description": "Return one complete response.",
+          "properties": {
+            "mode": {
+              "const": "unary",
+              "type": "string"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Return an incrementally consumed response.",
+          "properties": {
+            "mode": {
+              "const": "stream",
+              "type": "string"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Submit a remote job and release the request.",
+          "properties": {
+            "actions": {
+              "items": {
+                "$ref": "#/$defs/JobAction"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "mode": {
+              "const": "job",
+              "type": "string"
+            }
+          },
+          "required": [
+            "mode",
+            "actions"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Hold a bidirectional session; not a response stream.",
+          "properties": {
+            "mode": {
+              "const": "duplex",
+              "type": "string"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "InferenceOperation": {
+      "description": "What inference the caller requested, distinct from its execution strategy.",
+      "oneOf": [
+        {
+          "const": "generation",
+          "description": "Produces a model turn.",
+          "type": "string"
+        },
+        {
+          "const": "embeddings",
+          "description": "Produces vectors for inputs.",
+          "type": "string"
+        },
+        {
+          "const": "batch",
+          "description": "Submits a native asynchronous collection of inference requests.",
+          "type": "string"
+        },
+        {
+          "const": "rerank",
+          "description": "Ranks documents relative to a query.",
+          "type": "string"
+        },
+        {
+          "const": "count_tokens",
+          "description": "Counts the supplied request at the provider.",
+          "type": "string"
+        },
+        {
+          "const": "image_generation",
+          "description": "Produces images from conditioning inputs.",
+          "type": "string"
+        },
+        {
+          "const": "image_editing",
+          "description": "Transforms supplied images.",
+          "type": "string"
+        },
+        {
+          "const": "transcription",
+          "description": "Recognizes speech.",
+          "type": "string"
+        },
+        {
+          "const": "speech_synthesis",
+          "description": "Synthesizes speech.",
+          "type": "string"
+        },
+        {
+          "const": "audio_generation",
+          "description": "Generates non-speech sounds.",
+          "type": "string"
+        },
+        {
+          "const": "music_generation",
+          "description": "Generates music.",
+          "type": "string"
+        },
+        {
+          "const": "video_generation",
+          "description": "Produces a video.",
+          "type": "string"
+        },
+        {
+          "const": "video_editing",
+          "description": "Transforms an existing video.",
+          "type": "string"
+        },
+        {
+          "const": "realtime",
+          "description": "Participates in a bidirectional inference session.",
+          "type": "string"
+        },
+        {
+          "const": "moderation",
+          "description": "Reports provider moderation categories and scores.",
+          "type": "string"
+        },
+        {
+          "const": "classification",
+          "description": "Assigns native labels to inputs.",
+          "type": "string"
+        },
+        {
+          "const": "decision",
+          "description": "Selects from bounded alternatives with an explicit mechanism.",
+          "type": "string"
+        }
+      ]
+    },
+    "JobAction": {
+      "description": "A remote-job action supported independently of submission.",
+      "oneOf": [
+        {
+          "const": "retrieve",
+          "description": "Retrieve a job snapshot.",
+          "type": "string"
+        },
+        {
+          "const": "list",
+          "description": "List jobs visible in the namespace.",
+          "type": "string"
+        },
+        {
+          "const": "cancel",
+          "description": "Request cancellation at the provider.",
+          "type": "string"
+        },
+        {
+          "const": "results",
+          "description": "Read individual correlated results or output artifacts.",
+          "type": "string"
+        }
+      ]
+    },
+    "Knowledge_for_ExecutionMode": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "$ref": "#/$defs/ExecutionMode"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim2"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Knowledge_for_OperationTransport": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "$ref": "#/$defs/OperationTransport"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ObservationId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "OperationDescription": {
+      "additionalProperties": false,
+      "description": "One operation of a wire, with its transport, execution modes and schemas.",
+      "properties": {
+        "execution": {
+          "description": "The execution modes it supports.",
+          "items": {
+            "$ref": "#/$defs/Knowledge_for_ExecutionMode"
+          },
+          "type": "array"
+        },
+        "operation": {
+          "$ref": "#/$defs/InferenceOperation",
+          "description": "The operation, reusing Norte's vocabulary."
+        },
+        "request_schema": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SchemaId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The native request schema, when recorded."
+        },
+        "response_schema": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SchemaId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The native response schema, when recorded."
+        },
+        "transport": {
+          "$ref": "#/$defs/Knowledge_for_OperationTransport",
+          "description": "How it is transported."
+        }
+      },
+      "required": [
+        "operation",
+        "transport"
+      ],
+      "type": "object"
+    },
+    "OperationTransport": {
+      "description": "A runtime transport required for a concrete execution mode.",
+      "oneOf": [
+        {
+          "const": "http",
+          "description": "Single HTTP exchange, including response streaming.",
+          "type": "string"
+        },
+        {
+          "const": "streaming_upload",
+          "description": "HTTP requiring a request body that streams from the host.",
+          "type": "string"
+        },
+        {
+          "const": "web_socket",
+          "description": "Bidirectional WebSocket connection.",
+          "type": "string"
+        },
+        {
+          "const": "web_rtc",
+          "description": "WebRTC media and control channels.",
+          "type": "string"
+        }
+      ]
+    },
+    "SchemaId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "SourceLocator": {
+      "description": "Where inside a source revision an assertion was read.",
+      "oneOf": [
+        {
+          "description": "A section, identified by its heading.",
+          "properties": {
+            "heading": {
+              "description": "The section heading.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "section",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "heading"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A location inside a JSON document, by RFC 6901 pointer.",
+          "properties": {
+            "kind": {
+              "const": "json_pointer",
+              "type": "string"
+            },
+            "pointer": {
+              "description": "The pointer, such as `/data/0/context_window`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "pointer"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A line range in a repository file.",
+          "properties": {
+            "end_line": {
+              "description": "The last line, 1-based and inclusive.",
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "repository_file",
+              "type": "string"
+            },
+            "path": {
+              "description": "The path within the repository.",
+              "type": "string"
+            },
+            "start_line": {
+              "description": "The first line, 1-based and inclusive.",
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "path",
+            "start_line",
+            "end_line"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SourceRevisionId": {
+      "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
+      "maxLength": 192,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+      "type": "string"
+    },
+    "WireFamily": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]+$",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A descriptive wire contract.",
+  "properties": {
+    "family": {
+      "$ref": "#/$defs/WireFamily",
+      "description": "The wire family it describes."
+    },
+    "operations": {
+      "description": "The operations it defines.",
+      "items": {
+        "$ref": "#/$defs/OperationDescription"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "family",
+    "operations"
+  ],
+  "title": "WireContract",
+  "type": "object"
+}

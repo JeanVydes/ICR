@@ -11,7 +11,8 @@
 
 use std::collections::BTreeMap;
 
-use common::{dataset_dir, provider_record, surface_record, valid_dataset, write};
+use common::records::{provider_record, surface_record};
+use common::{dataset_dir, valid_dataset, write};
 
 use icr::{Registry, evidence::EvidenceIndex, records::Offering, registry::RegistryError};
 
@@ -63,6 +64,7 @@ fn an_offering_cannot_bind_another_providers_surface() {
             surface_record("other-cloud/chat", "other-cloud"),
         )]
         .into(),
+        BTreeMap::new(),
         EvidenceIndex::default(),
     )
     .expect_err("fails");
@@ -96,11 +98,69 @@ fn a_duplicate_binding_is_rejected() {
             surface_record("example-cloud/chat", "example-cloud"),
         )]
         .into(),
+        BTreeMap::new(),
         EvidenceIndex::default(),
     )
     .expect_err("fails");
     assert!(
         matches!(error, RegistryError::DuplicateBinding { .. }),
+        "{error}"
+    );
+}
+
+#[test]
+fn duplicate_exposed_operations_are_rejected() {
+    let dir = dataset_dir("duplicate-exposed-operation");
+    valid_dataset(&dir);
+    let path = dir.join("contracts/example-cloud/model-x-chat.json");
+    let mut contract: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&path).expect("reads contract"))
+            .expect("parses contract");
+    contract["operations"] = serde_json::json!(["generation", "generation"]);
+    std::fs::write(
+        path,
+        serde_json::to_vec(&contract).expect("serializes contract"),
+    )
+    .expect("writes contract");
+
+    let error = Registry::load(&dir).expect_err("duplicate operation is ambiguous");
+    assert!(
+        matches!(
+            error,
+            RegistryError::DuplicateOperation {
+                collection: "operations",
+                ..
+            }
+        ),
+        "{error}"
+    );
+}
+
+#[test]
+fn duplicate_wire_operations_are_rejected() {
+    let dir = dataset_dir("duplicate-wire-operation");
+    valid_dataset(&dir);
+    let path = dir.join("contracts/example-cloud/model-x-chat.json");
+    let mut contract: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&path).expect("reads contract"))
+            .expect("parses contract");
+    let operation = contract["wire"]["operations"][0].clone();
+    contract["wire"]["operations"] = serde_json::json!([operation.clone(), operation]);
+    std::fs::write(
+        path,
+        serde_json::to_vec(&contract).expect("serializes contract"),
+    )
+    .expect("writes contract");
+
+    let error = Registry::load(&dir).expect_err("duplicate operation is ambiguous");
+    assert!(
+        matches!(
+            error,
+            RegistryError::DuplicateOperation {
+                collection: "wire.operations",
+                ..
+            }
+        ),
         "{error}"
     );
 }

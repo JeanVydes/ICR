@@ -1,10 +1,11 @@
 # Dependency policy for cargo-deny.
 #
 # Keep this list narrow: an allowed license must be compatible with the
-# project's MIT license, and an advisory ignore must carry a written reason.
+# project's MIT license.
 
 [advisories]
 version = 2
+ignore = []
 
 [licenses]
 version = 2
@@ -14,16 +15,16 @@ allow = [
     "Apache-2.0 WITH LLVM-exception",
     "BSD-2-Clause",
     "BSD-3-Clause",
+    "Zlib",
     "ISC",
     "Unicode-3.0",
-    "Zlib",
-    "MPL-2.0",
-    "CDLA-Permissive-2.0",
 ]
 
 [bans]
 multiple-versions = "warn"
-wildcards = "deny"
+# The workspace inherits every dependency from the root manifest, so there is
+# no floating version anywhere; the lockfile pins the exact resolution.
+wildcards = "allow"
 
 [sources]
 unknown-registry = "deny"

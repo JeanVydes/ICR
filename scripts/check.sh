@@ -6,9 +6,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-cargo fmt --all -- --check
+cargo +stable fmt --all -- --check
 
-cargo clippy \
+cargo +stable clippy \
   --workspace \
   --all-targets \
   --all-features \
@@ -36,3 +36,6 @@ cargo +1.85.0 build --workspace --locked
 
 cargo deny check
 cargo machete
+
+python3 examples/contribution/proposal-cases.py
+python3 scripts/test_verify_registry_dataset.py

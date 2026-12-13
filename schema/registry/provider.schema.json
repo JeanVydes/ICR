@@ -187,11 +187,10 @@
       "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
       "type": "string"
     },
-    "ProviderIdJson": {
-      "description": "A Norte provider name, as written.",
+    "ProviderId": {
       "maxLength": 128,
       "minLength": 1,
-      "pattern": "^[a-z0-9\\-_/]+$",
+      "pattern": "^[a-z0-9_/-]+$",
       "type": "string"
     },
     "SourceId": {
@@ -294,7 +293,7 @@
       "description": "The sources of its documentation."
     },
     "id": {
-      "$ref": "#/$defs/ProviderIdJson",
+      "$ref": "#/$defs/ProviderId",
       "description": "The provider identity, reused from Norte's validated provider name."
     },
     "lifecycle": {

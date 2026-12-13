@@ -11,11 +11,19 @@
 
 #![forbid(unsafe_code)]
 
+pub mod canonical;
 pub mod evidence;
 pub mod identity;
+pub mod integration;
 pub mod knowledge;
+pub mod ledger;
+pub mod probe;
+pub mod publication;
 pub mod records;
 pub mod registry;
+pub mod resolution;
+pub mod review;
 pub mod schema;
 
 pub use registry::{Registry, RegistryError, ValidationSummary};
+pub use resolution::{ResolutionOutcome, ResolutionRequest, ResolvedContract, resolve};

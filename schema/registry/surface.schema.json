@@ -216,11 +216,10 @@
       "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
       "type": "string"
     },
-    "ProviderIdJson": {
-      "description": "A Norte provider name, as written.",
+    "ProviderId": {
       "maxLength": 128,
       "minLength": 1,
-      "pattern": "^[a-z0-9\\-_/]+$",
+      "pattern": "^[a-z0-9_/-]+$",
       "type": "string"
     },
     "SourceLocator": {
@@ -310,11 +309,10 @@
       "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
       "type": "string"
     },
-    "WireFamilyJson": {
-      "description": "A validated wire family name: ASCII letters, digits, '-', '_' or '.'.",
+    "WireFamily": {
       "maxLength": 128,
       "minLength": 1,
-      "pattern": "^[A-Za-z0-9\\-_.]+$",
+      "pattern": "^[A-Za-z0-9_.-]+$",
       "type": "string"
     }
   },
@@ -331,7 +329,7 @@
       "description": "The surface identity."
     },
     "provider": {
-      "$ref": "#/$defs/ProviderIdJson",
+      "$ref": "#/$defs/ProviderId",
       "description": "The provider that operates it."
     },
     "routes": {
@@ -342,7 +340,7 @@
       "type": "object"
     },
     "wire": {
-      "$ref": "#/$defs/WireFamilyJson",
+      "$ref": "#/$defs/WireFamily",
       "description": "The wire family it speaks."
     }
   },

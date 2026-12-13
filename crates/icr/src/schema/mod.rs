@@ -6,10 +6,8 @@
 //! validation is a separate responsibility.
 
 mod artifacts;
-mod norte;
 
 pub use artifacts::{SchemaError, committed, write_committed};
-pub use norte::{DigestJson, ModelIdJson, ProviderIdJson, WireFamilyJson};
 
 use schemars::{JsonSchema, Schema, generate::SchemaSettings};
 

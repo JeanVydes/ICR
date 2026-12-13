@@ -14,16 +14,18 @@ license = "MIT"
 [workspace.dependencies]
 icr = { path = "crates/icr" }
 
-norte-types = { git = "https://github.com/JeanVydes/Norte", rev = "a9116c7f624d9888302573c1f7ad265ae3225ba6", default-features = false }
-norte-core = { git = "https://github.com/JeanVydes/Norte", rev = "a9116c7f624d9888302573c1f7ad265ae3225ba6", default-features = false }
+norte-types = { git = "https://github.com/JeanVydes/Norte", rev = "71e2abba61e7b8292f7e4f7255c76adfb86d272a", default-features = false, features = ["schema"] }
+norte-core = { git = "https://github.com/JeanVydes/Norte", rev = "71e2abba61e7b8292f7e4f7255c76adfb86d272a", default-features = false, features = ["schema"] }
 
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+sha2 = "0.10"
 schemars = "1"
 thiserror = "2"
 jiff = { version = "0.2", features = ["serde"] }
 url = { version = "2", features = ["serde"] }
 clap = { version = "4", features = ["derive"] }
+rustix = { version = "1.1", features = ["fs"] }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

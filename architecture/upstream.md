@@ -1,21 +1,20 @@
 # Upstream reuse
 
-What the Registry takes from Norte, what it must not duplicate, and what is
-blocked upstream.
+What the Registry takes from Norte and what it must not duplicate.
 
 ## Pinned revision
 
 The Norte dependency is pinned to one revision, used by every Norte package:
 
 ```
-rev = "a9116c7f624d9888302573c1f7ad265ae3225ba6"
+rev = "71e2abba61e7b8292f7e4f7255c76adfb86d272a"
 ```
 
 No mixture of crates.io versions, branches or local copies is permitted.
 
 ## Reused vocabulary
 
-From `norte-types`: `Endpoint`, `Endpoints`, `ExecutionMode`,
+From `norte-types`: `AuthRequirement`, `Endpoint`, `Endpoints`, `ExecutionMode`,
 `InferenceOperation`, `JobAction`, `JobPhase`, `Modality`, `OperationTransport`,
 `Quirk`, `Quirks`, `SupportedParam`, `GenerationSupport`, `ParameterSupport`,
 and the quirk payload types.
@@ -26,28 +25,26 @@ From `norte-core`: `ProviderId`, `ModelId`, `ModelRef`, `WireFamily`, `Digest`,
 `ContinuityScope`, `ContinuitySemantics`, `ReasoningEffort`, and
 `model_catalog::{ModelInfo, ModelPage}`.
 
-These types already provide serialization, and in several cases JSON Schema.
-The Registry does not recreate them.
+These types provide serialization and JSON Schema when ICR enables Norte's
+`schema` feature. The Registry uses those canonical definitions directly; it
+does not recreate them.
 
 ## Credentials
 
 `norte_http::AuthScheme` carries actual credentials. It is never serialized into
-the Registry. The Registry describes authentication requirements as evidence;
-execution authentication belongs to the host. A credential-free descriptive
-authentication type would be a useful upstream addition if it remains a
-general-purpose inference concept.
+the Registry. `norte_types::AuthRequirement` is the credential-free descriptive
+vocabulary; execution authentication belongs to the host.
 
-## Known upstream gaps
+## Upstream status
 
-These are real limitations of the pinned revision, recorded rather than worked
-around with duplicate types.
+There are no outstanding type or schema blockers at the pinned revision. Norte
+now provides `JsonSchema` for the shared IDs and digest, for
+`ParameterSupport`/`GenerationSupport`, and for its credential-free
+`AuthRequirement`. ICR removed the local schema annotations and their tests.
 
-| Gap | Consequence | Resolution |
-| --- | --- | --- |
-| `ProviderId`, `ModelId`, `WireFamily`, `Digest` have Serde but no `JsonSchema` | Registry records deriving `JsonSchema` cannot include them directly | Narrow `#[schemars(with = ...)]` annotations in `crates/icr/src/schema/norte.rs` describe the existing serializers exactly, with round-trip tests. Delete them when Norte implements `JsonSchema`. |
-| `ParameterSupport` has neither Serde nor `JsonSchema` | Parameter support cannot be embedded in a schema-derived record yet | Prefer a small general-purpose upstream improvement over duplicating the enum. |
-| `GenerationSupport` has Serde but no `JsonSchema` | Same | Same. |
-| `Digest::of_json` hashes serialized JSON text | Not evidence of an external canonicalization standard | Choose and document a canonical JSON specification before cross-language digest verification. |
+`Digest::of_json` continues to hash the serialized JSON bytes; that does not
+establish a cross-language canonicalization standard. Choose and document a
+canonical JSON format before comparing such digests across implementations.
 
 ## Rules
 

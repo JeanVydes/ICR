@@ -1,0 +1,22 @@
+{
+  "booleans": {
+    "canonical": "{\"f\":false,\"n\":null,\"t\":true}",
+    "sha256": "22e00dc2f7b01420f940fbdbfbdf34fa0667cc6500186495023ba37722cbd05e"
+  },
+  "integers": {
+    "canonical": "{\"max\":9223372036854775807,\"min\":-9223372036854775808,\"zero\":0}",
+    "sha256": "f0312149245bc3a9766e8fe6e878016c359b5b8ea0bb65cf054f49ed68900f99"
+  },
+  "nested-arrays": {
+    "canonical": "{\"empty\":[],\"object\":{},\"rows\":[[1,2],[3,[4,[5]]]]}",
+    "sha256": "b24d6fe2ccaffe6869b44f8576bc8b4cf92e808dd6a8026fe46d898de05a8824"
+  },
+  "unicode-and-escapes": {
+    "canonical": "{\"ctrl\":\"\\u0001\",\"jp\":\"日本語\",\"text\":\"line\\nbreak\\t\\\"quoted\\\" \\\\ backslash\"}",
+    "sha256": "9e88979115985382157c2f3e9422fb8d3e64efb730fbe017d1a24bc80af597d7"
+  },
+  "unordered-keys": {
+    "canonical": "{\"a\":{\"x\":\"é\",\"y\":[1,2]},\"m\":null,\"z\":1}",
+    "sha256": "eda174c934a7a224fee3ad64af87b04191d936be12bbdc8e55f7afd2889372fc"
+  }
+}

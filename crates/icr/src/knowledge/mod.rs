@@ -2,10 +2,14 @@
 
 mod claim;
 mod lifecycle;
+mod scope;
 mod state;
 
 pub use claim::{Claim, DisputedClaim};
 pub use lifecycle::Lifecycle;
+pub use scope::{
+    Applicability, ApplicabilityError, ConditionId, ScopedKnowledge, ValidityInterval,
+};
 pub use state::Knowledge;
 
 use thiserror::Error;

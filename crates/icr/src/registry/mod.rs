@@ -7,11 +7,19 @@
 
 mod error;
 mod loader;
+mod strict_json;
 mod validate;
+mod validate_contract;
+mod validate_evidence;
+mod validate_model;
 
 pub use error::RegistryError;
 pub use loader::{DatasetManifest, read_json};
-pub use validate::{check_model_knowledge, validate_offering};
+pub use strict_json::parse_unique;
+pub use validate::{validate_offering, validate_registry};
+pub use validate_contract::validate_contract;
+pub use validate_evidence::{check_evidence, check_evidence_ref, check_knowledge_evidence};
+pub use validate_model::check_model_knowledge;
 
 use std::collections::BTreeMap;
 
@@ -19,8 +27,9 @@ use norte_core::ProviderId;
 
 use crate::{
     evidence::EvidenceIndex,
-    identity::{ModelKey, OfferingId, SurfaceId},
-    records::{ApiSurface, ModelRecord, Offering, Provider},
+    identity::{ContractId, ModelKey, OfferingId, SurfaceId},
+    knowledge::Knowledge,
+    records::{ApiSurface, Contract, ModelRecord, Offering, Provider},
 };
 
 /// The provider records, keyed by provider identity.
@@ -35,19 +44,81 @@ pub type OfferingIndex = BTreeMap<OfferingId, Offering>;
 /// The provider API surfaces, keyed by surface identity.
 pub type SurfaceIndex = BTreeMap<SurfaceId, ApiSurface>;
 
+/// The descriptive contracts, keyed by contract identity.
+pub type ContractIndex = BTreeMap<ContractId, Contract>;
+
+/// Known context-window sizes, in tokens.
+pub type ContextWindowKnowledge = Knowledge<u64>;
+
 /// A validated dataset, immutable after loading.
+///
+/// It has no derived `Deserialize`: the only way to obtain one from JSON is
+/// [`Registry::try_from`], which rebuilds the graph through
+/// [`Registry::validate`]. Its serialized form is [`RegistryDocument`].
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, schemars::JsonSchema)]
-#[serde(deny_unknown_fields)]
 pub struct Registry {
-    #[schemars(with = "std::collections::BTreeMap<crate::schema::ProviderIdJson, Provider>")]
     providers: ProviderIndex,
     models: ModelIndex,
     offerings: OfferingIndex,
     surfaces: SurfaceIndex,
+    contracts: ContractIndex,
     evidence: EvidenceIndex,
 }
 
+/// The serialized form of a [`Registry`]: the same records, accepted only
+/// through graph validation.
+#[derive(serde::Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct RegistryDocument {
+    providers: ProviderIndex,
+    models: ModelIndex,
+    offerings: OfferingIndex,
+    surfaces: SurfaceIndex,
+    contracts: ContractIndex,
+    evidence: EvidenceIndex,
+}
+
+impl<'de> serde::Deserialize<'de> for Registry {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let document = RegistryDocument::deserialize(deserializer)?;
+        Self::validate(
+            document.providers,
+            document.models,
+            document.offerings,
+            document.surfaces,
+            document.contracts,
+            document.evidence,
+        )
+        .map_err(serde::de::Error::custom)
+    }
+}
+
 impl Registry {
+    /// Serializes a validated Registry into its canonical dataset file layout.
+    ///
+    /// The returned relative paths and pretty-printed JSON bytes are stable
+    /// for the same Registry and can be written by Rust consumers without
+    /// depending on the CLI.
+    ///
+    /// # Errors
+    ///
+    /// Returns the first JSON serialization error.
+    pub fn materialized_files(&self) -> Result<BTreeMap<String, Vec<u8>>, serde_json::Error> {
+        let mut files = BTreeMap::new();
+        insert_json(
+            &mut files,
+            "manifest.json",
+            &serde_json::json!({"schema_version":"0.1.0","format":"icr"}),
+        )?;
+        insert_records(&mut files, "providers", &self.providers)?;
+        insert_records(&mut files, "models", &self.models)?;
+        insert_records(&mut files, "offerings", &self.offerings)?;
+        insert_records(&mut files, "surfaces", &self.surfaces)?;
+        insert_records(&mut files, "contracts", &self.contracts)?;
+        insert_json(&mut files, "evidence.json", &self.evidence)?;
+        Ok(files)
+    }
+
     /// Loads and validates the dataset rooted at `path`.
     ///
     /// # Errors
@@ -68,9 +139,10 @@ impl Registry {
         models: ModelIndex,
         offerings: OfferingIndex,
         surfaces: SurfaceIndex,
+        contracts: ContractIndex,
         evidence: EvidenceIndex,
     ) -> Result<Self, RegistryError> {
-        validate::validate(providers, models, offerings, surfaces, evidence)
+        validate::validate_registry(providers, models, offerings, surfaces, contracts, evidence)
     }
 
     /// Builds a Registry from parts that validation has already checked.
@@ -79,6 +151,7 @@ impl Registry {
         models: ModelIndex,
         offerings: OfferingIndex,
         surfaces: SurfaceIndex,
+        contracts: ContractIndex,
         evidence: EvidenceIndex,
     ) -> Self {
         Self {
@@ -86,6 +159,7 @@ impl Registry {
             models,
             offerings,
             surfaces,
+            contracts,
             evidence,
         }
     }
@@ -114,6 +188,12 @@ impl Registry {
         &self.surfaces
     }
 
+    /// The descriptive contracts.
+    #[must_use]
+    pub const fn contracts(&self) -> &ContractIndex {
+        &self.contracts
+    }
+
     /// The evidence records.
     #[must_use]
     pub const fn evidence(&self) -> &EvidenceIndex {
@@ -128,10 +208,35 @@ impl Registry {
             models: self.models.len(),
             offerings: self.offerings.len(),
             surfaces: self.surfaces.len(),
+            contracts: self.contracts.len(),
             source_revisions: self.evidence.revisions.len(),
             observations: self.evidence.observations.len(),
         }
     }
+}
+
+fn insert_records<K, T>(
+    files: &mut BTreeMap<String, Vec<u8>>,
+    directory: &str,
+    records: &BTreeMap<K, T>,
+) -> Result<(), serde_json::Error>
+where
+    K: std::fmt::Display + Ord,
+    T: serde::Serialize,
+{
+    for (id, record) in records {
+        insert_json(files, &format!("{directory}/{id}.json"), record)?;
+    }
+    Ok(())
+}
+
+fn insert_json<T: serde::Serialize>(
+    files: &mut BTreeMap<String, Vec<u8>>,
+    path: &str,
+    value: &T,
+) -> Result<(), serde_json::Error> {
+    files.insert(path.to_owned(), serde_json::to_vec_pretty(value)?);
+    Ok(())
 }
 
 /// The counts a successful validation reports.
@@ -145,6 +250,8 @@ pub struct ValidationSummary {
     pub offerings: usize,
     /// API surfaces.
     pub surfaces: usize,
+    /// Descriptive contracts.
+    pub contracts: usize,
     /// Captured source revisions.
     pub source_revisions: usize,
     /// Recorded observations.
@@ -155,11 +262,12 @@ impl std::fmt::Display for ValidationSummary {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(
             formatter,
-            "valid: {} providers, {} models, {} offerings, {} surfaces, {} source revisions, {} observations",
+            "valid: {} providers, {} models, {} offerings, {} surfaces, {} contracts, {} source revisions, {} observations",
             self.providers,
             self.models,
             self.offerings,
             self.surfaces,
+            self.contracts,
             self.source_revisions,
             self.observations
         )

@@ -5,5 +5,6 @@ mod source;
 
 pub use reference::{EvidenceError, EvidenceRef, EvidenceRefs, SourceLocator};
 pub use source::{
-    EvidenceIndex, ObservationRecord, PublisherIdentity, Source, SourceLocation, SourceRevision,
+    AssertionOutcome, AssertionRecord, EvidenceIndex, ObservationRecord, PublisherIdentity, Source,
+    SourceLocation, SourceRevision, VerificationScope,
 };

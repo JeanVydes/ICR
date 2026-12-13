@@ -1,5 +1,8 @@
 # 0006: Workspace boundaries
 
+> **Superseded by [0016](0016-harness-independent-engine.md).** Retained only
+> as history; the proposed maintenance package is not part of current design.
+
 ## Decision
 
 The target workspace has three packages, `icr`, `icr-maintenance` and

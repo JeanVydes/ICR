@@ -27,7 +27,8 @@ by_name = {packages[member]["name"]: packages[member] for member in members}
 problems = []
 
 FORBIDDEN_REACHABLE = {"norte-code", "norte-code-cli", "terminalui", "raep"}
-FORBIDDEN_CORE_DIRECT = {"icr-maintenance", "axum", "rusqlite", "sqlx", "reqwest", "hyper"}
+# The core is a deterministic knowledge engine, not an operational service.
+FORBIDDEN_CORE_DIRECT = {"rusqlite", "sqlx", "hyper", "axum", "reqwest", "tokio"}
 APPROVED_MEMBERS = {"icr", "icr-cli"}
 NORTE_ORIGIN = "https://github.com/JeanVydes/Norte"
 

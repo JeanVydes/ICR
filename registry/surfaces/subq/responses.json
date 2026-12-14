@@ -1,0 +1,13 @@
+{
+  "id": "subq/responses",
+  "provider": "subq",
+  "wire": "openai.responses",
+  "base_url": {
+    "state": "unknown"
+  },
+  "routes": {
+    "inference": {
+      "state": "unknown"
+    }
+  }
+}

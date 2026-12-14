@@ -1,0 +1,22 @@
+{
+  "id": "subq/savant-1.4",
+  "provider": "subq",
+  "model": {
+    "state": "unknown"
+  },
+  "bindings": [
+    {
+      "surface": "subq/chat-completions",
+      "model_id": "subq-savant-1.4",
+      "contract": "subq/savant-chat"
+    },
+    {
+      "surface": "subq/responses",
+      "model_id": "subq-savant-1.4",
+      "contract": "subq/savant-responses"
+    }
+  ],
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

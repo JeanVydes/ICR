@@ -1,5 +1,101 @@
 {
   "sources": {
+    "norte/subq/benchmark-readme": {
+      "id": "norte/subq/benchmark-readme",
+      "publisher": {
+        "name": "Norte SubQ benchmark README",
+        "url": "https://github.com/JeanVydes/Norte"
+      },
+      "location": {
+        "kind": "repository",
+        "repository": "https://github.com/JeanVydes/Norte.git",
+        "path": "benchmarks/subq-conformance/README.md"
+      }
+    },
+    "norte/subq/file-inference-results": {
+      "id": "norte/subq/file-inference-results",
+      "publisher": {
+        "name": "Norte SubQ file inference results",
+        "url": "https://github.com/JeanVydes/Norte"
+      },
+      "location": {
+        "kind": "repository",
+        "repository": "https://github.com/JeanVydes/Norte.git",
+        "path": "benchmarks/subq-conformance/results/file-inference-2026-12-11.jsonl"
+      }
+    },
+    "norte/subq/near-max-results": {
+      "id": "norte/subq/near-max-results",
+      "publisher": {
+        "name": "Norte SubQ near-max context results",
+        "url": "https://github.com/JeanVydes/Norte"
+      },
+      "location": {
+        "kind": "repository",
+        "repository": "https://github.com/JeanVydes/Norte.git",
+        "path": "benchmarks/subq-conformance/results/large-context-near-max-2026-12-12.jsonl"
+      }
+    },
+    "norte/subq/pr8-chat-results": {
+      "id": "norte/subq/pr8-chat-results",
+      "publisher": {
+        "name": "Norte SubQ PR8 Chat result",
+        "url": "https://github.com/JeanVydes/Norte"
+      },
+      "location": {
+        "kind": "repository",
+        "repository": "https://github.com/JeanVydes/Norte.git",
+        "path": "benchmarks/subq-conformance/results/pr8-chat-2026-12-13.jsonl"
+      }
+    },
+    "norte/subq/raw-sdk-differential": {
+      "id": "norte/subq/raw-sdk-differential",
+      "publisher": {
+        "name": "Norte SubQ raw/SDK differential results",
+        "url": "https://github.com/JeanVydes/Norte"
+      },
+      "location": {
+        "kind": "repository",
+        "repository": "https://github.com/JeanVydes/Norte.git",
+        "path": "benchmarks/subq-conformance/results/raw-sdk-differential-2026-12-11.jsonl"
+      }
+    },
+    "norte/subq/sanitized-results": {
+      "id": "norte/subq/sanitized-results",
+      "publisher": {
+        "name": "Norte SubQ sanitized raw results",
+        "url": "https://github.com/JeanVydes/Norte"
+      },
+      "location": {
+        "kind": "repository",
+        "repository": "https://github.com/JeanVydes/Norte.git",
+        "path": "benchmarks/subq-conformance/results/2026-12-11-sanitized.jsonl"
+      }
+    },
+    "norte/subq/systemone-results": {
+      "id": "norte/subq/systemone-results",
+      "publisher": {
+        "name": "Norte SubQ SystemOne results",
+        "url": "https://github.com/JeanVydes/Norte"
+      },
+      "location": {
+        "kind": "repository",
+        "repository": "https://github.com/JeanVydes/Norte.git",
+        "path": "benchmarks/subq-conformance/results/systemone-2026-12-11.jsonl"
+      }
+    },
+    "norte/subq/tools-structured-results": {
+      "id": "norte/subq/tools-structured-results",
+      "publisher": {
+        "name": "Norte SubQ tools and structured results",
+        "url": "https://github.com/JeanVydes/Norte"
+      },
+      "location": {
+        "kind": "repository",
+        "repository": "https://github.com/JeanVydes/Norte.git",
+        "path": "benchmarks/subq-conformance/results/tools-structured-2026-12-11.jsonl"
+      }
+    },
     "openai/api-overview": {
       "id": "openai/api-overview",
       "publisher": {
@@ -120,9 +216,183 @@
         "kind": "web",
         "url": "https://developers.openai.com/api/docs/guides/streaming-responses.md"
       }
+    },
+    "subq/docs/chat-completions": {
+      "id": "subq/docs/chat-completions",
+      "publisher": {
+        "name": "SubQ Chat Completions API",
+        "url": "https://docs.subq.ai/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.subq.ai/endpoints/chat-completions-api/"
+      }
+    },
+    "subq/docs/data-retention": {
+      "id": "subq/docs/data-retention",
+      "publisher": {
+        "name": "SubQ Data Retention",
+        "url": "https://docs.subq.ai/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.subq.ai/using-the-api/data-retention/"
+      }
+    },
+    "subq/docs/decisions": {
+      "id": "subq/docs/decisions",
+      "publisher": {
+        "name": "SubQ Decisions API",
+        "url": "https://docs.subq.ai/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.subq.ai/endpoints/decisions-api/"
+      }
+    },
+    "subq/docs/faq": {
+      "id": "subq/docs/faq",
+      "publisher": {
+        "name": "SubQ FAQ",
+        "url": "https://docs.subq.ai/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.subq.ai/using-the-api/faq/"
+      }
+    },
+    "subq/docs/files": {
+      "id": "subq/docs/files",
+      "publisher": {
+        "name": "SubQ Files API",
+        "url": "https://docs.subq.ai/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.subq.ai/endpoints/files-api/"
+      }
+    },
+    "subq/docs/function-calling": {
+      "id": "subq/docs/function-calling",
+      "publisher": {
+        "name": "SubQ Function Calling",
+        "url": "https://docs.subq.ai/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.subq.ai/using-the-api/function-calling/"
+      }
+    },
+    "subq/docs/models": {
+      "id": "subq/docs/models",
+      "publisher": {
+        "name": "SubQ Models",
+        "url": "https://docs.subq.ai/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.subq.ai/using-the-api/models/"
+      }
+    },
+    "subq/docs/rate-limits": {
+      "id": "subq/docs/rate-limits",
+      "publisher": {
+        "name": "SubQ Rate Limits",
+        "url": "https://docs.subq.ai/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.subq.ai/using-the-api/rate-limits"
+      }
+    },
+    "subq/docs/responses": {
+      "id": "subq/docs/responses",
+      "publisher": {
+        "name": "SubQ Responses API",
+        "url": "https://docs.subq.ai/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.subq.ai/endpoints/responses-api/"
+      }
+    },
+    "subq/docs/structured-outputs": {
+      "id": "subq/docs/structured-outputs",
+      "publisher": {
+        "name": "SubQ Structured Outputs",
+        "url": "https://docs.subq.ai/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.subq.ai/using-the-api/structured-outputs/"
+      }
     }
   },
   "revisions": {
+    "norte/subq/benchmark-readme-b2f1e25-20261214-002739z": {
+      "id": "norte/subq/benchmark-readme-b2f1e25-20261214-002739z",
+      "source": "norte/subq/benchmark-readme",
+      "retrieved_at": "2026-12-14T00:27:39Z",
+      "digest": "a7ff5804225a68cddf71874ce6d6f4ee6d7f7bb85aac0575920f358b78f40808",
+      "effective_url": "https://raw.githubusercontent.com/JeanVydes/Norte/b2f1e2519591c10130562a68f256a325b65fc53d/benchmarks/subq-conformance/README.md",
+      "upstream_revision": "b2f1e2519591c10130562a68f256a325b65fc53d"
+    },
+    "norte/subq/file-inference-results-b2f1e25-20261214-002741z": {
+      "id": "norte/subq/file-inference-results-b2f1e25-20261214-002741z",
+      "source": "norte/subq/file-inference-results",
+      "retrieved_at": "2026-12-14T00:27:41Z",
+      "digest": "c581c5d2fe88196c19c9649ffa8da5d962e88bbbbb40564f7a168a5989e6413c",
+      "effective_url": "https://raw.githubusercontent.com/JeanVydes/Norte/b2f1e2519591c10130562a68f256a325b65fc53d/benchmarks/subq-conformance/results/file-inference-2026-12-11.jsonl",
+      "upstream_revision": "b2f1e2519591c10130562a68f256a325b65fc53d"
+    },
+    "norte/subq/near-max-results-b2f1e25-20261214-002741z": {
+      "id": "norte/subq/near-max-results-b2f1e25-20261214-002741z",
+      "source": "norte/subq/near-max-results",
+      "retrieved_at": "2026-12-14T00:27:41Z",
+      "digest": "6b4d56429d776e9b566b4c061fcb3a417039a52f2d44913b37c804b635fc5867",
+      "effective_url": "https://raw.githubusercontent.com/JeanVydes/Norte/b2f1e2519591c10130562a68f256a325b65fc53d/benchmarks/subq-conformance/results/large-context-near-max-2026-12-12.jsonl",
+      "upstream_revision": "b2f1e2519591c10130562a68f256a325b65fc53d"
+    },
+    "norte/subq/pr8-chat-results-b2f1e25-20261214-002741z": {
+      "id": "norte/subq/pr8-chat-results-b2f1e25-20261214-002741z",
+      "source": "norte/subq/pr8-chat-results",
+      "retrieved_at": "2026-12-14T00:27:41Z",
+      "digest": "cd1648ac550627c8d5831545c248c6a4d17db8ce62419a4043c24e446846b78c",
+      "effective_url": "https://raw.githubusercontent.com/JeanVydes/Norte/b2f1e2519591c10130562a68f256a325b65fc53d/benchmarks/subq-conformance/results/pr8-chat-2026-12-13.jsonl",
+      "upstream_revision": "b2f1e2519591c10130562a68f256a325b65fc53d"
+    },
+    "norte/subq/raw-sdk-differential-b2f1e25-20261214-002740z": {
+      "id": "norte/subq/raw-sdk-differential-b2f1e25-20261214-002740z",
+      "source": "norte/subq/raw-sdk-differential",
+      "retrieved_at": "2026-12-14T00:27:40Z",
+      "digest": "d6a775638a1d01420d42d14177dc7f37d9b459cd09821fc96db9ce4a58fa7fe5",
+      "effective_url": "https://raw.githubusercontent.com/JeanVydes/Norte/b2f1e2519591c10130562a68f256a325b65fc53d/benchmarks/subq-conformance/results/raw-sdk-differential-2026-12-11.jsonl",
+      "upstream_revision": "b2f1e2519591c10130562a68f256a325b65fc53d"
+    },
+    "norte/subq/sanitized-results-b2f1e25-20261214-002740z": {
+      "id": "norte/subq/sanitized-results-b2f1e25-20261214-002740z",
+      "source": "norte/subq/sanitized-results",
+      "retrieved_at": "2026-12-14T00:27:40Z",
+      "digest": "1a81d130c149be6428c643f1d7515557652f9d475f3df70a6f94f35a1d52254e",
+      "effective_url": "https://raw.githubusercontent.com/JeanVydes/Norte/b2f1e2519591c10130562a68f256a325b65fc53d/benchmarks/subq-conformance/results/2026-12-11-sanitized.jsonl",
+      "upstream_revision": "b2f1e2519591c10130562a68f256a325b65fc53d"
+    },
+    "norte/subq/systemone-results-b2f1e25-20261214-002740z": {
+      "id": "norte/subq/systemone-results-b2f1e25-20261214-002740z",
+      "source": "norte/subq/systemone-results",
+      "retrieved_at": "2026-12-14T00:27:40Z",
+      "digest": "04761ad55806a3eb37655fd80035699bd37ef027ad8287e36f4d272fd2bf4db3",
+      "effective_url": "https://raw.githubusercontent.com/JeanVydes/Norte/b2f1e2519591c10130562a68f256a325b65fc53d/benchmarks/subq-conformance/results/systemone-2026-12-11.jsonl",
+      "upstream_revision": "b2f1e2519591c10130562a68f256a325b65fc53d"
+    },
+    "norte/subq/tools-structured-results-b2f1e25-20261214-002740z": {
+      "id": "norte/subq/tools-structured-results-b2f1e25-20261214-002740z",
+      "source": "norte/subq/tools-structured-results",
+      "retrieved_at": "2026-12-14T00:27:40Z",
+      "digest": "bb8867443e522924969d3fe250756c25648651902e2402e011cfe0158f903e58",
+      "effective_url": "https://raw.githubusercontent.com/JeanVydes/Norte/b2f1e2519591c10130562a68f256a325b65fc53d/benchmarks/subq-conformance/results/tools-structured-2026-12-11.jsonl",
+      "upstream_revision": "b2f1e2519591c10130562a68f256a325b65fc53d"
+    },
     "openai/api-overview/r20261214t002121423z": {
       "id": "openai/api-overview/r20261214t002121423z",
       "source": "openai/api-overview",
@@ -199,6 +469,76 @@
       "retrieved_at": "2026-12-14T00:21:22.578Z",
       "digest": "4db46922c617d270961575675cef78b23cb34b28fd2dd3704d3dda8d04eb43b1",
       "effective_url": "https://developers.openai.com/api/docs/guides/streaming-responses.md"
+    },
+    "subq/docs/chat-completions-20261214-002413z": {
+      "id": "subq/docs/chat-completions-20261214-002413z",
+      "source": "subq/docs/chat-completions",
+      "retrieved_at": "2026-12-14T00:24:13Z",
+      "digest": "9f3c0aacf3c2eb1ee36949c46f2cc6fb6f9d7c3e00b74041b0d5612a8f8f2c9a",
+      "effective_url": "https://docs.subq.ai/endpoints/chat-completions-api/"
+    },
+    "subq/docs/data-retention-20261214-002417z": {
+      "id": "subq/docs/data-retention-20261214-002417z",
+      "source": "subq/docs/data-retention",
+      "retrieved_at": "2026-12-14T00:24:17Z",
+      "digest": "37f802b2b7e876bfaf72407197a5b39b35a64b8b3eb05750033b6dc906856009",
+      "effective_url": "https://docs.subq.ai/using-the-api/data-retention/"
+    },
+    "subq/docs/decisions-20261214-002415z": {
+      "id": "subq/docs/decisions-20261214-002415z",
+      "source": "subq/docs/decisions",
+      "retrieved_at": "2026-12-14T00:24:15Z",
+      "digest": "84fb2ec829410c32ac8e0f4d2626123f8a3b2563bc7bdba116286fefcbbe8cce",
+      "effective_url": "https://docs.subq.ai/endpoints/decisions-api/"
+    },
+    "subq/docs/faq-20261214-002412z": {
+      "id": "subq/docs/faq-20261214-002412z",
+      "source": "subq/docs/faq",
+      "retrieved_at": "2026-12-14T00:24:12Z",
+      "digest": "e0ee874d570c981bbf21967a4656518fd38eb1edba1ee5f65f51fbb94d53ac32",
+      "effective_url": "https://docs.subq.ai/using-the-api/faq/"
+    },
+    "subq/docs/files-20261214-002416z": {
+      "id": "subq/docs/files-20261214-002416z",
+      "source": "subq/docs/files",
+      "retrieved_at": "2026-12-14T00:24:16Z",
+      "digest": "f4832c6ca6e638bc1bc70d06763c980281e0f98562449c522660622d5d51398d",
+      "effective_url": "https://docs.subq.ai/endpoints/files-api/"
+    },
+    "subq/docs/function-calling-20261214-002739z": {
+      "id": "subq/docs/function-calling-20261214-002739z",
+      "source": "subq/docs/function-calling",
+      "retrieved_at": "2026-12-14T00:27:39Z",
+      "digest": "a2ae7bc68edc9bfb0620c9c08c2092175913e396bc6b86ff898ecd8db90cbb3a",
+      "effective_url": "https://docs.subq.ai/using-the-api/function-calling/"
+    },
+    "subq/docs/models-20261214-002412z": {
+      "id": "subq/docs/models-20261214-002412z",
+      "source": "subq/docs/models",
+      "retrieved_at": "2026-12-14T00:24:12Z",
+      "digest": "413db91b9ba117739672b96be59e12efba44f370788e32917d3bf2bb8e67c1f0",
+      "effective_url": "https://docs.subq.ai/using-the-api/models/"
+    },
+    "subq/docs/rate-limits-20261214-002417z": {
+      "id": "subq/docs/rate-limits-20261214-002417z",
+      "source": "subq/docs/rate-limits",
+      "retrieved_at": "2026-12-14T00:24:17Z",
+      "digest": "24e4621f0ddd3069c4cafd20d3ed0f11a95cef5e5226ab78d4162c2302c22cd9",
+      "effective_url": "https://docs.subq.ai/using-the-api/rate-limits"
+    },
+    "subq/docs/responses-20261214-002414z": {
+      "id": "subq/docs/responses-20261214-002414z",
+      "source": "subq/docs/responses",
+      "retrieved_at": "2026-12-14T00:24:14Z",
+      "digest": "c8842b30ca5c9dddd75eaa9ba993c044067f54e888c80d332c586cf027f263d6",
+      "effective_url": "https://docs.subq.ai/endpoints/responses-api/"
+    },
+    "subq/docs/structured-outputs-20261214-002418z": {
+      "id": "subq/docs/structured-outputs-20261214-002418z",
+      "source": "subq/docs/structured-outputs",
+      "retrieved_at": "2026-12-14T00:24:18Z",
+      "digest": "587d8ad2b23d03584ac0671f55364ccad5d523564ed76c227fbc7a0c68db344d",
+      "effective_url": "https://docs.subq.ai/using-the-api/structured-outputs/"
     }
   },
   "observations": {}

@@ -7,11 +7,55 @@
       {
         "operation": "decision",
         "transport": {
-          "state": "unknown"
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "norte/subq/sanitized-results-b2f1e25-20261214-002740z",
+              "locator": {
+                "kind": "repository_file",
+                "path": "benchmarks/subq-conformance/results/2026-12-11-sanitized.jsonl",
+                "start_line": 13,
+                "end_line": 13
+              }
+            },
+            {
+              "kind": "source",
+              "revision": "subq/docs/decisions-20261214-002415z",
+              "locator": {
+                "kind": "section",
+                "heading": "Decisions API"
+              }
+            }
+          ]
         },
         "execution": [
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "norte/subq/sanitized-results-b2f1e25-20261214-002740z",
+                "locator": {
+                  "kind": "repository_file",
+                  "path": "benchmarks/subq-conformance/results/2026-12-11-sanitized.jsonl",
+                  "start_line": 13,
+                  "end_line": 13
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "subq/docs/decisions-20261214-002415z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Response"
+                }
+              }
+            ]
           }
         ]
       }

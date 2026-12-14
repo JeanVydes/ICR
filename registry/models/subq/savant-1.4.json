@@ -2,6 +2,17 @@
   "key": "subq/savant-1.4",
   "name": "SubQ Savant 1.4",
   "lifecycle": {
-    "state": "unknown"
+    "state": "established",
+    "value": "preview",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "subq/docs/models-20261214-002412z",
+        "locator": {
+          "kind": "section",
+          "heading": "SubQ Savant 1.4"
+        }
+      }
+    ]
   }
 }

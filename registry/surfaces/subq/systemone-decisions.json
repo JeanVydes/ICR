@@ -3,11 +3,43 @@
   "provider": "subq",
   "wire": "systemone.decisions",
   "base_url": {
-    "state": "unknown"
+    "state": "established",
+    "value": "https://api.subq.ai/v1",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "subq/docs/decisions-20261214-002415z",
+        "locator": {
+          "kind": "section",
+          "heading": "Example"
+        }
+      }
+    ]
   },
   "routes": {
     "decision": {
-      "state": "unknown"
+      "state": "established",
+      "value": "/systemone",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "norte/subq/sanitized-results-b2f1e25-20261214-002740z",
+          "locator": {
+            "kind": "repository_file",
+            "path": "benchmarks/subq-conformance/results/2026-12-11-sanitized.jsonl",
+            "start_line": 13,
+            "end_line": 13
+          }
+        },
+        {
+          "kind": "source",
+          "revision": "subq/docs/decisions-20261214-002415z",
+          "locator": {
+            "kind": "section",
+            "heading": "Decisions API"
+          }
+        }
+      ]
     }
   }
 }

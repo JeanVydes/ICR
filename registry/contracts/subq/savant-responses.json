@@ -7,14 +7,51 @@
       {
         "operation": "generation",
         "transport": {
-          "state": "unknown"
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "subq/docs/responses-20261214-002414z",
+              "locator": {
+                "kind": "section",
+                "heading": "Responses API"
+              }
+            }
+          ]
         },
         "execution": [
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request body"
+                }
+              }
+            ]
           },
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "stream"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Streaming"
+                }
+              }
+            ]
           }
         ]
       }
@@ -29,31 +66,188 @@
   "generation": {
     "input": {
       "text": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/responses-20261214-002414z",
+            "locator": {
+              "kind": "section",
+              "heading": "Request body"
+            }
+          }
+        ]
       },
       "image": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/files-20261214-002416z",
+            "locator": {
+              "kind": "section",
+              "heading": "Endpoints"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/responses-20261214-002414z",
+            "locator": {
+              "kind": "section",
+              "heading": "Input"
+            }
+          }
+        ]
       }
     },
     "output": {
       "text": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/responses-20261214-002414z",
+            "locator": {
+              "kind": "section",
+              "heading": "Response"
+            }
+          }
+        ]
       }
     },
     "structured_outputs": {
       "json_schema": {
-        "state": "unknown"
+        "state": "established",
+        "value": "preview",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/structured-outputs-20261214-002418z",
+            "locator": {
+              "kind": "section",
+              "heading": "Example"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/structured-outputs-20261214-002418z",
+            "locator": {
+              "kind": "section",
+              "heading": "Field reference"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/structured-outputs-20261214-002418z",
+            "locator": {
+              "kind": "section",
+              "heading": "Schema requirements"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/structured-outputs-20261214-002418z",
+            "locator": {
+              "kind": "section",
+              "heading": "Structured outputs"
+            }
+          }
+        ]
       }
     },
     "tools": {
       "calling": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/function-calling-20261214-002739z",
+            "locator": {
+              "kind": "section",
+              "heading": "How it works"
+            }
+          }
+        ]
       },
       "parallel_calls": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/function-calling-20261214-002739z",
+            "locator": {
+              "kind": "section",
+              "heading": "Handling function calls"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/function-calling-20261214-002739z",
+            "locator": {
+              "kind": "section",
+              "heading": "Tool choice"
+            }
+          }
+        ]
       },
       "arguments": {
-        "state": "unknown"
+        "state": "established",
+        "value": "json_string",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/function-calling-20261214-002739z",
+            "locator": {
+              "kind": "section",
+              "heading": "Field reference"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/function-calling-20261214-002739z",
+            "locator": {
+              "kind": "section",
+              "heading": "How it works"
+            }
+          }
+        ]
       }
     },
     "reasoning": {
@@ -64,15 +258,64 @@
         "state": "unknown"
       },
       "control": {
-        "state": "unknown"
+        "state": "established",
+        "value": "reasoning_object",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/responses-20261214-002414z",
+            "locator": {
+              "kind": "section",
+              "heading": "Reasoning effort"
+            }
+          }
+        ]
       }
     },
     "streaming": {
       "framing": {
-        "state": "unknown"
+        "state": "established",
+        "value": "sse",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/responses-20261214-002414z",
+            "locator": {
+              "kind": "section",
+              "heading": "Streaming"
+            }
+          }
+        ]
       },
       "termination": {
-        "state": "unknown"
+        "state": "established",
+        "value": "finish_event_required",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/responses-20261214-002414z",
+            "locator": {
+              "kind": "section",
+              "heading": "Streaming"
+            }
+          }
+        ]
       },
       "usage": {
         "state": "unknown"
@@ -80,7 +323,18 @@
     },
     "limits": {
       "context_window": {
-        "state": "unknown"
+        "state": "established",
+        "value": 4000000,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          }
+        ]
       },
       "max_output_tokens": {
         "state": "unknown"

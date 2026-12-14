@@ -7,11 +7,51 @@
       {
         "operation": "decision",
         "transport": {
-          "state": "unknown"
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "openai/decisions-create/r20261214t002122591z",
+              "locator": {
+                "kind": "section",
+                "heading": "## Create a decision"
+              }
+            }
+          ]
         },
         "execution": [
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/decisions-create/r20261214t002122591z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/decisions-create/r20261214t002122591z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Returns"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/decisions-create/r20261214t002122591z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "#### Response example"
+                }
+              }
+            ]
           }
         ]
       }

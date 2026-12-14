@@ -2,7 +2,26 @@
   "id": "openai/gpt-6.2-sol",
   "provider": "openai",
   "model": {
-    "state": "unknown"
+    "state": "established",
+    "value": "openai/gpt-6.2-sol",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "openai/model-gpt-6.2-sol/r20261214t054847z",
+        "locator": {
+          "kind": "section",
+          "heading": "# GPT-6.2 Sol"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "openai/model-gpt-6.2-sol/r20261214t054847z",
+        "locator": {
+          "kind": "section",
+          "heading": "## Endpoints"
+        }
+      }
+    ]
   },
   "bindings": [
     {

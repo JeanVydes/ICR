@@ -1,0 +1,15 @@
+{
+  "candidate": {
+    "base": "2cdef5ed0e09e952c200e8b6d8e82d870e689bf4",
+    "digest": "19f71b29b3ea6ac6740c55aa0363aa660955a2b912a4af42961c7e7d320e5143"
+  },
+  "reviewer": {
+    "reviewer": "Independent automated evidence reviewer",
+    "profile": "Offline replay and semantic review"
+  },
+  "findings": [],
+  "outcome": {
+    "outcome": "accepted",
+    "reason": "Technical assessment only; no human authorization or permission to merge. Checked staging registry against structural output based on af694a3a786e2c637b6761918fb5f49531b8903d. Reintegrated the semantic proposal with CLI SHA-256 cafff67826a051a8838bf0b09a92180cbfe36e6ec5f957bb7fc00d2a898a9e38, verified the candidate, matched the export and materialized registry byte for byte and validated it. At query timestamp 2026-12-14T12:00:00Z checked selected operations in 9 resolutions, JSON Schema status and context limits on 8 generation pairs, and absence of generation data on other operations. The four model cards plus endpoint schemas support JSON Schema on the two generation surfaces. Astra and Sol Chat do not inherit Responses tools; Luna Chat functions are conditional on reasoning_effort none, not a universal flag. Only Astra 6.3 Responses asserts audio. Context is not an independent input ceiling. Offline review of captured documentation, not source authentication, live behavior, entitlement or exhaustive coverage."
+  }
+}

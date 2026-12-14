@@ -1,0 +1,123 @@
+{
+  "id": "anthropic/messages/current-models",
+  "surface": "anthropic/messages",
+  "wire": {
+    "family": "anthropic.messages",
+    "operations": [
+      {
+        "operation": "generation",
+        "transport": {
+          "state": "unknown"
+        },
+        "execution": [
+          {
+            "state": "unknown"
+          },
+          {
+            "state": "unknown"
+          }
+        ]
+      },
+      {
+        "operation": "count_tokens",
+        "transport": {
+          "state": "unknown"
+        },
+        "execution": [
+          {
+            "state": "unknown"
+          }
+        ]
+      },
+      {
+        "operation": "batch",
+        "transport": {
+          "state": "unknown"
+        },
+        "execution": [
+          {
+            "state": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  "operations": [
+    "generation",
+    "count_tokens",
+    "batch"
+  ],
+  "applicability": {
+    "validity": {}
+  },
+  "generation": {
+    "input": {
+      "text": {
+        "state": "unknown"
+      },
+      "image": {
+        "state": "unknown"
+      }
+    },
+    "output": {
+      "text": {
+        "state": "unknown"
+      }
+    },
+    "structured_outputs": {
+      "json_object": {
+        "state": "unknown"
+      },
+      "json_schema": {
+        "state": "unknown"
+      },
+      "strict_schema": {
+        "state": "unknown"
+      }
+    },
+    "tools": {
+      "calling": {
+        "state": "unknown"
+      },
+      "parallel_calls": {
+        "state": "unknown"
+      },
+      "arguments": {
+        "state": "unknown"
+      }
+    },
+    "reasoning": {
+      "format": {
+        "state": "unknown"
+      },
+      "replay": {
+        "state": "unknown"
+      },
+      "control": {
+        "state": "unknown"
+      }
+    },
+    "streaming": {
+      "framing": {
+        "state": "unknown"
+      },
+      "termination": {
+        "state": "unknown"
+      },
+      "usage": {
+        "state": "unknown"
+      }
+    },
+    "limits": {
+      "context_window": {
+        "state": "unknown"
+      },
+      "max_output_tokens": {
+        "state": "unknown"
+      }
+    }
+  },
+  "quirks": {
+    "assertions": []
+  }
+}

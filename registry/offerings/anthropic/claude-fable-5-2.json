@@ -1,0 +1,17 @@
+{
+  "id": "anthropic/claude-fable-5-2",
+  "provider": "anthropic",
+  "model": {
+    "state": "unknown"
+  },
+  "bindings": [
+    {
+      "surface": "anthropic/messages",
+      "model_id": "claude-fable-5-2",
+      "contract": "anthropic/messages/current-models"
+    }
+  ],
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

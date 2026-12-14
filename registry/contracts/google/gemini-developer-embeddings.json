@@ -1,0 +1,46 @@
+{
+  "id": "google/gemini-developer-embeddings",
+  "surface": "google/gemini-developer-embeddings",
+  "wire": {
+    "family": "google.gemini.embeddings",
+    "operations": [
+      {
+        "operation": "embeddings",
+        "transport": {
+          "state": "unknown"
+        },
+        "execution": [
+          {
+            "state": "unknown"
+          }
+        ],
+        "facts": {
+          "aggregate_single_content": {
+            "state": "unknown"
+          },
+          "embedding_dimensions": {
+            "state": "unknown"
+          },
+          "embedding_inputs": {
+            "state": "unknown"
+          },
+          "embedding_task_type": {
+            "state": "unknown"
+          },
+          "input_tokens": {
+            "state": "unknown"
+          }
+        }
+      }
+    ]
+  },
+  "operations": [
+    "embeddings"
+  ],
+  "applicability": {
+    "validity": {}
+  },
+  "quirks": {
+    "assertions": []
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "google/developer/gemini-embedding-2",
+  "provider": "google",
+  "model": {
+    "state": "unknown"
+  },
+  "bindings": [
+    {
+      "surface": "google/gemini-developer-embeddings",
+      "model_id": "gemini-embedding-2",
+      "contract": "google/gemini-developer-embeddings"
+    }
+  ],
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

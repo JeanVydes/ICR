@@ -1,0 +1,13 @@
+{
+  "id": "google/gemini-developer-decisions",
+  "provider": "google",
+  "wire": "gemini.decisions",
+  "base_url": {
+    "state": "unknown"
+  },
+  "routes": {
+    "decision": {
+      "state": "unknown"
+    }
+  }
+}

@@ -10,8 +10,8 @@ mod surface;
 mod wire;
 
 pub use contract::{
-    ContractReference, GenerationContract, GenerationLimits, ModalityKnowledge, ReasoningKnowledge,
-    StreamingKnowledge, ToolKnowledge,
+    ContractReference, GenerationContract, GenerationLimits, ModalityKnowledge, OutputSupport,
+    ReasoningKnowledge, StreamingKnowledge, ToolKnowledge,
 };
 pub use contract_record::{Contract, GenerationKnowledge};
 pub use model::ModelRecord;

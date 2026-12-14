@@ -36,6 +36,9 @@ pub struct ResolvedContract {
     pub wire: norte::WireFamily,
     /// The operation.
     pub operation: InferenceOperation,
+    /// Only the selected operation, never a sibling's transport or modes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operation_description: Option<crate::records::OperationDescription>,
     /// The base URL, when known.
     pub base_url: Knowledge<url::Url>,
     /// The route of the operation, when known.

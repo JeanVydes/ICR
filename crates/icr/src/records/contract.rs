@@ -2,7 +2,8 @@
 
 use std::collections::BTreeMap;
 
-use norte::Modality;
+use norte::{Modality, StructuredOutputMode};
+
 use norte_types::{
     ReasoningFormat, ReasoningReplay, StreamFraming, StreamTermination, StreamUsageMode,
     ThinkingControl, ToolArgumentsFormat,
@@ -11,6 +12,21 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use crate::{identity::ContractId, knowledge::Knowledge};
+
+/// Availability of one output mode on the bound model and surface.
+/// Preview is not general availability or a claim of strict schema enforcement.
+#[derive(
+    Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, JsonSchema,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum OutputSupport {
+    /// Affirmative documentation of ordinary support.
+    Supported,
+    /// Restricted to a preview.
+    Preview,
+    /// Explicitly ruled out; never inferred from missing data.
+    Unsupported,
+}
 
 /// A non-negative token count, bounded by the platform's `u64`.
 #[derive(
@@ -96,6 +112,10 @@ pub struct GenerationContract {
     pub input: ModalityKnowledge,
     /// Produced output modalities.
     pub output: ModalityKnowledge,
+    /// Each mode stands alone; absence is not a negative claim.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    #[schemars(schema_with = "outputs_schema")]
+    pub structured_outputs: BTreeMap<StructuredOutputMode, Knowledge<OutputSupport>>,
     /// Tool use.
     pub tools: ToolKnowledge,
     /// Reasoning behavior.
@@ -104,4 +124,16 @@ pub struct GenerationContract {
     pub streaming: StreamingKnowledge,
     /// Limits.
     pub limits: GenerationLimits,
+}
+
+// The derived map schema constrains values but not keys. Reuse Norte's enum
+// in propertyNames so external validators reject the same unknown modes as Rust.
+fn outputs_schema(generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+    let key = generator.subschema_for::<StructuredOutputMode>();
+    let value = generator.subschema_for::<Knowledge<OutputSupport>>();
+    schemars::json_schema!({
+        "type": "object",
+        "propertyNames": key,
+        "additionalProperties": value
+    })
 }

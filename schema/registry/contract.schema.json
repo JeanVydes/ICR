@@ -78,7 +78,7 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "$ref": "#/$defs/StreamUsageMode",
+          "$ref": "#/$defs/StreamTermination",
           "description": "The candidate value."
         }
       },
@@ -96,7 +96,7 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "$ref": "#/$defs/TokenCount",
+          "$ref": "#/$defs/StreamUsageMode",
           "description": "The candidate value."
         }
       },
@@ -107,6 +107,24 @@
       "type": "object"
     },
     "Claim12": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "$ref": "#/$defs/TokenCount",
+          "description": "The candidate value."
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Claim13": {
       "description": "One candidate value and the evidence supporting it.",
       "properties": {
         "evidence": {
@@ -168,7 +186,7 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "$ref": "#/$defs/ToolArgumentsFormat",
+          "$ref": "#/$defs/OutputSupport",
           "description": "The candidate value."
         }
       },
@@ -186,7 +204,7 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "$ref": "#/$defs/ReasoningFormat",
+          "$ref": "#/$defs/ToolArgumentsFormat",
           "description": "The candidate value."
         }
       },
@@ -204,7 +222,7 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "$ref": "#/$defs/ReasoningReplay",
+          "$ref": "#/$defs/ReasoningFormat",
           "description": "The candidate value."
         }
       },
@@ -222,7 +240,7 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "$ref": "#/$defs/ThinkingControl",
+          "$ref": "#/$defs/ReasoningReplay",
           "description": "The candidate value."
         }
       },
@@ -240,7 +258,7 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "$ref": "#/$defs/StreamFraming",
+          "$ref": "#/$defs/ThinkingControl",
           "description": "The candidate value."
         }
       },
@@ -258,7 +276,7 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "$ref": "#/$defs/StreamTermination",
+          "$ref": "#/$defs/StreamFraming",
           "description": "The candidate value."
         }
       },
@@ -465,6 +483,16 @@
         "streaming": {
           "$ref": "#/$defs/StreamingKnowledge",
           "description": "Streaming behavior."
+        },
+        "structured_outputs": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Knowledge_for_OutputSupport"
+          },
+          "description": "Each mode stands alone; absence is not a negative claim.",
+          "propertyNames": {
+            "$ref": "#/$defs/StructuredOutputMode"
+          },
+          "type": "object"
         },
         "tools": {
           "$ref": "#/$defs/ToolKnowledge",
@@ -727,6 +755,62 @@
         }
       ]
     },
+    "Knowledge_for_OutputSupport": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "$ref": "#/$defs/OutputSupport"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim4"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "Knowledge_for_ReasoningFormat": {
       "oneOf": [
         {
@@ -766,7 +850,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim5"
+                "$ref": "#/$defs/Claim6"
               },
               "minItems": 2,
               "type": "array"
@@ -822,7 +906,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim6"
+                "$ref": "#/$defs/Claim7"
               },
               "minItems": 2,
               "type": "array"
@@ -878,7 +962,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim8"
+                "$ref": "#/$defs/Claim9"
               },
               "minItems": 2,
               "type": "array"
@@ -934,7 +1018,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim9"
+                "$ref": "#/$defs/Claim10"
               },
               "minItems": 2,
               "type": "array"
@@ -990,7 +1074,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim10"
+                "$ref": "#/$defs/Claim11"
               },
               "minItems": 2,
               "type": "array"
@@ -1046,7 +1130,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim7"
+                "$ref": "#/$defs/Claim8"
               },
               "minItems": 2,
               "type": "array"
@@ -1102,7 +1186,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim11"
+                "$ref": "#/$defs/Claim12"
               },
               "minItems": 2,
               "type": "array"
@@ -1158,7 +1242,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim4"
+                "$ref": "#/$defs/Claim5"
               },
               "minItems": 2,
               "type": "array"
@@ -1339,6 +1423,26 @@
         {
           "const": "web_rtc",
           "description": "WebRTC media and control channels.",
+          "type": "string"
+        }
+      ]
+    },
+    "OutputSupport": {
+      "description": "Availability of one output mode on the bound model and surface.\nPreview is not general availability or a claim of strict schema enforcement.",
+      "oneOf": [
+        {
+          "const": "supported",
+          "description": "Affirmative documentation of ordinary support.",
+          "type": "string"
+        },
+        {
+          "const": "preview",
+          "description": "Restricted to a preview.",
+          "type": "string"
+        },
+        {
+          "const": "unsupported",
+          "description": "Explicitly ruled out; never inferred from missing data.",
           "type": "string"
         }
       ]
@@ -1619,7 +1723,7 @@
       "description": "A quirk attributed to a provider or surface, with provenance and scope.\n\nThe quirk itself is Norte's; this adds where and when it was asserted.",
       "properties": {
         "deviation": {
-          "$ref": "#/$defs/Claim12",
+          "$ref": "#/$defs/Claim13",
           "description": "The asserted deviation and its evidence."
         },
         "operation": {
@@ -1991,6 +2095,26 @@
         "usage"
       ],
       "type": "object"
+    },
+    "StructuredOutputMode": {
+      "description": "The kinds of structured output a model can produce.",
+      "oneOf": [
+        {
+          "const": "json_object",
+          "description": "Valid JSON of any shape.",
+          "type": "string"
+        },
+        {
+          "const": "json_schema",
+          "description": "JSON that follows a supplied schema.",
+          "type": "string"
+        },
+        {
+          "const": "strict_schema",
+          "description": "A schema the provider enforces exactly.",
+          "type": "string"
+        }
+      ]
     },
     "SurfaceId": {
       "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",

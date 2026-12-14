@@ -166,6 +166,9 @@ fn check_generation_evidence(
     for value in generation.input.values().chain(generation.output.values()) {
         check_knowledge_evidence(value, evidence, context)?;
     }
+    for value in generation.structured_outputs.values() {
+        check_knowledge_evidence(value, evidence, context)?;
+    }
     check_knowledge_evidence(&generation.tools.calling, evidence, context)?;
     check_knowledge_evidence(&generation.tools.parallel_calls, evidence, context)?;
     check_knowledge_evidence(&generation.tools.arguments, evidence, context)?;
@@ -188,6 +191,9 @@ fn check_generation_evidence_scope(
 ) -> Result<(), RegistryError> {
     use crate::registry::validate_evidence::check_knowledge_evidence_scope as check;
     for value in generation.input.values().chain(generation.output.values()) {
+        check(value, evidence, context, scopes)?;
+    }
+    for value in generation.structured_outputs.values() {
         check(value, evidence, context, scopes)?;
     }
     check(&generation.tools.calling, evidence, context, scopes)?;

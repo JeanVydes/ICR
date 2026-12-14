@@ -217,3 +217,63 @@ fn restricted_contract_owned(
     contract["quirks"]["assertions"] = serde_json::json!([]);
     contract
 }
+
+#[test]
+fn resolves_execution_evidence_and_scoped_schema_preview_without_granting_strict() {
+    let registry = common::diff::changed(
+        "resolved-structured-preview",
+        "contracts/example-cloud/model-x-chat.json",
+        |contract| {
+            contract["generation"]["structured_outputs"] = serde_json::json!({
+                "json_schema": {"state":"established","value":"preview","evidence":[common::evidence()]}
+            });
+            contract["wire"]["operations"][0]["request_schema"] =
+                serde_json::json!("example/request");
+        },
+    );
+    let ResolutionOutcome::Resolved(result) = resolve(
+        &registry,
+        &request("example-cloud/model-x", "example-cloud/chat"),
+    )
+    .expect("resolve") else {
+        panic!("must resolve");
+    };
+    let description = result
+        .operation_description
+        .as_ref()
+        .expect("selected wire operation");
+    assert_eq!(
+        description.execution[0].as_established().unwrap().value(),
+        &norte::ExecutionMode::Unary
+    );
+    let outputs = &result.generation.as_ref().unwrap().structured_outputs;
+    assert_eq!(
+        outputs[&norte::StructuredOutputMode::JsonSchema]
+            .as_established()
+            .unwrap()
+            .value(),
+        &icr::records::OutputSupport::Preview
+    );
+    assert!(!outputs.contains_key(&norte::StructuredOutputMode::StrictSchema));
+    for item in [
+        "operation_description.transport",
+        "operation_description.execution/0",
+        "operation_description.execution/1",
+        "generation.structured_outputs/json_schema",
+    ] {
+        assert!(
+            result
+                .provenance
+                .iter()
+                .any(|p| p.property == item && p.knowledge.as_established().is_some())
+        );
+    }
+    assert!(
+        result
+            .provenance
+            .iter()
+            .any(|p| p.property == "operation_description.request_schema"
+                && p.declared == Some(serde_json::json!("example/request"))
+                && p.knowledge.as_established().is_none())
+    );
+}

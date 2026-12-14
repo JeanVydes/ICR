@@ -127,6 +127,7 @@ pub(super) fn provenance(
     route: Option<&Knowledge<String>>,
     quirks: &[QuirkAssertion],
     generation: Option<&crate::records::GenerationContract>,
+    description: Option<&crate::records::OperationDescription>,
 ) -> Result<Vec<PropertyProvenance>, ProvenanceError> {
     let mut provenance = vec![
         property("surface.base_url", surface.base_url.clone())?,
@@ -143,6 +144,29 @@ pub(super) fn provenance(
         declared("contract.surface", serde_json::json!(contract.surface)),
         declared("contract.wire", serde_json::json!(contract.wire.family)),
     ];
+    if let Some(op) = description {
+        provenance.push(property(
+            "operation_description.transport",
+            op.transport.clone(),
+        )?);
+        for (i, mode) in op.execution.iter().enumerate() {
+            provenance.push(property(
+                &format!("operation_description.execution/{i}"),
+                mode.clone(),
+            )?);
+        }
+        for (name, schema) in [
+            ("request_schema", &op.request_schema),
+            ("response_schema", &op.response_schema),
+        ] {
+            if let Some(id) = schema {
+                provenance.push(declared(
+                    &format!("operation_description.{name}"),
+                    serde_json::json!(id),
+                ));
+            }
+        }
+    }
     if let Some(route) = route {
         provenance.push(property("surface.route", route.clone())?);
     }
@@ -189,6 +213,20 @@ fn generation_provenance(
         provenance.push(property(
             &format!("generation.output/{}", modality_str(*modality)),
             value.clone(),
+        )?);
+    }
+    for (mode, support) in &generation.structured_outputs {
+        let key = serde_json::to_value(mode).map_err(|_| ProvenanceError::Unrepresentable {
+            property: "generation.structured_outputs".to_owned(),
+        })?;
+        let key = key
+            .as_str()
+            .ok_or_else(|| ProvenanceError::Unrepresentable {
+                property: "generation.structured_outputs".to_owned(),
+            })?;
+        provenance.push(property(
+            &format!("generation.structured_outputs/{key}"),
+            support.clone(),
         )?);
     }
     provenance.push(property(

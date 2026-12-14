@@ -125,12 +125,18 @@ pub fn resolve(
             property_ambiguity(&binding.contract, &quirks, &conflict),
         )));
     }
+    let description = contract
+        .wire
+        .operations
+        .iter()
+        .find(|op| op.operation == request.operation);
     let provenance = provenance(
         contract,
         surface,
         route.as_ref(),
         &quirks,
         generation.as_ref(),
+        description,
     )?;
     Ok(ResolutionOutcome::Resolved(Box::new(ResolvedContract {
         offering: request.offering.clone(),
@@ -139,6 +145,7 @@ pub fn resolve(
         model_id: binding.model_id.clone(),
         wire: contract.wire.family.clone(),
         operation: request.operation,
+        operation_description: description.cloned(),
         base_url: surface.base_url.clone(),
         route: route.unwrap_or(Knowledge::Unknown),
         generation,

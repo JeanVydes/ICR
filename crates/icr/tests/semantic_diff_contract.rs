@@ -128,3 +128,21 @@ fn an_execution_mode_added_to_a_wire_operation_is_reported() {
         changes.changes
     );
 }
+
+#[test]
+fn an_output_mode_claim_changes_only_its_own_canonical_path() {
+    let after = changed(
+        "diff-structured-output-preview",
+        "contracts/example-cloud/model-x-chat.json",
+        |contract| {
+            contract["generation"]["structured_outputs"] = json!({
+                "json_schema": {"state":"established","value":"preview","evidence":[common::evidence()]}
+            });
+        },
+    );
+    let changes = changes_from(&after);
+    assert!(
+        matches!(only(&changes), SemanticChange::ValueChanged {target,..}
+        if target.address() == "contracts/example-cloud/model-x-chat/generation/structured_outputs/json_schema")
+    );
+}

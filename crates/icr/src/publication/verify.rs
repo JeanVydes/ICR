@@ -1,20 +1,19 @@
-//! Checking a published distribution before trusting it.
+//! Checking a generated snapshot before consuming it.
 //!
 //! Verification answers one question: *is this distribution internally
 //! consistent with what its manifest claims?* It checks the manifest's format
 //! and schema versions, that the required artifacts are listed exactly once,
 //! that every path stays inside the distribution and names a regular file of
-//! bounded size, that every artifact matches its digest, that the published
+//! bounded size, that every artifact matches its digest, that the snapshot
 //! Registry is a valid Registry graph, and that the manifest's dataset digest is
 //! the canonical digest of that Registry.
 //!
-//! Every input is bounded while it is read, not after: the manifest, the
-//! artifact count and the aggregate bytes all have limits, and each artifact is
-//! digested as it streams so a distribution is never held in memory at once.
-//! Only the Registry's bytes are retained, because they are parsed again.
+//! Every input is bounded while it is read: the manifest, artifact count,
+//! individual artifacts and aggregate artifact bytes all have limits. Only the
+//! Registry bytes are retained for parsing after their digest is checked.
 //!
 //! It does **not** establish authenticity. A manifest carries no signature and
-//! no publisher identity, so a distribution that someone else produced
+//! no publisher identity, so a snapshot that someone else produced
 //! consistently verifies just as well: integrity is not authenticity. Who
 //! produced a snapshot is a separate guarantee, deliberately out of scope until
 //! a signing and trust decision exists.
@@ -52,11 +51,10 @@ pub const MAX_ARTIFACTS: usize = 4096;
 /// artifacts would still exhaust memory if the total were not.
 pub const MAX_DISTRIBUTION_BYTES: u64 = 512 * 1024 * 1024;
 
-/// Verifies the distribution at `output` and returns its manifest.
+/// Verifies the snapshot directory at `output` and returns its manifest.
 ///
-/// The reference is resolved once, and the resolved generation is held for the
-/// whole verification: a concurrent publication cannot mix generations inside
-/// one read.
+/// The snapshot directory is read as supplied. Coordination between concurrent
+/// publishers and readers is the responsibility of distribution infrastructure.
 ///
 /// # Errors
 ///
@@ -66,19 +64,32 @@ pub const MAX_DISTRIBUTION_BYTES: u64 = 512 * 1024 * 1024;
 /// an artifact does not match its digest, the Registry is invalid, or the
 /// dataset digest does not match.
 pub fn verify(output: &Path) -> Result<SnapshotManifest, PublicationError> {
-    let generation = super::pinned(output)?;
-    verify_generation(generation.directory())
-}
-
-/// Verifies one pinned generation directory.
-fn verify_generation(generation: &Path) -> Result<SnapshotManifest, PublicationError> {
-    let manifest_path = generation.join(MANIFEST_ARTIFACT);
-    let manifest_bytes = read_bounded(&manifest_path, MAX_MANIFEST_BYTES)?;
+    let manifest_path = output.join(MANIFEST_ARTIFACT);
+    let manifest_root = std::fs::canonicalize(output).map_err(|source| PublicationError::Io {
+        path: output.to_owned(),
+        source,
+    })?;
+    let resolved_manifest =
+        std::fs::canonicalize(&manifest_path).map_err(|source| PublicationError::Io {
+            path: manifest_path.clone(),
+            source,
+        })?;
+    if !resolved_manifest.starts_with(&manifest_root) {
+        return Err(PublicationError::OutsideDirectory {
+            path: MANIFEST_ARTIFACT.to_owned(),
+        });
+    }
+    let manifest_bytes = read_bounded(
+        &resolved_manifest,
+        MANIFEST_ARTIFACT,
+        MAX_MANIFEST_BYTES,
+        None,
+    )?;
     let manifest: SnapshotManifest =
         parse_unique(&manifest_bytes, Path::new(MANIFEST_ARTIFACT)).map_err(manifest_error)?;
     check_versions(&manifest)?;
     let mut registry_bytes: Option<Vec<u8>> = None;
-    check_artifacts(&manifest, generation, &mut registry_bytes)?;
+    check_artifacts(&manifest, output, &mut registry_bytes)?;
     let registry_bytes = registry_bytes.ok_or_else(|| PublicationError::MissingArtifact {
         path: REGISTRY_ARTIFACT.to_owned(),
     })?;
@@ -116,12 +127,12 @@ fn check_versions(manifest: &SnapshotManifest) -> Result<(), PublicationError> {
 ///
 /// `manifest.json` is required at the root of the distribution and is read
 /// directly: it cannot list itself, because a manifest never contains its own
-/// digest. `registry.json` is required to be listed with a matching digest; its
-/// bytes are kept in `registry_bytes`, while every other artifact is only
-/// streamed through its digest.
+/// digest. `registry.json` is required to be listed with a matching digest; the
+/// bytes returned by that read are kept in `registry_bytes` for parsing, while
+/// other artifact bytes are dropped after digest verification.
 fn check_artifacts(
     manifest: &SnapshotManifest,
-    generation: &Path,
+    directory: &Path,
     registry_bytes: &mut Option<Vec<u8>>,
 ) -> Result<(), PublicationError> {
     if manifest.artifacts.len() > MAX_ARTIFACTS {
@@ -138,17 +149,14 @@ fn check_artifacts(
                 path: artifact.path.clone(),
             });
         }
-        let digest = read_artifact(generation, &artifact.path, &mut total)?;
+        let (digest, bytes) = read_artifact(directory, &artifact.path, &mut total)?;
         if digest != artifact.digest {
             return Err(PublicationError::Corrupted {
                 path: artifact.path.clone(),
             });
         }
         if artifact.path == REGISTRY_ARTIFACT {
-            *registry_bytes = Some(read_bounded(
-                &generation.join(REGISTRY_ARTIFACT),
-                MAX_ARTIFACT_BYTES,
-            )?);
+            *registry_bytes = Some(bytes);
         }
     }
     if !seen.contains(REGISTRY_ARTIFACT) {

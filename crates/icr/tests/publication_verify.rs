@@ -3,7 +3,7 @@
 //! artifact, a traversing or escaping path, an oversized or corrupted artifact,
 //! an invalid Registry and a wrong dataset digest.
 //!
-//! Each test publishes a valid distribution, then tampers with one aspect of
+//! Each test writes a valid snapshot, then tampers with one aspect of
 //! it. Verification must reject exactly that aspect.
 
 #![allow(
@@ -18,11 +18,11 @@ mod common;
 
 use std::path::{Path, PathBuf};
 
-use common::{dataset_dir, valid_dataset};
+use common::{dataset_dir, valid_dataset, write_snapshot};
 use icr::{
     Registry,
     ledger::RegistrySchemaVersion,
-    publication::{PublicationError, generate, publish, verify},
+    publication::{PublicationError, generate, verify},
 };
 use serde_json::{Value, json};
 
@@ -43,14 +43,14 @@ fn snapshot(registry: &Registry) -> icr::publication::Snapshot {
     .expect("generates")
 }
 
-/// A published distribution, ready to be tampered with.
-fn published(name: &str) -> PathBuf {
+/// A snapshot directory, ready to be tampered with.
+fn snapshot_directory(name: &str) -> PathBuf {
     let target = dataset_dir(name).join("dist");
-    publish(&snapshot(&registry(name)), &target).expect("publishes");
+    write_snapshot(&snapshot(&registry(name)), &target);
     target
 }
 
-/// Reads the published manifest as an editable value.
+/// Reads the snapshot manifest as an editable value.
 fn manifest(target: &Path) -> Value {
     serde_json::from_slice(&std::fs::read(target.join("manifest.json")).expect("reads"))
         .expect("parses")
@@ -67,14 +67,14 @@ fn write_manifest(target: &Path, manifest: &Value) {
 
 #[test]
 fn a_valid_distribution_verifies() {
-    let target = published("verify-valid");
+    let target = snapshot_directory("verify-valid");
     let manifest = verify(&target).expect("verifies");
     assert_eq!(manifest.manifest_version, icr::ledger::MANIFEST_VERSION);
 }
 
 #[test]
 fn an_unknown_manifest_version_is_rejected() {
-    let target = published("verify-manifest-version");
+    let target = snapshot_directory("verify-manifest-version");
     let mut manifest = manifest(&target);
     manifest["manifest_version"] = json!("2");
     write_manifest(&target, &manifest);
@@ -86,7 +86,7 @@ fn an_unknown_manifest_version_is_rejected() {
 
 #[test]
 fn an_unknown_schema_version_is_rejected() {
-    let target = published("verify-schema-version");
+    let target = snapshot_directory("verify-schema-version");
     let mut manifest = manifest(&target);
     manifest["schema_version"] = json!("9.9.9");
     write_manifest(&target, &manifest);
@@ -98,7 +98,7 @@ fn an_unknown_schema_version_is_rejected() {
 
 #[test]
 fn a_missing_required_artifact_is_rejected() {
-    let target = published("verify-missing");
+    let target = snapshot_directory("verify-missing");
     let mut manifest = manifest(&target);
     manifest["artifacts"] = json!([]);
     write_manifest(&target, &manifest);
@@ -110,7 +110,7 @@ fn a_missing_required_artifact_is_rejected() {
 
 #[test]
 fn a_duplicate_artifact_is_rejected() {
-    let target = published("verify-duplicate");
+    let target = snapshot_directory("verify-duplicate");
     let mut manifest = manifest(&target);
     let artifacts = manifest["artifacts"].as_array().expect("an array").clone();
     manifest["artifacts"] = Value::Array(vec![artifacts[0].clone(), artifacts[0].clone()]);
@@ -123,7 +123,7 @@ fn a_duplicate_artifact_is_rejected() {
 
 #[test]
 fn a_traversing_artifact_path_is_rejected() {
-    let target = published("verify-traversal");
+    let target = snapshot_directory("verify-traversal");
     let outside = target.parent().expect("parent").join("secret.json");
     std::fs::write(&outside, b"{}").expect("writes");
     let mut manifest = manifest(&target);
@@ -141,17 +141,12 @@ fn a_traversing_artifact_path_is_rejected() {
 
 #[test]
 fn a_symlinked_artifact_escaping_the_directory_is_rejected() {
-    let target = published("verify-symlink");
+    let target = snapshot_directory("verify-symlink");
     let outside = target.parent().expect("parent").join("elsewhere.json");
     std::fs::write(&outside, b"{}").expect("writes");
-    // The reference is pinned to its generation, so the link is created there.
-    let generation = icr::publication::pinned(&target)
-        .expect("pinned")
-        .directory()
-        .to_owned();
-    std::fs::remove_file(generation.join("registry.json")).expect("removes");
+    std::fs::remove_file(target.join("registry.json")).expect("removes");
     #[cfg(unix)]
-    std::os::unix::fs::symlink(&outside, generation.join("registry.json")).expect("links");
+    std::os::unix::fs::symlink(&outside, target.join("registry.json")).expect("links");
     let error = verify(&target);
     assert!(
         matches!(
@@ -164,7 +159,7 @@ fn a_symlinked_artifact_escaping_the_directory_is_rejected() {
 
 #[test]
 fn a_corrupted_artifact_is_rejected() {
-    let target = published("verify-corrupted");
+    let target = snapshot_directory("verify-corrupted");
     std::fs::write(target.join("registry.json"), b"{}").expect("corrupts");
     assert!(matches!(
         verify(&target),
@@ -174,7 +169,7 @@ fn a_corrupted_artifact_is_rejected() {
 
 #[test]
 fn a_wrong_dataset_digest_is_rejected() {
-    let target = published("verify-dataset-digest");
+    let target = snapshot_directory("verify-dataset-digest");
     let mut manifest = manifest(&target);
     manifest["dataset_digest"] = json!("0".repeat(64));
     // Recompute every listed digest, so only the dataset digest is wrong.
@@ -213,7 +208,7 @@ fn sha256_hex(bytes: &[u8]) -> String {
 
 #[test]
 fn an_invalid_registry_is_rejected() {
-    let target = published("verify-registry");
+    let target = snapshot_directory("verify-registry");
     // A Registry that parses but is not a coherent graph: an offering binding a
     // surface that does not exist.
     let mut registry = manifest(&target);
@@ -245,18 +240,10 @@ fn an_invalid_registry_is_rejected() {
 }
 
 #[test]
-fn the_old_untrusted_manifest_is_no_longer_accepted() {
-    // A manifest that is self-consistent (every listed digest matches) but
-    // names a traversal path and no required artifact: the previous verifier
-    // accepted it, because it checked only the listed digests.
+fn a_manifest_without_the_required_registry_artifact_is_rejected() {
     let target = dataset_dir("verify-self-consistent").join("dist");
-    let generation = target
-        .parent()
-        .expect("parent")
-        .join(".dist.icr/generations/00000000000000000001-1-0000");
-    std::fs::create_dir_all(&generation).expect("creates");
-    std::fs::write(generation.join("evil.json"), b"{}").expect("writes");
-    std::os::unix::fs::symlink(&generation, &target).expect("links the reference");
+    std::fs::create_dir_all(&target).expect("creates snapshot directory");
+    std::fs::write(target.join("evil.json"), b"{}").expect("writes");
     let manifest = json!({
         "manifest_version": "1",
         "schema_version": RegistrySchemaVersion::CURRENT,
@@ -265,7 +252,7 @@ fn the_old_untrusted_manifest_is_no_longer_accepted() {
         "artifacts": [{ "path": "evil.json", "digest": sha256_hex(b"{}") }],
     });
     std::fs::write(
-        generation.join("manifest.json"),
+        target.join("manifest.json"),
         serde_json::to_vec(&manifest).expect("serializes"),
     )
     .expect("writes");
@@ -275,11 +262,27 @@ fn the_old_untrusted_manifest_is_no_longer_accepted() {
     ));
 }
 
+#[cfg(unix)]
+#[test]
+fn an_external_manifest_symlink_is_rejected() {
+    let target = dataset_dir("verify-manifest-symlink").join("dist");
+    std::fs::create_dir_all(&target).expect("creates snapshot directory");
+    let outside = target
+        .parent()
+        .expect("parent")
+        .join("outside-manifest.json");
+    std::fs::write(&outside, b"{}").expect("writes outside manifest");
+    std::os::unix::fs::symlink(&outside, target.join("manifest.json")).expect("links");
+    assert!(matches!(
+        verify(&target),
+        Err(PublicationError::OutsideDirectory { .. })
+    ));
+}
+
 #[test]
 fn an_artifact_larger_than_the_bound_is_rejected() {
-    let target = published("verify-too-large");
-    // A sparse file above the bound costs no disk space but is too large to be
-    // an artifact, and verification rejects it from its metadata alone.
+    let target = snapshot_directory("verify-too-large");
+    // Sparse extension keeps the oversized artifact cheap to test.
     let oversized = target.join("oversized.json");
     let file = std::fs::File::create(&oversized).expect("creates");
     file.set_len(icr::publication::MAX_ARTIFACT_BYTES + 1)

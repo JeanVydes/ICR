@@ -1,59 +1,25 @@
-# Upstream reuse
+# Norte shared types
 
-What the Registry takes from Norte and what it must not duplicate.
+ICR pins the consolidated Norte SDK at
+`e3aec08696a426192c719a1b289648a715734a3a`.
 
-## Pinned revision
-
-The Norte dependency is pinned to one revision, used by every Norte package:
-
-```
-rev = "71e2abba61e7b8292f7e4f7255c76adfb86d272a"
+```toml
+norte = { git = "https://github.com/JeanVydes/Norte", rev = "e3aec08696a426192c719a1b289648a715734a3a", default-features = false, features = ["schema"] }
+norte-types = { git = "https://github.com/JeanVydes/Norte", rev = "e3aec08696a426192c719a1b289648a715734a3a", default-features = false, features = ["schema"] }
 ```
 
-No mixture of crates.io versions, branches or local copies is permitted.
+ICR uses the facade `norte` for the core shared vocabulary, including
+`ProviderId`, `ModelId`, `ModelRef`, `WireFamily`, `Digest`, inference
+operations, execution modes, transports, modalities and `AuthRequirement`.
+Schemas use Norte's canonical Serde representations and schema feature.
 
-## Reused vocabulary
+Some wire description types remain public in `norte-types` but are not exposed
+by the facade without enabling Norte's HTTP feature. ICR uses `norte-types`
+for `Endpoint`, `Quirk`, `Quirks` and the wire behavior descriptors. Enabling
+HTTP solely to import these types would add transport dependencies to the core.
+Both dependencies resolve to the same Norte revision; ICR defines no aliases or
+compatibility wrappers for them.
 
-From `norte-types`: `AuthRequirement`, `Endpoint`, `Endpoints`, `ExecutionMode`,
-`InferenceOperation`, `JobAction`, `JobPhase`, `Modality`, `OperationTransport`,
-`Quirk`, `Quirks`, `SupportedParam`, `GenerationSupport`, `ParameterSupport`,
-and the quirk payload types.
-
-From `norte-core`: `ProviderId`, `ModelId`, `ModelRef`, `WireFamily`, `Digest`,
-`Capabilities`, `Feature`, `ModalityCapabilities`, `ModalityLimits`,
-`StreamingGranularity`, `StructuredOutputMode`, `ToolKind`, `CacheMode`,
-`ContinuityScope`, `ContinuitySemantics`, `ReasoningEffort`, and
-`model_catalog::{ModelInfo, ModelPage}`.
-
-These types provide serialization and JSON Schema when ICR enables Norte's
-`schema` feature. The Registry uses those canonical definitions directly; it
-does not recreate them.
-
-## Credentials
-
-`norte_http::AuthScheme` carries actual credentials. It is never serialized into
-the Registry. `norte_types::AuthRequirement` is the credential-free descriptive
-vocabulary; execution authentication belongs to the host.
-
-## Upstream status
-
-There are no outstanding type or schema blockers at the pinned revision. Norte
-now provides `JsonSchema` for the shared IDs and digest, for
-`ParameterSupport`/`GenerationSupport`, and for its credential-free
-`AuthRequirement`. ICR removed the local schema annotations and their tests.
-
-`Digest::of_json` continues to hash the serialized JSON bytes; that does not
-establish a cross-language canonicalization standard. Choose and document a
-canonical JSON format before comparing such digests across implementations.
-
-## Rules
-
-- Reuse when the semantics match; do not force reuse when two identically named
-  types mean different things.
-- Do not copy Norte implementation into ICR, fork it privately, or create a
-  permanent downstream substitute.
-- Record a raw deviation as an observation; never claim Norte supports it by
-  misusing `Quirk::Host`, whose semantics are host-defined and ignored by
-  adapters.
-- Modify Norte only through its own workstream, then consume the merged,
-  pinned revision.
+The schema generator derives schemas from the types that cross the JSON
+boundary. Serialization remains Serde, typed validation remains in domain
+constructors, and schemas are regenerated from the pinned upstream types.

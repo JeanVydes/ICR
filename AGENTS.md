@@ -47,7 +47,8 @@ Read [ARCHITECTURE.md](ARCHITECTURE.md), then choose the applicable path:
 - Reuse the shared upstream inference types where their semantics match; do not
   modify Norte as a side effect.
 - Keep the CLI a thin adapter over the library. Do not duplicate domain rules.
-- Preserve deterministic validation, integration, resolution and publication.
+- Preserve deterministic validation, integration, resolution, snapshot generation
+and verification.
 - Represent conflicts and stale preconditions explicitly; never use
   last-write-wins.
 - Avoid unnecessary dependencies. Preserve the declared MSRV and safety policy.

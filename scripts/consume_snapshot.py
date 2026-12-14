@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""An independent consumer of a published ICR snapshot.
+"""An independent consumer of an ICR snapshot.
 
-Uses only the Python standard library: it proves the published JSON is usable
-without Rust, Norte or the maintenance harness.
+Uses only the Python standard library: it proves the generated JSON is usable
+without Rust or Norte.
 
 Usage: consume_snapshot.py <dist/registry.json>
 """

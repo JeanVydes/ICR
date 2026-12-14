@@ -1,6 +1,6 @@
 //! Provider records.
 
-use norte_core::ProviderId;
+use norte::ProviderId;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 

@@ -6,7 +6,7 @@
 //! no wall-clock time or machine path, because those would change the identity
 //! of identical content.
 
-use norte_core::Digest;
+use norte::Digest;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 

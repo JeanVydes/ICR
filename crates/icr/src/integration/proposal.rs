@@ -8,7 +8,7 @@
 
 use std::{collections::BTreeMap, str::FromStr};
 
-use norte_core::Digest;
+use norte::Digest;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 

@@ -23,7 +23,7 @@ fn request(offering: &str, surface: &str) -> ResolutionRequest {
     ResolutionRequest {
         offering: offering.parse().expect("valid"),
         surface: surface.parse().expect("valid"),
-        operation: norte_types::InferenceOperation::Generation,
+        operation: norte::InferenceOperation::Generation,
         conditions: Applicability::unrestricted(),
         as_of: "2026-06-01T00:00:00Z".parse().expect("valid"),
     }

@@ -1,26 +1,24 @@
 # 0006: Workspace boundaries
 
-> **Superseded by [0016](0016-harness-independent-engine.md).** Retained only
-> as history; the proposed maintenance package is not part of current design.
+> **Partially superseded by [0016](0016-harness-independent-engine.md).** The
+> package responsibilities and acyclic dependency rule remain current.
 
 ## Decision
 
-The target workspace has three packages, `icr`, `icr-maintenance` and
-`icr-cli`, with an enforced dependency direction. A package is registered only
-when it has a meaningful compilable responsibility.
+The workspace contains `icr` and `icr-cli`, each with a meaningful, compilable
+responsibility. The CLI depends on the library; the library does not depend on
+the CLI.
 
 ## Reason
 
-The knowledge core must remain usable without maintenance or CLI concerns, and
-the maintenance system must not leak into published knowledge. The CLI composes
-both.
+The core knowledge engine should be usable without command-line concerns. Git
+hosting and external research tools own collaboration and operational workflows.
 
 ## Consequences
 
-- `icr-cli` → `icr` (+ optional `icr-maintenance`).
-- `icr-maintenance` → `icr` + Norte.
-- `icr` → minimal Norte semantic packages only, with no maintenance, server,
-  database or HTTP client.
+- `icr-cli` → `icr`.
+- `icr` → domain and serialization dependencies, including Norte's shared
+  semantic types; it has no server, database or HTTP client dependency.
 - Additional crates require an architectural decision.
 
 ## Invariants

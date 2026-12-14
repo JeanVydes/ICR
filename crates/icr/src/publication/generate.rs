@@ -15,10 +15,10 @@ use super::{PublicationError, Snapshot};
 /// The generator's version, part of what determines the published bytes.
 pub const GENERATOR_VERSION: &str = concat!(env!("CARGO_PKG_NAME"), " ", env!("CARGO_PKG_VERSION"));
 
-/// The artifact holding the published Registry document.
+/// The artifact holding the Registry snapshot document.
 pub(crate) const REGISTRY_ARTIFACT: &str = "registry.json";
 
-/// The artifact holding the manifest itself.
+/// The artifact holding the snapshot manifest.
 pub(crate) const MANIFEST_ARTIFACT: &str = "manifest.json";
 
 /// Generates a snapshot deterministically.
@@ -37,8 +37,8 @@ pub fn generate(
 
 /// Generates a deterministic Registry snapshot with content-addressed sidecar evidence.
 ///
-/// Additional artifacts are included in the signed-by-digest manifest and are
-/// verified with the Registry generation. They do not change the canonical
+/// Additional artifacts are included in the digest-bound manifest and are
+/// verified with the generated snapshot. They do not change the canonical
 /// Registry dataset digest.
 ///
 /// # Errors

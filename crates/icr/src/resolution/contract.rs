@@ -1,6 +1,6 @@
 //! What a resolution asks for and the values it reports.
 
-use norte_types::InferenceOperation;
+use norte::InferenceOperation;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 

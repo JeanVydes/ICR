@@ -99,8 +99,7 @@ fn run(
     registry: &Registry,
     proposal: &Proposal,
 ) -> Result<icr::integration::IntegratedProposal, IntegrationError> {
-    let mut semantics = Semantics::new();
-    semantics.record_revision(current());
+    let semantics = Semantics::new();
     integrate(registry, proposal, &current(), &semantics)
 }
 
@@ -267,7 +266,6 @@ fn the_authorized_operations_change_the_same_target() {
         },
     );
     let integrated = run(&registry, &establish).expect("integrates");
-    assert!(integrated.base_matched, "the proposal's base is current");
     let after = serde_json::to_value(
         &integrated
             .candidate

@@ -19,13 +19,13 @@ pub struct CandidateId {
     pub base: RevisionId,
     /// The canonical digest of the candidate dataset.
     #[serde(with = "digest_json")]
-    pub digest: norte_core::Digest,
+    pub digest: norte::Digest,
 }
 
 impl CandidateId {
     /// A candidate identity from its base and content digest.
     #[must_use]
-    pub const fn new(base: RevisionId, digest: norte_core::Digest) -> Self {
+    pub const fn new(base: RevisionId, digest: norte::Digest) -> Self {
         Self { base, digest }
     }
 }
@@ -65,7 +65,7 @@ mod digest_json {
     use serde::{Deserialize as _, Deserializer, Serializer};
 
     pub(super) fn serialize<S: Serializer>(
-        digest: &norte_core::Digest,
+        digest: &norte::Digest,
         serializer: S,
     ) -> Result<S::Ok, S::Error> {
         serializer.serialize_str(&digest.to_hex())
@@ -73,7 +73,7 @@ mod digest_json {
 
     pub(super) fn deserialize<'de, D: Deserializer<'de>>(
         deserializer: D,
-    ) -> Result<norte_core::Digest, D::Error> {
+    ) -> Result<norte::Digest, D::Error> {
         let value = String::deserialize(deserializer)?;
         value.parse().map_err(serde::de::Error::custom)
     }

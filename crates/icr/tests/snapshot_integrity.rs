@@ -11,11 +11,11 @@
 
 mod common;
 
-use common::{dataset_dir, valid_dataset};
+use common::{dataset_dir, valid_dataset, write_snapshot};
 use icr::{
     Registry,
     ledger::{RegistrySchemaVersion, SnapshotArtifact},
-    publication::{PublicationError, generate, publish, verify},
+    publication::{PublicationError, generate, verify},
 };
 
 /// The fixture Registry.
@@ -25,7 +25,7 @@ fn registry() -> Registry {
     Registry::load(&dir).expect("loads")
 }
 
-/// A freshly published distribution.
+/// A generated snapshot directory.
 fn published(name: &str) -> std::path::PathBuf {
     let registry = registry();
     let snapshot = generate(
@@ -35,7 +35,7 @@ fn published(name: &str) -> std::path::PathBuf {
     )
     .expect("generates");
     let output = dataset_dir(name).join("dist");
-    publish(&snapshot, &output).expect("publishes");
+    write_snapshot(&snapshot, &output);
     output
 }
 
@@ -154,7 +154,7 @@ fn a_semantically_invalid_registry_artifact_is_detected() {
     let path = output.join("manifest.json");
     let mut manifest: serde_json::Value =
         serde_json::from_slice(&std::fs::read(&path).expect("reads")).expect("parses");
-    manifest["artifacts"][0]["digest"] = serde_json::json!(norte_core::Digest::of(&bytes).to_hex());
+    manifest["artifacts"][0]["digest"] = serde_json::json!(norte::Digest::of(&bytes).to_hex());
     manifest["dataset_digest"] = serde_json::json!(
         icr::canonical::canonical_digest(&invalid)
             .expect("canonical")

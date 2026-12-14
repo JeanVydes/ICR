@@ -7,7 +7,7 @@
 //!
 //! Shared inference vocabulary is reused from Norte rather than redefined:
 //! provider names, model ids, wire families and protocol endpoints come from
-//! `norte-core` and `norte-types`.
+//! `norte`.
 
 #![forbid(unsafe_code)]
 

@@ -7,8 +7,8 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
+norte.workspace = true
 norte-types.workspace = true
-norte-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 schemars = { workspace = true, features = ["url2", "jiff02"] }
@@ -17,7 +17,6 @@ url.workspace = true
 jiff.workspace = true
 
 [target.'cfg(any(unix, windows))'.dependencies]
-rustix.workspace = true
 
 sha2.workspace = true
 

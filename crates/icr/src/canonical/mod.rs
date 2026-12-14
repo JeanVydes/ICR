@@ -140,6 +140,6 @@ fn write_string(text: &str, output: &mut String) {
 /// # Errors
 ///
 /// Returns [`CanonicalError`] when the value has no canonical form.
-pub fn canonical_digest(value: &Value) -> Result<norte_core::Digest, CanonicalError> {
-    Ok(norte_core::Digest::of(canonical_json(value)?.as_bytes()))
+pub fn canonical_digest(value: &Value) -> Result<norte::Digest, CanonicalError> {
+    Ok(norte::Digest::of(canonical_json(value)?.as_bytes()))
 }

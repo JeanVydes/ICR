@@ -1,6 +1,6 @@
 //! Source identity and what was actually retrieved from it.
 
-use norte_core::Digest;
+use norte::Digest;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
@@ -100,10 +100,10 @@ pub struct ObservationRecord {
 #[serde(deny_unknown_fields)]
 pub struct VerificationScope {
     /// The provider.
-    pub provider: norte_core::ProviderId,
+    pub provider: norte::ProviderId,
     /// The provider's model identifier.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub model_id: Option<norte_core::ModelId>,
+    pub model_id: Option<norte::ModelId>,
     /// The API surface.
     pub surface: SurfaceId,
 }

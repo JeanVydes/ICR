@@ -112,7 +112,7 @@ pub struct Applicability {
     pub deployment: Option<ConditionId>,
     /// The execution modes it applies to.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub execution: Vec<norte_types::ExecutionMode>,
+    pub execution: Vec<norte::ExecutionMode>,
     /// When it applies.
     #[serde(default)]
     pub validity: ValidityInterval,

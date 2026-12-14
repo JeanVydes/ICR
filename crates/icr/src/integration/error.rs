@@ -57,10 +57,6 @@ pub struct ChangeReport {
 pub struct IntegratedProposal {
     /// The proposal identity.
     pub id: ProposalId,
-    /// Whether the proposal's base was the current revision. A proposal with
-    /// an older but known base is rebased, and its per-property preconditions
-    /// decide whether each change still applies.
-    pub base_matched: bool,
     /// One report per change, in the proposal's order.
     pub reports: Vec<ChangeReport>,
     /// The validated candidate Registry.
@@ -100,8 +96,8 @@ pub enum IntegrationError {
         /// How they overlap.
         kind: &'static str,
     },
-    /// The base is neither current nor a known earlier revision.
-    #[error("the proposal's base {base} is unknown (current: {current})")]
+    /// The base is not the current revision supplied by the caller.
+    #[error("the proposal's base {base} does not match current revision {current}")]
     UnknownBase {
         /// The declared base.
         base: String,

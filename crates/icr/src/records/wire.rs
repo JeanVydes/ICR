@@ -6,8 +6,9 @@
 
 use std::collections::BTreeMap;
 
-use norte_core::WireFamily;
-use norte_types::{ExecutionMode, InferenceOperation, OperationTransport, Quirk};
+use norte::WireFamily;
+use norte::{ExecutionMode, InferenceOperation, OperationTransport};
+use norte_types::Quirk;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 

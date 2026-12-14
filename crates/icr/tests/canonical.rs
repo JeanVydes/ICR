@@ -84,6 +84,6 @@ fn digests_are_sha256_of_the_canonical_text() {
     let text = canonical_json(&value).expect("canonical");
     assert_eq!(
         canonical_digest(&value).expect("digest"),
-        norte_core::Digest::of(text.as_bytes())
+        norte::Digest::of(text.as_bytes())
     );
 }

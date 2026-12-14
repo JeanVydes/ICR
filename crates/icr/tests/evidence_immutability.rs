@@ -79,8 +79,7 @@ fn run(
     registry: &Registry,
     proposal: &Proposal,
 ) -> Result<icr::integration::IntegratedProposal, IntegrationError> {
-    let mut semantics = Semantics::new();
-    semantics.record_revision(current());
+    let semantics = Semantics::new();
     integrate(registry, proposal, &current(), &semantics)
 }
 

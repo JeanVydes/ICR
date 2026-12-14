@@ -112,8 +112,8 @@ pub(super) fn compare_generation(
 fn compare_modalities(
     target: &ChangeAddress,
     field: &str,
-    before: &BTreeMap<norte_types::Modality, crate::knowledge::Knowledge<bool>>,
-    after: &BTreeMap<norte_types::Modality, crate::knowledge::Knowledge<bool>>,
+    before: &BTreeMap<norte::Modality, crate::knowledge::Knowledge<bool>>,
+    after: &BTreeMap<norte::Modality, crate::knowledge::Knowledge<bool>>,
     sink: &mut ChangeSink,
 ) -> Result<(), CanonicalError> {
     for (modality, knowledge) in after {

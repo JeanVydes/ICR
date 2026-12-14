@@ -1,108 +1,76 @@
-# Ledger
+# Ledger and Git authority
 
-The authoritative history of published knowledge, and how concurrent work is
-integrated.
+The Registry is the canonical knowledge dataset. Git records accepted changes;
+ICR integrates a proposal into an isolated candidate and verifies that the
+candidate matches its declared Git base.
 
 ## Authority
 
-Git's protected `main` lineage is authoritative. The ledger is revision-oriented:
-research runs and observations are not published revisions, and a daily report
-is a derived time-window query, not a maintained event file.
+The accepted Git commit history on `main` is authoritative. A revision is a Git
+object name, and Registry bytes are read and checked against that commit's
+blobs. ICR keeps no second editable ledger of published revisions. In-memory
+proposal admission exists only to detect exact replay or conflicting reuse
+within an integration session.
 
-## Published revision
+## Published snapshots
 
-Each published revision is immutable. Its generated manifest records the schema
-version, the exact Registry revision, the dataset digest and the artifact
-digests. Operational wall-clock timestamps stay outside the canonical digest
-unless they are actual domain data. Given the same revision and generator
-version, the snapshot is byte-identical.
+A snapshot is deterministically generated from a validated Registry at a
+specific Git revision. Its manifest records the schema version, revision,
+canonical dataset digest, and artifact digests. Operational timestamps are
+excluded unless they are domain data. A generated snapshot is verifiable; its
+manifest does not establish publisher identity or replace Git authority.
 
 ## Proposals
 
-```
-pub struct Proposal {
-    id: ProposalId,
-    base: RevisionId,
-    origin: ProposalOrigin,
-    changes: Vec<ProposedChange>,
-}
-```
+A proposal declares its schema version, identity, base `RevisionId`, origin,
+author-recorded creation time and typed changes. Each change names a
+`PropertyRef`, an `ExpectedState` (`Absent` or `Present { digest }`) and a typed
+`Mutation`. Proposals cannot carry executable code, and arbitrary JSON patches
+cannot bypass constructors, evidence validation or structural invariants.
 
-Each `ProposedChange` names a `PropertyRef` (entity plus canonical pointer), an
-`ExpectedState` (`Absent` or `Present { digest }`) and a `Mutation` (`Set`,
-`Remove`, `AttachEvidence`). Proposals cannot carry executable code, and a
-mutation is parsed into the target's typed representation: an arbitrary JSON
-patch cannot bypass constructors, evidence validation or structural invariants,
-and cannot change an entity's identity.
+Integration requires the declared base to equal the current Git revision
+provided by the caller. It does not maintain a set of historical revisions or
+claim to prove that an arbitrary Git object exists. The caller verifies the base
+through Git before loading the Registry; the CLI checks the declared revision
+against the actual tracked blobs and complete canonical file set.
 
 ## Integration
 
-Application is atomic: if one dependent mutation in a proposal is invalid,
-none of it is published. The integrator:
+Application is atomic: if one dependent mutation is invalid, no candidate is
+returned. The in-memory admission guard detects proposal identity replay. The
+integrator then checks property preconditions against the supplied Registry,
+consolidates evidence for equal values, preserves compatible scopes and
+conflicting claims, rejects stale preconditions, and validates the complete
+candidate.
 
-- verifies identity of the proposal for idempotency;
-- checks the base revision exists;
-- verifies property-level preconditions against the researcher's base;
-- consolidates equal values' evidence;
-- keeps compatible distinct scopes as separate claims;
-- preserves valid conflicting claims as explicit conflicts;
-- rejects stale proposals;
-- validates the complete candidate before returning it.
+A candidate identity combines its Git base revision with its canonical content
+digest. Knowledge authority is determined by `integration::authority`, which
+classifies typed Registry locations and permits only semantic operations on
+knowledge. Generic structural changes cannot bypass that boundary.
 
-A proposal's base is not assumed current. The candidate carries an identity of
-its own: `CandidateId` is the revision it was integrated against plus the
-canonical digest of its content, so an approval cannot be reused for a
-different result under the same proposal id.
+## Git operations
 
-Knowledge authority is not a property of the address. A JSON Pointer is only an
-address; `integration::authority` classifies it against the record and decides
-what may change it:
-
-- a knowledge document accepts only the semantic operations (`Establish`,
-  `Dispute`, `AttachEvidence`, `ResolveDispute`, `Supersede`, `Correct`,
-  `Withdraw`);
-- a path inside a knowledge document is refused outright;
-- a `Claim<T>` is knowledge even though its wire form has no `state` tag, and is
-  protected the same way;
-- an ancestor of knowledge accepts `Set` only when every knowledge document below
-  it survives unchanged, and refuses `Remove` when it holds any;
-- a location that does not exist yet is not structural authority: a payload that
-  introduces a knowledge document is refused, so a generic `Set` cannot establish
-  a claim.
-
-## Single logical publisher
-
-The candidate is built against a specific parent revision. The publisher checks
-that the publication base still matches the protected branch, and rebuilds or
-revalidates if another integration moved it. No force pushes, no publishing a
-stale candidate. Protected-branch up-to-date checks or a merge queue provide
-the atomicity; the project does not invent a distributed Git consensus service.
-Automatic merging remains disabled until that guarantee is implemented and
-verified.
+ICR does not merge branches or maintain logical publisher state. Git hosting
+provides review, permissions and merge. A candidate is attributable only when
+its Registry matches its declared base commit; after merge, the resulting Git
+commit is the accepted revision. Snapshot generation follows that accepted
+content.
 
 ## Canonicalization
 
 One canonicalization implementation serves content digests, preconditions,
-dataset digests and deterministic snapshots. `serde_json::Value::to_string()` is
-not assumed to be an interoperable canonical JSON standard, and
-`Digest::of_json` is not by itself evidence of one. Duplicate keys are rejected
-before canonicalization; exact monetary amounts use an explicit decimal
-representation.
+dataset digests and deterministic snapshots. Duplicate keys are rejected
+before canonicalization. A digest is not assumed to be interoperable unless the
+canonical JSON format is explicit.
 
 ## Semantic diff
 
-Validated revisions are compared at their domain boundaries, not by walking
-JSON. Each record type, each knowledge value, each scope and each evidence
-relation has one typed comparison, and the output is a `ChangeSet` of
-`SemanticChange` values addressed by `ChangeAddress`.
+Validated revisions are compared at their domain boundaries. Identity, not
+position, determines what is compared. A quirk assertion is identified by its
+surface, operation, applicability scope and quirk category; evidence-only
+changes remain evidence changes, and reordering equivalent assertions changes
+nothing.
 
-Identity, not position, decides what is compared with what. A quirk assertion is
-identified by its surface, operation, applicability scope and quirk category,
-with its deviation and evidence compared as attributes: two assertions sharing
-one operation are distinct, an evidence-only change stays an evidence change,
-and reordering equivalent assertions reports nothing.
-
-A state comparison reports what changed between two datasets. It does not infer
-why: whether a value changed by correction, supersession or administrative
-repair is recorded by the accepted proposal and its integration, not
-deduced from two snapshots.
+A state comparison reports what changed, not why. Whether a value changed by
+correction, supersession or administrative repair is recorded by the accepted
+proposal and review, not inferred from two snapshots.

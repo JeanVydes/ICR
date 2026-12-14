@@ -65,7 +65,7 @@ pub struct Applicability {
     region: Option<RegionId>,
     access_tier: Option<AccessTierId>,
     deployment: Option<DeploymentId>,
-    execution: Option<norte_types::ExecutionMode>,
+    execution: Option<norte::ExecutionMode>,
     validity: ValidityInterval,
 }
 ```

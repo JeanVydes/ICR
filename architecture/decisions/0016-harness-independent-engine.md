@@ -6,8 +6,8 @@ operational portions of decisions 0006, 0007, 0011 and 0013.**
 ## Decision
 
 ICR is a typed, deterministic knowledge, evidence, contribution, validation,
-integration, resolution and publication engine. Acquisition and execution of
-research are external responsibilities. Contributors of every kind use the
+integration, resolution, snapshot generation and verification engine. Acquisition
+and execution of research are external responsibilities. Contributors of every kind use the
 same open formats and domain rules. Git is the canonical authority for accepted
 knowledge.
 
@@ -19,7 +19,7 @@ responsibilities duplicate capabilities in external harnesses and Git hosting,
 increase dependencies and security surface, and make ICR depend on one
 contribution strategy. They are unnecessary to preserve the useful domain
 contracts for evidence, proposals, validation, resolution and deterministic
-publication.
+snapshots.
 
 ## Consequences
 
@@ -32,7 +32,7 @@ publication.
 - Make partial integration domain-aware, explicit and guarded by preconditions.
 - Use Git branches, PR reviews, permissions and merge for collaboration and
   authorization.
-- Publish canonical snapshots deterministically from accepted Git revisions.
+- Generate canonical snapshots deterministically from accepted Git revisions.
 - Keep future plugins, MCP servers and non-Rust clients external and unprivileged
   adapters over the same contracts.
 

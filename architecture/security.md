@@ -25,8 +25,9 @@ tools, CI, agents or arbitrary contributors. All are untrusted until reviewed.
 
 Validate at file boundaries and enforce size/depth limits. Resolve references
 and semantic invariants before integration. Bind proposals and review reports to
-revision/candidate identities. Keep artifact paths within an explicit output
-root and publish via verified atomic output. Treat external text as data. Never
+revision/candidate identities. Keep snapshot artifact paths within their output
+root. Candidate materialization refuses to replace an existing destination.
+Treat external text as data. Never
 interpret a valid digest as proof that evidence is genuine or adequate.
 
 Use synthetic requests and redact secrets before saving artifacts. Research

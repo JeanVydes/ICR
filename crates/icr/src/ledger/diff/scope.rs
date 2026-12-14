@@ -53,9 +53,7 @@ pub(super) fn compare_validity(
 }
 
 /// The unordered form of an execution-mode list.
-fn as_set(
-    modes: &[norte_types::ExecutionMode],
-) -> std::collections::BTreeSet<&norte_types::ExecutionMode> {
+fn as_set(modes: &[norte::ExecutionMode]) -> std::collections::BTreeSet<&norte::ExecutionMode> {
     modes.iter().collect()
 }
 
@@ -65,7 +63,7 @@ struct Conditions<'a> {
     region: &'a Option<crate::knowledge::ConditionId>,
     access_tier: &'a Option<crate::knowledge::ConditionId>,
     deployment: &'a Option<crate::knowledge::ConditionId>,
-    execution: std::collections::BTreeSet<&'a norte_types::ExecutionMode>,
+    execution: std::collections::BTreeSet<&'a norte::ExecutionMode>,
 }
 
 impl<'a> Conditions<'a> {

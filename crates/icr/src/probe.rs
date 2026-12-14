@@ -9,19 +9,22 @@
 //!   implementation interoperates with that behavior. It is not evidence that
 //!   the wire behaves as documented: it tests the client.
 //!
-//! A probe specification is versioned and complete before execution: what it
-//! targets, what it sends, what it expects, and within which budget. An
-//! outcome is never inferred from a request alone: a refused request, a rate
-//! limit or a timeout is not evidence that a capability is unsupported.
+//! A probe specification records the request and assertions for reproducible
+//! collection. This module evaluates recorded observations only; it does not
+//! send requests. A refused request, rate limit or timeout is not evidence that
+//! a capability is unsupported.
 
 use std::collections::BTreeMap;
 
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-mod execute;
+mod evaluate;
 
-pub use execute::{ProbeAssertion, ProbeReport, RecordedResponse, assertions_by_name, execute};
+pub use evaluate::{
+    EvaluatedAssertion, Observation, ObservationEvaluation, evaluate_observation,
+    evaluations_by_name,
+};
 
 use crate::identity::ProbeId;
 
@@ -46,7 +49,7 @@ pub struct ProbeSpec {
     /// What kind of evidence it produces.
     pub class: ProbeClass,
     /// The operation it targets.
-    pub operation: norte_types::InferenceOperation,
+    pub operation: norte::InferenceOperation,
     /// The API surface it targets, by identity.
     pub surface: String,
     /// The request it sends, as the wire document.

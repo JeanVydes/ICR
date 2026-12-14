@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use norte_core::{ProviderId, WireFamily};
+use norte::{ProviderId, WireFamily};
 use norte_types::Endpoint;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};

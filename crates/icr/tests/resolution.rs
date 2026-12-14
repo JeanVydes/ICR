@@ -25,7 +25,7 @@ fn request(offering: &str, surface: &str) -> ResolutionRequest {
     ResolutionRequest {
         offering: offering.parse().expect("valid"),
         surface: surface.parse().expect("valid"),
-        operation: norte_types::InferenceOperation::Generation,
+        operation: norte::InferenceOperation::Generation,
         conditions: Applicability::unrestricted(),
         as_of: "2026-06-01T00:00:00Z".parse().expect("valid"),
     }
@@ -165,7 +165,7 @@ fn an_unsupported_operation_is_not_applicable() {
     valid_dataset(&dir);
     let registry = Registry::load(&dir).expect("loads");
     let mut request = request("example-cloud/model-x", "example-cloud/chat");
-    request.operation = norte_types::InferenceOperation::Embeddings;
+    request.operation = norte::InferenceOperation::Embeddings;
     let outcome = resolve(&registry, &request).expect("well formed");
     assert!(matches!(
         outcome,
@@ -176,15 +176,15 @@ fn an_unsupported_operation_is_not_applicable() {
 #[test]
 fn route_endpoints_reuse_norte_vocabulary() {
     assert_eq!(
-        route_endpoint(norte_types::InferenceOperation::Generation),
+        route_endpoint(norte::InferenceOperation::Generation),
         Some(norte_types::Endpoint::Inference)
     );
     assert_eq!(
-        route_endpoint(norte_types::InferenceOperation::Embeddings),
+        route_endpoint(norte::InferenceOperation::Embeddings),
         Some(norte_types::Endpoint::Embedding)
     );
     assert_eq!(
-        route_endpoint(norte_types::InferenceOperation::CountTokens),
+        route_endpoint(norte::InferenceOperation::CountTokens),
         Some(norte_types::Endpoint::CountTokens)
     );
 }

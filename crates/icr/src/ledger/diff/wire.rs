@@ -81,8 +81,8 @@ fn compare_operation(
 /// Compares execution modes as a set of knowledge, never by position.
 fn compare_execution(
     address: &ChangeAddress,
-    before: &[crate::knowledge::Knowledge<norte_types::ExecutionMode>],
-    after: &[crate::knowledge::Knowledge<norte_types::ExecutionMode>],
+    before: &[crate::knowledge::Knowledge<norte::ExecutionMode>],
+    after: &[crate::knowledge::Knowledge<norte::ExecutionMode>],
     sink: &mut ChangeSink,
 ) -> Result<(), CanonicalError> {
     let first = index_modes(before);
@@ -111,13 +111,13 @@ fn compare_execution(
 }
 
 /// The identity of an execution-mode knowledge entry: its mode when known.
-fn mode_key(mode: &crate::knowledge::Knowledge<norte_types::ExecutionMode>) -> String {
-    fn label(mode: &norte_types::ExecutionMode) -> String {
+fn mode_key(mode: &crate::knowledge::Knowledge<norte::ExecutionMode>) -> String {
+    fn label(mode: &norte::ExecutionMode) -> String {
         match mode {
-            norte_types::ExecutionMode::Unary => "unary".to_owned(),
-            norte_types::ExecutionMode::Stream => "stream".to_owned(),
-            norte_types::ExecutionMode::Duplex => "duplex".to_owned(),
-            norte_types::ExecutionMode::Job(actions) => format!(
+            norte::ExecutionMode::Unary => "unary".to_owned(),
+            norte::ExecutionMode::Stream => "stream".to_owned(),
+            norte::ExecutionMode::Duplex => "duplex".to_owned(),
+            norte::ExecutionMode::Job(actions) => format!(
                 "job-{}",
                 actions
                     .iter()
@@ -155,7 +155,7 @@ fn index_operations(
 
 /// Execution-mode knowledge keyed by mode identity.
 fn index_modes(
-    modes: &[crate::knowledge::Knowledge<norte_types::ExecutionMode>],
-) -> BTreeMap<String, &crate::knowledge::Knowledge<norte_types::ExecutionMode>> {
+    modes: &[crate::knowledge::Knowledge<norte::ExecutionMode>],
+) -> BTreeMap<String, &crate::knowledge::Knowledge<norte::ExecutionMode>> {
     modes.iter().map(|mode| (mode_key(mode), mode)).collect()
 }

@@ -1,10 +1,10 @@
-//! Why publication or verification failed.
+//! Why snapshot generation or verification failed.
 
 use std::path::PathBuf;
 
 use crate::{canonical::CanonicalError, ledger::ManifestError, registry::RegistryError};
 
-/// Why a publication or verification failed.
+/// Why snapshot generation or verification failed.
 ///
 /// Every variant names the path involved. A failure never erases the error that
 /// caused it: an I/O failure keeps its [`std::io::Error`] source.
@@ -16,10 +16,10 @@ pub enum PublicationError {
     /// The manifest is invalid.
     #[error(transparent)]
     Manifest(#[from] ManifestError),
-    /// A published Registry record is invalid.
+    /// A snapshot Registry record is invalid.
     #[error(transparent)]
     Registry(#[from] RegistryError),
-    /// A file or directory could not be read, written, moved or removed.
+    /// A file could not be read.
     #[error("{path}: {source}")]
     Io {
         /// The path involved.
@@ -27,25 +27,11 @@ pub enum PublicationError {
         /// The underlying error.
         source: std::io::Error,
     },
-    /// The publication lock could not be acquired.
-    #[error("locking {path}: {source}")]
-    Lock {
-        /// The lock file.
-        path: PathBuf,
-        /// The underlying error.
-        source: std::io::Error,
-    },
-    /// A staged artifact does not match its recorded digest.
+    /// A snapshot artifact does not match its recorded digest.
     #[error("{path} does not match its recorded digest")]
     Corrupted {
         /// The artifact path.
         path: String,
-    },
-    /// The distribution directory exists but is not a directory.
-    #[error("{path} is not a directory")]
-    NotADirectory {
-        /// The path.
-        path: PathBuf,
     },
     /// An artifact path is a directory rather than a file.
     #[error("{path} is not a file")]
@@ -65,7 +51,7 @@ pub enum PublicationError {
         /// The declared version.
         version: String,
     },
-    /// The manifest does not list an artifact the distribution requires.
+    /// The manifest does not list an artifact the snapshot requires.
     #[error("the manifest does not list the required artifact {path}")]
     MissingArtifact {
         /// The required artifact path.
@@ -85,8 +71,8 @@ pub enum PublicationError {
         /// The accepted bound.
         limit: usize,
     },
-    /// The distribution's artifacts together exceed the accepted bound.
-    #[error("the distribution is larger than {limit} bytes")]
+    /// The snapshot's artifacts together exceed the accepted bound.
+    #[error("the snapshot is larger than {limit} bytes")]
     DistributionTooLarge {
         /// The accepted bound.
         limit: u64,
@@ -99,8 +85,8 @@ pub enum PublicationError {
         /// The accepted bound.
         limit: u64,
     },
-    /// An artifact resolves outside the publication directory.
-    #[error("{path} escapes the publication directory")]
+    /// An artifact resolves outside the snapshot directory.
+    #[error("{path} escapes the snapshot directory")]
     OutsideDirectory {
         /// The artifact path.
         path: String,
@@ -110,25 +96,7 @@ pub enum PublicationError {
     DatasetDigestMismatch {
         /// The digest the manifest records.
         recorded: String,
-        /// The digest computed from the published Registry.
+        /// The digest computed from the snapshot Registry.
         computed: String,
-    },
-    /// The publication reference names no existing generation.
-    #[error("{path} has no published generation")]
-    NoGeneration {
-        /// The reference or generation path.
-        path: PathBuf,
-    },
-    /// The publication reference is unreadable or malformed.
-    #[error("{path} is not a valid publication reference")]
-    InvalidReference {
-        /// The reference path.
-        path: PathBuf,
-    },
-    /// The output path has no file name to publish under.
-    #[error("{path} is not a valid output path")]
-    InvalidOutput {
-        /// The output path.
-        path: PathBuf,
     },
 }

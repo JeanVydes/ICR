@@ -168,7 +168,7 @@ registry_id!(
 ///
 /// Both hexadecimal widths are accepted because Git repositories may use
 /// SHA-1 or SHA-256 object names. A Git revision is not a content digest:
-/// [`norte_core::Digest`] identifies evidence bytes, while this identifies a
+/// [`norte::Digest`] identifies evidence bytes, while this identifies a
 /// commit in a repository's history.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(try_from = "String")]

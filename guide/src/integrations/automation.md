@@ -7,7 +7,7 @@ progress prose as an acceptance signal.
 
 Normal CI uses synthetic fixtures and needs no provider credentials. It checks
 schemas, registry validity, proposal/candidate behavior, semantic preservation,
-examples and deterministic publication. Provider research and paid requests
+examples and deterministic snapshot generation and verification. Provider research and paid requests
 belong to separately authorized external workflows, not ordinary repository
 CI.
 

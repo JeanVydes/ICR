@@ -3,7 +3,7 @@
 ICR is a typed, deterministic knowledge and contribution engine for inference
 contracts. Research acquisition is external; ICR accepts structured evidence
 and proposals, validates their meaning, integrates them against an explicit
-base, resolves knowledge and publishes reproducible snapshots.
+base, resolves knowledge and generates reproducible snapshots.
 
 ## Invariants
 
@@ -19,7 +19,7 @@ base, resolves knowledge and publishes reproducible snapshots.
 5. **Harness independence.** Humans, scripts, CI, agents and future adapters
    use the same domain API and open JSON contracts.
 6. **Deterministic processing.** Validation, integration, resolution, semantic
-   diff and publication are deterministic for the same inputs.
+   diff and snapshot generation are deterministic for the same inputs.
 7. **External orchestration.** Git branches, pull requests, review permissions,
    merge and scheduling belong to external collaboration systems.
 
@@ -27,7 +27,7 @@ base, resolves knowledge and publishes reproducible snapshots.
 
 `icr` owns domain identities and records, evidence, registry loading and
 validation, resolution, proposal integration, semantic diffs, candidate
-materialization, schema generation and snapshot publication. It contains no
+materialization, schema generation and snapshot generation and verification. It contains no
 provider network client, credential handling, task persistence or runtime.
 
 `icr-cli` is a thin composition over the library. It parses arguments and files,
@@ -51,11 +51,10 @@ absent or zero. Evidence identifies what a source or experiment supports;
 observations record what was seen, with provenance and limitations. A valid
 digest proves integrity of bytes, not authenticity or sufficiency of evidence.
 
-Experiments are records, not executable jobs. `ProbeSpec`, `ProbeOutcome`,
-`ProbeReport` and `Observation` may describe the hypothesis, request, recorded
-response, SDK and version, scope, time, result and limitations. ICR evaluates
-recorded artifacts deterministically where possible; it does not send requests,
-load credentials or infer current remote behavior from a fixture.
+Experiments are records, not executable jobs. `ProbeSpec` describes a
+bounded request and assertions. `Observation` records a response;
+`ObservationEvaluation` compares it to the spec without sending a request. ICR
+does not load credentials or infer current remote behavior from a fixture.
 
 Evidence categories must distinguish documentation, raw protocol behavior,
 specific SDK behavior, semantic behavior, transport behavior and fixtures. HTTP
@@ -107,18 +106,18 @@ effective supported knowledge with uncertainty and conflict information intact.
 Candidate export is a private/local representation containing the proposal and
 its resulting identity; verification replays the proposal against the base
 rather than duplicating the full Registry. The CLI checks that the Registry
-file set and contents on disk match that Git base. Canonical publication is
-generated only from an accepted Git revision. Both use canonical
-serialization, manifests, version identifiers and digests; publication
-verification needs no harness. The standard publication path does not require
-a server or operational database.
+file set and contents on disk match that Git base. A snapshot is generated from validated Registry content and may record its Git
+revision. `icr export` writes files into a new directory; `icr verify` checks
+those files. Snapshot generation is deterministic and verification establishes
+integrity, not authenticity. ICR does not coordinate distribution, concurrent
+readers or writers, retention, recovery or machine-crash durability.
 
 ## Authority and integrations
 
 Git history is authoritative for canonical data. Schemas are generated from
 normative domain types. Candidate directories and distribution snapshots are
 derived artifacts. Review reports can attest which candidate was inspected but
-do not grant merge or publication authority. External Git hosting determines
+do not grant merge or approval authority. External Git hosting determines
 who may approve and merge.
 
 Future Norte Code plugins, MCP servers, language SDKs and automation may wrap

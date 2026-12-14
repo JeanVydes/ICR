@@ -1,4 +1,4 @@
-//! The published snapshot is consumable without Rust.
+//! Generated snapshots are consumable without Rust.
 
 #![allow(
     clippy::expect_used,
@@ -8,15 +8,11 @@
 
 mod common;
 
-use common::{dataset_dir, valid_dataset};
-use icr::{
-    Registry,
-    ledger::RegistrySchemaVersion,
-    publication::{generate, publish},
-};
+use common::{dataset_dir, valid_dataset, write_snapshot};
+use icr::{Registry, ledger::RegistrySchemaVersion, publication::generate};
 
 #[test]
-fn the_python_consumer_reads_a_published_snapshot() {
+fn the_python_consumer_reads_a_generated_snapshot() {
     let dir = dataset_dir("consumer");
     valid_dataset(&dir);
     let registry = Registry::load(&dir).expect("loads");
@@ -27,7 +23,7 @@ fn the_python_consumer_reads_a_published_snapshot() {
     )
     .expect("generates");
     let output = dir.join("dist");
-    publish(&snapshot, &output).expect("publishes");
+    write_snapshot(&snapshot, &output);
 
     let script =
         std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../scripts/consume_snapshot.py");

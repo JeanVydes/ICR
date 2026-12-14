@@ -21,16 +21,13 @@ use crate::{
 /// claim. `model_id: None` is reserved for claims about an entire API surface.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(super) struct EvidenceScope {
-    provider: norte_core::ProviderId,
+    provider: norte::ProviderId,
     surface: crate::identity::SurfaceId,
-    model_id: Option<norte_core::ModelId>,
+    model_id: Option<norte::ModelId>,
 }
 
 impl EvidenceScope {
-    pub(super) fn for_binding(
-        provider: &norte_core::ProviderId,
-        binding: &OfferingBinding,
-    ) -> Self {
+    pub(super) fn for_binding(provider: &norte::ProviderId, binding: &OfferingBinding) -> Self {
         Self {
             provider: provider.clone(),
             surface: binding.surface.clone(),
@@ -39,7 +36,7 @@ impl EvidenceScope {
     }
 
     pub(super) fn for_surface(
-        provider: &norte_core::ProviderId,
+        provider: &norte::ProviderId,
         surface: &crate::identity::SurfaceId,
     ) -> Self {
         Self {

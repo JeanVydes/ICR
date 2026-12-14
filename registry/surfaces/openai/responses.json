@@ -1,0 +1,13 @@
+{
+  "id": "openai/responses",
+  "provider": "openai",
+  "wire": "openai.responses",
+  "base_url": {
+    "state": "unknown"
+  },
+  "routes": {
+    "inference": {
+      "state": "unknown"
+    }
+  }
+}

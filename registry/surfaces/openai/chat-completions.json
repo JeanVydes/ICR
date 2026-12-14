@@ -1,0 +1,13 @@
+{
+  "id": "openai/chat-completions",
+  "provider": "openai",
+  "wire": "openai.chat",
+  "base_url": {
+    "state": "unknown"
+  },
+  "routes": {
+    "inference": {
+      "state": "unknown"
+    }
+  }
+}

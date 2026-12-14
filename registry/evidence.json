@@ -1,0 +1,133 @@
+{
+  "sources": {
+    "openai/api-overview": {
+      "id": "openai/api-overview",
+      "publisher": {
+        "name": "OpenAI",
+        "url": "https://openai.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://developers.openai.com/api/reference/overview.md"
+      }
+    },
+    "openai/chat-completions-create": {
+      "id": "openai/chat-completions-create",
+      "publisher": {
+        "name": "OpenAI",
+        "url": "https://openai.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create.md"
+      }
+    },
+    "openai/decisions-create": {
+      "id": "openai/decisions-create",
+      "publisher": {
+        "name": "OpenAI",
+        "url": "https://openai.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://developers.openai.com/api/reference/resources/decisions/methods/create.md"
+      }
+    },
+    "openai/model-gpt-6-luna": {
+      "id": "openai/model-gpt-6-luna",
+      "publisher": {
+        "name": "OpenAI",
+        "url": "https://openai.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://developers.openai.com/api/docs/models/gpt-6-luna.md"
+      }
+    },
+    "openai/model-gpt-6.3-astra": {
+      "id": "openai/model-gpt-6.3-astra",
+      "publisher": {
+        "name": "OpenAI",
+        "url": "https://openai.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md"
+      }
+    },
+    "openai/responses-create": {
+      "id": "openai/responses-create",
+      "publisher": {
+        "name": "OpenAI",
+        "url": "https://openai.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://developers.openai.com/api/reference/resources/responses/methods/create.md"
+      }
+    },
+    "openai/responses-streaming-guide": {
+      "id": "openai/responses-streaming-guide",
+      "publisher": {
+        "name": "OpenAI",
+        "url": "https://openai.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://developers.openai.com/api/docs/guides/streaming-responses.md"
+      }
+    }
+  },
+  "revisions": {
+    "openai/api-overview/r20261214t002121423z": {
+      "id": "openai/api-overview/r20261214t002121423z",
+      "source": "openai/api-overview",
+      "retrieved_at": "2026-12-14T00:21:21.423Z",
+      "digest": "a7d89ced9f4c13de148756e9fece862221067fd83ea0eb57a8a5e24e5358e318",
+      "effective_url": "https://developers.openai.com/api/reference/overview.md"
+    },
+    "openai/chat-completions-create/r20261214t002122225z": {
+      "id": "openai/chat-completions-create/r20261214t002122225z",
+      "source": "openai/chat-completions-create",
+      "retrieved_at": "2026-12-14T00:21:22.225Z",
+      "digest": "bccf5cc46c6c661c1582ca0667f8e4189d06b34831e6df6213f3f463196477aa",
+      "effective_url": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create.md"
+    },
+    "openai/decisions-create/r20261214t002122591z": {
+      "id": "openai/decisions-create/r20261214t002122591z",
+      "source": "openai/decisions-create",
+      "retrieved_at": "2026-12-14T00:21:22.591Z",
+      "digest": "a278dbbb3f26f7a80769f588527787f511d9b76e4b21052841d01084b170a8a4",
+      "effective_url": "https://developers.openai.com/api/reference/resources/decisions/methods/create.md"
+    },
+    "openai/model-gpt-6-luna/r20261214t002121839z": {
+      "id": "openai/model-gpt-6-luna/r20261214t002121839z",
+      "source": "openai/model-gpt-6-luna",
+      "retrieved_at": "2026-12-14T00:21:21.839Z",
+      "digest": "1d7c38089bc23937df0393a39c23b5d4a0a0d3005d414faca6387246d6b1bd38",
+      "effective_url": "https://developers.openai.com/api/docs/models/gpt-6-luna.md"
+    },
+    "openai/model-gpt-6.3-astra/r20261214t002121419z": {
+      "id": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+      "source": "openai/model-gpt-6.3-astra",
+      "retrieved_at": "2026-12-14T00:21:21.419Z",
+      "digest": "7589e60720ede6414e2bd41992c65ad3dcaffd1eb187bd08d5818e5c9ae832eb",
+      "effective_url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md"
+    },
+    "openai/responses-create/r20261214t002122134z": {
+      "id": "openai/responses-create/r20261214t002122134z",
+      "source": "openai/responses-create",
+      "retrieved_at": "2026-12-14T00:21:22.134Z",
+      "digest": "619cbd9ff7a8f7e9baec894e14ab6c2e26e89840c911131a023b39a6b25fca0e",
+      "effective_url": "https://developers.openai.com/api/reference/resources/responses/methods/create.md"
+    },
+    "openai/responses-streaming-guide/r20261214t002122578z": {
+      "id": "openai/responses-streaming-guide/r20261214t002122578z",
+      "source": "openai/responses-streaming-guide",
+      "retrieved_at": "2026-12-14T00:21:22.578Z",
+      "digest": "4db46922c617d270961575675cef78b23cb34b28fd2dd3704d3dda8d04eb43b1",
+      "effective_url": "https://developers.openai.com/api/docs/guides/streaming-responses.md"
+    }
+  },
+  "observations": {}
+}

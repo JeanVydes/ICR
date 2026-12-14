@@ -1,0 +1,331 @@
+{
+  "sources": {
+    "google/cloud/hydrogen-card": {
+      "id": "google/cloud/hydrogen-card",
+      "publisher": {
+        "name": "Google",
+        "url": "https://www.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/4-hydrogen"
+      }
+    },
+    "google/cloud/hydrogen-guide": {
+      "id": "google/cloud/hydrogen-guide",
+      "publisher": {
+        "name": "Google",
+        "url": "https://www.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-hydrogen"
+      }
+    },
+    "google/cloud/inference-reference": {
+      "id": "google/cloud/inference-reference",
+      "publisher": {
+        "name": "Google",
+        "url": "https://www.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/inference"
+      }
+    },
+    "google/cloud/locations": {
+      "id": "google/cloud/locations",
+      "publisher": {
+        "name": "Google Cloud Documentation",
+        "url": "https://docs.cloud.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.cloud.google.com/gemini/platform/resources/locations"
+      }
+    },
+    "google/cloud/quickstart": {
+      "id": "google/cloud/quickstart",
+      "publisher": {
+        "name": "Google Cloud Documentation",
+        "url": "https://docs.cloud.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.cloud.google.com/gemini/platform/models/start?usertype=apikey"
+      }
+    },
+    "google/cloud/stream-generate-content": {
+      "id": "google/cloud/stream-generate-content",
+      "publisher": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/streamGenerateContent"
+      }
+    },
+    "google/developer/api-key": {
+      "id": "google/developer/api-key",
+      "publisher": {
+        "name": "Google AI for Developers",
+        "url": "https://aistudio.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/docs/api-key"
+      }
+    },
+    "google/developer/decisions": {
+      "id": "google/developer/decisions",
+      "publisher": {
+        "name": "Google AI for Developers",
+        "url": "https://aistudio.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/docs/decisions-api"
+      }
+    },
+    "google/developer/decisions-guide": {
+      "id": "google/developer/decisions-guide",
+      "publisher": {
+        "name": "Google",
+        "url": "https://www.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/docs/decisions-api"
+      }
+    },
+    "google/developer/embedding-card": {
+      "id": "google/developer/embedding-card",
+      "publisher": {
+        "name": "Google",
+        "url": "https://www.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/docs/models/gemini-embedding-2"
+      }
+    },
+    "google/developer/embeddings": {
+      "id": "google/developer/embeddings",
+      "publisher": {
+        "name": "Google AI for Developers",
+        "url": "https://aistudio.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/docs/embeddings"
+      }
+    },
+    "google/developer/generate-content": {
+      "id": "google/developer/generate-content",
+      "publisher": {
+        "name": "Google AI for Developers",
+        "url": "https://aistudio.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/api-reference/generate-content"
+      }
+    },
+    "google/developer/generate-json-schema": {
+      "id": "google/developer/generate-json-schema",
+      "publisher": {
+        "name": "Google",
+        "url": "https://www.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/docs/structured-output?generate-content=true"
+      }
+    },
+    "google/developer/generate-reference": {
+      "id": "google/developer/generate-reference",
+      "publisher": {
+        "name": "Google",
+        "url": "https://www.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/api-reference/generate-content"
+      }
+    },
+    "google/developer/generate-streaming": {
+      "id": "google/developer/generate-streaming",
+      "publisher": {
+        "name": "Google",
+        "url": "https://www.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/docs/text-generation?generate-content=true"
+      }
+    },
+    "google/developer/hydrogen-card": {
+      "id": "google/developer/hydrogen-card",
+      "publisher": {
+        "name": "Google",
+        "url": "https://www.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/docs/models/gemini-4-hydrogen"
+      }
+    },
+    "google/developer/hydrogen-guide": {
+      "id": "google/developer/hydrogen-guide",
+      "publisher": {
+        "name": "Google",
+        "url": "https://www.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen"
+      }
+    },
+    "google/developer/models": {
+      "id": "google/developer/models",
+      "publisher": {
+        "name": "Google AI for Developers",
+        "url": "https://aistudio.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/docs/models"
+      }
+    }
+  },
+  "revisions": {
+    "google/cloud/hydrogen-card/capture-20261214-065835": {
+      "id": "google/cloud/hydrogen-card/capture-20261214-065835",
+      "source": "google/cloud/hydrogen-card",
+      "retrieved_at": "2026-12-14T06:58:35Z",
+      "digest": "a292824dd37f9c55080e80f89856dfc505ff3cf705e5861d00120b4e341ee91f",
+      "effective_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/4-hydrogen"
+    },
+    "google/cloud/hydrogen-guide/capture-20261214-065835": {
+      "id": "google/cloud/hydrogen-guide/capture-20261214-065835",
+      "source": "google/cloud/hydrogen-guide",
+      "retrieved_at": "2026-12-14T06:58:35Z",
+      "digest": "06567bbd8bb053a1f20ac59d2b3ee83f251488b26dea0284a9757a72aa6526a1",
+      "effective_url": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-hydrogen"
+    },
+    "google/cloud/inference-reference/capture-20261214-070025": {
+      "id": "google/cloud/inference-reference/capture-20261214-070025",
+      "source": "google/cloud/inference-reference",
+      "retrieved_at": "2026-12-14T07:00:25Z",
+      "digest": "05e63d4d988f73962667c0e04ae72bf9eeb0fa4e41684c4334c879685f5fbee9",
+      "effective_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/inference"
+    },
+    "google/cloud/locations/capture-20261214-002603.216506": {
+      "id": "google/cloud/locations/capture-20261214-002603.216506",
+      "source": "google/cloud/locations",
+      "retrieved_at": "2026-12-14T00:26:03.216506Z",
+      "digest": "748496a482a20b4d476163d7be28190da1a9fb18d5a8b9083f475da407d03b94",
+      "effective_url": "https://docs.cloud.google.com/gemini/platform/resources/locations"
+    },
+    "google/cloud/quickstart/capture-20261214-002604.959439": {
+      "id": "google/cloud/quickstart/capture-20261214-002604.959439",
+      "source": "google/cloud/quickstart",
+      "retrieved_at": "2026-12-14T00:26:04.959439Z",
+      "digest": "9946bcd000a7c6cc18461cec9fe1cf0f6cd3c2c3ea316a9c477e7cdbd2d63e29",
+      "effective_url": "https://docs.cloud.google.com/gemini/platform/models/start?usertype=apikey"
+    },
+    "google/cloud/stream-generate-content/capture-20261214-050121.781332": {
+      "id": "google/cloud/stream-generate-content/capture-20261214-050121.781332",
+      "source": "google/cloud/stream-generate-content",
+      "retrieved_at": "2026-12-14T05:01:21.781332Z",
+      "digest": "4787b43ba4bcd5fc34b1c07facab4e9f3ab4d18f0de91b8d931f9dcdb60baad6",
+      "effective_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/streamGenerateContent"
+    },
+    "google/developer/api-key/capture-20261214-002859.482175": {
+      "id": "google/developer/api-key/capture-20261214-002859.482175",
+      "source": "google/developer/api-key",
+      "retrieved_at": "2026-12-14T00:28:59.482175Z",
+      "digest": "11b5188df28c94a38de13caab882e2fdf544273a833cd6730fb0fc5826eb607a",
+      "effective_url": "https://aistudio.google.com/docs/api-key"
+    },
+    "google/developer/decisions-guide/capture-20261214-065835": {
+      "id": "google/developer/decisions-guide/capture-20261214-065835",
+      "source": "google/developer/decisions-guide",
+      "retrieved_at": "2026-12-14T06:58:35Z",
+      "digest": "03023aeecf9277cbfb8c389215cfbcdb6db9aa8dbeac5f5c279ef102484f924b",
+      "effective_url": "https://aistudio.google.com/docs/decisions-api"
+    },
+    "google/developer/decisions/capture-20261214-002559.072709": {
+      "id": "google/developer/decisions/capture-20261214-002559.072709",
+      "source": "google/developer/decisions",
+      "retrieved_at": "2026-12-14T00:25:59.072709Z",
+      "digest": "64bc2b44468fd20736003014340f962208d95238f51fb0f832e4ac45d62b51a5",
+      "effective_url": "https://aistudio.google.com/docs/decisions-api"
+    },
+    "google/developer/embedding-card/capture-20261214-065835": {
+      "id": "google/developer/embedding-card/capture-20261214-065835",
+      "source": "google/developer/embedding-card",
+      "retrieved_at": "2026-12-14T06:58:35Z",
+      "digest": "ccdcd25256cfba5fa530daf11560c95145414fb9be26a608ea5651cecd6f0209",
+      "effective_url": "https://aistudio.google.com/docs/models/gemini-embedding-2"
+    },
+    "google/developer/embeddings/capture-20261214-002559.852582": {
+      "id": "google/developer/embeddings/capture-20261214-002559.852582",
+      "source": "google/developer/embeddings",
+      "retrieved_at": "2026-12-14T00:25:59.852582Z",
+      "digest": "d98bafc70e69fa2c403e28b583051809e69314f7ef4377f915ac4e836089983e",
+      "effective_url": "https://aistudio.google.com/docs/embeddings"
+    },
+    "google/developer/generate-content/capture-20261214-002557.549470": {
+      "id": "google/developer/generate-content/capture-20261214-002557.549470",
+      "source": "google/developer/generate-content",
+      "retrieved_at": "2026-12-14T00:25:57.54947Z",
+      "digest": "ee54623843a973da1f73ef77e270fcc4b20fd659039d44f9454e2ad02e70391e",
+      "effective_url": "https://aistudio.google.com/api-reference/generate-content"
+    },
+    "google/developer/generate-json-schema/capture-20261214-070114": {
+      "id": "google/developer/generate-json-schema/capture-20261214-070114",
+      "source": "google/developer/generate-json-schema",
+      "retrieved_at": "2026-12-14T07:01:14Z",
+      "digest": "f024d40c5d2948c00578508003997d759b15c4dd557f9a0c0d4bb1126fb0bfff",
+      "effective_url": "https://aistudio.google.com/docs/structured-output?generate-content=true"
+    },
+    "google/developer/generate-reference/capture-20261214-065835": {
+      "id": "google/developer/generate-reference/capture-20261214-065835",
+      "source": "google/developer/generate-reference",
+      "retrieved_at": "2026-12-14T06:58:35Z",
+      "digest": "9e562c385c25f981c4c7250c2ad6da0b59e4f66f8137bd85a7694e7a52075033",
+      "effective_url": "https://aistudio.google.com/api-reference/generate-content"
+    },
+    "google/developer/generate-streaming/capture-20261214-070025": {
+      "id": "google/developer/generate-streaming/capture-20261214-070025",
+      "source": "google/developer/generate-streaming",
+      "retrieved_at": "2026-12-14T07:00:25Z",
+      "digest": "c5ed5c8e024c077ad3a56d92c47e109076e33d59df1be3425c33bf22277f5d0e",
+      "effective_url": "https://aistudio.google.com/docs/text-generation?generate-content=true"
+    },
+    "google/developer/hydrogen-card/capture-20261214-065812": {
+      "id": "google/developer/hydrogen-card/capture-20261214-065812",
+      "source": "google/developer/hydrogen-card",
+      "retrieved_at": "2026-12-14T06:58:12Z",
+      "digest": "e910d7c10b185a85404f6a6a39da36dc300930f2898f15aacfd8822e87fb439b",
+      "effective_url": "https://aistudio.google.com/docs/models/gemini-4-hydrogen"
+    },
+    "google/developer/hydrogen-guide/capture-20261214-065835": {
+      "id": "google/developer/hydrogen-guide/capture-20261214-065835",
+      "source": "google/developer/hydrogen-guide",
+      "retrieved_at": "2026-12-14T06:58:35Z",
+      "digest": "74ee1b0b3daeb9ed5c5c4f2f2a17eba9e759ea2ce578bd48d6e909c493d51584",
+      "effective_url": "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen"
+    },
+    "google/developer/models/capture-20261214-002558.339716": {
+      "id": "google/developer/models/capture-20261214-002558.339716",
+      "source": "google/developer/models",
+      "retrieved_at": "2026-12-14T00:25:58.339716Z",
+      "digest": "fbb7fca7d1faef40bf8c9942cfe662d383307bedbed7b89c3da1cf725889b8a6",
+      "effective_url": "https://aistudio.google.com/docs/models"
+    }
+  },
+  "observations": {}
+}

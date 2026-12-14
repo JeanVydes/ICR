@@ -1,0 +1,1649 @@
+{
+  "schema_version": "1",
+  "id": "google/campaign-audit-v3-structure-0fb7d9fe9765",
+  "base": "0fb7d9fe976530553bc92a1a9d646eb903ec69a9",
+  "origin": {
+    "kind": "contributor",
+    "contributor": "ICR google campaign"
+  },
+  "created_at": "2026-12-14T07:53:44Z",
+  "changes": [
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/cloud/stream-generate-content"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/cloud/stream-generate-content",
+          "publisher": {
+            "name": "Google Cloud",
+            "url": "https://cloud.google.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/streamGenerateContent"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/cloud/stream-generate-content/capture-20261214-050121.781332"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/cloud/stream-generate-content/capture-20261214-050121.781332",
+          "source": "google/cloud/stream-generate-content",
+          "retrieved_at": "2026-12-14T05:01:21.781332Z",
+          "digest": "4787b43ba4bcd5fc34b1c07facab4e9f3ab4d18f0de91b8d931f9dcdb60baad6",
+          "effective_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/streamGenerateContent"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/developer/generate-content"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/generate-content",
+          "publisher": {
+            "name": "Google AI for Developers",
+            "url": "https://aistudio.google.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://aistudio.google.com/api-reference/generate-content"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/developer/generate-content/capture-20261214-002557.549470"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/generate-content/capture-20261214-002557.549470",
+          "source": "google/developer/generate-content",
+          "retrieved_at": "2026-12-14T00:25:57.549470Z",
+          "digest": "ee54623843a973da1f73ef77e270fcc4b20fd659039d44f9454e2ad02e70391e",
+          "effective_url": "https://aistudio.google.com/api-reference/generate-content"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/developer/api-key"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/api-key",
+          "publisher": {
+            "name": "Google AI for Developers",
+            "url": "https://aistudio.google.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://aistudio.google.com/docs/api-key"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/developer/api-key/capture-20261214-002859.482175"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/api-key/capture-20261214-002859.482175",
+          "source": "google/developer/api-key",
+          "retrieved_at": "2026-12-14T00:28:59.482175Z",
+          "digest": "11b5188df28c94a38de13caab882e2fdf544273a833cd6730fb0fc5826eb607a",
+          "effective_url": "https://aistudio.google.com/docs/api-key"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/developer/models"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/models",
+          "publisher": {
+            "name": "Google AI for Developers",
+            "url": "https://aistudio.google.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://aistudio.google.com/docs/models"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/developer/models/capture-20261214-002558.339716"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/models/capture-20261214-002558.339716",
+          "source": "google/developer/models",
+          "retrieved_at": "2026-12-14T00:25:58.339716Z",
+          "digest": "fbb7fca7d1faef40bf8c9942cfe662d383307bedbed7b89c3da1cf725889b8a6",
+          "effective_url": "https://aistudio.google.com/docs/models"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/developer/decisions"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/decisions",
+          "publisher": {
+            "name": "Google AI for Developers",
+            "url": "https://aistudio.google.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://aistudio.google.com/docs/decisions-api"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/developer/decisions/capture-20261214-002559.072709"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/decisions/capture-20261214-002559.072709",
+          "source": "google/developer/decisions",
+          "retrieved_at": "2026-12-14T00:25:59.072709Z",
+          "digest": "64bc2b44468fd20736003014340f962208d95238f51fb0f832e4ac45d62b51a5",
+          "effective_url": "https://aistudio.google.com/docs/decisions-api"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/developer/embeddings"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/embeddings",
+          "publisher": {
+            "name": "Google AI for Developers",
+            "url": "https://aistudio.google.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://aistudio.google.com/docs/embeddings"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/developer/embeddings/capture-20261214-002559.852582"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/embeddings/capture-20261214-002559.852582",
+          "source": "google/developer/embeddings",
+          "retrieved_at": "2026-12-14T00:25:59.852582Z",
+          "digest": "d98bafc70e69fa2c403e28b583051809e69314f7ef4377f915ac4e836089983e",
+          "effective_url": "https://aistudio.google.com/docs/embeddings"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/cloud/quickstart"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/cloud/quickstart",
+          "publisher": {
+            "name": "Google Cloud Documentation",
+            "url": "https://docs.cloud.google.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://docs.cloud.google.com/gemini/platform/models/start?usertype=apikey"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/cloud/quickstart/capture-20261214-002604.959439"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/cloud/quickstart/capture-20261214-002604.959439",
+          "source": "google/cloud/quickstart",
+          "retrieved_at": "2026-12-14T00:26:04.959439Z",
+          "digest": "9946bcd000a7c6cc18461cec9fe1cf0f6cd3c2c3ea316a9c477e7cdbd2d63e29",
+          "effective_url": "https://docs.cloud.google.com/gemini/platform/models/start?usertype=apikey"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/cloud/locations"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/cloud/locations",
+          "publisher": {
+            "name": "Google Cloud Documentation",
+            "url": "https://docs.cloud.google.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://docs.cloud.google.com/gemini/platform/resources/locations"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/cloud/locations/capture-20261214-002603.216506"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/cloud/locations/capture-20261214-002603.216506",
+          "source": "google/cloud/locations",
+          "retrieved_at": "2026-12-14T00:26:03.216506Z",
+          "digest": "748496a482a20b4d476163d7be28190da1a9fb18d5a8b9083f475da407d03b94",
+          "effective_url": "https://docs.cloud.google.com/gemini/platform/resources/locations"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "provider",
+          "id": "google"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google",
+          "name": "Google",
+          "website": "https://google.com",
+          "documentation": {
+            "sources": [
+              "google/developer/generate-content",
+              "google/developer/api-key",
+              "google/developer/models",
+              "google/developer/decisions",
+              "google/developer/embeddings",
+              "google/cloud/quickstart",
+              "google/cloud/locations",
+              "google/cloud/stream-generate-content"
+            ]
+          },
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "google/gemini-4-hydrogen"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "key": "google/gemini-4-hydrogen",
+          "name": "Gemini 4 Hydrogen",
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "google/gemini-decision-1"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "key": "google/gemini-decision-1",
+          "name": "Gemini Decision 1",
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "google/gemini-embedding-2"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "key": "google/gemini-embedding-2",
+          "name": "Gemini Embedding 2",
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/gemini-developer-generate",
+          "provider": "google",
+          "wire": "google.gemini",
+          "base_url": {
+            "state": "unknown"
+          },
+          "routes": {
+            "inference_blocking": {
+              "state": "unknown"
+            },
+            "inference": {
+              "state": "unknown"
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/gemini-cloud-global-generate",
+          "provider": "google",
+          "wire": "google.gemini",
+          "base_url": {
+            "state": "unknown"
+          },
+          "routes": {
+            "inference_blocking": {
+              "state": "unknown"
+            },
+            "inference": {
+              "state": "unknown"
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "google/gemini-developer-decisions"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/gemini-developer-decisions",
+          "provider": "google",
+          "wire": "gemini.decisions",
+          "base_url": {
+            "state": "unknown"
+          },
+          "routes": {
+            "decision": {
+              "state": "unknown"
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "google/gemini-developer-embeddings"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/gemini-developer-embeddings",
+          "provider": "google",
+          "wire": "google.gemini.embeddings",
+          "base_url": {
+            "state": "unknown"
+          },
+          "routes": {
+            "embedding": {
+              "state": "unknown"
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/gemini-developer-generate",
+          "surface": "google/gemini-developer-generate",
+          "wire": {
+            "family": "google.gemini",
+            "operations": [
+              {
+                "operation": "generation",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  },
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "request_schema": null,
+                "response_schema": null,
+                "facts": {
+                  "segment_tokens": {
+                    "state": "unknown"
+                  },
+                  "shared_context": {
+                    "state": "unknown"
+                  },
+                  "implicit_cache": {
+                    "state": "unknown"
+                  },
+                  "explicit_cache": {
+                    "state": "unknown"
+                  },
+                  "reasoning_efforts": {
+                    "state": "unknown"
+                  },
+                  "default_effort": {
+                    "state": "unknown"
+                  },
+                  "signature_replay": {
+                    "state": "unknown"
+                  },
+                  "schema_placement": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "generation"
+          ],
+          "applicability": {
+            "validity": {}
+          },
+          "quirks": {
+            "assertions": []
+          },
+          "generation": {
+            "input": {
+              "text": {
+                "state": "unknown"
+              },
+              "image": {
+                "state": "unknown"
+              },
+              "audio": {
+                "state": "unknown"
+              },
+              "video": {
+                "state": "unknown"
+              },
+              "document": {
+                "state": "unknown"
+              }
+            },
+            "output": {
+              "text": {
+                "state": "unknown"
+              }
+            },
+            "tools": {
+              "calling": {
+                "state": "unknown"
+              },
+              "parallel_calls": {
+                "state": "unknown"
+              },
+              "arguments": {
+                "state": "unknown"
+              }
+            },
+            "reasoning": {
+              "format": {
+                "state": "unknown"
+              },
+              "replay": {
+                "state": "unknown"
+              },
+              "control": {
+                "state": "unknown"
+              }
+            },
+            "streaming": {
+              "framing": {
+                "state": "unknown"
+              },
+              "termination": {
+                "state": "unknown"
+              },
+              "usage": {
+                "state": "unknown"
+              }
+            },
+            "limits": {
+              "context_window": {
+                "state": "unknown"
+              },
+              "max_output_tokens": {
+                "state": "unknown"
+              }
+            },
+            "structured_outputs": {
+              "json_schema": {
+                "state": "unknown"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/gemini-cloud-global-generate",
+          "surface": "google/gemini-cloud-global-generate",
+          "wire": {
+            "family": "google.gemini",
+            "operations": [
+              {
+                "operation": "generation",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  },
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "request_schema": null,
+                "response_schema": null,
+                "facts": {
+                  "segment_tokens": {
+                    "state": "unknown"
+                  },
+                  "shared_context": {
+                    "state": "unknown"
+                  },
+                  "implicit_cache": {
+                    "state": "unknown"
+                  },
+                  "explicit_cache": {
+                    "state": "unknown"
+                  },
+                  "reasoning_efforts": {
+                    "state": "unknown"
+                  },
+                  "default_effort": {
+                    "state": "unknown"
+                  },
+                  "signature_replay": {
+                    "state": "unknown"
+                  },
+                  "ordered_parallel_results": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "generation"
+          ],
+          "applicability": {
+            "validity": {}
+          },
+          "quirks": {
+            "assertions": []
+          },
+          "generation": {
+            "input": {
+              "text": {
+                "state": "unknown"
+              },
+              "image": {
+                "state": "unknown"
+              },
+              "audio": {
+                "state": "unknown"
+              },
+              "video": {
+                "state": "unknown"
+              },
+              "document": {
+                "state": "unknown"
+              }
+            },
+            "output": {
+              "text": {
+                "state": "unknown"
+              }
+            },
+            "tools": {
+              "calling": {
+                "state": "unknown"
+              },
+              "parallel_calls": {
+                "state": "unknown"
+              },
+              "arguments": {
+                "state": "unknown"
+              }
+            },
+            "reasoning": {
+              "format": {
+                "state": "unknown"
+              },
+              "replay": {
+                "state": "unknown"
+              },
+              "control": {
+                "state": "unknown"
+              }
+            },
+            "streaming": {
+              "framing": {
+                "state": "unknown"
+              },
+              "termination": {
+                "state": "unknown"
+              },
+              "usage": {
+                "state": "unknown"
+              }
+            },
+            "limits": {
+              "context_window": {
+                "state": "unknown"
+              },
+              "max_output_tokens": {
+                "state": "unknown"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-decisions"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/gemini-developer-decisions",
+          "surface": "google/gemini-developer-decisions",
+          "wire": {
+            "family": "gemini.decisions",
+            "operations": [
+              {
+                "operation": "decision",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "request_schema": null,
+                "response_schema": null,
+                "facts": {
+                  "context_tokens": {
+                    "state": "unknown"
+                  },
+                  "decision_questions": {
+                    "state": "unknown"
+                  },
+                  "decision_options": {
+                    "state": "unknown"
+                  },
+                  "decision_kinds": {
+                    "state": "unknown"
+                  },
+                  "batch": {
+                    "state": "unknown"
+                  },
+                  "history": {
+                    "state": "unknown"
+                  },
+                  "direct_storage_uri": {
+                    "state": "unknown"
+                  },
+                  "implicit_cache": {
+                    "state": "unknown"
+                  },
+                  "explicit_cache": {
+                    "state": "unknown"
+                  },
+                  "text_only_instructions": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "decision"
+          ],
+          "applicability": {
+            "validity": {}
+          },
+          "quirks": {
+            "assertions": []
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-embeddings"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/gemini-developer-embeddings",
+          "surface": "google/gemini-developer-embeddings",
+          "wire": {
+            "family": "google.gemini.embeddings",
+            "operations": [
+              {
+                "operation": "embeddings",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "request_schema": null,
+                "response_schema": null,
+                "facts": {
+                  "input_tokens": {
+                    "state": "unknown"
+                  },
+                  "embedding_dimensions": {
+                    "state": "unknown"
+                  },
+                  "embedding_inputs": {
+                    "state": "unknown"
+                  },
+                  "embedding_task_type": {
+                    "state": "unknown"
+                  },
+                  "aggregate_single_content": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "embeddings"
+          ],
+          "applicability": {
+            "validity": {}
+          },
+          "quirks": {
+            "assertions": []
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "google/developer/gemini-4-hydrogen"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/gemini-4-hydrogen",
+          "provider": "google",
+          "model": {
+            "state": "unknown"
+          },
+          "bindings": [
+            {
+              "surface": "google/gemini-developer-generate",
+              "model_id": "gemini-4-hydrogen",
+              "contract": "google/gemini-developer-generate"
+            }
+          ],
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "google/cloud/global/gemini-4-hydrogen"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/cloud/global/gemini-4-hydrogen",
+          "provider": "google",
+          "model": {
+            "state": "unknown"
+          },
+          "bindings": [
+            {
+              "surface": "google/gemini-cloud-global-generate",
+              "model_id": "gemini-4-hydrogen",
+              "contract": "google/gemini-cloud-global-generate"
+            }
+          ],
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "google/developer/gemini-decision-1"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/gemini-decision-1",
+          "provider": "google",
+          "model": {
+            "state": "unknown"
+          },
+          "bindings": [
+            {
+              "surface": "google/gemini-developer-decisions",
+              "model_id": "gemini-decision-1",
+              "contract": "google/gemini-developer-decisions"
+            }
+          ],
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "google/developer/gemini-embedding-2"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/gemini-embedding-2",
+          "provider": "google",
+          "model": {
+            "state": "unknown"
+          },
+          "bindings": [
+            {
+              "surface": "google/gemini-developer-embeddings",
+              "model_id": "gemini-embedding-2",
+              "contract": "google/gemini-developer-embeddings"
+            }
+          ],
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/developer/hydrogen-card"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/hydrogen-card",
+          "publisher": {
+            "name": "Google",
+            "url": "https://www.google.com/"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://aistudio.google.com/docs/models/gemini-4-hydrogen"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/developer/hydrogen-card/capture-20261214-065812"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/hydrogen-card/capture-20261214-065812",
+          "source": "google/developer/hydrogen-card",
+          "retrieved_at": "2026-12-14T06:58:12Z",
+          "digest": "e910d7c10b185a85404f6a6a39da36dc300930f2898f15aacfd8822e87fb439b",
+          "effective_url": "https://aistudio.google.com/docs/models/gemini-4-hydrogen"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/developer/hydrogen-guide"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/hydrogen-guide",
+          "publisher": {
+            "name": "Google",
+            "url": "https://www.google.com/"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/developer/hydrogen-guide/capture-20261214-065835"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/hydrogen-guide/capture-20261214-065835",
+          "source": "google/developer/hydrogen-guide",
+          "retrieved_at": "2026-12-14T06:58:35Z",
+          "digest": "74ee1b0b3daeb9ed5c5c4f2f2a17eba9e759ea2ce578bd48d6e909c493d51584",
+          "effective_url": "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/developer/generate-reference"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/generate-reference",
+          "publisher": {
+            "name": "Google",
+            "url": "https://www.google.com/"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://aistudio.google.com/api-reference/generate-content"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/developer/generate-reference/capture-20261214-065835"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/generate-reference/capture-20261214-065835",
+          "source": "google/developer/generate-reference",
+          "retrieved_at": "2026-12-14T06:58:35Z",
+          "digest": "9e562c385c25f981c4c7250c2ad6da0b59e4f66f8137bd85a7694e7a52075033",
+          "effective_url": "https://aistudio.google.com/api-reference/generate-content"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/cloud/hydrogen-card"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/cloud/hydrogen-card",
+          "publisher": {
+            "name": "Google",
+            "url": "https://www.google.com/"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/4-hydrogen"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/cloud/hydrogen-card/capture-20261214-065835"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/cloud/hydrogen-card/capture-20261214-065835",
+          "source": "google/cloud/hydrogen-card",
+          "retrieved_at": "2026-12-14T06:58:35Z",
+          "digest": "a292824dd37f9c55080e80f89856dfc505ff3cf705e5861d00120b4e341ee91f",
+          "effective_url": "https://docs.cloud.google.com/gemini/platform/models/gemini/4-hydrogen"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/cloud/hydrogen-guide"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/cloud/hydrogen-guide",
+          "publisher": {
+            "name": "Google",
+            "url": "https://www.google.com/"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-hydrogen"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/cloud/hydrogen-guide/capture-20261214-065835"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/cloud/hydrogen-guide/capture-20261214-065835",
+          "source": "google/cloud/hydrogen-guide",
+          "retrieved_at": "2026-12-14T06:58:35Z",
+          "digest": "06567bbd8bb053a1f20ac59d2b3ee83f251488b26dea0284a9757a72aa6526a1",
+          "effective_url": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-hydrogen"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/developer/embedding-card"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/embedding-card",
+          "publisher": {
+            "name": "Google",
+            "url": "https://www.google.com/"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://aistudio.google.com/docs/models/gemini-embedding-2"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/developer/embedding-card/capture-20261214-065835"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/embedding-card/capture-20261214-065835",
+          "source": "google/developer/embedding-card",
+          "retrieved_at": "2026-12-14T06:58:35Z",
+          "digest": "ccdcd25256cfba5fa530daf11560c95145414fb9be26a608ea5651cecd6f0209",
+          "effective_url": "https://aistudio.google.com/docs/models/gemini-embedding-2"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/developer/decisions-guide"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/decisions-guide",
+          "publisher": {
+            "name": "Google",
+            "url": "https://www.google.com/"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://aistudio.google.com/docs/decisions-api"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/developer/decisions-guide/capture-20261214-065835"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/decisions-guide/capture-20261214-065835",
+          "source": "google/developer/decisions-guide",
+          "retrieved_at": "2026-12-14T06:58:35Z",
+          "digest": "03023aeecf9277cbfb8c389215cfbcdb6db9aa8dbeac5f5c279ef102484f924b",
+          "effective_url": "https://aistudio.google.com/docs/decisions-api"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/developer/generate-streaming"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/generate-streaming",
+          "publisher": {
+            "name": "Google",
+            "url": "https://www.google.com/"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://aistudio.google.com/docs/text-generation?generate-content=true"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/developer/generate-streaming/capture-20261214-070025"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/generate-streaming/capture-20261214-070025",
+          "source": "google/developer/generate-streaming",
+          "retrieved_at": "2026-12-14T07:00:25Z",
+          "digest": "c5ed5c8e024c077ad3a56d92c47e109076e33d59df1be3425c33bf22277f5d0e",
+          "effective_url": "https://aistudio.google.com/docs/text-generation?generate-content=true"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/cloud/inference-reference"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/cloud/inference-reference",
+          "publisher": {
+            "name": "Google",
+            "url": "https://www.google.com/"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/inference"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/cloud/inference-reference/capture-20261214-070025"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/cloud/inference-reference/capture-20261214-070025",
+          "source": "google/cloud/inference-reference",
+          "retrieved_at": "2026-12-14T07:00:25Z",
+          "digest": "05e63d4d988f73962667c0e04ae72bf9eeb0fa4e41684c4334c879685f5fbee9",
+          "effective_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/inference"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "google/developer/generate-json-schema"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/generate-json-schema",
+          "publisher": {
+            "name": "Google",
+            "url": "https://www.google.com/"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://aistudio.google.com/docs/structured-output?generate-content=true"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "google/developer/generate-json-schema/capture-20261214-070114"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "google/developer/generate-json-schema/capture-20261214-070114",
+          "source": "google/developer/generate-json-schema",
+          "retrieved_at": "2026-12-14T07:01:14Z",
+          "digest": "f024d40c5d2948c00578508003997d759b15c4dd557f9a0c0d4bb1126fb0bfff",
+          "effective_url": "https://aistudio.google.com/docs/structured-output?generate-content=true"
+        }
+      }
+    }
+  ]
+}

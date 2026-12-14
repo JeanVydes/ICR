@@ -1,0 +1,61 @@
+{
+  "id": "google/gemini-developer-decisions",
+  "surface": "google/gemini-developer-decisions",
+  "wire": {
+    "family": "gemini.decisions",
+    "operations": [
+      {
+        "operation": "decision",
+        "transport": {
+          "state": "unknown"
+        },
+        "execution": [
+          {
+            "state": "unknown"
+          }
+        ],
+        "facts": {
+          "batch": {
+            "state": "unknown"
+          },
+          "context_tokens": {
+            "state": "unknown"
+          },
+          "decision_kinds": {
+            "state": "unknown"
+          },
+          "decision_options": {
+            "state": "unknown"
+          },
+          "decision_questions": {
+            "state": "unknown"
+          },
+          "direct_storage_uri": {
+            "state": "unknown"
+          },
+          "explicit_cache": {
+            "state": "unknown"
+          },
+          "history": {
+            "state": "unknown"
+          },
+          "implicit_cache": {
+            "state": "unknown"
+          },
+          "text_only_instructions": {
+            "state": "unknown"
+          }
+        }
+      }
+    ]
+  },
+  "operations": [
+    "decision"
+  ],
+  "applicability": {
+    "validity": {}
+  },
+  "quirks": {
+    "assertions": []
+  }
+}

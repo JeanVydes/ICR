@@ -39,3 +39,5 @@ cargo machete
 
 python3 examples/contribution/proposal-cases.py
 python3 scripts/test_verify_registry_dataset.py
+python3 -B scripts/test_knowledge_pr.py
+python3 -B scripts/test_verify_source_captures.py

@@ -149,3 +149,26 @@ fn an_extension_round_trips_without_claiming_support() {
     let again = serde_json::to_value(&extension).expect("serializes");
     assert_eq!(again["payload"]["vendor_flag"], true);
 }
+
+#[test]
+fn omitted_execution_cannot_match_a_mode_restricted_contract() {
+    let unrestricted = Applicability::unrestricted();
+    let stream_only = Applicability {
+        execution: vec![norte::ExecutionMode::Stream],
+        ..Applicability::unrestricted()
+    };
+    let unary_only = Applicability {
+        execution: vec![norte::ExecutionMode::Unary],
+        ..Applicability::unrestricted()
+    };
+    let both = Applicability {
+        execution: vec![norte::ExecutionMode::Unary, norte::ExecutionMode::Stream],
+        ..Applicability::unrestricted()
+    };
+
+    assert!(stream_only.is_within(&both));
+    assert!(stream_only.is_within(&unrestricted));
+    assert!(!unrestricted.is_within(&stream_only));
+    assert!(!unary_only.is_within(&stream_only));
+    assert!(!both.is_within(&stream_only));
+}

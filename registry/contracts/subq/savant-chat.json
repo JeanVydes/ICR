@@ -1,0 +1,143 @@
+{
+  "id": "subq/savant-chat",
+  "surface": "subq/chat-completions",
+  "wire": {
+    "family": "openai.chat",
+    "operations": [
+      {
+        "operation": "generation",
+        "transport": {
+          "state": "unknown"
+        },
+        "execution": [
+          {
+            "state": "unknown"
+          },
+          {
+            "state": "unknown"
+          }
+        ],
+        "facts": {
+          "cache_key_order": {
+            "state": "unknown"
+          },
+          "default_effort": {
+            "state": "unknown"
+          },
+          "forced_tool_choice": {
+            "state": "unknown"
+          },
+          "full_messages": {
+            "state": "unknown"
+          },
+          "image_file_ids": {
+            "state": "unknown"
+          },
+          "min_output_tokens": {
+            "state": "unknown"
+          },
+          "output_includes_reasoning": {
+            "state": "unknown"
+          },
+          "preview_file_limits": {
+            "state": "unknown"
+          },
+          "prompt_cache_key": {
+            "state": "unknown"
+          },
+          "reasoning_disabled": {
+            "state": "unknown"
+          },
+          "reasoning_efforts": {
+            "state": "unknown"
+          },
+          "schema_placement": {
+            "state": "unknown"
+          },
+          "shared_context": {
+            "state": "unknown"
+          },
+          "tool_choice_auto": {
+            "state": "unknown"
+          },
+          "tool_choice_none": {
+            "state": "unknown"
+          },
+          "tool_output_requires_call_id": {
+            "state": "unknown"
+          }
+        }
+      }
+    ]
+  },
+  "operations": [
+    "generation"
+  ],
+  "applicability": {
+    "validity": {}
+  },
+  "generation": {
+    "input": {
+      "text": {
+        "state": "unknown"
+      },
+      "image": {
+        "state": "unknown"
+      }
+    },
+    "output": {
+      "text": {
+        "state": "unknown"
+      }
+    },
+    "structured_outputs": {
+      "json_schema": {
+        "state": "unknown"
+      }
+    },
+    "tools": {
+      "calling": {
+        "state": "unknown"
+      },
+      "parallel_calls": {
+        "state": "unknown"
+      },
+      "arguments": {
+        "state": "unknown"
+      }
+    },
+    "reasoning": {
+      "format": {
+        "state": "unknown"
+      },
+      "replay": {
+        "state": "unknown"
+      },
+      "control": {
+        "state": "unknown"
+      }
+    },
+    "streaming": {
+      "framing": {
+        "state": "unknown"
+      },
+      "termination": {
+        "state": "unknown"
+      },
+      "usage": {
+        "state": "unknown"
+      }
+    },
+    "limits": {
+      "context_window": {
+        "state": "unknown"
+      },
+      "max_output_tokens": {
+        "state": "unknown"
+      }
+    }
+  },
+  "quirks": {
+    "assertions": []
+  }
+}

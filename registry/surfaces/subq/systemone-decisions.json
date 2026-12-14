@@ -1,0 +1,13 @@
+{
+  "id": "subq/systemone-decisions",
+  "provider": "subq",
+  "wire": "systemone.decisions",
+  "base_url": {
+    "state": "unknown"
+  },
+  "routes": {
+    "decision": {
+      "state": "unknown"
+    }
+  }
+}

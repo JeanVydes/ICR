@@ -1,0 +1,1508 @@
+{
+  "schema_version": "1",
+  "id": "subq/campaign-audit-v3-structure-0fb7d9fe9765",
+  "base": "0fb7d9fe976530553bc92a1a9d646eb903ec69a9",
+  "origin": {
+    "kind": "contributor",
+    "contributor": "ICR subq campaign"
+  },
+  "created_at": "2026-12-14T07:53:44Z",
+  "changes": [
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "subq/docs/models"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/models",
+          "publisher": {
+            "name": "SubQ Models",
+            "url": "https://docs.subq.ai"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://docs.subq.ai/using-the-api/models/"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "subq/docs/models-20261214-002412z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/models-20261214-002412z",
+          "source": "subq/docs/models",
+          "retrieved_at": "2026-12-14T00:24:12Z",
+          "digest": "413db91b9ba117739672b96be59e12efba44f370788e32917d3bf2bb8e67c1f0",
+          "effective_url": "https://docs.subq.ai/using-the-api/models/"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "subq/docs/faq"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/faq",
+          "publisher": {
+            "name": "SubQ FAQ",
+            "url": "https://docs.subq.ai"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://docs.subq.ai/using-the-api/faq/"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "subq/docs/faq-20261214-002412z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/faq-20261214-002412z",
+          "source": "subq/docs/faq",
+          "retrieved_at": "2026-12-14T00:24:12Z",
+          "digest": "e0ee874d570c981bbf21967a4656518fd38eb1edba1ee5f65f51fbb94d53ac32",
+          "effective_url": "https://docs.subq.ai/using-the-api/faq/"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "subq/docs/chat-completions"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/chat-completions",
+          "publisher": {
+            "name": "SubQ Chat Completions API",
+            "url": "https://docs.subq.ai"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://docs.subq.ai/endpoints/chat-completions-api/"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "subq/docs/chat-completions-20261214-002413z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/chat-completions-20261214-002413z",
+          "source": "subq/docs/chat-completions",
+          "retrieved_at": "2026-12-14T00:24:13Z",
+          "digest": "9f3c0aacf3c2eb1ee36949c46f2cc6fb6f9d7c3e00b74041b0d5612a8f8f2c9a",
+          "effective_url": "https://docs.subq.ai/endpoints/chat-completions-api/"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "subq/docs/responses"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/responses",
+          "publisher": {
+            "name": "SubQ Responses API",
+            "url": "https://docs.subq.ai"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://docs.subq.ai/endpoints/responses-api/"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "subq/docs/responses-20261214-002414z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/responses-20261214-002414z",
+          "source": "subq/docs/responses",
+          "retrieved_at": "2026-12-14T00:24:14Z",
+          "digest": "c8842b30ca5c9dddd75eaa9ba993c044067f54e888c80d332c586cf027f263d6",
+          "effective_url": "https://docs.subq.ai/endpoints/responses-api/"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "subq/docs/decisions"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/decisions",
+          "publisher": {
+            "name": "SubQ Decisions API",
+            "url": "https://docs.subq.ai"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://docs.subq.ai/endpoints/decisions-api/"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "subq/docs/decisions-20261214-002415z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/decisions-20261214-002415z",
+          "source": "subq/docs/decisions",
+          "retrieved_at": "2026-12-14T00:24:15Z",
+          "digest": "84fb2ec829410c32ac8e0f4d2626123f8a3b2563bc7bdba116286fefcbbe8cce",
+          "effective_url": "https://docs.subq.ai/endpoints/decisions-api/"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "subq/docs/files"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/files",
+          "publisher": {
+            "name": "SubQ Files API",
+            "url": "https://docs.subq.ai"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://docs.subq.ai/endpoints/files-api/"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "subq/docs/files-20261214-002416z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/files-20261214-002416z",
+          "source": "subq/docs/files",
+          "retrieved_at": "2026-12-14T00:24:16Z",
+          "digest": "f4832c6ca6e638bc1bc70d06763c980281e0f98562449c522660622d5d51398d",
+          "effective_url": "https://docs.subq.ai/endpoints/files-api/"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "subq/docs/data-retention"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/data-retention",
+          "publisher": {
+            "name": "SubQ Data Retention",
+            "url": "https://docs.subq.ai"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://docs.subq.ai/using-the-api/data-retention/"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "subq/docs/data-retention-20261214-002417z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/data-retention-20261214-002417z",
+          "source": "subq/docs/data-retention",
+          "retrieved_at": "2026-12-14T00:24:17Z",
+          "digest": "37f802b2b7e876bfaf72407197a5b39b35a64b8b3eb05750033b6dc906856009",
+          "effective_url": "https://docs.subq.ai/using-the-api/data-retention/"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "subq/docs/rate-limits"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/rate-limits",
+          "publisher": {
+            "name": "SubQ Rate Limits",
+            "url": "https://docs.subq.ai"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://docs.subq.ai/using-the-api/rate-limits"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "subq/docs/rate-limits-20261214-002417z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/rate-limits-20261214-002417z",
+          "source": "subq/docs/rate-limits",
+          "retrieved_at": "2026-12-14T00:24:17Z",
+          "digest": "24e4621f0ddd3069c4cafd20d3ed0f11a95cef5e5226ab78d4162c2302c22cd9",
+          "effective_url": "https://docs.subq.ai/using-the-api/rate-limits"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "subq/docs/structured-outputs"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/structured-outputs",
+          "publisher": {
+            "name": "SubQ Structured Outputs",
+            "url": "https://docs.subq.ai"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://docs.subq.ai/using-the-api/structured-outputs/"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "subq/docs/structured-outputs-20261214-002418z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/structured-outputs-20261214-002418z",
+          "source": "subq/docs/structured-outputs",
+          "retrieved_at": "2026-12-14T00:24:18Z",
+          "digest": "587d8ad2b23d03584ac0671f55364ccad5d523564ed76c227fbc7a0c68db344d",
+          "effective_url": "https://docs.subq.ai/using-the-api/structured-outputs/"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "subq/docs/function-calling"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/function-calling",
+          "publisher": {
+            "name": "SubQ Function Calling",
+            "url": "https://docs.subq.ai"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://docs.subq.ai/using-the-api/function-calling/"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "subq/docs/function-calling-20261214-002739z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/docs/function-calling-20261214-002739z",
+          "source": "subq/docs/function-calling",
+          "retrieved_at": "2026-12-14T00:27:39Z",
+          "digest": "a2ae7bc68edc9bfb0620c9c08c2092175913e396bc6b86ff898ecd8db90cbb3a",
+          "effective_url": "https://docs.subq.ai/using-the-api/function-calling/"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "norte/subq/benchmark-readme"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "norte/subq/benchmark-readme",
+          "publisher": {
+            "name": "Norte SubQ benchmark README",
+            "url": "https://github.com/JeanVydes/Norte"
+          },
+          "location": {
+            "kind": "repository",
+            "repository": "https://github.com/JeanVydes/Norte.git",
+            "path": "benchmarks/subq-conformance/README.md"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "norte/subq/benchmark-readme-b2f1e25-20261214-002739z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "norte/subq/benchmark-readme-b2f1e25-20261214-002739z",
+          "source": "norte/subq/benchmark-readme",
+          "retrieved_at": "2026-12-14T00:27:39Z",
+          "digest": "a7ff5804225a68cddf71874ce6d6f4ee6d7f7bb85aac0575920f358b78f40808",
+          "effective_url": "https://raw.githubusercontent.com/JeanVydes/Norte/b2f1e2519591c10130562a68f256a325b65fc53d/benchmarks/subq-conformance/README.md",
+          "upstream_revision": "b2f1e2519591c10130562a68f256a325b65fc53d"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "norte/subq/sanitized-results"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "norte/subq/sanitized-results",
+          "publisher": {
+            "name": "Norte SubQ sanitized raw results",
+            "url": "https://github.com/JeanVydes/Norte"
+          },
+          "location": {
+            "kind": "repository",
+            "repository": "https://github.com/JeanVydes/Norte.git",
+            "path": "benchmarks/subq-conformance/results/2026-12-11-sanitized.jsonl"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "norte/subq/sanitized-results-b2f1e25-20261214-002740z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "norte/subq/sanitized-results-b2f1e25-20261214-002740z",
+          "source": "norte/subq/sanitized-results",
+          "retrieved_at": "2026-12-14T00:27:40Z",
+          "digest": "1a81d130c149be6428c643f1d7515557652f9d475f3df70a6f94f35a1d52254e",
+          "effective_url": "https://raw.githubusercontent.com/JeanVydes/Norte/b2f1e2519591c10130562a68f256a325b65fc53d/benchmarks/subq-conformance/results/2026-12-11-sanitized.jsonl",
+          "upstream_revision": "b2f1e2519591c10130562a68f256a325b65fc53d"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "norte/subq/raw-sdk-differential"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "norte/subq/raw-sdk-differential",
+          "publisher": {
+            "name": "Norte SubQ raw/SDK differential results",
+            "url": "https://github.com/JeanVydes/Norte"
+          },
+          "location": {
+            "kind": "repository",
+            "repository": "https://github.com/JeanVydes/Norte.git",
+            "path": "benchmarks/subq-conformance/results/raw-sdk-differential-2026-12-11.jsonl"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "norte/subq/raw-sdk-differential-b2f1e25-20261214-002740z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "norte/subq/raw-sdk-differential-b2f1e25-20261214-002740z",
+          "source": "norte/subq/raw-sdk-differential",
+          "retrieved_at": "2026-12-14T00:27:40Z",
+          "digest": "d6a775638a1d01420d42d14177dc7f37d9b459cd09821fc96db9ce4a58fa7fe5",
+          "effective_url": "https://raw.githubusercontent.com/JeanVydes/Norte/b2f1e2519591c10130562a68f256a325b65fc53d/benchmarks/subq-conformance/results/raw-sdk-differential-2026-12-11.jsonl",
+          "upstream_revision": "b2f1e2519591c10130562a68f256a325b65fc53d"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "norte/subq/tools-structured-results"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "norte/subq/tools-structured-results",
+          "publisher": {
+            "name": "Norte SubQ tools and structured results",
+            "url": "https://github.com/JeanVydes/Norte"
+          },
+          "location": {
+            "kind": "repository",
+            "repository": "https://github.com/JeanVydes/Norte.git",
+            "path": "benchmarks/subq-conformance/results/tools-structured-2026-12-11.jsonl"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "norte/subq/tools-structured-results-b2f1e25-20261214-002740z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "norte/subq/tools-structured-results-b2f1e25-20261214-002740z",
+          "source": "norte/subq/tools-structured-results",
+          "retrieved_at": "2026-12-14T00:27:40Z",
+          "digest": "bb8867443e522924969d3fe250756c25648651902e2402e011cfe0158f903e58",
+          "effective_url": "https://raw.githubusercontent.com/JeanVydes/Norte/b2f1e2519591c10130562a68f256a325b65fc53d/benchmarks/subq-conformance/results/tools-structured-2026-12-11.jsonl",
+          "upstream_revision": "b2f1e2519591c10130562a68f256a325b65fc53d"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "norte/subq/systemone-results"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "norte/subq/systemone-results",
+          "publisher": {
+            "name": "Norte SubQ SystemOne results",
+            "url": "https://github.com/JeanVydes/Norte"
+          },
+          "location": {
+            "kind": "repository",
+            "repository": "https://github.com/JeanVydes/Norte.git",
+            "path": "benchmarks/subq-conformance/results/systemone-2026-12-11.jsonl"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "norte/subq/systemone-results-b2f1e25-20261214-002740z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "norte/subq/systemone-results-b2f1e25-20261214-002740z",
+          "source": "norte/subq/systemone-results",
+          "retrieved_at": "2026-12-14T00:27:40Z",
+          "digest": "04761ad55806a3eb37655fd80035699bd37ef027ad8287e36f4d272fd2bf4db3",
+          "effective_url": "https://raw.githubusercontent.com/JeanVydes/Norte/b2f1e2519591c10130562a68f256a325b65fc53d/benchmarks/subq-conformance/results/systemone-2026-12-11.jsonl",
+          "upstream_revision": "b2f1e2519591c10130562a68f256a325b65fc53d"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "norte/subq/pr8-chat-results"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "norte/subq/pr8-chat-results",
+          "publisher": {
+            "name": "Norte SubQ PR8 Chat result",
+            "url": "https://github.com/JeanVydes/Norte"
+          },
+          "location": {
+            "kind": "repository",
+            "repository": "https://github.com/JeanVydes/Norte.git",
+            "path": "benchmarks/subq-conformance/results/pr8-chat-2026-12-13.jsonl"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "norte/subq/pr8-chat-results-b2f1e25-20261214-002741z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "norte/subq/pr8-chat-results-b2f1e25-20261214-002741z",
+          "source": "norte/subq/pr8-chat-results",
+          "retrieved_at": "2026-12-14T00:27:41Z",
+          "digest": "cd1648ac550627c8d5831545c248c6a4d17db8ce62419a4043c24e446846b78c",
+          "effective_url": "https://raw.githubusercontent.com/JeanVydes/Norte/b2f1e2519591c10130562a68f256a325b65fc53d/benchmarks/subq-conformance/results/pr8-chat-2026-12-13.jsonl",
+          "upstream_revision": "b2f1e2519591c10130562a68f256a325b65fc53d"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "norte/subq/near-max-results"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "norte/subq/near-max-results",
+          "publisher": {
+            "name": "Norte SubQ near-max context results",
+            "url": "https://github.com/JeanVydes/Norte"
+          },
+          "location": {
+            "kind": "repository",
+            "repository": "https://github.com/JeanVydes/Norte.git",
+            "path": "benchmarks/subq-conformance/results/large-context-near-max-2026-12-12.jsonl"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "norte/subq/near-max-results-b2f1e25-20261214-002741z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "norte/subq/near-max-results-b2f1e25-20261214-002741z",
+          "source": "norte/subq/near-max-results",
+          "retrieved_at": "2026-12-14T00:27:41Z",
+          "digest": "6b4d56429d776e9b566b4c061fcb3a417039a52f2d44913b37c804b635fc5867",
+          "effective_url": "https://raw.githubusercontent.com/JeanVydes/Norte/b2f1e2519591c10130562a68f256a325b65fc53d/benchmarks/subq-conformance/results/large-context-near-max-2026-12-12.jsonl",
+          "upstream_revision": "b2f1e2519591c10130562a68f256a325b65fc53d"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "norte/subq/file-inference-results"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "norte/subq/file-inference-results",
+          "publisher": {
+            "name": "Norte SubQ file inference results",
+            "url": "https://github.com/JeanVydes/Norte"
+          },
+          "location": {
+            "kind": "repository",
+            "repository": "https://github.com/JeanVydes/Norte.git",
+            "path": "benchmarks/subq-conformance/results/file-inference-2026-12-11.jsonl"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "norte/subq/file-inference-results-b2f1e25-20261214-002741z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "norte/subq/file-inference-results-b2f1e25-20261214-002741z",
+          "source": "norte/subq/file-inference-results",
+          "retrieved_at": "2026-12-14T00:27:41Z",
+          "digest": "c581c5d2fe88196c19c9649ffa8da5d962e88bbbbb40564f7a168a5989e6413c",
+          "effective_url": "https://raw.githubusercontent.com/JeanVydes/Norte/b2f1e2519591c10130562a68f256a325b65fc53d/benchmarks/subq-conformance/results/file-inference-2026-12-11.jsonl",
+          "upstream_revision": "b2f1e2519591c10130562a68f256a325b65fc53d"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "provider",
+          "id": "subq"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq",
+          "name": "SubQ",
+          "documentation": {
+            "sources": [
+              "subq/docs/models",
+              "subq/docs/faq",
+              "subq/docs/chat-completions",
+              "subq/docs/responses",
+              "subq/docs/decisions",
+              "subq/docs/files",
+              "subq/docs/data-retention",
+              "subq/docs/rate-limits",
+              "subq/docs/structured-outputs",
+              "subq/docs/function-calling"
+            ]
+          },
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "subq/savant-1.4"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "key": "subq/savant-1.4",
+          "name": "SubQ Savant 1.4",
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "subq/snap-1.3"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "key": "subq/snap-1.3",
+          "name": "SubQ Snap 1.3",
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "subq/chat-completions"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/chat-completions",
+          "provider": "subq",
+          "wire": "openai.chat",
+          "base_url": {
+            "state": "unknown"
+          },
+          "routes": {
+            "inference": {
+              "state": "unknown"
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "subq/responses"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/responses",
+          "provider": "subq",
+          "wire": "openai.responses",
+          "base_url": {
+            "state": "unknown"
+          },
+          "routes": {
+            "inference": {
+              "state": "unknown"
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "subq/systemone-decisions"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/systemone-decisions",
+          "provider": "subq",
+          "wire": "systemone.decisions",
+          "base_url": {
+            "state": "unknown"
+          },
+          "routes": {
+            "decision": {
+              "state": "unknown"
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "subq/savant-chat"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/savant-chat",
+          "surface": "subq/chat-completions",
+          "wire": {
+            "family": "openai.chat",
+            "operations": [
+              {
+                "operation": "generation",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  },
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "request_schema": null,
+                "response_schema": null,
+                "facts": {
+                  "reasoning_efforts": {
+                    "state": "unknown"
+                  },
+                  "default_effort": {
+                    "state": "unknown"
+                  },
+                  "reasoning_disabled": {
+                    "state": "unknown"
+                  },
+                  "output_includes_reasoning": {
+                    "state": "unknown"
+                  },
+                  "min_output_tokens": {
+                    "state": "unknown"
+                  },
+                  "tool_choice_auto": {
+                    "state": "unknown"
+                  },
+                  "tool_choice_none": {
+                    "state": "unknown"
+                  },
+                  "forced_tool_choice": {
+                    "state": "unknown"
+                  },
+                  "tool_output_requires_call_id": {
+                    "state": "unknown"
+                  },
+                  "image_file_ids": {
+                    "state": "unknown"
+                  },
+                  "prompt_cache_key": {
+                    "state": "unknown"
+                  },
+                  "shared_context": {
+                    "state": "unknown"
+                  },
+                  "cache_key_order": {
+                    "state": "unknown"
+                  },
+                  "preview_file_limits": {
+                    "state": "unknown"
+                  },
+                  "schema_placement": {
+                    "state": "unknown"
+                  },
+                  "full_messages": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "generation"
+          ],
+          "quirks": {
+            "assertions": []
+          },
+          "generation": {
+            "input": {
+              "text": {
+                "state": "unknown"
+              },
+              "image": {
+                "state": "unknown"
+              }
+            },
+            "output": {
+              "text": {
+                "state": "unknown"
+              }
+            },
+            "tools": {
+              "calling": {
+                "state": "unknown"
+              },
+              "parallel_calls": {
+                "state": "unknown"
+              },
+              "arguments": {
+                "state": "unknown"
+              }
+            },
+            "reasoning": {
+              "format": {
+                "state": "unknown"
+              },
+              "replay": {
+                "state": "unknown"
+              },
+              "control": {
+                "state": "unknown"
+              }
+            },
+            "streaming": {
+              "framing": {
+                "state": "unknown"
+              },
+              "termination": {
+                "state": "unknown"
+              },
+              "usage": {
+                "state": "unknown"
+              }
+            },
+            "limits": {
+              "context_window": {
+                "state": "unknown"
+              },
+              "max_output_tokens": {
+                "state": "unknown"
+              }
+            },
+            "structured_outputs": {
+              "json_schema": {
+                "state": "unknown"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "subq/savant-responses"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/savant-responses",
+          "surface": "subq/responses",
+          "wire": {
+            "family": "openai.responses",
+            "operations": [
+              {
+                "operation": "generation",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  },
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "request_schema": null,
+                "response_schema": null,
+                "facts": {
+                  "reasoning_efforts": {
+                    "state": "unknown"
+                  },
+                  "default_effort": {
+                    "state": "unknown"
+                  },
+                  "reasoning_disabled": {
+                    "state": "unknown"
+                  },
+                  "output_includes_reasoning": {
+                    "state": "unknown"
+                  },
+                  "min_output_tokens": {
+                    "state": "unknown"
+                  },
+                  "tool_choice_auto": {
+                    "state": "unknown"
+                  },
+                  "tool_choice_none": {
+                    "state": "unknown"
+                  },
+                  "forced_tool_choice": {
+                    "state": "unknown"
+                  },
+                  "tool_output_requires_call_id": {
+                    "state": "unknown"
+                  },
+                  "image_file_ids": {
+                    "state": "unknown"
+                  },
+                  "prompt_cache_key": {
+                    "state": "unknown"
+                  },
+                  "cache_key_order": {
+                    "state": "unknown"
+                  },
+                  "preview_file_limits": {
+                    "state": "unknown"
+                  },
+                  "schema_placement": {
+                    "state": "unknown"
+                  },
+                  "exclusive_continuation": {
+                    "state": "unknown"
+                  },
+                  "stored_response_id": {
+                    "state": "unknown"
+                  },
+                  "stateless_encrypted_items": {
+                    "state": "unknown"
+                  },
+                  "last_reasoning_before_assistant": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "generation"
+          ],
+          "quirks": {
+            "assertions": []
+          },
+          "generation": {
+            "input": {
+              "text": {
+                "state": "unknown"
+              },
+              "image": {
+                "state": "unknown"
+              }
+            },
+            "output": {
+              "text": {
+                "state": "unknown"
+              }
+            },
+            "tools": {
+              "calling": {
+                "state": "unknown"
+              },
+              "parallel_calls": {
+                "state": "unknown"
+              },
+              "arguments": {
+                "state": "unknown"
+              }
+            },
+            "reasoning": {
+              "format": {
+                "state": "unknown"
+              },
+              "replay": {
+                "state": "unknown"
+              },
+              "control": {
+                "state": "unknown"
+              }
+            },
+            "streaming": {
+              "framing": {
+                "state": "unknown"
+              },
+              "termination": {
+                "state": "unknown"
+              },
+              "usage": {
+                "state": "unknown"
+              }
+            },
+            "limits": {
+              "context_window": {
+                "state": "unknown"
+              },
+              "max_output_tokens": {
+                "state": "unknown"
+              }
+            },
+            "structured_outputs": {
+              "json_schema": {
+                "state": "unknown"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "subq/snap-decisions"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/snap-decisions",
+          "surface": "subq/systemone-decisions",
+          "wire": {
+            "family": "systemone.decisions",
+            "operations": [
+              {
+                "operation": "decision",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "request_schema": null,
+                "response_schema": null,
+                "facts": {
+                  "context_tokens": {
+                    "state": "unknown"
+                  },
+                  "decision_kinds": {
+                    "state": "unknown"
+                  },
+                  "decision_questions": {
+                    "state": "unknown"
+                  },
+                  "decision_options": {
+                    "state": "unknown"
+                  },
+                  "decision_images": {
+                    "state": "unknown"
+                  },
+                  "zero_output_usage": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "decision"
+          ],
+          "quirks": {
+            "assertions": []
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "subq/savant-1.4"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/savant-1.4",
+          "provider": "subq",
+          "model": {
+            "state": "unknown"
+          },
+          "bindings": [
+            {
+              "surface": "subq/chat-completions",
+              "model_id": "subq-savant-1.4",
+              "contract": "subq/savant-chat"
+            },
+            {
+              "surface": "subq/responses",
+              "model_id": "subq-savant-1.4",
+              "contract": "subq/savant-responses"
+            }
+          ],
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "subq/snap-1.3"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "subq/snap-1.3",
+          "provider": "subq",
+          "model": {
+            "state": "unknown"
+          },
+          "bindings": [
+            {
+              "surface": "subq/systemone-decisions",
+              "model_id": "subq-snap-1.3",
+              "contract": "subq/snap-decisions"
+            }
+          ],
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    }
+  ]
+}

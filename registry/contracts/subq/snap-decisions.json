@@ -1,0 +1,49 @@
+{
+  "id": "subq/snap-decisions",
+  "surface": "subq/systemone-decisions",
+  "wire": {
+    "family": "systemone.decisions",
+    "operations": [
+      {
+        "operation": "decision",
+        "transport": {
+          "state": "unknown"
+        },
+        "execution": [
+          {
+            "state": "unknown"
+          }
+        ],
+        "facts": {
+          "context_tokens": {
+            "state": "unknown"
+          },
+          "decision_images": {
+            "state": "unknown"
+          },
+          "decision_kinds": {
+            "state": "unknown"
+          },
+          "decision_options": {
+            "state": "unknown"
+          },
+          "decision_questions": {
+            "state": "unknown"
+          },
+          "zero_output_usage": {
+            "state": "unknown"
+          }
+        }
+      }
+    ]
+  },
+  "operations": [
+    "decision"
+  ],
+  "applicability": {
+    "validity": {}
+  },
+  "quirks": {
+    "assertions": []
+  }
+}

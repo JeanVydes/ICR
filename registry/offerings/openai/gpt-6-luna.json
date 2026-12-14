@@ -2,7 +2,26 @@
   "id": "openai/gpt-6-luna",
   "provider": "openai",
   "model": {
-    "state": "unknown"
+    "state": "established",
+    "value": "openai/gpt-6-luna",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "openai/decisions-create/r20261214t002122591z",
+        "locator": {
+          "kind": "section",
+          "heading": "### Body Parameters"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+        "locator": {
+          "kind": "section",
+          "heading": "## Model details"
+        }
+      }
+    ]
   },
   "bindings": [
     {

@@ -3,11 +3,41 @@
   "provider": "openai",
   "wire": "openai.responses",
   "base_url": {
-    "state": "unknown"
+    "state": "established",
+    "value": "https://api.openai.com/v1",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "openai/api-overview/r20261214t002121423z",
+        "locator": {
+          "kind": "section",
+          "heading": "## Authentication"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "openai/responses-create/r20261214t002122134z",
+        "locator": {
+          "kind": "section",
+          "heading": "### Example"
+        }
+      }
+    ]
   },
   "routes": {
     "inference": {
-      "state": "unknown"
+      "state": "established",
+      "value": "/responses",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "openai/responses-create/r20261214t002122134z",
+          "locator": {
+            "kind": "section",
+            "heading": "## Create a model response"
+          }
+        }
+      ]
     }
   }
 }

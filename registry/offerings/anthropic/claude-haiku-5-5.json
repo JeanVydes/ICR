@@ -2,7 +2,18 @@
   "id": "anthropic/claude-haiku-5-5",
   "provider": "anthropic",
   "model": {
-    "state": "unknown"
+    "state": "established",
+    "value": "anthropic/claude-haiku-5-5",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "anthropic/docs/haiku-5-5/r20261214t002827z",
+        "locator": {
+          "kind": "section",
+          "heading": "Model IDs"
+        }
+      }
+    ]
   },
   "bindings": [
     {
@@ -12,6 +23,25 @@
     }
   ],
   "lifecycle": {
-    "state": "unknown"
+    "state": "established",
+    "value": "active",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "anthropic/docs/haiku-5-5/r20261214t002827z",
+        "locator": {
+          "kind": "section",
+          "heading": "Availability"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "anthropic/docs/models/r20261214t002649z",
+        "locator": {
+          "kind": "section",
+          "heading": "Latest models"
+        }
+      }
+    ]
   }
 }

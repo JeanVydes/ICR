@@ -10,6 +10,17 @@
     ]
   },
   "lifecycle": {
-    "state": "unknown"
+    "state": "established",
+    "value": "active",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "anthropic/docs/api-overview/r20261214t002825z",
+        "locator": {
+          "kind": "section",
+          "heading": "Claude API"
+        }
+      }
+    ]
   }
 }

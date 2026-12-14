@@ -156,10 +156,11 @@ impl Applicability {
             && field_within(&self.access_tier, &wider.access_tier)
             && field_within(&self.deployment, &wider.deployment)
             && (wider.execution.is_empty()
-                || self
-                    .execution
-                    .iter()
-                    .all(|mode| wider.execution.contains(mode)))
+                || (!self.execution.is_empty()
+                    && self
+                        .execution
+                        .iter()
+                        .all(|mode| wider.execution.contains(mode))))
             && wider
                 .validity
                 .start()

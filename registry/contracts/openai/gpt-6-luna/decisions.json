@@ -1,0 +1,55 @@
+{
+  "id": "openai/gpt-6-luna/decisions",
+  "surface": "openai/decisions",
+  "wire": {
+    "family": "openai.decisions",
+    "operations": [
+      {
+        "operation": "decision",
+        "transport": {
+          "state": "unknown"
+        },
+        "execution": [
+          {
+            "state": "unknown"
+          }
+        ],
+        "facts": {
+          "cache_writes": {
+            "state": "unknown"
+          },
+          "decision_kinds": {
+            "state": "unknown"
+          },
+          "decision_options": {
+            "state": "unknown"
+          },
+          "decision_questions": {
+            "state": "unknown"
+          },
+          "image_file_ids": {
+            "state": "unknown"
+          },
+          "prompt_cache_key": {
+            "state": "unknown"
+          },
+          "refusal_answer": {
+            "state": "unknown"
+          },
+          "tool_output_requires_call_id": {
+            "state": "unknown"
+          }
+        }
+      }
+    ]
+  },
+  "operations": [
+    "decision"
+  ],
+  "applicability": {
+    "validity": {}
+  },
+  "quirks": {
+    "assertions": []
+  }
+}

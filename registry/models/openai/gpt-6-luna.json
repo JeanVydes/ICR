@@ -1,0 +1,7 @@
+{
+  "key": "openai/gpt-6-luna",
+  "name": "GPT-6 Luna",
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

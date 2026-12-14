@@ -1,0 +1,13 @@
+{
+  "id": "openai/decisions",
+  "provider": "openai",
+  "wire": "openai.decisions",
+  "base_url": {
+    "state": "unknown"
+  },
+  "routes": {
+    "decision": {
+      "state": "unknown"
+    }
+  }
+}

@@ -7,14 +7,67 @@
       {
         "operation": "generation",
         "transport": {
-          "state": "unknown"
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "google/cloud/locations/capture-20261214-002603.216506",
+              "locator": {
+                "kind": "section",
+                "heading": "Specify an endpoint"
+              }
+            }
+          ]
         },
         "execution": [
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Choose a continuation option"
+                }
+              }
+            ]
           },
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "stream"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Choose a continuation option"
+                }
+              }
+            ]
           }
         ]
       }
@@ -29,35 +82,134 @@
   "generation": {
     "input": {
       "text": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
       },
       "image": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
       },
       "audio": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
       },
       "video": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
       },
       "document": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
       }
     },
     "output": {
       "text": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
       }
     },
     "tools": {
       "calling": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
       },
       "parallel_calls": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Parameters, function calling, and chat validation"
+            }
+          }
+        ]
       },
       "arguments": {
-        "state": "unknown"
+        "state": "established",
+        "value": "json_object",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/inference-reference/capture-20261214-070025",
+            "locator": {
+              "kind": "section",
+              "heading": "functionCall"
+            }
+          }
+        ]
       }
     },
     "reasoning": {
@@ -65,7 +217,18 @@
         "state": "unknown"
       },
       "replay": {
-        "state": "unknown"
+        "state": "established",
+        "value": "all_assistant_turns",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Parameters, function calling, and chat validation"
+            }
+          }
+        ]
       },
       "control": {
         "state": "unknown"
@@ -84,7 +247,18 @@
     },
     "limits": {
       "context_window": {
-        "state": "unknown"
+        "state": "established",
+        "value": 1048576,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
       },
       "max_output_tokens": {
         "state": "unknown"

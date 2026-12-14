@@ -7,11 +7,43 @@
       {
         "operation": "embeddings",
         "transport": {
-          "state": "unknown"
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+              "locator": {
+                "kind": "section",
+                "heading": "## Generating embeddings  {% id=&quot;generate-embeddings&quot; %}"
+              }
+            }
+          ]
         },
         "execution": [
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/embedding-card/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## gemini-embedding-2  {% id=\"gemini-embedding-2\" %}"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Generating embeddings  {% id=&quot;generate-embeddings&quot; %}"
+                }
+              }
+            ]
           }
         ]
       }

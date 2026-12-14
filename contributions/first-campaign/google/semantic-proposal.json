@@ -1,0 +1,1416 @@
+{
+  "schema_version": "1",
+  "id": "google/campaign-audit-v2-semantic-7e5cb0881c0d",
+  "base": "7e5cb0881c0d0fc6c15f87fe1cd29a625aab06c8",
+  "origin": {
+    "kind": "contributor",
+    "contributor": "ICR google campaign"
+  },
+  "created_at": "2026-12-14T07:04:25Z",
+  "changes": [
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/base_url"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "https://generativelanguage.googleapis.com",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/api-key/capture-20261214-002859.482175",
+            "locator": {
+              "kind": "section",
+              "heading": "### Option 2: Provide the API key explicitly in code  {% id=&quot;provide-api-key-explicitly&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/routes/inference_blocking"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "/v1beta/models/{model}:generateContent",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-content/capture-20261214-002557.549470",
+            "locator": {
+              "kind": "section",
+              "heading": "## Methods  {% id=&quot;methods&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/routes/inference"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "/v1beta/models/{model}:streamGenerateContent",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-content/capture-20261214-002557.549470",
+            "locator": {
+              "kind": "section",
+              "heading": "## Methods  {% id=&quot;methods&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/wire/operations/0/transport"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "http",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-content/capture-20261214-002557.549470",
+            "locator": {
+              "kind": "section",
+              "heading": "## Methods  {% id=&quot;methods&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/generation/input/text"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/models/capture-20261214-002558.339716",
+            "locator": {
+              "kind": "section",
+              "heading": "## All Gemini 4 models  {% id=&quot;all-gemini-4-models&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/generation/input/image"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/models/capture-20261214-002558.339716",
+            "locator": {
+              "kind": "section",
+              "heading": "## All Gemini 4 models  {% id=&quot;all-gemini-4-models&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/generation/input/audio"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/models/capture-20261214-002558.339716",
+            "locator": {
+              "kind": "section",
+              "heading": "## All Gemini 4 models  {% id=&quot;all-gemini-4-models&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/generation/input/video"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/models/capture-20261214-002558.339716",
+            "locator": {
+              "kind": "section",
+              "heading": "## All Gemini 4 models  {% id=&quot;all-gemini-4-models&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/generation/input/document"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/models/capture-20261214-002558.339716",
+            "locator": {
+              "kind": "section",
+              "heading": "## All Gemini 4 models  {% id=&quot;all-gemini-4-models&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/base_url"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "https://aiplatform.googleapis.com",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/locations/capture-20261214-002603.216506",
+            "locator": {
+              "kind": "section",
+              "heading": "Specify an endpoint"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/routes/inference_blocking"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "/v1/projects/{project}/locations/global/publishers/google/models/{model}:generateContent",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/locations/capture-20261214-002603.216506",
+            "locator": {
+              "kind": "section",
+              "heading": "Specify an endpoint"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/wire/operations/0/transport"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "http",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/locations/capture-20261214-002603.216506",
+            "locator": {
+              "kind": "section",
+              "heading": "Specify an endpoint"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "google/gemini-developer-decisions"
+        },
+        "pointer": "/base_url"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "https://generativelanguage.googleapis.com",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/decisions/capture-20261214-002559.072709",
+            "locator": {
+              "kind": "section",
+              "heading": "## Quickstart  {% id=&quot;quickstart&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "google/gemini-developer-decisions"
+        },
+        "pointer": "/routes/decision"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "/v1beta/decisions",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/decisions/capture-20261214-002559.072709",
+            "locator": {
+              "kind": "section",
+              "heading": "## Quickstart  {% id=&quot;quickstart&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-decisions"
+        },
+        "pointer": "/wire/operations/0/transport"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "http",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/decisions/capture-20261214-002559.072709",
+            "locator": {
+              "kind": "section",
+              "heading": "## Quickstart  {% id=&quot;quickstart&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "google/gemini-developer-embeddings"
+        },
+        "pointer": "/base_url"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "https://generativelanguage.googleapis.com",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+            "locator": {
+              "kind": "section",
+              "heading": "## Generating embeddings  {% id=&quot;generate-embeddings&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "google/developer/gemini-4-hydrogen"
+        },
+        "pointer": "/model"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "google/gemini-4-hydrogen",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/models/capture-20261214-002558.339716",
+            "locator": {
+              "kind": "section",
+              "heading": "## All Gemini 4 models  {% id=&quot;all-gemini-4-models&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "google/cloud/global/gemini-4-hydrogen"
+        },
+        "pointer": "/model"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "google/gemini-4-hydrogen",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/quickstart/capture-20261214-002604.959439",
+            "locator": {
+              "kind": "section",
+              "heading": "Make your first request"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "google/developer/gemini-decision-1"
+        },
+        "pointer": "/model"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "google/gemini-decision-1",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/decisions/capture-20261214-002559.072709",
+            "locator": {
+              "kind": "section",
+              "heading": "## Request and response reference  {% id=&quot;request&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "google/developer/gemini-embedding-2"
+        },
+        "pointer": "/model"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "google/gemini-embedding-2",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+            "locator": {
+              "kind": "section",
+              "heading": "## Generating embeddings  {% id=&quot;generate-embeddings&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "google/gemini-developer-embeddings"
+        },
+        "pointer": "/routes/embedding"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "/v1beta/models/{model}:embedContent",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+            "locator": {
+              "kind": "section",
+              "heading": "## Generating embeddings  {% id=&quot;generate-embeddings&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/routes/inference"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "/v1/projects/{project}/locations/global/publishers/google/models/{model}:streamGenerateContent",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/stream-generate-content/capture-20261214-050121.781332",
+            "locator": {
+              "kind": "section",
+              "heading": "Endpoint"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "google/cloud/stream-generate-content/capture-20261214-050121.781332",
+            "locator": {
+              "kind": "section",
+              "heading": "Path parameters"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "google/cloud/locations/capture-20261214-002603.216506",
+            "locator": {
+              "kind": "section",
+              "heading": "Specify an endpoint"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-embeddings"
+        },
+        "pointer": "/wire/operations/0/transport"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "http",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+            "locator": {
+              "kind": "section",
+              "heading": "## Generating embeddings  {% id=&quot;generate-embeddings&quot; %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/wire/operations/0/execution/0"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": {
+          "mode": "unary"
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/hydrogen-guide/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "### Migrate from Gemini 3.8 Flash and earlier  {% id=\"migrate-from-gemini-3-8-flash\" %}"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-reference/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "## Methods  {% id=\"methods\" %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/wire/operations/0/execution/1"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": {
+          "mode": "stream"
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/hydrogen-guide/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "### Migrate from Gemini 3.8 Flash and earlier  {% id=\"migrate-from-gemini-3-8-flash\" %}"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-reference/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "## Methods  {% id=\"methods\" %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/generation/output/text"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/hydrogen-card/capture-20261214-065812",
+            "locator": {
+              "kind": "section",
+              "heading": "## gemini-4-hydrogen  {% id=\"gemini-4-hydrogen\" %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/generation/limits/context_window"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": 1048576,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/hydrogen-card/capture-20261214-065812",
+            "locator": {
+              "kind": "section",
+              "heading": "## gemini-4-hydrogen  {% id=\"gemini-4-hydrogen\" %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/generation/tools/calling"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/hydrogen-card/capture-20261214-065812",
+            "locator": {
+              "kind": "section",
+              "heading": "## gemini-4-hydrogen  {% id=\"gemini-4-hydrogen\" %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/generation/tools/parallel_calls"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/hydrogen-guide/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "### Migrate from Gemini 3.8 Flash and earlier  {% id=\"migrate-from-gemini-3-8-flash\" %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/generation/reasoning/replay"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "all_assistant_turns",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/hydrogen-guide/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "### Migrate from Gemini 3.8 Flash and earlier  {% id=\"migrate-from-gemini-3-8-flash\" %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/generation/tools/arguments"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "json_object",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-reference/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "### Content  {% id=\"Resource:Content\" %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/generation/streaming/framing"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "sse",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-streaming/capture-20261214-070025",
+            "locator": {
+              "kind": "section",
+              "heading": "## Content generation  {% id=\"content-generation\" %}"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-streaming/capture-20261214-070025",
+            "locator": {
+              "kind": "section",
+              "heading": "## Streaming responses  {% id=\"streaming-responses\" %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-generate"
+        },
+        "pointer": "/generation/structured_outputs/json_schema"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "supported",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-json-schema/capture-20261214-070114",
+            "locator": {
+              "kind": "section",
+              "heading": "### Recipe Extractor  {% id=\"recipe\" %}"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-json-schema/capture-20261214-070114",
+            "locator": {
+              "kind": "section",
+              "heading": "## JSON schema support  {% id=\"json-schema-support\" %}"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-json-schema/capture-20261214-070114",
+            "locator": {
+              "kind": "section",
+              "heading": "## Model support  {% id=\"model-support\" %}"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-json-schema/capture-20261214-070114",
+            "locator": {
+              "kind": "section",
+              "heading": "## Limitations  {% id=\"limitations\" %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/wire/operations/0/execution/0"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": {
+          "mode": "unary"
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Choose a continuation option"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/wire/operations/0/execution/1"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": {
+          "mode": "stream"
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Choose a continuation option"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/generation/input/text"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/generation/input/image"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/generation/input/audio"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/generation/input/video"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/generation/input/document"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/generation/output/text"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/generation/limits/context_window"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": 1048576,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/generation/tools/calling"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/generation/tools/parallel_calls"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Parameters, function calling, and chat validation"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/generation/reasoning/replay"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "all_assistant_turns",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Parameters, function calling, and chat validation"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-cloud-global-generate"
+        },
+        "pointer": "/generation/tools/arguments"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "json_object",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/inference-reference/capture-20261214-070025",
+            "locator": {
+              "kind": "section",
+              "heading": "functionCall"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-decisions"
+        },
+        "pointer": "/wire/operations/0/execution/0"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": {
+          "mode": "unary"
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/decisions/capture-20261214-002559.072709",
+            "locator": {
+              "kind": "section",
+              "heading": "## Quickstart  {% id=&quot;quickstart&quot; %}"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "google/developer/decisions-guide/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "## Request and response reference  {% id=\"request\" %}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "google/gemini-developer-embeddings"
+        },
+        "pointer": "/wire/operations/0/execution/0"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": {
+          "mode": "unary"
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+            "locator": {
+              "kind": "section",
+              "heading": "## Generating embeddings  {% id=&quot;generate-embeddings&quot; %}"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "google/developer/embedding-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "## gemini-embedding-2  {% id=\"gemini-embedding-2\" %}"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

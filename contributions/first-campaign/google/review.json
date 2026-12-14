@@ -1,0 +1,15 @@
+{
+  "candidate": {
+    "base": "7e5cb0881c0d0fc6c15f87fe1cd29a625aab06c8",
+    "digest": "4499ac7a6b316ce93ce74af99aab9aedc52ba63b7269aea8ed094b32145ececf"
+  },
+  "reviewer": {
+    "reviewer": "Independent automated evidence reviewer",
+    "profile": "Offline replay and semantic review"
+  },
+  "findings": [],
+  "outcome": {
+    "outcome": "accepted",
+    "reason": "Technical assessment only; no human authorization or permission to merge. Checked staging registry against structural output based on af694a3a786e2c637b6761918fb5f49531b8903d. Reintegrated the semantic proposal with CLI SHA-256 cafff67826a051a8838bf0b09a92180cbfe36e6ec5f957bb7fc00d2a898a9e38, verified the candidate, matched the export and materialized registry byte for byte and validated it. At query timestamp 2026-12-14T12:00:00Z checked selected operations in 4 resolutions, JSON Schema status and context limits on 2 generation pairs, and absence of generation data on other operations. Compared with e032a761, only evidence headings changed in proposal mutations; the captured Cloud heading includes UI text. Source receipt reports 60 references, 26 locators across 18 revisions. Developer alone resolves JSON Schema supported and SSE with alt=sse; Cloud OpenAPI subset is not a JSON Schema assertion. Both preserve supplied thought signatures across model turns without duplicating across parallel parts; 1048576 is a shared window. Offline review of captured documentation, not source authentication, live behavior, entitlement or exhaustive coverage."
+  }
+}

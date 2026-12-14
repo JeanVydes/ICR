@@ -1,0 +1,1309 @@
+{
+  "schema_version": "1",
+  "id": "anthropic/first-campaign-knowledge-rebased-8f2b903",
+  "base": "c3d5b8ee7c971b3767e66cca23d1cee306af4602",
+  "origin": {
+    "kind": "contributor",
+    "contributor": "codex-anthropic-campaign"
+  },
+  "created_at": "2026-12-14T00:44:40Z",
+  "changes": [
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "anthropic/docs/parallel-tools"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/parallel-tools",
+          "publisher": {
+            "name": "Anthropic",
+            "url": "https://www.anthropic.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "anthropic/docs/parallel-tools/r20261214t004035z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/parallel-tools/r20261214t004035z",
+          "source": "anthropic/docs/parallel-tools",
+          "retrieved_at": "2026-12-14T00:40:35Z",
+          "digest": "b853a95048ad30b3f19795f648ff3cfa68fa152f63aeee7794ae01fbde569f57",
+          "effective_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "provider",
+          "id": "anthropic"
+        },
+        "pointer": "/lifecycle"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "active",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/api-overview/r20261214t002825z",
+            "locator": {
+              "kind": "section",
+              "heading": "Claude API"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "anthropic/messages"
+        },
+        "pointer": "/base_url"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "https://api.anthropic.com",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/api-overview/r20261214t002825z",
+            "locator": {
+              "kind": "section",
+              "heading": "Claude API"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "anthropic/messages"
+        },
+        "pointer": "/routes/inference"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "/v1/messages",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/messages/r20261214t002649z",
+            "locator": {
+              "kind": "section",
+              "heading": "Messages"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "anthropic/messages"
+        },
+        "pointer": "/routes/count_tokens"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "/v1/messages/count_tokens",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/token-counting/r20261214t002653z",
+            "locator": {
+              "kind": "section",
+              "heading": "Count tokens in a Message"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "anthropic/messages"
+        },
+        "pointer": "/routes/batch_submit"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "/v1/messages/batches",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/batch/r20261214t002655z",
+            "locator": {
+              "kind": "section",
+              "heading": "Message Batches API"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "anthropic/claude-fable-5-2"
+        },
+        "pointer": "/lifecycle"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "active",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/fable-5-2/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Availability"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/models/r20261214t002649z",
+            "locator": {
+              "kind": "section",
+              "heading": "Latest models"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "anthropic/claude-fable-5-2"
+        },
+        "pointer": "/model"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "anthropic/claude-fable-5-2",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/fable-5-2/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Model IDs"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "anthropic/claude-fable-5-2"
+        },
+        "pointer": "/lifecycle"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "active",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/fable-5-2/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Availability"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/models/r20261214t002649z",
+            "locator": {
+              "kind": "section",
+              "heading": "Latest models"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "anthropic/claude-opus-5-5"
+        },
+        "pointer": "/lifecycle"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "active",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/opus-5-5/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Availability"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/models/r20261214t002649z",
+            "locator": {
+              "kind": "section",
+              "heading": "Latest models"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "anthropic/claude-opus-5-5"
+        },
+        "pointer": "/model"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "anthropic/claude-opus-5-5",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/opus-5-5/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Model IDs"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "anthropic/claude-opus-5-5"
+        },
+        "pointer": "/lifecycle"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "active",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/opus-5-5/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Availability"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/models/r20261214t002649z",
+            "locator": {
+              "kind": "section",
+              "heading": "Latest models"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "anthropic/claude-sonnet-5-5"
+        },
+        "pointer": "/lifecycle"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "active",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/sonnet-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Availability"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/models/r20261214t002649z",
+            "locator": {
+              "kind": "section",
+              "heading": "Latest models"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "anthropic/claude-sonnet-5-5"
+        },
+        "pointer": "/model"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "anthropic/claude-sonnet-5-5",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/sonnet-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Model IDs"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "anthropic/claude-sonnet-5-5"
+        },
+        "pointer": "/lifecycle"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "active",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/sonnet-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Availability"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/models/r20261214t002649z",
+            "locator": {
+              "kind": "section",
+              "heading": "Latest models"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "anthropic/claude-haiku-5-5"
+        },
+        "pointer": "/lifecycle"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "active",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/haiku-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Availability"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/models/r20261214t002649z",
+            "locator": {
+              "kind": "section",
+              "heading": "Latest models"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "anthropic/claude-haiku-5-5"
+        },
+        "pointer": "/model"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "anthropic/claude-haiku-5-5",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/haiku-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Model IDs"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "anthropic/claude-haiku-5-5"
+        },
+        "pointer": "/lifecycle"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "active",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/haiku-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Availability"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/models/r20261214t002649z",
+            "locator": {
+              "kind": "section",
+              "heading": "Latest models"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/wire/operations/0/transport"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "http",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/messages/r20261214t002649z",
+            "locator": {
+              "kind": "section",
+              "heading": "Messages"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/wire/operations/1/transport"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "http",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/token-counting/r20261214t002653z",
+            "locator": {
+              "kind": "section",
+              "heading": "Count tokens in a Message"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/wire/operations/2/transport"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "http",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/batch/r20261214t002655z",
+            "locator": {
+              "kind": "section",
+              "heading": "Message Batches API"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/generation/input/text"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/fable-5-2/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/opus-5-5/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/sonnet-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/haiku-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/generation/input/image"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/fable-5-2/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/opus-5-5/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/sonnet-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/haiku-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/generation/output/text"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/fable-5-2/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/opus-5-5/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/sonnet-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/haiku-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/generation/tools/calling"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/parallel-tools/r20261214t004035z",
+            "locator": {
+              "kind": "section",
+              "heading": "Execution semantics"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/messages/r20261214t002649z",
+            "locator": {
+              "kind": "section",
+              "heading": "Messages"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/generation/tools/parallel_calls"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/parallel-tools/r20261214t004035z",
+            "locator": {
+              "kind": "section",
+              "heading": "Execution semantics"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/parallel-tools/r20261214t004035z",
+            "locator": {
+              "kind": "section",
+              "heading": "Maximizing parallel tool use"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/generation/tools/arguments"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "json_object",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/messages/r20261214t002649z",
+            "locator": {
+              "kind": "section",
+              "heading": "Messages"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/generation/reasoning/format"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": {
+          "content_blocks": {
+            "block_type": "thinking"
+          }
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/thinking/r20261214t002650z",
+            "locator": {
+              "kind": "section",
+              "heading": "Reading thinking output"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/generation/reasoning/replay"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "tool_call_turns",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/thinking/r20261214t002650z",
+            "locator": {
+              "kind": "section",
+              "heading": "Preserving thinking blocks"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/thinking/r20261214t002650z",
+            "locator": {
+              "kind": "section",
+              "heading": "Thinking block preservation by model"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/generation/streaming/framing"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "sse",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/streaming/r20261214t002651z",
+            "locator": {
+              "kind": "section",
+              "heading": "Streaming messages"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/generation/streaming/termination"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "finish_event_required",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/streaming/r20261214t002651z",
+            "locator": {
+              "kind": "section",
+              "heading": "Event types"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/generation/streaming/usage"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "snapshot",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/streaming/r20261214t002651z",
+            "locator": {
+              "kind": "section",
+              "heading": "Event types"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/generation/limits/context_window"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": 1000000,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/fable-5-2/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/opus-5-5/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/sonnet-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/haiku-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/generation/limits/max_output_tokens"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": 128000,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/fable-5-2/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/opus-5-5/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/sonnet-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/haiku-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Specifications"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/wire/operations/0/execution/0"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": {
+          "mode": "unary"
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/messages/r20261214t002649z",
+            "locator": {
+              "kind": "section",
+              "heading": "Messages"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/wire/operations/0/execution/1"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": {
+          "mode": "stream"
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/streaming/r20261214t002651z",
+            "locator": {
+              "kind": "section",
+              "heading": "Streaming messages"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/wire/operations/1/execution/0"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": {
+          "mode": "unary"
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/token-counting/r20261214t002653z",
+            "locator": {
+              "kind": "section",
+              "heading": "Count tokens in a Message"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/current-models"
+        },
+        "pointer": "/wire/operations/2/execution/0"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": {
+          "mode": "job",
+          "actions": [
+            "retrieve",
+            "list",
+            "cancel",
+            "results"
+          ]
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/batch/r20261214t002655z",
+            "locator": {
+              "kind": "section",
+              "heading": "Tracking your batch"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/batch/r20261214t002655z",
+            "locator": {
+              "kind": "section",
+              "heading": "Listing all Message Batches"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/batch/r20261214t002655z",
+            "locator": {
+              "kind": "section",
+              "heading": "Retrieving batch results"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/batch/r20261214t002655z",
+            "locator": {
+              "kind": "section",
+              "heading": "Canceling a Message Batch"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "candidate": {
+    "base": "c3d5b8ee7c971b3767e66cca23d1cee306af4602",
+    "digest": "5ca602045797ff130bebfec02aec00920cba4780da800f40956ee4e175ca952c"
+  },
+  "reviewer": {
+    "reviewer": "Independent automated evidence reviewer",
+    "profile": "Offline candidate replay and documentation audit"
+  },
+  "findings": [],
+  "outcome": {
+    "outcome": "accepted",
+    "reason": "Technical review only, not human authorization or permission to merge. Replayed the structural proposal from 8f2b9034fd54de90d357212d7226ca11777330a4 and matched its registry byte for byte to the indicated local staging revision. Reintegrated 39 proposal changes (42 semantic differences) with CLI SHA-256 62548bdaa0573fce1d333a2b0fe3b8c3255599b43d008bdcab9de4d591911763, verified the candidate and validated its materialized registry. Resolution timestamp: 2026-12-14T06:55:00Z. 12 source hashes match. Resolved generation, token counting and batch for each of Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5. The four cards document 1M context and 128K maximum output. Returning complete unchanged thinking blocks with tool results is consistent with the replay claim; encrypted signatures do not imply visible full reasoning, uniform retention or identical controls across models. Resolution of the batch contract is not execution of a batch job. Offline evidence only; zero observations, no live API calls or independent source authentication. A different base or digest requires fresh review."
+  }
+}

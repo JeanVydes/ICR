@@ -87,3 +87,29 @@ keyword, endpoint availability by account or region, exhaustive cache or
 file policies, or every combination of budgets and tools. Do not infer
 unsupported behavior from these gaps. Never store reasoning payloads, opaque
 tokens, signatures, response identifiers or credentials as evidence of a mechanism.
+
+## Consistency and extension boundary
+
+Use the existing Norte property when its meaning is exact. For example, a
+known context window belongs in generation limits. A separately documented
+input ceiling is not that window: it is an operation fact. Use a distinct
+bound contract when a model or surface changes the answer; do not attach
+an unqualified fact to a shared contract and rely on prose to narrow it.
+
+Registry validation compares established claims on the same contract and
+operation. It rejects a function requirement when tool calling is known to
+be unavailable, or when the required reasoning selection is explicitly
+unsupported. The maximum input must fit the known context; two declarations
+of that context must agree. The minimum requested output cannot exceed the
+known maximum. Equality at these boundaries is valid. Unknowns and disputed
+alternatives never supply effective bounds. Each alternative still has to be
+well formed: a parameter cannot be incompatible with itself. Batch, segment
+and unrelated operation limits are not aliases for generation output.
+
+If a reusable distinction cannot be expressed, add a finite typed variant
+with an explicit operation scope, selector identity, and units. Extend the
+validator, regenerate schemas, and test both valid and invalid records plus
+resolution, provenance and semantic diff. Prefer a dedicated typed field
+for a stable, widely shared capability; never add request execution,
+provider switches, or a free-form conditions language. These checks concern
+consistency of the documented contract, not admissibility of a live request.

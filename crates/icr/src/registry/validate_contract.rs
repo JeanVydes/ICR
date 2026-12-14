@@ -86,7 +86,7 @@ pub fn validate_contract(
         });
     }
     for operation in &contract.wire.operations {
-        super::validate_facts::check(operation, &context)?;
+        super::validate_facts::check(operation, contract.generation.as_ref(), &context)?;
         for fact in operation.facts.values() {
             check_knowledge_evidence(fact, evidence, &context)?;
         }

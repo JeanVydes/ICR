@@ -4,8 +4,8 @@ use std::collections::BTreeSet;
 use crate::{
     knowledge::Knowledge,
     records::{
-        Contract, DecisionKind, Feature, OperationDescription, OperationFact as Fact,
-        ThinkingPolicy,
+        Contract, DecisionKind, Feature, GenerationContract, OperationDescription,
+        OperationFact as Fact, ThinkingPolicy,
     },
     registry::{ModelIndex, RegistryError},
 };
@@ -139,6 +139,7 @@ fn alternatives(fact: &Knowledge<Fact>) -> impl Iterator<Item = &Fact> {
 
 pub(super) fn check(
     description: &OperationDescription,
+    generation: Option<&GenerationContract>,
     context: &str,
 ) -> Result<(), RegistryError> {
     let mut slots = std::collections::HashSet::new();
@@ -177,6 +178,71 @@ pub(super) fn check(
                 "{context}: default outside named levels"
             )));
         }
+    }
+    consistent(description, generation, context)
+}
+
+// Compare only accepted claims that describe the same bound operation.
+// A dispute is not a set of simultaneously true constraints.
+fn consistent(
+    description: &OperationDescription,
+    generation: Option<&GenerationContract>,
+    context: &str,
+) -> Result<(), RegistryError> {
+    let generation = generation.filter(|_| description.operation == Op::Generation);
+    let window = generation
+        .and_then(|g| g.limits.context_window.as_established())
+        .map(|claim| claim.value().get());
+    let output = generation
+        .and_then(|g| g.limits.max_output_tokens.as_established())
+        .map(|claim| claim.value().get());
+    let calling = generation
+        .and_then(|g| g.tools.calling.as_established())
+        .map(|claim| *claim.value());
+    let claims = description
+        .facts
+        .iter()
+        .filter_map(|(id, knowledge)| knowledge.as_established().map(|claim| (id, claim.value())));
+    let operation_window = claims.clone().find_map(|(_, fact)| match fact {
+        Fact::ContextTokens { max } => Some(max.get()),
+        _ => None,
+    });
+    let disabled_rejected = claims.clone().any(|(_, fact)| {
+        matches!(
+            fact,
+            Fact::Feature {
+                feature: Feature::ReasoningDisabled,
+                supported: false
+            }
+        )
+    });
+    for (id, fact) in claims {
+        let conflict = match fact {
+            Fact::InputTokens { max }
+                if operation_window
+                    .or(window)
+                    .is_some_and(|limit| max.get() > limit) =>
+            {
+                "maximum input exceeds context"
+            }
+            Fact::ContextTokens { max } if window.is_some_and(|limit| max.get() != limit) => {
+                "conflicting context windows"
+            }
+            Fact::MinOutputTokens { min } if output.is_some_and(|limit| min.get() > limit) => {
+                "minimum output exceeds maximum output"
+            }
+            Fact::FunctionRequirement { .. } if calling == Some(false) => {
+                "function condition contradicts unavailable tool calling"
+            }
+            Fact::FunctionRequirement {
+                reasoning: crate::records::RequiredReasoning::Disabled {},
+            } if disabled_rejected => "required reasoning selection is unsupported",
+            _ => continue,
+        };
+        return Err(RegistryError::InvalidOperationFact(format!(
+            "{context}/{}/{id}: {conflict}",
+            description.operation.as_str()
+        )));
     }
     Ok(())
 }

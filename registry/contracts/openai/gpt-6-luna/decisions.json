@@ -1,0 +1,29 @@
+{
+  "id": "openai/gpt-6-luna/decisions",
+  "surface": "openai/decisions",
+  "wire": {
+    "family": "openai.decisions",
+    "operations": [
+      {
+        "operation": "decision",
+        "transport": {
+          "state": "unknown"
+        },
+        "execution": [
+          {
+            "state": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  "operations": [
+    "decision"
+  ],
+  "applicability": {
+    "validity": {}
+  },
+  "quirks": {
+    "assertions": []
+  }
+}

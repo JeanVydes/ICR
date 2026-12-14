@@ -1,0 +1,22 @@
+{
+  "id": "openai/gpt-6.2-sol",
+  "provider": "openai",
+  "model": {
+    "state": "unknown"
+  },
+  "bindings": [
+    {
+      "surface": "openai/responses",
+      "model_id": "gpt-6.2-sol",
+      "contract": "openai/gpt-6.2-sol/responses"
+    },
+    {
+      "surface": "openai/chat-completions",
+      "model_id": "gpt-6.2-sol",
+      "contract": "openai/gpt-6.2-sol/chat-completions"
+    }
+  ],
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

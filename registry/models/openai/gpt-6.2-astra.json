@@ -1,0 +1,7 @@
+{
+  "key": "openai/gpt-6.2-astra",
+  "name": "GPT-6.2 Astra",
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

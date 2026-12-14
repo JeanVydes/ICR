@@ -1,0 +1,27 @@
+{
+  "id": "openai/gpt-6-luna",
+  "provider": "openai",
+  "model": {
+    "state": "unknown"
+  },
+  "bindings": [
+    {
+      "surface": "openai/decisions",
+      "model_id": "gpt-6-luna",
+      "contract": "openai/gpt-6-luna/decisions"
+    },
+    {
+      "surface": "openai/responses",
+      "model_id": "gpt-6-luna",
+      "contract": "openai/gpt-6-luna/responses"
+    },
+    {
+      "surface": "openai/chat-completions",
+      "model_id": "gpt-6-luna",
+      "contract": "openai/gpt-6-luna/chat-completions"
+    }
+  ],
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

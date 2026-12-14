@@ -22,6 +22,22 @@ if ! git diff --quiet HEAD -- registry/; then
 fi
 BASE="$GITHUB_BASE_SHA"
 SCRIPTS="$(cd "$(dirname "$0")" && pwd)"
+# The inaugural combined import is an exact, independently reviewed chain.
+# Keep the normal single-campaign gate for every subsequent contribution.
+FIRST_BASE=8f2b9034fd54de90d357212d7226ca11777330a4
+FIRST_HEAD=6160a0584dcfa2a812b9f78d6da5412a2794c09e
+FIRST_RECEIPT=contributions/first-campaign/acceptance
+if [[ "$BASE" == "$FIRST_BASE" ]] &&
+   git merge-base --is-ancestor "$FIRST_HEAD" HEAD &&
+   [[ -f "$FIRST_RECEIPT/chain.json" ]]; then
+  # No post-review changes to canonical knowledge or proposal payloads.
+  git diff --exit-code "$FIRST_HEAD" HEAD -- registry/ contributions/first-campaign/ \
+    ":(exclude)$FIRST_RECEIPT/**"
+  cargo build --locked --bin icr
+  python3 -B "$SCRIPTS/verify-first-campaign.py" "$FIRST_RECEIPT/chain.json" . \
+    "${CARGO_TARGET_DIR:-target}/debug/icr" --reviews "$FIRST_RECEIPT/reviews" --require-sources
+  exit 0
+fi
 TMP="$(mktemp -d)"
 cleanup() {
   for path in stage base; do

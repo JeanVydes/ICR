@@ -1,69 +1,57 @@
 #!/usr/bin/env bash
-# Re-run a proposal against the PR base and prove its materialization matches registry/.
+# Replay one ordinary proposal or a structural + semantic campaign.
 set -euo pipefail
-
-if [[ -z "${GITHUB_BASE_SHA:-}" ]]; then
-  echo "GITHUB_BASE_SHA is required" >&2
-  exit 2
-fi
+: "${GITHUB_BASE_SHA:?GITHUB_BASE_SHA is required}"
+cd "$(git rev-parse --show-toplevel)"
 BASE="$GITHUB_BASE_SHA"
-ROOT="$(git rev-parse --show-toplevel)"
+SCRIPTS="$(cd "$(dirname "$0")" && pwd)"
 TMP="$(mktemp -d)"
 cleanup() {
-  git -C "$ROOT" worktree remove --force "$TMP/base" >/dev/null 2>&1 || true
+  for path in stage base; do
+    if [[ -d "$TMP/$path" ]]; then
+      git worktree remove --force "$TMP/$path" >/dev/null 2>&1 || true
+    fi
+  done
   rm -rf "$TMP"
 }
 trap cleanup EXIT
 
-changed_registry="$(git -C "$ROOT" diff --name-only "$BASE" HEAD -- registry/)"
-changed_proposals="$(git -C "$ROOT" diff --name-only "$BASE" HEAD -- 'contributions/proposals/*.json')"
-if [[ -z "$changed_registry" && -z "$changed_proposals" ]]; then
-  echo "No Registry contribution changes to verify."
+# Do not hide a parser failure behind mapfile's exit status.
+python3 "$SCRIPTS/knowledge_pr.py" "$BASE" > "$TMP/plan"
+mapfile -t plan < "$TMP/plan"
+case "${#plan[@]}" in
+  0) echo "No Registry contribution changes to verify."; exit 0 ;;
+  1|4) ;;
+  *) echo "Invalid contribution plan" >&2; exit 1 ;;
+esac
+
+icr() { cargo run --locked --quiet --bin icr -- "$@"; }
+
+replay() {
+  local source="$1" revision="$2" proposal="$3" destination="$4" expected="$5" prefix="$TMP/$6"
+  icr integrate --registry "$source" --revision "$revision" "$proposal" \
+    --output "$prefix.json" > "$prefix.integration.json"
+  icr candidate-verify "$prefix.json" --registry "$source"
+  icr candidate-materialize "$prefix.json" --registry "$source" --output "$prefix.registry" >/dev/null
+  icr validate "$prefix.registry" >/dev/null
+  git ls-tree -r --name-only "$expected" -- registry/ > "$prefix.allowed"
+  python3 scripts/verify_registry_dataset.py "$prefix.registry" "$destination" "$prefix.allowed"
+}
+
+icr validate registry
+git worktree add --quiet --detach "$TMP/base" "$BASE"
+if [[ "${#plan[@]}" == 1 ]]; then
+  replay "$TMP/base/registry" "$BASE" "${plan[0]}" registry HEAD final
   exit 0
 fi
-if [[ -z "$changed_registry" || -z "$changed_proposals" ]]; then
-  echo "Registry changes and a contributions/proposals/*.json document must be submitted together." >&2
-  exit 1
-fi
-mapfile -t proposals <<<"$changed_proposals"
-if [[ "${#proposals[@]}" -ne 1 ]]; then
-  echo "One proposal per Registry-changing pull request is required; split independent proposals." >&2
-  exit 1
-fi
-python3 - "$ROOT" "$BASE" "$ROOT/${proposals[0]}" <<'PY'
-import json, pathlib, subprocess, sys
-root, base, new_path = pathlib.Path(sys.argv[1]), sys.argv[2], pathlib.Path(sys.argv[3])
-document = json.loads(new_path.read_text())
-proposal_id = document.get('id')
-paths = subprocess.run(
-    ['git', '-C', str(root), 'ls-tree', '-r', '--name-only', base, 'contributions/proposals/'],
-    check=True, capture_output=True, text=True,
-).stdout.splitlines()
-for relative in paths:
-    old = json.loads(subprocess.run(
-        ['git', '-C', str(root), 'show', f'{base}:{relative}'],
-        check=True, capture_output=True, text=True,
-    ).stdout)
-    if old.get('id') == proposal_id:
-        old_content, new_content = dict(old), dict(document)
-        old_content.pop('base', None)
-        new_content.pop('base', None)
-        if old_content != new_content:
-            raise SystemExit(
-                f'proposal identity {proposal_id} is already bound to different content in {relative}'
-            )
-PY
 
-cargo run --quiet --manifest-path "$ROOT/Cargo.toml" --bin icr -- validate "$ROOT/registry"
-git -C "$ROOT" worktree add --quiet --detach "$TMP/base" "$BASE"
-cargo run --quiet --manifest-path "$ROOT/Cargo.toml" --bin icr -- integrate \
-  --registry "$TMP/base/registry" --revision "$BASE" \
-  "$ROOT/${proposals[0]}" --output "$TMP/candidate.json" > "$TMP/integration.json"
-cargo run --quiet --manifest-path "$ROOT/Cargo.toml" --bin icr -- candidate-verify \
-  "$TMP/candidate.json" --registry "$TMP/base/registry" >/dev/null
-cargo run --quiet --manifest-path "$ROOT/Cargo.toml" --bin icr -- candidate-materialize \
-  "$TMP/candidate.json" --registry "$TMP/base/registry" --output "$TMP/generated-registry" >/dev/null
-cargo run --quiet --manifest-path "$ROOT/Cargo.toml" --bin icr -- validate "$TMP/generated-registry" >/dev/null
-git -C "$ROOT" ls-tree -r --name-only HEAD -- registry/ > "$TMP/allowed-registry-files.txt"
-python3 "$ROOT/scripts/verify_registry_dataset.py" \
-  "$TMP/generated-registry" "$ROOT/registry" "$TMP/allowed-registry-files.txt"
+stage="${plan[1]}"
+git worktree add --quiet --detach "$TMP/stage" "$stage"
+replay "$TMP/base/registry" "$BASE" "${plan[0]}" "$TMP/stage/registry" "$stage" structural
+replay "$TMP/stage/registry" "$stage" "${plan[2]}" registry HEAD final
+identity="$(python3 -c 'import json,sys; c=json.load(open(sys.argv[1]))["candidate"]; print(c["base"]+"@"+c["digest"])' "$TMP/final.json")"
+icr review "${plan[3]}" --candidate "$identity" --candidate-file "$TMP/final.json" \
+  --registry "$TMP/stage/registry" > "$TMP/report.json"
+# A coherent rejection is valid to the CLI but cannot satisfy the campaign gate.
+python3 "$SCRIPTS/knowledge_pr.py" --check-report "$TMP/report.json"
+echo "Review matches $identity; Git hosting controls independent authorization."

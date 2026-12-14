@@ -2,7 +2,11 @@
 
 mod contract;
 mod contract_record;
+mod facts;
 mod model;
+mod selectors;
+pub use facts::{OperationFact, RequiredReasoning};
+pub use selectors::*;
 mod offering;
 mod provider;
 mod quirk;

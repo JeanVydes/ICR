@@ -40,6 +40,7 @@ pub fn validate_registry(
     }
     for (id, contract) in &contracts {
         validate_contract(id, contract, &surfaces, &evidence)?;
+        super::validate_facts::check_sources(contract, &models)?;
     }
     check_provider_references(&providers, &surfaces, &evidence)?;
     check_evidence_index(&evidence)?;

@@ -155,6 +155,12 @@ pub(super) fn provenance(
                 mode.clone(),
             )?);
         }
+        for (id, fact) in &op.facts {
+            provenance.push(property(
+                &format!("operation_description.facts/{id}"),
+                fact.clone(),
+            )?);
+        }
         for (name, schema) in [
             ("request_schema", &op.request_schema),
             ("response_schema", &op.response_schema),

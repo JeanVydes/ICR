@@ -131,7 +131,7 @@ pub(super) fn compare_generation(
 }
 
 /// Keys identify capabilities independently of their order.
-fn compare_map<K: Ord, T: serde::Serialize + PartialEq>(
+pub(super) fn compare_map<K: Ord, T: serde::Serialize + PartialEq>(
     target: &ChangeAddress,
     field: &str,
     before: &BTreeMap<K, crate::knowledge::Knowledge<T>>,

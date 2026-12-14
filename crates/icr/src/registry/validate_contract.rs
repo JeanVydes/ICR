@@ -86,6 +86,10 @@ pub fn validate_contract(
         });
     }
     for operation in &contract.wire.operations {
+        super::validate_facts::check(operation, &context)?;
+        for fact in operation.facts.values() {
+            check_knowledge_evidence(fact, evidence, &context)?;
+        }
         check_knowledge_evidence(&operation.transport, evidence, &context)?;
         for mode in &operation.execution {
             check_knowledge_evidence(mode, evidence, &context)?;
@@ -113,6 +117,9 @@ pub(super) fn validate_contract_evidence_scopes(
     let evidence_context = format!("contract {id}");
     let scopes = contract_scopes(id, contract, offerings, surfaces);
     for operation in &contract.wire.operations {
+        for fact in operation.facts.values() {
+            check_knowledge_evidence_scope(fact, evidence, &evidence_context, &scopes)?;
+        }
         check_knowledge_evidence_scope(&operation.transport, evidence, &evidence_context, &scopes)?;
         for mode in &operation.execution {
             check_knowledge_evidence_scope(mode, evidence, &evidence_context, &scopes)?;

@@ -6,6 +6,8 @@ Reference sources for this comparison are Norte SDK 0.1.0 (release source
 operation, continuity and quirk definitions are present in the pin. This change
 does not move the dependency or make registry declarations executable.
 
+## Baseline before operation facts
+
 | Evidence-backed question | Already modeled or changed here | Remaining limitation |
 | --- | --- | --- |
 | Generation, Batch, files, counting, decisions, live, embeddings | Existing `InferenceOperation`, `OperationTransport`, `ExecutionMode` and operation schema references. Retain the selected operation description and its provenance in `resolve`. | Detailed operation-native shapes and constraints are not implied by endpoint presence. |
@@ -19,3 +21,69 @@ Each provider keeps a separate coverage receipt and independent evidence review.
 The verification pipeline distinguishes schema validity, Git replay, source byte
 integrity, semantic support, coverage adequacy and runtime observations. The
 first three checks cannot establish the last three by themselves.
+
+## Reading operation facts
+
+Use `icr resolve --registry registry --offering <offering> --surface <surface>
+--operation <operation> --as-of <timestamp>`. Only a resolved outcome can
+supply `operation_description.facts`. It comes from the selected
+`wire.operations[i].facts`, not another operation on the same contract.
+For example, a consumer can select a documented input ceiling without
+confusing it with a shared token budget:
+
+```sh
+jq 'select(.outcome == "resolved") | (.operation_description.facts // {})
+    | to_entries[] | select(.value.state == "established"
+    and .value.value.kind == "input_tokens")
+    | {id: .key, max: .value.value.max, evidence: .value.evidence}'
+```
+
+Keys are stable local property names matching `[a-z][a-z0-9_]{0,63}`, not a
+vocabulary to guess across contracts. Match **kind and selector**, not key
+spelling. A semantic diff addresses the entire fact at
+`wire/operations/<operation>/facts/<id>`. Its named provenance entry is
+`operation_description.facts/<id>`; a qualifying condition shares the
+claim's evidence. No evidence is inherited from an adjacent fact.
+
+An absent map or slot makes no assertion. An explicit unknown is not false.
+Disputed alternatives have no winner. An established fact describes exactly
+its conditions, not a capability grant or runtime entitlement. For example,
+the following are individual claim **values**, not complete evidence records:
+
+```json
+[
+  {"kind":"function_requirement","reasoning":{"mode":"disabled"}},
+  {"kind":"segment_tokens","max":65536},
+  {"kind":"decision_options","min":2,"max":255,"applies_to":["choice"],"unique":true}
+]
+```
+
+The first requires explicit disabling, not omission or a budget. It does
+not change a generic unknown to unqualified tool support. Segment limits
+are not total limits. Decision bounds apply only to the named kinds.
+A Batch ceiling requiring a beta applies only on that operation with that
+selector. Prior thinking flows from the named source to the bound target
+model, never implicitly in reverse. A set of documented continuation
+strategies describes alternatives, not mandatory simultaneous steps.
+File service limits specify a related service, not an extra inference
+route. Cache eligibility cannot promise a hit; aggregate stream usage may
+be absent after an interruption.
+
+Norte supplies modalities, named effort levels, operations, execution modes
+and structured output modes. A restricted required-reasoning predicate maps
+to Norte's disabled request; it cannot express an arbitrary request.
+Decision kind labels have no request text, scores or user choices. The typed
+selectors are not a vendor dispatch table or an expression evaluator.
+
+Existing serialized records load without a facts map. Empty maps serialize
+as absent. Rust callers constructing an `OperationDescription` literal must
+now supply `facts: Default::default()`. A previously released strict reader
+may reject a new document with facts; there is no forward-reader guarantee.
+The structural schemas do not replace Registry checks for scope, references,
+selector collisions, cross-field limits and evidence.
+
+These finite shapes do not model arbitrary request predicates, every schema
+keyword, endpoint availability by account or region, exhaustive cache or
+file policies, or every combination of budgets and tools. Do not infer
+unsupported behavior from these gaps. Never store reasoning payloads, opaque
+tokens, signatures, response identifiers or credentials as evidence of a mechanism.

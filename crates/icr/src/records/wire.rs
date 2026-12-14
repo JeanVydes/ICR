@@ -38,6 +38,9 @@ pub struct OperationDescription {
     /// The execution modes it supports.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub execution: Vec<Knowledge<ExecutionMode>>,
+    /// Individually evidenced facts for this operation, keyed by stable local names.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub facts: BTreeMap<String, Knowledge<super::OperationFact>>,
     /// The native request schema, when recorded.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub request_schema: Option<SchemaId>,

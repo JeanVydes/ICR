@@ -9,6 +9,9 @@ use crate::identity::{ObservationId, OfferingId, SourceRevisionId, SurfaceId};
 /// Why a dataset could not be loaded or validated.
 #[derive(Debug, Error)]
 pub enum RegistryError {
+    /// The operation has a malformed, conflicting, or misplaced fact.
+    #[error("invalid operation fact {0}")]
+    InvalidOperationFact(String),
     /// A record could not be read.
     #[error("reading {path}: {source}")]
     Io {

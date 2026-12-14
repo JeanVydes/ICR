@@ -1,0 +1,29 @@
+{
+  "id": "google/gemini-developer-embeddings",
+  "surface": "google/gemini-developer-embeddings",
+  "wire": {
+    "family": "google.gemini.embeddings",
+    "operations": [
+      {
+        "operation": "embeddings",
+        "transport": {
+          "state": "unknown"
+        },
+        "execution": [
+          {
+            "state": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  "operations": [
+    "embeddings"
+  ],
+  "applicability": {
+    "validity": {}
+  },
+  "quirks": {
+    "assertions": []
+  }
+}

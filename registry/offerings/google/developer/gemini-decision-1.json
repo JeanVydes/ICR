@@ -1,0 +1,17 @@
+{
+  "id": "google/developer/gemini-decision-1",
+  "provider": "google",
+  "model": {
+    "state": "unknown"
+  },
+  "bindings": [
+    {
+      "surface": "google/gemini-developer-decisions",
+      "model_id": "gemini-decision-1",
+      "contract": "google/gemini-developer-decisions"
+    }
+  ],
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

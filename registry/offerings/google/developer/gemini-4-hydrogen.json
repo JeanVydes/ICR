@@ -1,0 +1,17 @@
+{
+  "id": "google/developer/gemini-4-hydrogen",
+  "provider": "google",
+  "model": {
+    "state": "unknown"
+  },
+  "bindings": [
+    {
+      "surface": "google/gemini-developer-generate",
+      "model_id": "gemini-4-hydrogen",
+      "contract": "google/gemini-developer-generate"
+    }
+  ],
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

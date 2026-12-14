@@ -1,0 +1,20 @@
+{
+  "id": "google",
+  "name": "Google",
+  "website": "https://google.com/",
+  "documentation": {
+    "sources": [
+      "google/developer/generate-content",
+      "google/developer/api-key",
+      "google/developer/models",
+      "google/developer/decisions",
+      "google/developer/embeddings",
+      "google/cloud/quickstart",
+      "google/cloud/locations",
+      "google/cloud/stream-generate-content"
+    ]
+  },
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

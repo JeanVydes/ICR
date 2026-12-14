@@ -7,7 +7,18 @@
       {
         "operation": "generation",
         "transport": {
-          "state": "unknown"
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "google/developer/generate-content/capture-20261214-002557.549470",
+              "locator": {
+                "kind": "section",
+                "heading": "Methods"
+              }
+            }
+          ]
         }
       }
     ]
@@ -21,19 +32,74 @@
   "generation": {
     "input": {
       "text": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/models/capture-20261214-002558.339716",
+            "locator": {
+              "kind": "section",
+              "heading": "All Gemini 4 models"
+            }
+          }
+        ]
       },
       "image": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/models/capture-20261214-002558.339716",
+            "locator": {
+              "kind": "section",
+              "heading": "All Gemini 4 models"
+            }
+          }
+        ]
       },
       "audio": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/models/capture-20261214-002558.339716",
+            "locator": {
+              "kind": "section",
+              "heading": "All Gemini 4 models"
+            }
+          }
+        ]
       },
       "video": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/models/capture-20261214-002558.339716",
+            "locator": {
+              "kind": "section",
+              "heading": "All Gemini 4 models"
+            }
+          }
+        ]
       },
       "document": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/models/capture-20261214-002558.339716",
+            "locator": {
+              "kind": "section",
+              "heading": "All Gemini 4 models"
+            }
+          }
+        ]
       }
     },
     "output": {},

@@ -3,11 +3,33 @@
   "provider": "google",
   "wire": "google.gemini.embeddings",
   "base_url": {
-    "state": "unknown"
+    "state": "established",
+    "value": "https://generativelanguage.googleapis.com/",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+        "locator": {
+          "kind": "section",
+          "heading": "Generating embeddings"
+        }
+      }
+    ]
   },
   "routes": {
     "embedding": {
-      "state": "unknown"
+      "state": "established",
+      "value": "/v1beta/models/{model}:embedContent",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+          "locator": {
+            "kind": "section",
+            "heading": "Generating embeddings"
+          }
+        }
+      ]
     }
   }
 }

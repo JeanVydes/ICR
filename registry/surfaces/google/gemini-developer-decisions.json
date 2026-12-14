@@ -3,11 +3,33 @@
   "provider": "google",
   "wire": "gemini.decisions",
   "base_url": {
-    "state": "unknown"
+    "state": "established",
+    "value": "https://generativelanguage.googleapis.com/",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "google/developer/decisions/capture-20261214-002559.072709",
+        "locator": {
+          "kind": "section",
+          "heading": "REST"
+        }
+      }
+    ]
   },
   "routes": {
     "decision": {
-      "state": "unknown"
+      "state": "established",
+      "value": "/v1beta/decisions",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "google/developer/decisions/capture-20261214-002559.072709",
+          "locator": {
+            "kind": "section",
+            "heading": "REST"
+          }
+        }
+      ]
     }
   }
 }

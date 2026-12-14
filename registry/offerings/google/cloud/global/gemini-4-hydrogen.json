@@ -2,7 +2,18 @@
   "id": "google/cloud/global/gemini-4-hydrogen",
   "provider": "google",
   "model": {
-    "state": "unknown"
+    "state": "established",
+    "value": "google/gemini-4-hydrogen",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "google/cloud/quickstart/capture-20261214-002604.959439",
+        "locator": {
+          "kind": "section",
+          "heading": "Make your first request"
+        }
+      }
+    ]
   },
   "bindings": [
     {

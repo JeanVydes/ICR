@@ -7,7 +7,18 @@
       {
         "operation": "decision",
         "transport": {
-          "state": "unknown"
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "google/developer/decisions/capture-20261214-002559.072709",
+              "locator": {
+                "kind": "section",
+                "heading": "REST"
+              }
+            }
+          ]
         }
       }
     ]

@@ -1,0 +1,15 @@
+{
+  "candidate": {
+    "base": "7b0ab91b75c80ea22440808d99937318bccb1195",
+    "digest": "c2101f89b5071bb1578354933aa47ff1509a0f1098cab08c54ff7ef1dbc01b9a"
+  },
+  "reviewer": {
+    "reviewer": "Independent automated evidence reviewer",
+    "profile": "Offline candidate replay and documentation audit"
+  },
+  "findings": [],
+  "outcome": {
+    "outcome": "accepted",
+    "reason": "Technical review only, not human authorization or permission to merge. Replayed the structural proposal from 8f2b9034fd54de90d357212d7226ca11777330a4 and matched its registry byte for byte to the indicated local staging revision. Reintegrated 23 proposal changes (23 semantic differences) with CLI SHA-256 62548bdaa0573fce1d333a2b0fe3b8c3255599b43d008bdcab9de4d591911763, verified the candidate and validated its materialized registry. Resolution timestamp: 2026-12-14T06:55:00Z. 8 source hashes match. Resolved Developer Gemini 4 Hydrogen generation, Decision 1 and Embedding 2, plus Cloud global Hydrogen generation. Checked the Developer model modalities and the distinct Cloud global endpoint against the captured documentation. The Cloud streaming route combines the documented method with the global location template; it is not evidence of successful streaming. Developer inputs do not imply Cloud parity. No regional availability, automatic authentication, project access, deployment or execution-mode guarantee follows from these routes. Offline evidence only; zero observations, no live API calls or independent source authentication. A different base or digest requires fresh review."
+  }
+}

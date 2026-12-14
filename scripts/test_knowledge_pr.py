@@ -73,6 +73,20 @@ class Gate(unittest.TestCase):
         self.docs[SEMANTIC]["id"] = "structure"
         self.assertRaises(ValueError, gate.select, BASE)
 
+    def test_reviewed_stage_alias_is_supported_without_aliasing_identity(self):
+        alternate = STRUCT.replace("/proposal.json", "/structure-proposal.json")
+        self.changes[BASE, "HEAD"] = {alternate, SEMANTIC, REVIEW}
+        self.changes[BASE, STAGE] = {alternate}
+        self.docs[alternate] = self.docs[STRUCT]
+        self.assertEqual(gate.select(BASE), (alternate, STAGE, SEMANTIC, REVIEW))
+        self.changes[BASE, "HEAD"].add(STRUCT)
+        self.assertRaises(ValueError, gate.select, BASE)
+        self.changes[BASE, "HEAD"].remove(STRUCT)
+        prior = alternate.replace("/example/", "/prior/")
+        self.prior.add(prior)
+        self.docs[prior] = self.docs[alternate]
+        self.assertRaises(ValueError, gate.select, BASE)
+
     def test_stage_cannot_be_edited_afterwards(self):
         self.changes[STAGE, "HEAD"] = BUNDLE
         self.assertRaises(ValueError, gate.select, BASE)

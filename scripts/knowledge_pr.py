@@ -26,9 +26,13 @@ def layout(files):
     if len(files) == 1 and re.fullmatch(SIMPLE + r"[^/\r\n]+\.json", next(iter(files))):
         return next(iter(files)), None, None
     prefix = min(files).rsplit("/", 1)[0] + "/"
-    names = ("proposal.json", "semantic-proposal.json", "review.json")
-    if re.fullmatch(CAMPAIGN + r"[a-zA-Z0-9_.-]+/", prefix) and files == {prefix + n for n in names}:
-        return tuple(prefix + n for n in names)
+    if re.fullmatch(CAMPAIGN + r"[a-zA-Z0-9_.-]+/", prefix):
+        # The first staged campaigns used both spellings. Keep the exact
+        # reviewed commit as the base instead of regenerating its digest.
+        for first in ("proposal.json", "structure-proposal.json"):
+            names = (first, "semantic-proposal.json", "review.json")
+            if files == {prefix + n for n in names}:
+                return tuple(prefix + n for n in names)
     raise ValueError("expected one proposal or one complete structural, semantic and review bundle")
 
 
@@ -53,7 +57,7 @@ def select(base):
     if files & previous:
         raise ValueError("existing contribution documents are immutable")
     ids = {read(base, p)["id"] for p in previous if p.endswith(".json")
-           and (p.startswith(SIMPLE) or p.endswith(("/proposal.json", "/semantic-proposal.json")))}
+           and (p.startswith(SIMPLE) or p.endswith(("/proposal.json", "/structure-proposal.json", "/semantic-proposal.json")))}
     structure = read("HEAD", first)
     if structure["base"] != base or structure["id"] in ids:
         raise ValueError("stale proposal base or reused proposal identity")

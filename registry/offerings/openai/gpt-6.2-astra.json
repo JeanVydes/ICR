@@ -1,0 +1,41 @@
+{
+  "id": "openai/gpt-6.2-astra",
+  "provider": "openai",
+  "model": {
+    "state": "established",
+    "value": "openai/gpt-6.2-astra",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "openai/model-gpt-6.2-astra/r20261214t054848z",
+        "locator": {
+          "kind": "section",
+          "heading": "# GPT-6.2 Astra"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "openai/model-gpt-6.2-astra/r20261214t054848z",
+        "locator": {
+          "kind": "section",
+          "heading": "## Endpoints"
+        }
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "surface": "openai/responses",
+      "model_id": "gpt-6.2-astra",
+      "contract": "openai/gpt-6.2-astra/responses"
+    },
+    {
+      "surface": "openai/chat-completions",
+      "model_id": "gpt-6.2-astra",
+      "contract": "openai/gpt-6.2-astra/chat-completions"
+    }
+  ],
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

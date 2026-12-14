@@ -1,0 +1,113 @@
+{
+  "branch": "work/icr-check-forward-ff7b9173b",
+  "foundation": "ff7b9173b20f969ed5bfa8c0cecf9765280d814e",
+  "binary": "ce75dcd372e85de20a714c1b05879a7206261fe59b23b001ba58914e80501021",
+  "steps": [
+    {
+      "provider": "openai",
+      "phase": "structure",
+      "source": "0098fefb33f345dcb7a4954594b3f2d7e9cb5953",
+      "source_sha256": "59250955ea2474502517e9d8a6c9cd781e244d0ca644c1dfb3e329dc93ecf702",
+      "source_path": "contributions/first-campaign/openai/proposal.json",
+      "candidate": {
+        "base": "ff7b9173b20f969ed5bfa8c0cecf9765280d814e",
+        "digest": "4ed1ccfaefb209276aed0b28e3ebc8c7b44de6621880048f1765ad6d74c5e57b"
+      },
+      "commit": "05e4ff2ee87ed7e1a6bbbfc8fe102bdaca26cc44"
+    },
+    {
+      "provider": "openai",
+      "phase": "semantic",
+      "source": "0098fefb33f345dcb7a4954594b3f2d7e9cb5953",
+      "source_sha256": "a00a75b327d155d01808d585f0a272f76ec671e5f04be2cd45bba79ac0c17e8b",
+      "source_path": "contributions/first-campaign/openai/semantic-proposal.json",
+      "candidate": {
+        "base": "05e4ff2ee87ed7e1a6bbbfc8fe102bdaca26cc44",
+        "digest": "7bfca1942db3aecdbe66c797005f57736e0711abf5603a0621962f4e1bf89248"
+      },
+      "commit": "8f840aa5ad90f3ec8c05a340123fa598dc6f4c9e"
+    },
+    {
+      "provider": "subq",
+      "phase": "structure",
+      "source": "db822a04c52eceb4f4f39d4f27d9f79cf27ddc89",
+      "source_sha256": "9df56f771bc913bebd13d9bfac6d06421e510636e5249e35177b2000e1f01d76",
+      "source_path": "contributions/first-campaign/subq/structure-proposal.json",
+      "candidate": {
+        "base": "8f840aa5ad90f3ec8c05a340123fa598dc6f4c9e",
+        "digest": "e3f0b3249360651c157bcf3232af3b866549de25e6ce63283167ffa877ded20d"
+      },
+      "commit": "5c1a814166ffb099544356dbb033b71ba860e0b8"
+    },
+    {
+      "provider": "subq",
+      "phase": "semantic",
+      "source": "db822a04c52eceb4f4f39d4f27d9f79cf27ddc89",
+      "source_sha256": "544512f0657bd5f4b5d7758944336cf44ee6f7e317c8a7b9e5241c233cef4556",
+      "source_path": "contributions/first-campaign/subq/semantic-proposal.json",
+      "candidate": {
+        "base": "5c1a814166ffb099544356dbb033b71ba860e0b8",
+        "digest": "7573c463a5c3d7a2774303ccdbe7acf281e08947e6eedbeea93392d6526ff4ea"
+      },
+      "commit": "5115c2a88608ac301a8ed3e09e88fb47412d7011"
+    },
+    {
+      "provider": "anthropic",
+      "phase": "structure",
+      "source": "a4332e648f2b3230d0c9ff1b434b8d33a7bcc122",
+      "source_sha256": "fd419931185aa0e90b9656a3523609a8f3992af2407a804301f6b0af5cc7e227",
+      "source_path": "contributions/first-campaign/anthropic/structure-proposal.json",
+      "candidate": {
+        "base": "5115c2a88608ac301a8ed3e09e88fb47412d7011",
+        "digest": "39f8af2f491a70189e25c32bf70f54071e85d02ca559ce272b50daa694a12426"
+      },
+      "commit": "3d7cba318d0eaa16eb8f397ae32cec096ed05cfe"
+    },
+    {
+      "provider": "anthropic",
+      "phase": "semantic",
+      "source": "a4332e648f2b3230d0c9ff1b434b8d33a7bcc122",
+      "source_sha256": "c2733f732798d72b655d4603a1519ff5ca3329a0b035ce0185c9f466eb4260f4",
+      "source_path": "contributions/first-campaign/anthropic/semantic-proposal.json",
+      "candidate": {
+        "base": "3d7cba318d0eaa16eb8f397ae32cec096ed05cfe",
+        "digest": "49fd2a5cb674310183b4647cfac653ba7e4e0a45f2874518764f0e71efca836f"
+      },
+      "commit": "53e814032a33b99ad446cda5dbb47fc8ebebb2d4"
+    },
+    {
+      "provider": "google",
+      "phase": "structure",
+      "source": "8ab6f39ac295da973092c1f4148e0f57c957aaf9",
+      "source_sha256": "500a14d7ecfb06c55f1c1c44def28a189d3c82964320c7cf10e257c5c45addd8",
+      "source_path": "contributions/first-campaign/google/structure-proposal.json",
+      "candidate": {
+        "base": "53e814032a33b99ad446cda5dbb47fc8ebebb2d4",
+        "digest": "9e4fe34785abaf748045850f084ab5c4bbb41d07071610f0f157b1aac7449f2c"
+      },
+      "commit": "5cb8fdf0ceadd43e58c7bc9fde1d2138d2816c5c"
+    },
+    {
+      "provider": "google",
+      "phase": "semantic",
+      "source": "8ab6f39ac295da973092c1f4148e0f57c957aaf9",
+      "source_sha256": "74153acc5263c22ab271f06a3e85d9eed504252cdd8f2b868ada10747f3707a6",
+      "source_path": "contributions/first-campaign/google/semantic-proposal.json",
+      "candidate": {
+        "base": "5cb8fdf0ceadd43e58c7bc9fde1d2138d2816c5c",
+        "digest": "867096518d6ce86f6364f672e06b6ae2b8f173082cffd4b81b868ce86685d13d"
+      },
+      "commit": "6160a0584dcfa2a812b9f78d6da5412a2794c09e"
+    }
+  ],
+  "head": "6160a0584dcfa2a812b9f78d6da5412a2794c09e",
+  "bindings": 28,
+  "facts": 190,
+  "references": 804,
+  "registry_tree": "66473e8ef9664e2fb0dcd40d825061e087084059",
+  "evidence": {
+    "sources": 62,
+    "revisions": 62,
+    "observations": 0
+  }
+}

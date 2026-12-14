@@ -1,0 +1,28 @@
+{
+  "id": "subq/snap-1.3",
+  "provider": "subq",
+  "model": {
+    "state": "established",
+    "value": "subq/snap-1.3",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "subq/docs/models-20261214-002412z",
+        "locator": {
+          "kind": "section",
+          "heading": "SubQ Snap 1.3"
+        }
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "surface": "subq/systemone-decisions",
+      "model_id": "subq-snap-1.3",
+      "contract": "subq/snap-decisions"
+    }
+  ],
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

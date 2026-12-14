@@ -1,0 +1,28 @@
+{
+  "id": "google/developer/gemini-decision-1",
+  "provider": "google",
+  "model": {
+    "state": "established",
+    "value": "google/gemini-decision-1",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "google/developer/decisions/capture-20261214-002559.072709",
+        "locator": {
+          "kind": "section",
+          "heading": "## Request and response reference  {% id=&quot;request&quot; %}"
+        }
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "surface": "google/gemini-developer-decisions",
+      "model_id": "gemini-decision-1",
+      "contract": "google/gemini-developer-decisions"
+    }
+  ],
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

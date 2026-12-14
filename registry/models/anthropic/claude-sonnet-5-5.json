@@ -1,0 +1,26 @@
+{
+  "key": "anthropic/claude-sonnet-5-5",
+  "name": "Claude Sonnet 5.5",
+  "lifecycle": {
+    "state": "established",
+    "value": "active",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "anthropic/docs/models/r20261214t002649z",
+        "locator": {
+          "kind": "section",
+          "heading": "Latest models"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "anthropic/docs/sonnet-5-5/r20261214t002827z",
+        "locator": {
+          "kind": "section",
+          "heading": "Availability"
+        }
+      }
+    ]
+  }
+}

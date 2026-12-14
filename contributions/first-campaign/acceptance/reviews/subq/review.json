@@ -1,0 +1,15 @@
+{
+  "candidate": {
+    "base": "5c1a814166ffb099544356dbb033b71ba860e0b8",
+    "digest": "7573c463a5c3d7a2774303ccdbe7acf281e08947e6eedbeea93392d6526ff4ea"
+  },
+  "reviewer": {
+    "reviewer": "Independent automated evidence reviewer",
+    "profile": "Offline cumulative registry replay"
+  },
+  "findings": [],
+  "outcome": {
+    "outcome": "accepted",
+    "reason": "Independent technical assessment, not human authorization, entitlement, or permission to merge. Checked both four-provider replay orders on ff7b9173b20f969ed5bfa8c0cecf9765280d814e with CLI ce75dcd372e85de20a714c1b05879a7206261fe59b23b001ba58914e80501021. Verified exact structural and semantic candidate identities, unchanged source proposal mutations and recomputed diff at every stage. Both reached registry tree 66473e8ef9664e2fb0dcd40d825061e087084059. Rejected a repeated provider identity against the cumulative registry. Source semantics previously reviewed on the isolated proposals; not a new provider observation."
+  }
+}

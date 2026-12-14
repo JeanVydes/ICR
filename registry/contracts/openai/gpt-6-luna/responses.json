@@ -1,0 +1,580 @@
+{
+  "id": "openai/gpt-6-luna/responses",
+  "surface": "openai/responses",
+  "wire": {
+    "family": "openai.responses",
+    "operations": [
+      {
+        "operation": "generation",
+        "transport": {
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "openai/responses-create/r20261214t002122134z",
+              "locator": {
+                "kind": "section",
+                "heading": "## Create a model response"
+              }
+            }
+          ]
+        },
+        "execution": [
+          {
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Endpoints"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Supported features"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/responses-create/r20261214t002122134z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              }
+            ]
+          },
+          {
+            "state": "established",
+            "value": {
+              "mode": "stream"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Endpoints"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Supported features"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/responses-create/r20261214t002122134z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              }
+            ]
+          }
+        ],
+        "facts": {
+          "cache_writes": {
+            "state": "established",
+            "value": {
+              "kind": "cache_writes",
+              "max": 4,
+              "default_seconds": 1800,
+              "automatic": true,
+              "explicit": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Endpoints"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/responses-create/r20261214t002122134z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              }
+            ]
+          },
+          "default_effort": {
+            "state": "established",
+            "value": {
+              "kind": "default_effort",
+              "level": "medium"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "# GPT-6 Luna"
+                }
+              }
+            ]
+          },
+          "incompatible": {
+            "state": "established",
+            "value": {
+              "kind": "incompatible",
+              "left": "previous_response_id",
+              "right": "conversation"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/responses-create/r20261214t002122134z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              }
+            ]
+          },
+          "input_tokens": {
+            "state": "established",
+            "value": {
+              "kind": "input_tokens",
+              "max": 922000
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Model details"
+                }
+              }
+            ]
+          },
+          "prompt_cache_key": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "prompt_cache_key",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Endpoints"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/responses-create/r20261214t002122134z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              }
+            ]
+          },
+          "reasoning_disabled": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "reasoning_disabled",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/deployment-checklist/r20261214t054840z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Set up `reasoning.effort`"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "# GPT-6 Luna"
+                }
+              }
+            ]
+          },
+          "reasoning_efforts": {
+            "state": "established",
+            "value": {
+              "kind": "reasoning_efforts",
+              "levels": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/deployment-checklist/r20261214t054840z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Set up `reasoning.effort`"
+                }
+              }
+            ]
+          },
+          "schema_placement": {
+            "state": "established",
+            "value": {
+              "kind": "schema_placement",
+              "path": "text.format"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Supported features"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/responses-create/r20261214t002122134z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              }
+            ]
+          },
+          "stateless_encrypted_items": {
+            "state": "established",
+            "value": {
+              "kind": "continuation",
+              "strategy": "stateless_encrypted_items"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/deployment-checklist/r20261214t054840z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Use `reasoning.encrypted_content`"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/responses-create/r20261214t002122134z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              }
+            ]
+          },
+          "stored_response_id": {
+            "state": "established",
+            "value": {
+              "kind": "continuation",
+              "strategy": "stored_response_id"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/deployment-checklist/r20261214t054840z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Use `reasoning.encrypted_content`"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/responses-create/r20261214t002122134z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "operations": [
+    "generation"
+  ],
+  "applicability": {
+    "validity": {}
+  },
+  "generation": {
+    "input": {
+      "text": {
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Model details"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/responses-create/r20261214t002122134z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Text input"
+            }
+          }
+        ]
+      },
+      "image": {
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Model details"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/responses-create/r20261214t002122134z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Image input"
+            }
+          }
+        ]
+      },
+      "audio": {
+        "state": "unknown"
+      }
+    },
+    "output": {
+      "text": {
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Model details"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/responses-create/r20261214t002122134z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Example"
+            }
+          }
+        ]
+      }
+    },
+    "structured_outputs": {
+      "json_object": {
+        "state": "unknown"
+      },
+      "json_schema": {
+        "state": "established",
+        "value": "supported",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Endpoints"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Supported features"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/responses-create/r20261214t002122134z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Body Parameters"
+            }
+          }
+        ]
+      },
+      "strict_schema": {
+        "state": "unknown"
+      }
+    },
+    "tools": {
+      "calling": {
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "# GPT-6 Luna"
+            }
+          }
+        ]
+      },
+      "parallel_calls": {
+        "state": "unknown"
+      },
+      "arguments": {
+        "state": "established",
+        "value": "json_string",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/responses-create/r20261214t002122134z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Functions"
+            }
+          }
+        ]
+      }
+    },
+    "reasoning": {
+      "format": {
+        "state": "unknown"
+      },
+      "replay": {
+        "state": "unknown"
+      },
+      "control": {
+        "state": "established",
+        "value": "reasoning_object",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/deployment-checklist/r20261214t054840z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Set up `reasoning.effort`"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/responses-create/r20261214t002122134z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Body Parameters"
+            }
+          }
+        ]
+      }
+    },
+    "streaming": {
+      "framing": {
+        "state": "established",
+        "value": "sse",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/responses-streaming-guide/r20261214t002122578z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Enable streaming"
+            }
+          }
+        ]
+      },
+      "termination": {
+        "state": "established",
+        "value": "finish_event_required",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/responses-create/r20261214t002122134z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Streaming"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/responses-streaming-guide/r20261214t002122578z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Read the responses"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "state": "unknown"
+      }
+    },
+    "limits": {
+      "context_window": {
+        "state": "established",
+        "value": 1050000,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Model details"
+            }
+          }
+        ]
+      },
+      "max_output_tokens": {
+        "state": "established",
+        "value": 128000,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Model details"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "quirks": {
+    "assertions": []
+  }
+}

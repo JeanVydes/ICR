@@ -1,0 +1,68 @@
+{
+  "id": "openai/gpt-6.3-astra",
+  "provider": "openai",
+  "model": {
+    "state": "established",
+    "value": "openai/gpt-6.3-astra",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "openai/chat-completions-create/r20261214t002122225z",
+        "locator": {
+          "kind": "section",
+          "heading": "## Create chat completion"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+        "locator": {
+          "kind": "section",
+          "heading": "## Model details"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "openai/responses-create/r20261214t002122134z",
+        "locator": {
+          "kind": "section",
+          "heading": "## Create a model response"
+        }
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "surface": "openai/responses",
+      "model_id": "gpt-6.3-astra",
+      "contract": "openai/gpt-6.3-astra/responses"
+    },
+    {
+      "surface": "openai/chat-completions",
+      "model_id": "gpt-6.3-astra",
+      "contract": "openai/gpt-6.3-astra/chat-completions"
+    }
+  ],
+  "lifecycle": {
+    "state": "established",
+    "value": "active",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "openai/changelog/r20261214t054705z",
+        "locator": {
+          "kind": "section",
+          "heading": "## December, 2026"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+        "locator": {
+          "kind": "section",
+          "heading": "## Endpoints"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "id": "subq/snap-decisions",
+  "surface": "subq/systemone-decisions",
+  "wire": {
+    "family": "systemone.decisions",
+    "operations": [
+      {
+        "operation": "decision",
+        "transport": {
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "norte/subq/sanitized-results-b2f1e25-20261214-002740z",
+              "locator": {
+                "kind": "repository_file",
+                "path": "benchmarks/subq-conformance/results/2026-12-11-sanitized.jsonl",
+                "start_line": 13,
+                "end_line": 13
+              }
+            },
+            {
+              "kind": "source",
+              "revision": "subq/docs/decisions-20261214-002415z",
+              "locator": {
+                "kind": "section",
+                "heading": "Decisions API"
+              }
+            }
+          ]
+        },
+        "execution": [
+          {
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "norte/subq/sanitized-results-b2f1e25-20261214-002740z",
+                "locator": {
+                  "kind": "repository_file",
+                  "path": "benchmarks/subq-conformance/results/2026-12-11-sanitized.jsonl",
+                  "start_line": 13,
+                  "end_line": 13
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "subq/docs/decisions-20261214-002415z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Response"
+                }
+              }
+            ]
+          }
+        ],
+        "facts": {
+          "context_tokens": {
+            "state": "established",
+            "value": {
+              "kind": "context_tokens",
+              "max": 393216
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/decisions-20261214-002415z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request"
+                }
+              }
+            ]
+          },
+          "decision_images": {
+            "state": "established",
+            "value": {
+              "kind": "decision_images",
+              "max": 16
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/decisions-20261214-002415z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request"
+                }
+              }
+            ]
+          },
+          "decision_kinds": {
+            "state": "established",
+            "value": {
+              "kind": "decision_kinds",
+              "kinds": [
+                "noul",
+                "choice",
+                "score"
+              ]
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/decisions-20261214-002415z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request"
+                }
+              }
+            ]
+          },
+          "decision_options": {
+            "state": "established",
+            "value": {
+              "kind": "decision_options",
+              "min": 2,
+              "max": 2500,
+              "applies_to": [
+                "choice"
+              ]
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/decisions-20261214-002415z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Choice"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "subq/docs/decisions-20261214-002415z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request"
+                }
+              }
+            ]
+          },
+          "decision_questions": {
+            "state": "established",
+            "value": {
+              "kind": "decision_questions",
+              "min": 1,
+              "max": 256,
+              "layout": "keyed"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/decisions-20261214-002415z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request"
+                }
+              }
+            ]
+          },
+          "zero_output_usage": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "zero_output_usage",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/decisions-20261214-002415z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Response"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "operations": [
+    "decision"
+  ],
+  "applicability": {
+    "validity": {}
+  },
+  "quirks": {
+    "assertions": []
+  }
+}

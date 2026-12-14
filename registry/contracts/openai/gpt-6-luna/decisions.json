@@ -1,0 +1,241 @@
+{
+  "id": "openai/gpt-6-luna/decisions",
+  "surface": "openai/decisions",
+  "wire": {
+    "family": "openai.decisions",
+    "operations": [
+      {
+        "operation": "decision",
+        "transport": {
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "openai/decisions-create/r20261214t002122591z",
+              "locator": {
+                "kind": "section",
+                "heading": "## Create a decision"
+              }
+            }
+          ]
+        },
+        "execution": [
+          {
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/decisions-create/r20261214t002122591z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/decisions-create/r20261214t002122591z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Returns"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/decisions-create/r20261214t002122591z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "#### Response example"
+                }
+              }
+            ]
+          }
+        ],
+        "facts": {
+          "cache_writes": {
+            "state": "established",
+            "value": {
+              "kind": "cache_writes",
+              "max": 4,
+              "default_seconds": 1800,
+              "automatic": true,
+              "explicit": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/decisions-create/r20261214t002122591z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Endpoints"
+                }
+              }
+            ]
+          },
+          "decision_kinds": {
+            "state": "established",
+            "value": {
+              "kind": "decision_kinds",
+              "kinds": [
+                "predicate",
+                "choice",
+                "score"
+              ]
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/decisions-create/r20261214t002122591z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              }
+            ]
+          },
+          "decision_options": {
+            "state": "established",
+            "value": {
+              "kind": "decision_options",
+              "min": 2,
+              "max": 255,
+              "unique": true,
+              "applies_to": [
+                "choice"
+              ]
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/decisions-create/r20261214t002122591z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              }
+            ]
+          },
+          "decision_questions": {
+            "state": "established",
+            "value": {
+              "kind": "decision_questions",
+              "min": 1,
+              "max": 400,
+              "layout": "ordered"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/decisions-create/r20261214t002122591z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              }
+            ]
+          },
+          "image_file_ids": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "image_file_ids",
+              "supported": false
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/decisions-create/r20261214t002122591z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              }
+            ]
+          },
+          "prompt_cache_key": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "prompt_cache_key",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/decisions-create/r20261214t002122591z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Endpoints"
+                }
+              }
+            ]
+          },
+          "refusal_answer": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "refusal_answer",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/decisions-create/r20261214t002122591z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Returns"
+                }
+              }
+            ]
+          },
+          "tool_output_requires_call_id": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "tool_output_requires_call_id",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/decisions-create/r20261214t002122591z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "operations": [
+    "decision"
+  ],
+  "applicability": {
+    "validity": {}
+  },
+  "quirks": {
+    "assertions": []
+  }
+}

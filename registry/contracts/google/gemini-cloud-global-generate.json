@@ -1,0 +1,419 @@
+{
+  "id": "google/gemini-cloud-global-generate",
+  "surface": "google/gemini-cloud-global-generate",
+  "wire": {
+    "family": "google.gemini",
+    "operations": [
+      {
+        "operation": "generation",
+        "transport": {
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "google/cloud/locations/capture-20261214-002603.216506",
+              "locator": {
+                "kind": "section",
+                "heading": "Specify an endpoint"
+              }
+            }
+          ]
+        },
+        "execution": [
+          {
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Choose a continuation option"
+                }
+              }
+            ]
+          },
+          {
+            "state": "established",
+            "value": {
+              "mode": "stream"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Choose a continuation option"
+                }
+              }
+            ]
+          }
+        ],
+        "facts": {
+          "default_effort": {
+            "state": "established",
+            "value": {
+              "kind": "default_effort",
+              "level": "high"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Thinking levels"
+                }
+              }
+            ]
+          },
+          "explicit_cache": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "explicit_cache",
+              "supported": false
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Token limits, caching, and billing"
+                }
+              }
+            ]
+          },
+          "implicit_cache": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "implicit_cache",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Token limits, caching, and billing"
+                }
+              }
+            ]
+          },
+          "ordered_parallel_results": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "ordered_parallel_results",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Parameters, function calling, and chat validation"
+                }
+              }
+            ]
+          },
+          "reasoning_efforts": {
+            "state": "established",
+            "value": {
+              "kind": "reasoning_efforts",
+              "levels": [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Thinking levels"
+                }
+              }
+            ]
+          },
+          "segment_tokens": {
+            "state": "established",
+            "value": {
+              "kind": "segment_tokens",
+              "max": 65536
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Token limits, caching, and billing"
+                }
+              }
+            ]
+          },
+          "shared_context": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "shared_context",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Token limits, caching, and billing"
+                }
+              }
+            ]
+          },
+          "signature_replay": {
+            "state": "established",
+            "value": {
+              "kind": "signature_replay",
+              "placement": "original_part",
+              "first_parallel_only": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Parameters, function calling, and chat validation"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "operations": [
+    "generation"
+  ],
+  "applicability": {
+    "validity": {}
+  },
+  "generation": {
+    "input": {
+      "text": {
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
+      },
+      "image": {
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
+      },
+      "audio": {
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
+      },
+      "video": {
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
+      },
+      "document": {
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "text": {
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
+      }
+    },
+    "tools": {
+      "calling": {
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
+      },
+      "parallel_calls": {
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Parameters, function calling, and chat validation"
+            }
+          }
+        ]
+      },
+      "arguments": {
+        "state": "established",
+        "value": "json_object",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/inference-reference/capture-20261214-070025",
+            "locator": {
+              "kind": "section",
+              "heading": "functionCall"
+            }
+          }
+        ]
+      }
+    },
+    "reasoning": {
+      "format": {
+        "state": "unknown"
+      },
+      "replay": {
+        "state": "established",
+        "value": "all_assistant_turns",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-guide/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Parameters, function calling, and chat validation"
+            }
+          }
+        ]
+      },
+      "control": {
+        "state": "unknown"
+      }
+    },
+    "streaming": {
+      "framing": {
+        "state": "unknown"
+      },
+      "termination": {
+        "state": "unknown"
+      },
+      "usage": {
+        "state": "unknown"
+      }
+    },
+    "limits": {
+      "context_window": {
+        "state": "established",
+        "value": 1048576,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/cloud/hydrogen-card/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "Gemini 4 Hydrogen\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences."
+            }
+          }
+        ]
+      },
+      "max_output_tokens": {
+        "state": "unknown"
+      }
+    }
+  },
+  "quirks": {
+    "assertions": []
+  }
+}

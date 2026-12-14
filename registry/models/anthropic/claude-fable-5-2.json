@@ -1,0 +1,26 @@
+{
+  "key": "anthropic/claude-fable-5-2",
+  "name": "Claude Fable 5.2",
+  "lifecycle": {
+    "state": "established",
+    "value": "active",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "anthropic/docs/fable-5-2/r20261214t002826z",
+        "locator": {
+          "kind": "section",
+          "heading": "Availability"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "anthropic/docs/models/r20261214t002649z",
+        "locator": {
+          "kind": "section",
+          "heading": "Latest models"
+        }
+      }
+    ]
+  }
+}

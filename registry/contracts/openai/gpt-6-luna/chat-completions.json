@@ -1,0 +1,469 @@
+{
+  "id": "openai/gpt-6-luna/chat-completions",
+  "surface": "openai/chat-completions",
+  "wire": {
+    "family": "openai.chat",
+    "operations": [
+      {
+        "operation": "generation",
+        "transport": {
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "openai/chat-completions-create/r20261214t002122225z",
+              "locator": {
+                "kind": "section",
+                "heading": "## Create chat completion"
+              }
+            }
+          ]
+        },
+        "execution": [
+          {
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/chat-completions-create/r20261214t002122225z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Endpoints"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Supported features"
+                }
+              }
+            ]
+          },
+          {
+            "state": "established",
+            "value": {
+              "mode": "stream"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/chat-completions-create/r20261214t002122225z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Endpoints"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Supported features"
+                }
+              }
+            ]
+          }
+        ],
+        "facts": {
+          "cache_writes": {
+            "state": "established",
+            "value": {
+              "kind": "cache_writes",
+              "max": 4,
+              "default_seconds": 1800,
+              "automatic": true,
+              "explicit": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/chat-completions-create/r20261214t002122225z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Endpoints"
+                }
+              }
+            ]
+          },
+          "function_requirement": {
+            "state": "established",
+            "value": {
+              "kind": "function_requirement",
+              "reasoning": {
+                "mode": "disabled"
+              }
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/deployment-checklist/r20261214t054840z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Choose a model for the workload"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "# GPT-6 Luna"
+                }
+              }
+            ]
+          },
+          "input_tokens": {
+            "state": "established",
+            "value": {
+              "kind": "input_tokens",
+              "max": 922000
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Model details"
+                }
+              }
+            ]
+          },
+          "prompt_cache_key": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "prompt_cache_key",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/chat-completions-create/r20261214t002122225z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Endpoints"
+                }
+              }
+            ]
+          },
+          "reasoning_disabled": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "reasoning_disabled",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/deployment-checklist/r20261214t054840z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Choose a model for the workload"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "# GPT-6 Luna"
+                }
+              }
+            ]
+          },
+          "schema_placement": {
+            "state": "established",
+            "value": {
+              "kind": "schema_placement",
+              "path": "response_format.json_schema"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/chat-completions-create/r20261214t002122225z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Supported features"
+                }
+              }
+            ]
+          },
+          "stream_usage": {
+            "state": "established",
+            "value": {
+              "kind": "stream_usage",
+              "option": "include_usage",
+              "aggregate_before_sentinel": true,
+              "may_be_missing_on_interrupt": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/chat-completions-create/r20261214t002122225z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "operations": [
+    "generation"
+  ],
+  "applicability": {
+    "validity": {}
+  },
+  "generation": {
+    "input": {
+      "text": {
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/changelog/r20261214t054705z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Sep 22"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Model details"
+            }
+          }
+        ]
+      },
+      "image": {
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/changelog/r20261214t054705z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Sep 22"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Model details"
+            }
+          }
+        ]
+      },
+      "audio": {
+        "state": "unknown"
+      }
+    },
+    "output": {
+      "text": {
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/changelog/r20261214t054705z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Sep 22"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Model details"
+            }
+          }
+        ]
+      }
+    },
+    "structured_outputs": {
+      "json_object": {
+        "state": "unknown"
+      },
+      "json_schema": {
+        "state": "established",
+        "value": "supported",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/chat-completions-create/r20261214t002122225z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Body Parameters"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Endpoints"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Supported features"
+            }
+          }
+        ]
+      },
+      "strict_schema": {
+        "state": "unknown"
+      }
+    },
+    "tools": {
+      "calling": {
+        "state": "unknown"
+      },
+      "parallel_calls": {
+        "state": "unknown"
+      },
+      "arguments": {
+        "state": "unknown"
+      }
+    },
+    "reasoning": {
+      "format": {
+        "state": "unknown"
+      },
+      "replay": {
+        "state": "unknown"
+      },
+      "control": {
+        "state": "unknown"
+      }
+    },
+    "streaming": {
+      "framing": {
+        "state": "established",
+        "value": "sse",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/chat-completions-create/r20261214t002122225z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Streaming"
+            }
+          }
+        ]
+      },
+      "termination": {
+        "state": "established",
+        "value": "sentinel_required",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/chat-completions-create/r20261214t002122225z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Streaming"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "state": "unknown"
+      }
+    },
+    "limits": {
+      "context_window": {
+        "state": "established",
+        "value": 1050000,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Model details"
+            }
+          }
+        ]
+      },
+      "max_output_tokens": {
+        "state": "established",
+        "value": 128000,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Model details"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "quirks": {
+    "assertions": []
+  }
+}

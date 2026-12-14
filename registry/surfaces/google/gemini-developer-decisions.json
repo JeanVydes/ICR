@@ -1,0 +1,35 @@
+{
+  "id": "google/gemini-developer-decisions",
+  "provider": "google",
+  "wire": "gemini.decisions",
+  "base_url": {
+    "state": "established",
+    "value": "https://generativelanguage.googleapis.com/",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "google/developer/decisions/capture-20261214-002559.072709",
+        "locator": {
+          "kind": "section",
+          "heading": "## Quickstart  {% id=&quot;quickstart&quot; %}"
+        }
+      }
+    ]
+  },
+  "routes": {
+    "decision": {
+      "state": "established",
+      "value": "/v1beta/decisions",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "google/developer/decisions/capture-20261214-002559.072709",
+          "locator": {
+            "kind": "section",
+            "heading": "## Quickstart  {% id=&quot;quickstart&quot; %}"
+          }
+        }
+      ]
+    }
+  }
+}

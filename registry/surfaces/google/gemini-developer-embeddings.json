@@ -1,0 +1,35 @@
+{
+  "id": "google/gemini-developer-embeddings",
+  "provider": "google",
+  "wire": "google.gemini.embeddings",
+  "base_url": {
+    "state": "established",
+    "value": "https://generativelanguage.googleapis.com/",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+        "locator": {
+          "kind": "section",
+          "heading": "## Generating embeddings  {% id=&quot;generate-embeddings&quot; %}"
+        }
+      }
+    ]
+  },
+  "routes": {
+    "embedding": {
+      "state": "established",
+      "value": "/v1beta/models/{model}:embedContent",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+          "locator": {
+            "kind": "section",
+            "heading": "## Generating embeddings  {% id=&quot;generate-embeddings&quot; %}"
+          }
+        }
+      ]
+    }
+  }
+}

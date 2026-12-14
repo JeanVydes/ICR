@@ -1,0 +1,41 @@
+{
+  "id": "openai/gpt-6.2-sol",
+  "provider": "openai",
+  "model": {
+    "state": "established",
+    "value": "openai/gpt-6.2-sol",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "openai/model-gpt-6.2-sol/r20261214t054847z",
+        "locator": {
+          "kind": "section",
+          "heading": "# GPT-6.2 Sol"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "openai/model-gpt-6.2-sol/r20261214t054847z",
+        "locator": {
+          "kind": "section",
+          "heading": "## Endpoints"
+        }
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "surface": "openai/responses",
+      "model_id": "gpt-6.2-sol",
+      "contract": "openai/gpt-6.2-sol/responses"
+    },
+    {
+      "surface": "openai/chat-completions",
+      "model_id": "gpt-6.2-sol",
+      "contract": "openai/gpt-6.2-sol/chat-completions"
+    }
+  ],
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

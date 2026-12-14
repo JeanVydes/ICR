@@ -53,6 +53,15 @@ and verification.
   last-write-wins.
 - Avoid unnecessary dependencies. Preserve the declared MSRV and safety policy.
 
+## Commit attribution
+
+Use the repository's configured human Git identity only when authorized; do
+not override author or committer or create synthetic identities. Do not add
+generated Co-authored-by trailers. Before a delegated commit, run
+`python3 scripts/check_commit_attribution.py identities` and check the complete
+message with `message <file>`; before a branch push, audit the full proposed
+range, not only its subjects. Never rewrite protected or published history.
+
 ## Development gates
 
 Use the repository's current verification script and applicable workspace

@@ -52,6 +52,26 @@
       },
       "type": "object"
     },
+    "CacheKey": {
+      "description": "Cache Key selector for an operation fact.",
+      "oneOf": [
+        {
+          "const": "prompt_cache_key",
+          "description": "Prompt Cache Key.",
+          "type": "string"
+        },
+        {
+          "const": "x-session-id",
+          "description": "Session identifier header.",
+          "type": "string"
+        },
+        {
+          "const": "conversation_id",
+          "description": "Conversation Id.",
+          "type": "string"
+        }
+      ]
+    },
     "Claim": {
       "description": "One candidate value and the evidence supporting it.",
       "properties": {
@@ -78,7 +98,7 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "$ref": "#/$defs/StreamUsageMode",
+          "$ref": "#/$defs/StreamFraming",
           "description": "The candidate value."
         }
       },
@@ -96,7 +116,7 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "$ref": "#/$defs/TokenCount",
+          "$ref": "#/$defs/StreamTermination",
           "description": "The candidate value."
         }
       },
@@ -107,6 +127,42 @@
       "type": "object"
     },
     "Claim12": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "$ref": "#/$defs/StreamUsageMode",
+          "description": "The candidate value."
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Claim13": {
+      "description": "One candidate value and the evidence supporting it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRefs",
+          "description": "The evidence that supports it."
+        },
+        "value": {
+          "$ref": "#/$defs/TokenCount",
+          "description": "The candidate value."
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Claim14": {
       "description": "One candidate value and the evidence supporting it.",
       "properties": {
         "evidence": {
@@ -150,8 +206,8 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "description": "The candidate value.",
-          "type": "boolean"
+          "$ref": "#/$defs/OperationFact",
+          "description": "The candidate value."
         }
       },
       "required": [
@@ -168,8 +224,8 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "$ref": "#/$defs/ToolArgumentsFormat",
-          "description": "The candidate value."
+          "description": "The candidate value.",
+          "type": "boolean"
         }
       },
       "required": [
@@ -186,7 +242,7 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "$ref": "#/$defs/ReasoningFormat",
+          "$ref": "#/$defs/OutputSupport",
           "description": "The candidate value."
         }
       },
@@ -204,7 +260,7 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "$ref": "#/$defs/ReasoningReplay",
+          "$ref": "#/$defs/ToolArgumentsFormat",
           "description": "The candidate value."
         }
       },
@@ -222,7 +278,7 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "$ref": "#/$defs/ThinkingControl",
+          "$ref": "#/$defs/ReasoningFormat",
           "description": "The candidate value."
         }
       },
@@ -240,7 +296,7 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "$ref": "#/$defs/StreamFraming",
+          "$ref": "#/$defs/ReasoningReplay",
           "description": "The candidate value."
         }
       },
@@ -258,7 +314,7 @@
           "description": "The evidence that supports it."
         },
         "value": {
-          "$ref": "#/$defs/StreamTermination",
+          "$ref": "#/$defs/ThinkingControl",
           "description": "The candidate value."
         }
       },
@@ -274,6 +330,31 @@
       "minLength": 1,
       "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
       "type": "string"
+    },
+    "DecisionKind": {
+      "description": "Decision Kind selector for an operation fact.",
+      "oneOf": [
+        {
+          "const": "predicate",
+          "description": "Predicate.",
+          "type": "string"
+        },
+        {
+          "const": "choice",
+          "description": "Choice.",
+          "type": "string"
+        },
+        {
+          "const": "score",
+          "description": "Score.",
+          "type": "string"
+        },
+        {
+          "const": "noul",
+          "description": "Noul.",
+          "type": "string"
+        }
+      ]
     },
     "EvidenceRef": {
       "description": "A reference to the evidence supporting a claim.",
@@ -417,6 +498,136 @@
       ],
       "type": "object"
     },
+    "Feature": {
+      "description": "Feature selector for an operation fact.",
+      "oneOf": [
+        {
+          "const": "reasoning_disabled",
+          "description": "Reasoning Disabled.",
+          "type": "string"
+        },
+        {
+          "const": "persistent_requires_omitted_effort",
+          "description": "Persistent reasoning requires effort omission; omission alone is insufficient.",
+          "type": "string"
+        },
+        {
+          "const": "refusal_answer",
+          "description": "Refusal Answer.",
+          "type": "string"
+        },
+        {
+          "const": "image_file_ids",
+          "description": "Image File Ids.",
+          "type": "string"
+        },
+        {
+          "const": "tool_output_requires_call_id",
+          "description": "Tool Output Requires Call Id.",
+          "type": "string"
+        },
+        {
+          "const": "prompt_cache_key",
+          "description": "Prompt Cache Key.",
+          "type": "string"
+        },
+        {
+          "const": "forced_tool_choice",
+          "description": "Forced Tool Choice.",
+          "type": "string"
+        },
+        {
+          "const": "user_file_download",
+          "description": "User File Download.",
+          "type": "string"
+        },
+        {
+          "const": "downloadable_generated_files",
+          "description": "Downloadable Generated Files.",
+          "type": "string"
+        },
+        {
+          "const": "workspace_files",
+          "description": "Workspace Files.",
+          "type": "string"
+        },
+        {
+          "const": "structured_output_streaming",
+          "description": "Structured Output Streaming.",
+          "type": "string"
+        },
+        {
+          "const": "tool_choice_auto",
+          "description": "Tool Choice Auto.",
+          "type": "string"
+        },
+        {
+          "const": "tool_choice_none",
+          "description": "Tool Choice None.",
+          "type": "string"
+        },
+        {
+          "const": "output_includes_reasoning",
+          "description": "Output Includes Reasoning.",
+          "type": "string"
+        },
+        {
+          "const": "zero_output_usage",
+          "description": "Zero Output Usage.",
+          "type": "string"
+        },
+        {
+          "const": "shared_context",
+          "description": "Shared Context.",
+          "type": "string"
+        },
+        {
+          "const": "implicit_cache",
+          "description": "Implicit Cache.",
+          "type": "string"
+        },
+        {
+          "const": "explicit_cache",
+          "description": "Explicit Cache.",
+          "type": "string"
+        },
+        {
+          "const": "batch",
+          "description": "Batch.",
+          "type": "string"
+        },
+        {
+          "const": "history",
+          "description": "History.",
+          "type": "string"
+        },
+        {
+          "const": "direct_storage_uri",
+          "description": "Direct Storage Uri.",
+          "type": "string"
+        },
+        {
+          "const": "text_only_instructions",
+          "description": "Text Only Instructions.",
+          "type": "string"
+        },
+        {
+          "const": "ordered_parallel_results",
+          "description": "Ordered Parallel Results.",
+          "type": "string"
+        },
+        {
+          "const": "embedding_task_type",
+          "description": "Embedding Task Type.",
+          "type": "string"
+        },
+        {
+          "const": "aggregate_single_content",
+          "description": "Aggregate Single Content.",
+          "type": "string"
+        }
+      ]
+    },
     "FieldValue": {
       "anyOf": [
         {
@@ -435,6 +646,16 @@
         }
       ],
       "description": "One value of a named thinking field: what the wire accepts, typed.\n\nThe wire writes it as the JSON it is; this crate only names the shapes, so\nit does not depend on a serializer."
+    },
+    "FileScope": {
+      "description": "File Scope selector for an operation fact.",
+      "oneOf": [
+        {
+          "const": "organization",
+          "description": "Organization.",
+          "type": "string"
+        }
+      ]
     },
     "GenerationContract": {
       "additionalProperties": false,
@@ -465,6 +686,16 @@
         "streaming": {
           "$ref": "#/$defs/StreamingKnowledge",
           "description": "Streaming behavior."
+        },
+        "structured_outputs": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Knowledge_for_OutputSupport"
+          },
+          "description": "Each mode stands alone; absence is not a negative claim.",
+          "propertyNames": {
+            "$ref": "#/$defs/StructuredOutputMode"
+          },
+          "type": "object"
         },
         "tools": {
           "$ref": "#/$defs/ToolKnowledge",
@@ -671,6 +902,62 @@
         }
       ]
     },
+    "Knowledge_for_OperationFact": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "$ref": "#/$defs/OperationFact"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim3"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "Knowledge_for_OperationTransport": {
       "oneOf": [
         {
@@ -727,6 +1014,62 @@
         }
       ]
     },
+    "Knowledge_for_OutputSupport": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/EvidenceRefs"
+            },
+            "state": {
+              "const": "established"
+            },
+            "value": {
+              "$ref": "#/$defs/OutputSupport"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "$ref": "#/$defs/Claim5"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "state": {
+              "const": "disputed"
+            }
+          },
+          "required": [
+            "state",
+            "alternatives"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "Knowledge_for_ReasoningFormat": {
       "oneOf": [
         {
@@ -766,7 +1109,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim5"
+                "$ref": "#/$defs/Claim7"
               },
               "minItems": 2,
               "type": "array"
@@ -822,7 +1165,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim6"
+                "$ref": "#/$defs/Claim8"
               },
               "minItems": 2,
               "type": "array"
@@ -878,7 +1221,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim8"
+                "$ref": "#/$defs/Claim10"
               },
               "minItems": 2,
               "type": "array"
@@ -934,7 +1277,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim9"
+                "$ref": "#/$defs/Claim11"
               },
               "minItems": 2,
               "type": "array"
@@ -990,7 +1333,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim10"
+                "$ref": "#/$defs/Claim12"
               },
               "minItems": 2,
               "type": "array"
@@ -1046,7 +1389,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim7"
+                "$ref": "#/$defs/Claim9"
               },
               "minItems": 2,
               "type": "array"
@@ -1102,7 +1445,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim11"
+                "$ref": "#/$defs/Claim13"
               },
               "minItems": 2,
               "type": "array"
@@ -1158,7 +1501,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim4"
+                "$ref": "#/$defs/Claim6"
               },
               "minItems": 2,
               "type": "array"
@@ -1214,7 +1557,7 @@
           "properties": {
             "alternatives": {
               "items": {
-                "$ref": "#/$defs/Claim3"
+                "$ref": "#/$defs/Claim4"
               },
               "minItems": 2,
               "type": "array"
@@ -1228,6 +1571,21 @@
             "alternatives"
           ],
           "type": "object"
+        }
+      ]
+    },
+    "Layout": {
+      "description": "Layout selector for an operation fact.",
+      "oneOf": [
+        {
+          "const": "ordered",
+          "description": "Ordered.",
+          "type": "string"
+        },
+        {
+          "const": "keyed",
+          "description": "Keyed.",
+          "type": "string"
         }
       ]
     },
@@ -1256,6 +1614,36 @@
         }
       ]
     },
+    "Modality": {
+      "description": "A kind of content a model can accept or produce.",
+      "oneOf": [
+        {
+          "const": "text",
+          "description": "Text.",
+          "type": "string"
+        },
+        {
+          "const": "image",
+          "description": "Images.",
+          "type": "string"
+        },
+        {
+          "const": "audio",
+          "description": "Audio.",
+          "type": "string"
+        },
+        {
+          "const": "video",
+          "description": "Video.",
+          "type": "string"
+        },
+        {
+          "const": "document",
+          "description": "Documents, such as PDFs.",
+          "type": "string"
+        }
+      ]
+    },
     "ModelKey": {
       "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
       "maxLength": 192,
@@ -1280,6 +1668,13 @@
             "$ref": "#/$defs/Knowledge_for_ExecutionMode"
           },
           "type": "array"
+        },
+        "facts": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Knowledge_for_OperationFact"
+          },
+          "description": "Individually evidenced facts for this operation, keyed by stable local names.",
+          "type": "object"
         },
         "operation": {
           "$ref": "#/$defs/InferenceOperation",
@@ -1318,6 +1713,740 @@
       ],
       "type": "object"
     },
+    "OperationFact": {
+      "description": "One indivisible documented assertion, never a runtime entitlement.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Maximum accepted input, not the shared context.",
+          "properties": {
+            "kind": {
+              "const": "input_tokens",
+              "type": "string"
+            },
+            "max": {
+              "description": "max.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "max"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Total operation context.",
+          "properties": {
+            "kind": {
+              "const": "context_tokens",
+              "type": "string"
+            },
+            "max": {
+              "description": "max.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "max"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "One foreground output segment, not a total output ceiling.",
+          "properties": {
+            "kind": {
+              "const": "segment_tokens",
+              "type": "string"
+            },
+            "max": {
+              "description": "max.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "max"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Minimum requested output allowance.",
+          "properties": {
+            "kind": {
+              "const": "min_output_tokens",
+              "type": "string"
+            },
+            "min": {
+              "description": "min.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "min"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Extended batch output only with this beta selector.",
+          "properties": {
+            "beta": {
+              "description": "beta.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "batch_output_tokens",
+              "type": "string"
+            },
+            "max": {
+              "description": "max.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "max",
+            "beta"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Inclusive embedding width.",
+          "properties": {
+            "kind": {
+              "const": "embedding_dimensions",
+              "type": "string"
+            },
+            "max": {
+              "description": "max.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "min": {
+              "description": "min.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "min",
+            "max"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Embedding input kinds; document restriction refers to PDF.",
+          "properties": {
+            "kind": {
+              "const": "embedding_inputs",
+              "type": "string"
+            },
+            "modalities": {
+              "description": "modalities.",
+              "items": {
+                "$ref": "#/$defs/Modality"
+              },
+              "type": "array"
+            },
+            "pdf_only": {
+              "description": "pdf only.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "modalities",
+            "pdf_only"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Inclusive question count and optional wire layout.",
+          "properties": {
+            "kind": {
+              "const": "decision_questions",
+              "type": "string"
+            },
+            "layout": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Layout"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "layout."
+            },
+            "max": {
+              "description": "max.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "min": {
+              "description": "min.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "min",
+            "max"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Allowed number of options for the named question kinds.",
+          "properties": {
+            "applies_to": {
+              "description": "applies to.",
+              "items": {
+                "$ref": "#/$defs/DecisionKind"
+              },
+              "type": "array"
+            },
+            "kind": {
+              "const": "decision_options",
+              "type": "string"
+            },
+            "max": {
+              "description": "max.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "min": {
+              "description": "min.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "unique": {
+              "description": "unique.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "min",
+            "max",
+            "applies_to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Documented question families, not concrete questions.",
+          "properties": {
+            "kind": {
+              "const": "decision_kinds",
+              "type": "string"
+            },
+            "kinds": {
+              "description": "kinds.",
+              "items": {
+                "$ref": "#/$defs/DecisionKind"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind",
+            "kinds"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Maximum input images in a decision request.",
+          "properties": {
+            "kind": {
+              "const": "decision_images",
+              "type": "string"
+            },
+            "max": {
+              "description": "max.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "max"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Named reasoning levels; disabling is independent.",
+          "properties": {
+            "kind": {
+              "const": "reasoning_efforts",
+              "type": "string"
+            },
+            "levels": {
+              "description": "levels.",
+              "items": {
+                "$ref": "#/$defs/ReasoningEffort"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind",
+            "levels"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Effort when left unspecified.",
+          "properties": {
+            "kind": {
+              "const": "default_effort",
+              "type": "string"
+            },
+            "level": {
+              "$ref": "#/$defs/ReasoningEffort",
+              "description": "level."
+            }
+          },
+          "required": [
+            "kind",
+            "level"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Adaptive thinking policy with optional inclusive effort threshold.",
+          "properties": {
+            "kind": {
+              "const": "thinking_policy",
+              "type": "string"
+            },
+            "policy": {
+              "$ref": "#/$defs/ThinkingPolicy",
+              "description": "policy."
+            },
+            "through": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ReasoningEffort"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "through."
+            }
+          },
+          "required": [
+            "kind",
+            "policy"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Whether this bound target can consume prior thinking from the source; never symmetric.",
+          "properties": {
+            "kind": {
+              "const": "prior_thinking",
+              "type": "string"
+            },
+            "readable": {
+              "description": "readable.",
+              "type": "boolean"
+            },
+            "source": {
+              "$ref": "#/$defs/ModelKey",
+              "description": "source."
+            }
+          },
+          "required": [
+            "kind",
+            "source",
+            "readable"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Scoped support; associated file services do not imply operation routes.",
+          "properties": {
+            "feature": {
+              "$ref": "#/$defs/Feature",
+              "description": "feature."
+            },
+            "kind": {
+              "const": "feature",
+              "type": "string"
+            },
+            "supported": {
+              "description": "supported.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "feature",
+            "supported"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Function calling requires this explicit reasoning selection.",
+          "properties": {
+            "kind": {
+              "const": "function_requirement",
+              "type": "string"
+            },
+            "reasoning": {
+              "$ref": "#/$defs/RequiredReasoning",
+              "description": "reasoning."
+            }
+          },
+          "required": [
+            "kind",
+            "reasoning"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Request features that cannot be combined.",
+          "properties": {
+            "kind": {
+              "const": "incompatible",
+              "type": "string"
+            },
+            "left": {
+              "$ref": "#/$defs/Parameter",
+              "description": "left."
+            },
+            "right": {
+              "$ref": "#/$defs/Parameter",
+              "description": "right."
+            }
+          },
+          "required": [
+            "kind",
+            "left",
+            "right"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Documented state-carrying pattern; never a credential or live token.",
+          "properties": {
+            "kind": {
+              "const": "continuation",
+              "type": "string"
+            },
+            "strategy": {
+              "$ref": "#/$defs/Strategy",
+              "description": "strategy."
+            }
+          },
+          "required": [
+            "kind",
+            "strategy"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Preserve unmodified signatures at this placement.",
+          "properties": {
+            "first_parallel_only": {
+              "description": "first parallel only.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "kind": {
+              "const": "signature_replay",
+              "type": "string"
+            },
+            "placement": {
+              "$ref": "#/$defs/Placement",
+              "description": "placement."
+            }
+          },
+          "required": [
+            "kind",
+            "placement"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Usage when the given streaming option is enabled.",
+          "properties": {
+            "aggregate_before_sentinel": {
+              "description": "aggregate before sentinel.",
+              "type": "boolean"
+            },
+            "kind": {
+              "const": "stream_usage",
+              "type": "string"
+            },
+            "may_be_missing_on_interrupt": {
+              "description": "may be missing on interrupt.",
+              "type": "boolean"
+            },
+            "option": {
+              "$ref": "#/$defs/UsageOption",
+              "description": "option."
+            }
+          },
+          "required": [
+            "kind",
+            "option",
+            "aggregate_before_sentinel",
+            "may_be_missing_on_interrupt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Location of structured output configuration, not proof of strictness.",
+          "properties": {
+            "kind": {
+              "const": "schema_placement",
+              "type": "string"
+            },
+            "path": {
+              "$ref": "#/$defs/SchemaPath",
+              "description": "path."
+            }
+          },
+          "required": [
+            "kind",
+            "path"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Minimum eligible tokens and cache lifetimes; not a guaranteed hit.",
+          "properties": {
+            "default_seconds": {
+              "description": "default seconds.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "prompt_cache",
+              "type": "string"
+            },
+            "minimum_tokens": {
+              "description": "minimum tokens.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "optional_seconds": {
+              "description": "optional seconds.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "minimum_tokens",
+            "default_seconds",
+            "optional_seconds"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Bound on explicit prompt cache writes, with default lifetime and modes.",
+          "properties": {
+            "automatic": {
+              "description": "automatic.",
+              "type": "boolean"
+            },
+            "default_seconds": {
+              "description": "default seconds.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "explicit": {
+              "description": "explicit.",
+              "type": "boolean"
+            },
+            "kind": {
+              "const": "cache_writes",
+              "type": "string"
+            },
+            "max": {
+              "description": "max.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "max",
+            "default_seconds",
+            "automatic",
+            "explicit"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Cache keys, highest precedence first.",
+          "properties": {
+            "keys": {
+              "description": "keys.",
+              "items": {
+                "$ref": "#/$defs/CacheKey"
+              },
+              "type": "array"
+            },
+            "kind": {
+              "const": "cache_key_order",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "keys"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Associated file-service limits, expressed in decimal gigabytes and hours.",
+          "properties": {
+            "kind": {
+              "const": "file_limits",
+              "type": "string"
+            },
+            "per_file_gb": {
+              "description": "per file gb.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "project_gb": {
+              "description": "project gb.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "retention_hours": {
+              "description": "retention hours.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "per_file_gb",
+            "project_gb",
+            "retention_hours"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Preview file-service limits, expressed in binary mebibytes.",
+          "properties": {
+            "image_mib": {
+              "description": "image mib.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "preview_file_limits",
+              "type": "string"
+            },
+            "per_file_mib": {
+              "description": "per file mib.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "scope": {
+              "$ref": "#/$defs/FileScope",
+              "description": "scope."
+            }
+          },
+          "required": [
+            "kind",
+            "per_file_mib",
+            "image_mib",
+            "scope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Minimum required retention in days.",
+          "properties": {
+            "days": {
+              "description": "days.",
+              "format": "uint64",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "retention_days",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "days"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "OperationTransport": {
       "description": "A runtime transport required for a concrete execution mode.",
       "oneOf": [
@@ -1339,6 +2468,71 @@
         {
           "const": "web_rtc",
           "description": "WebRTC media and control channels.",
+          "type": "string"
+        }
+      ]
+    },
+    "OutputSupport": {
+      "description": "Availability of one output mode on the bound model and surface.\nPreview is not general availability or a claim of strict schema enforcement.",
+      "oneOf": [
+        {
+          "const": "supported",
+          "description": "Affirmative documentation of ordinary support.",
+          "type": "string"
+        },
+        {
+          "const": "preview",
+          "description": "Restricted to a preview.",
+          "type": "string"
+        },
+        {
+          "const": "unsupported",
+          "description": "Explicitly ruled out; never inferred from missing data.",
+          "type": "string"
+        }
+      ]
+    },
+    "Parameter": {
+      "description": "Parameter selector for an operation fact.",
+      "oneOf": [
+        {
+          "const": "previous_response_id",
+          "description": "Previous Response Id.",
+          "type": "string"
+        },
+        {
+          "const": "conversation",
+          "description": "Conversation.",
+          "type": "string"
+        },
+        {
+          "const": "json_schema",
+          "description": "Json Schema.",
+          "type": "string"
+        },
+        {
+          "const": "citations",
+          "description": "Citations.",
+          "type": "string"
+        },
+        {
+          "const": "prefill",
+          "description": "Prefill.",
+          "type": "string"
+        }
+      ]
+    },
+    "Placement": {
+      "description": "Placement selector for an operation fact.",
+      "oneOf": [
+        {
+          "const": "original_part",
+          "description": "Original Part.",
+          "type": "string"
+        },
+        {
+          "const": "tool_turn_blocks",
+          "description": "Tool Turn Blocks.",
           "type": "string"
         }
       ]
@@ -1619,7 +2813,7 @@
       "description": "A quirk attributed to a provider or surface, with provenance and scope.\n\nThe quirk itself is Norte's; this adds where and when it was asserted.",
       "properties": {
         "deviation": {
-          "$ref": "#/$defs/Claim12",
+          "$ref": "#/$defs/Claim14",
           "description": "The asserted deviation and its evidence."
         },
         "operation": {
@@ -1663,6 +2857,41 @@
         }
       },
       "type": "object"
+    },
+    "ReasoningEffort": {
+      "description": "How hard the model should reason.",
+      "oneOf": [
+        {
+          "const": "minimal",
+          "description": "The least effort the model offers.",
+          "type": "string"
+        },
+        {
+          "const": "low",
+          "description": "A low effort level.",
+          "type": "string"
+        },
+        {
+          "const": "medium",
+          "description": "A medium effort level.",
+          "type": "string"
+        },
+        {
+          "const": "high",
+          "description": "A high effort level.",
+          "type": "string"
+        },
+        {
+          "const": "xhigh",
+          "description": "An extended high effort, above [`Self::High`], where the model offers it.",
+          "type": "string"
+        },
+        {
+          "const": "max",
+          "description": "The greatest effort a model offers.",
+          "type": "string"
+        }
+      ]
     },
     "ReasoningFormat": {
       "description": "How a wire represents reasoning.",
@@ -1816,12 +3045,56 @@
         }
       ]
     },
+    "RequiredReasoning": {
+      "description": "An explicit predicate, not a request default. Unlike a Norte reasoning\nrequest, neither automatic selection nor a numeric budget satisfies it.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Require explicit disabling; omission is insufficient.",
+          "properties": {
+            "mode": {
+              "const": "disabled",
+              "type": "string"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "SchemaId": {
       "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
       "maxLength": 192,
       "minLength": 1,
       "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
       "type": "string"
+    },
+    "SchemaPath": {
+      "description": "Schema Path selector for an operation fact.",
+      "oneOf": [
+        {
+          "const": "generationConfig.responseFormat.text.schema",
+          "description": "Nested response schema on a generation configuration.",
+          "type": "string"
+        },
+        {
+          "const": "output_config.format",
+          "description": "Response formatting in output configuration.",
+          "type": "string"
+        },
+        {
+          "const": "response_format.json_schema",
+          "description": "Response Format Json Schema.",
+          "type": "string"
+        },
+        {
+          "const": "text.format",
+          "description": "Text Format.",
+          "type": "string"
+        }
+      ]
     },
     "SourceLocator": {
       "description": "Where inside a source revision an assertion was read.",
@@ -1902,6 +3175,31 @@
       "minLength": 1,
       "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
       "type": "string"
+    },
+    "Strategy": {
+      "description": "Strategy selector for an operation fact.",
+      "oneOf": [
+        {
+          "const": "stored_response_id",
+          "description": "Stored Response Id.",
+          "type": "string"
+        },
+        {
+          "const": "stateless_encrypted_items",
+          "description": "Stateless Encrypted Items.",
+          "type": "string"
+        },
+        {
+          "const": "full_messages",
+          "description": "Full Messages.",
+          "type": "string"
+        },
+        {
+          "const": "last_reasoning_before_assistant",
+          "description": "Last Reasoning Before Assistant.",
+          "type": "string"
+        }
+      ]
     },
     "StreamFraming": {
       "description": "How a wire frames its stream.",
@@ -1992,6 +3290,26 @@
       ],
       "type": "object"
     },
+    "StructuredOutputMode": {
+      "description": "The kinds of structured output a model can produce.",
+      "oneOf": [
+        {
+          "const": "json_object",
+          "description": "Valid JSON of any shape.",
+          "type": "string"
+        },
+        {
+          "const": "json_schema",
+          "description": "JSON that follows a supplied schema.",
+          "type": "string"
+        },
+        {
+          "const": "strict_schema",
+          "description": "A schema the provider enforces exactly.",
+          "type": "string"
+        }
+      ]
+    },
     "SurfaceId": {
       "description": "A validated Registry identifier: lowercase ASCII segments separated by '/'.",
       "maxLength": 192,
@@ -2067,6 +3385,26 @@
         }
       ]
     },
+    "ThinkingPolicy": {
+      "description": "Thinking Policy selector for an operation fact.",
+      "oneOf": [
+        {
+          "const": "always_on",
+          "description": "Always On.",
+          "type": "string"
+        },
+        {
+          "const": "between_tools_only",
+          "description": "Between Tools Only.",
+          "type": "string"
+        },
+        {
+          "const": "disable_allowed",
+          "description": "Disable Allowed.",
+          "type": "string"
+        }
+      ]
+    },
     "TokenCount": {
       "description": "A non-negative token count, bounded by the platform's `u64`.",
       "format": "uint64",
@@ -2111,6 +3449,16 @@
         "arguments"
       ],
       "type": "object"
+    },
+    "UsageOption": {
+      "description": "Usage Option selector for an operation fact.",
+      "oneOf": [
+        {
+          "const": "include_usage",
+          "description": "Include Usage.",
+          "type": "string"
+        }
+      ]
     },
     "ValidityInterval": {
       "description": "A half-open interval `[start, end)` of instants.\n\nA missing bound is unbounded on that side. `end` must be after `start` when\nboth are present, so an empty interval cannot be constructed.",

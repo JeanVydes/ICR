@@ -1,0 +1,26 @@
+{
+  "key": "openai/gpt-6-luna",
+  "name": "GPT-6 Luna",
+  "lifecycle": {
+    "state": "established",
+    "value": "active",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "openai/changelog/r20261214t054705z",
+        "locator": {
+          "kind": "section",
+          "heading": "### Sep 22"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+        "locator": {
+          "kind": "section",
+          "heading": "## Endpoints"
+        }
+      }
+    ]
+  }
+}

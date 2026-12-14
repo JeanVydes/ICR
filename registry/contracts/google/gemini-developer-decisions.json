@@ -1,0 +1,258 @@
+{
+  "id": "google/gemini-developer-decisions",
+  "surface": "google/gemini-developer-decisions",
+  "wire": {
+    "family": "gemini.decisions",
+    "operations": [
+      {
+        "operation": "decision",
+        "transport": {
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "google/developer/decisions/capture-20261214-002559.072709",
+              "locator": {
+                "kind": "section",
+                "heading": "## Quickstart  {% id=&quot;quickstart&quot; %}"
+              }
+            }
+          ]
+        },
+        "execution": [
+          {
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/decisions-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Request and response reference  {% id=\"request\" %}"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "google/developer/decisions/capture-20261214-002559.072709",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Quickstart  {% id=&quot;quickstart&quot; %}"
+                }
+              }
+            ]
+          }
+        ],
+        "facts": {
+          "batch": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "batch",
+              "supported": false
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/decisions-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Limitations  {% id=\"limitations\" %}"
+                }
+              }
+            ]
+          },
+          "context_tokens": {
+            "state": "established",
+            "value": {
+              "kind": "context_tokens",
+              "max": 262144
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/decisions-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Limits  {% id=\"limits\" %}"
+                }
+              }
+            ]
+          },
+          "decision_kinds": {
+            "state": "established",
+            "value": {
+              "kind": "decision_kinds",
+              "kinds": [
+                "noul",
+                "choice",
+                "score"
+              ]
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/decisions-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Request and response reference  {% id=\"request\" %}"
+                }
+              }
+            ]
+          },
+          "decision_options": {
+            "state": "established",
+            "value": {
+              "kind": "decision_options",
+              "min": 2,
+              "max": 255,
+              "applies_to": [
+                "choice",
+                "score"
+              ]
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/decisions-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Limits  {% id=\"limits\" %}"
+                }
+              }
+            ]
+          },
+          "decision_questions": {
+            "state": "established",
+            "value": {
+              "kind": "decision_questions",
+              "min": 1,
+              "max": 1000,
+              "layout": "keyed"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/decisions-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Limits  {% id=\"limits\" %}"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "google/developer/decisions-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Request and response reference  {% id=\"request\" %}"
+                }
+              }
+            ]
+          },
+          "direct_storage_uri": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "direct_storage_uri",
+              "supported": false
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/decisions-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Limitations  {% id=\"limitations\" %}"
+                }
+              }
+            ]
+          },
+          "explicit_cache": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "explicit_cache",
+              "supported": false
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/decisions-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Limitations  {% id=\"limitations\" %}"
+                }
+              }
+            ]
+          },
+          "history": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "history",
+              "supported": false
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/decisions-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Limitations  {% id=\"limitations\" %}"
+                }
+              }
+            ]
+          },
+          "implicit_cache": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "implicit_cache",
+              "supported": false
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/decisions-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Limitations  {% id=\"limitations\" %}"
+                }
+              }
+            ]
+          },
+          "text_only_instructions": {
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "text_only_instructions",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/decisions-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Limitations  {% id=\"limitations\" %}"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "operations": [
+    "decision"
+  ],
+  "applicability": {
+    "validity": {}
+  },
+  "quirks": {
+    "assertions": []
+  }
+}

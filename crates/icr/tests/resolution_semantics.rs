@@ -115,6 +115,15 @@ fn a_non_generation_operation_resolves_without_generation_knowledge() {
         panic!("expected a resolved contract, got {outcome:?}");
     };
     assert_eq!(contract.operation, norte::InferenceOperation::Embeddings);
+    let selected = contract
+        .operation_description
+        .as_ref()
+        .expect("wire details");
+    assert_eq!(selected.operation, norte::InferenceOperation::Embeddings);
+    assert_eq!(
+        selected.transport.as_established().unwrap().value(),
+        &norte::OperationTransport::Http
+    );
     assert!(
         contract.generation.is_none(),
         "nothing is fabricated for a non-generation operation"

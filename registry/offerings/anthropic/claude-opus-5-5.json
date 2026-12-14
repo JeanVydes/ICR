@@ -1,0 +1,47 @@
+{
+  "id": "anthropic/claude-opus-5-5",
+  "provider": "anthropic",
+  "model": {
+    "state": "established",
+    "value": "anthropic/claude-opus-5-5",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "anthropic/docs/opus-5-5/r20261214t002826z",
+        "locator": {
+          "kind": "section",
+          "heading": "Model IDs"
+        }
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "surface": "anthropic/messages",
+      "model_id": "claude-opus-5-5",
+      "contract": "anthropic/messages/claude-opus-5-5"
+    }
+  ],
+  "lifecycle": {
+    "state": "established",
+    "value": "active",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "anthropic/docs/models/r20261214t002649z",
+        "locator": {
+          "kind": "section",
+          "heading": "Latest models"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "anthropic/docs/opus-5-5/r20261214t002826z",
+        "locator": {
+          "kind": "section",
+          "heading": "Availability"
+        }
+      }
+    ]
+  }
+}

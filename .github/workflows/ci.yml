@@ -2,6 +2,11 @@ name: ci
 
 on:
   workflow_dispatch:
+    inputs:
+      audit_base:
+        description: Full ancestor commit for a stacked campaign (defaults to origin/main)
+        required: false
+        type: string
   push:
     branches: [main]
   pull_request:
@@ -45,9 +50,9 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo run --locked --bin icr -- validate registry
       - name: Reproduce proposal-derived Registry changes
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         env:
-          GITHUB_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GITHUB_BASE_SHA: ${{ github.event.pull_request.base.sha || inputs.audit_base }}
         run: ./scripts/check-knowledge-pr.sh
 
   guide:

@@ -1,0 +1,49 @@
+{
+  "id": "google/gemini-developer-generate",
+  "provider": "google",
+  "wire": "google.gemini",
+  "base_url": {
+    "state": "established",
+    "value": "https://generativelanguage.googleapis.com/",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "google/developer/api-key/capture-20261214-002859.482175",
+        "locator": {
+          "kind": "section",
+          "heading": "### Option 2: Provide the API key explicitly in code  {% id=&quot;provide-api-key-explicitly&quot; %}"
+        }
+      }
+    ]
+  },
+  "routes": {
+    "inference": {
+      "state": "established",
+      "value": "/v1beta/models/{model}:streamGenerateContent",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "google/developer/generate-content/capture-20261214-002557.549470",
+          "locator": {
+            "kind": "section",
+            "heading": "## Methods  {% id=&quot;methods&quot; %}"
+          }
+        }
+      ]
+    },
+    "inference_blocking": {
+      "state": "established",
+      "value": "/v1beta/models/{model}:generateContent",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "google/developer/generate-content/capture-20261214-002557.549470",
+          "locator": {
+            "kind": "section",
+            "heading": "## Methods  {% id=&quot;methods&quot; %}"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -11,6 +11,7 @@ mod strict_json;
 mod validate;
 mod validate_contract;
 mod validate_evidence;
+mod validate_facts;
 mod validate_model;
 
 pub use error::RegistryError;

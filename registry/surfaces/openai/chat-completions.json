@@ -1,0 +1,43 @@
+{
+  "id": "openai/chat-completions",
+  "provider": "openai",
+  "wire": "openai.chat",
+  "base_url": {
+    "state": "established",
+    "value": "https://api.openai.com/v1",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "openai/api-overview/r20261214t002121423z",
+        "locator": {
+          "kind": "section",
+          "heading": "## Authentication"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "openai/chat-completions-create/r20261214t002122225z",
+        "locator": {
+          "kind": "section",
+          "heading": "### Example"
+        }
+      }
+    ]
+  },
+  "routes": {
+    "inference": {
+      "state": "established",
+      "value": "/chat/completions",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "openai/chat-completions-create/r20261214t002122225z",
+          "locator": {
+            "kind": "section",
+            "heading": "## Create chat completion"
+          }
+        }
+      ]
+    }
+  }
+}

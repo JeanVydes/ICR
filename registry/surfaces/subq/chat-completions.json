@@ -1,0 +1,35 @@
+{
+  "id": "subq/chat-completions",
+  "provider": "subq",
+  "wire": "openai.chat",
+  "base_url": {
+    "state": "established",
+    "value": "https://api.subq.ai/v1",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "subq/docs/faq-20261214-002412z",
+        "locator": {
+          "kind": "section",
+          "heading": "Does Savant work with the OpenAI SDK?"
+        }
+      }
+    ]
+  },
+  "routes": {
+    "inference": {
+      "state": "established",
+      "value": "/chat/completions",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "subq/docs/chat-completions-20261214-002413z",
+          "locator": {
+            "kind": "section",
+            "heading": "Chat Completions API"
+          }
+        }
+      ]
+    }
+  }
+}

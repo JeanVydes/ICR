@@ -1,0 +1,35 @@
+{
+  "id": "subq/responses",
+  "provider": "subq",
+  "wire": "openai.responses",
+  "base_url": {
+    "state": "established",
+    "value": "https://api.subq.ai/v1",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "subq/docs/faq-20261214-002412z",
+        "locator": {
+          "kind": "section",
+          "heading": "Does Savant work with the OpenAI SDK?"
+        }
+      }
+    ]
+  },
+  "routes": {
+    "inference": {
+      "state": "established",
+      "value": "/responses",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "subq/docs/responses-20261214-002414z",
+          "locator": {
+            "kind": "section",
+            "heading": "Responses API"
+          }
+        }
+      ]
+    }
+  }
+}

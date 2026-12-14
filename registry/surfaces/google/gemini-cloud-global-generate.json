@@ -1,0 +1,65 @@
+{
+  "id": "google/gemini-cloud-global-generate",
+  "provider": "google",
+  "wire": "google.gemini",
+  "base_url": {
+    "state": "established",
+    "value": "https://aiplatform.googleapis.com/",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "google/cloud/locations/capture-20261214-002603.216506",
+        "locator": {
+          "kind": "section",
+          "heading": "Specify an endpoint"
+        }
+      }
+    ]
+  },
+  "routes": {
+    "inference": {
+      "state": "established",
+      "value": "/v1/projects/{project}/locations/global/publishers/google/models/{model}:streamGenerateContent",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "google/cloud/locations/capture-20261214-002603.216506",
+          "locator": {
+            "kind": "section",
+            "heading": "Specify an endpoint"
+          }
+        },
+        {
+          "kind": "source",
+          "revision": "google/cloud/stream-generate-content/capture-20261214-050121.781332",
+          "locator": {
+            "kind": "section",
+            "heading": "Endpoint"
+          }
+        },
+        {
+          "kind": "source",
+          "revision": "google/cloud/stream-generate-content/capture-20261214-050121.781332",
+          "locator": {
+            "kind": "section",
+            "heading": "Path parameters"
+          }
+        }
+      ]
+    },
+    "inference_blocking": {
+      "state": "established",
+      "value": "/v1/projects/{project}/locations/global/publishers/google/models/{model}:generateContent",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "google/cloud/locations/capture-20261214-002603.216506",
+          "locator": {
+            "kind": "section",
+            "heading": "Specify an endpoint"
+          }
+        }
+      ]
+    }
+  }
+}

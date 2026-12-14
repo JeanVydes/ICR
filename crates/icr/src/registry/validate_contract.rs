@@ -86,6 +86,10 @@ pub fn validate_contract(
         });
     }
     for operation in &contract.wire.operations {
+        super::validate_facts::check(operation, contract.generation.as_ref(), &context)?;
+        for fact in operation.facts.values() {
+            check_knowledge_evidence(fact, evidence, &context)?;
+        }
         check_knowledge_evidence(&operation.transport, evidence, &context)?;
         for mode in &operation.execution {
             check_knowledge_evidence(mode, evidence, &context)?;
@@ -113,6 +117,9 @@ pub(super) fn validate_contract_evidence_scopes(
     let evidence_context = format!("contract {id}");
     let scopes = contract_scopes(id, contract, offerings, surfaces);
     for operation in &contract.wire.operations {
+        for fact in operation.facts.values() {
+            check_knowledge_evidence_scope(fact, evidence, &evidence_context, &scopes)?;
+        }
         check_knowledge_evidence_scope(&operation.transport, evidence, &evidence_context, &scopes)?;
         for mode in &operation.execution {
             check_knowledge_evidence_scope(mode, evidence, &evidence_context, &scopes)?;
@@ -166,6 +173,9 @@ fn check_generation_evidence(
     for value in generation.input.values().chain(generation.output.values()) {
         check_knowledge_evidence(value, evidence, context)?;
     }
+    for value in generation.structured_outputs.values() {
+        check_knowledge_evidence(value, evidence, context)?;
+    }
     check_knowledge_evidence(&generation.tools.calling, evidence, context)?;
     check_knowledge_evidence(&generation.tools.parallel_calls, evidence, context)?;
     check_knowledge_evidence(&generation.tools.arguments, evidence, context)?;
@@ -188,6 +198,9 @@ fn check_generation_evidence_scope(
 ) -> Result<(), RegistryError> {
     use crate::registry::validate_evidence::check_knowledge_evidence_scope as check;
     for value in generation.input.values().chain(generation.output.values()) {
+        check(value, evidence, context, scopes)?;
+    }
+    for value in generation.structured_outputs.values() {
         check(value, evidence, context, scopes)?;
     }
     check(&generation.tools.calling, evidence, context, scopes)?;

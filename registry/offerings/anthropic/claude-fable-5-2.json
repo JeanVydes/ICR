@@ -1,0 +1,47 @@
+{
+  "id": "anthropic/claude-fable-5-2",
+  "provider": "anthropic",
+  "model": {
+    "state": "established",
+    "value": "anthropic/claude-fable-5-2",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "anthropic/docs/fable-5-2/r20261214t002826z",
+        "locator": {
+          "kind": "section",
+          "heading": "Model IDs"
+        }
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "surface": "anthropic/messages",
+      "model_id": "claude-fable-5-2",
+      "contract": "anthropic/messages/claude-fable-5-2"
+    }
+  ],
+  "lifecycle": {
+    "state": "established",
+    "value": "active",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "anthropic/docs/fable-5-2/r20261214t002826z",
+        "locator": {
+          "kind": "section",
+          "heading": "Availability"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "anthropic/docs/models/r20261214t002649z",
+        "locator": {
+          "kind": "section",
+          "heading": "Latest models"
+        }
+      }
+    ]
+  }
+}

@@ -44,8 +44,30 @@ pub(super) fn compare_generation(
         });
         return Ok(());
     };
-    compare_modalities(&target, "input", &first.input, &second.input, sink)?;
-    compare_modalities(&target, "output", &first.output, &second.output, sink)?;
+    compare_map(
+        &target,
+        "input",
+        &first.input,
+        &second.input,
+        |m| Ok(format!("{m:?}")),
+        sink,
+    )?;
+    compare_map(
+        &target,
+        "output",
+        &first.output,
+        &second.output,
+        |m| Ok(format!("{m:?}")),
+        sink,
+    )?;
+    compare_map(
+        &target,
+        "structured_outputs",
+        &first.structured_outputs,
+        &second.structured_outputs,
+        |mode| output_key(*mode),
+        sink,
+    )?;
     compare_fields!(
         target,
         sink,
@@ -108,17 +130,18 @@ pub(super) fn compare_generation(
     Ok(())
 }
 
-/// Compares one modality map keyed by modality, never by position.
-fn compare_modalities(
+/// Keys identify capabilities independently of their order.
+pub(super) fn compare_map<K: Ord, T: serde::Serialize + PartialEq>(
     target: &ChangeAddress,
     field: &str,
-    before: &BTreeMap<norte::Modality, crate::knowledge::Knowledge<bool>>,
-    after: &BTreeMap<norte::Modality, crate::knowledge::Knowledge<bool>>,
+    before: &BTreeMap<K, crate::knowledge::Knowledge<T>>,
+    after: &BTreeMap<K, crate::knowledge::Knowledge<T>>,
+    key: impl Fn(&K) -> Result<String, CanonicalError>,
     sink: &mut ChangeSink,
 ) -> Result<(), CanonicalError> {
-    for (modality, knowledge) in after {
-        let address = target.with_segments(&[field, &format!("{modality:?}")]);
-        match before.get(modality) {
+    for (entry, knowledge) in after {
+        let address = target.with_segments(&[field, &key(entry)?]);
+        match before.get(entry) {
             Some(previous) => {
                 compare_knowledge(&address, previous, knowledge, Style::Knowledge, sink)?;
             }
@@ -129,14 +152,26 @@ fn compare_modalities(
             }),
         }
     }
-    for (modality, knowledge) in before {
-        if !after.contains_key(modality) {
+    for (entry, knowledge) in before {
+        if !after.contains_key(entry) {
             sink.push(SemanticChange::ValueChanged {
-                target: target.with_segments(&[field, &format!("{modality:?}")]),
+                target: target.with_segments(&[field, &key(entry)?]),
                 before: Some(render(knowledge)?),
                 after: None,
             });
         }
     }
     Ok(())
+}
+
+fn output_key(mode: norte::StructuredOutputMode) -> Result<String, CanonicalError> {
+    let key = serde_json::to_value(mode).map_err(|error| CanonicalError::Serialize {
+        message: error.to_string(),
+    })?;
+    match key {
+        serde_json::Value::String(name) => Ok(name),
+        _ => Err(CanonicalError::Serialize {
+            message: "structured output keys must be strings".to_owned(),
+        }),
+    }
 }

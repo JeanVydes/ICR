@@ -1,0 +1,63 @@
+{
+  "id": "anthropic/messages",
+  "provider": "anthropic",
+  "wire": "anthropic.messages",
+  "base_url": {
+    "state": "established",
+    "value": "https://api.anthropic.com/",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "anthropic/docs/api-overview/r20261214t002825z",
+        "locator": {
+          "kind": "section",
+          "heading": "Claude API"
+        }
+      }
+    ]
+  },
+  "routes": {
+    "inference": {
+      "state": "established",
+      "value": "/v1/messages",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "anthropic/docs/messages/r20261214t002649z",
+          "locator": {
+            "kind": "section",
+            "heading": "Messages"
+          }
+        }
+      ]
+    },
+    "count_tokens": {
+      "state": "established",
+      "value": "/v1/messages/count_tokens",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "anthropic/docs/token-counting/r20261214t002653z",
+          "locator": {
+            "kind": "section",
+            "heading": "Count tokens in a Message"
+          }
+        }
+      ]
+    },
+    "batch_submit": {
+      "state": "established",
+      "value": "/v1/messages/batches",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "anthropic/docs/batch/r20261214t002655z",
+          "locator": {
+            "kind": "section",
+            "heading": "Message Batches API"
+          }
+        }
+      ]
+    }
+  }
+}

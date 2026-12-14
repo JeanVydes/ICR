@@ -61,6 +61,14 @@ fn compare_operation(
         Style::Knowledge,
         sink,
     )?;
+    super::generation::compare_map(
+        address,
+        "facts",
+        &before.facts,
+        &after.facts,
+        |key| Ok(key.clone()),
+        sink,
+    )?;
     compare_execution(address, &before.execution, &after.execution, sink)?;
     compare_field(
         address,

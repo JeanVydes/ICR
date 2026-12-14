@@ -1,0 +1,43 @@
+{
+  "id": "openai/decisions",
+  "provider": "openai",
+  "wire": "openai.decisions",
+  "base_url": {
+    "state": "established",
+    "value": "https://api.openai.com/v1",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "openai/api-overview/r20261214t002121423z",
+        "locator": {
+          "kind": "section",
+          "heading": "## Authentication"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "openai/decisions-create/r20261214t002122591z",
+        "locator": {
+          "kind": "section",
+          "heading": "### Example"
+        }
+      }
+    ]
+  },
+  "routes": {
+    "decision": {
+      "state": "established",
+      "value": "/decisions",
+      "evidence": [
+        {
+          "kind": "source",
+          "revision": "openai/decisions-create/r20261214t002122591z",
+          "locator": {
+            "kind": "section",
+            "heading": "## Create a decision"
+          }
+        }
+      ]
+    }
+  }
+}

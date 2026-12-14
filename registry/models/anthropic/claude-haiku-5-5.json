@@ -1,0 +1,7 @@
+{
+  "key": "anthropic/claude-haiku-5-5",
+  "name": "Claude Haiku 5.5",
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "anthropic",
+  "name": "Anthropic",
+  "website": "https://www.anthropic.com/",
+  "documentation": {
+    "sources": [
+      "anthropic/docs/api-overview",
+      "anthropic/docs/models",
+      "anthropic/docs/messages"
+    ]
+  },
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

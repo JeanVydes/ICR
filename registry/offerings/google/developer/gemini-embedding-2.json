@@ -2,7 +2,18 @@
   "id": "google/developer/gemini-embedding-2",
   "provider": "google",
   "model": {
-    "state": "unknown"
+    "state": "established",
+    "value": "google/gemini-embedding-2",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+        "locator": {
+          "kind": "section",
+          "heading": "## Generating embeddings  {% id=&quot;generate-embeddings&quot; %}"
+        }
+      }
+    ]
   },
   "bindings": [
     {

@@ -7,40 +7,229 @@
       {
         "operation": "generation",
         "transport": {
-          "state": "unknown"
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "google/developer/generate-content/capture-20261214-002557.549470",
+              "locator": {
+                "kind": "section",
+                "heading": "## Methods  {% id=&quot;methods&quot; %}"
+              }
+            }
+          ]
         },
         "execution": [
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/generate-reference/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Methods  {% id=\"methods\" %}"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "google/developer/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Migrate from Gemini 3.8 Flash and earlier  {% id=\"migrate-from-gemini-3-8-flash\" %}"
+                }
+              }
+            ]
           },
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "stream"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/generate-reference/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Methods  {% id=\"methods\" %}"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "google/developer/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Migrate from Gemini 3.8 Flash and earlier  {% id=\"migrate-from-gemini-3-8-flash\" %}"
+                }
+              }
+            ]
           }
         ],
         "facts": {
           "default_effort": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "default_effort",
+              "level": "high"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Understanding thinking levels  {% id=\"understanding-thinking-levels\" %}"
+                }
+              }
+            ]
           },
           "explicit_cache": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "explicit_cache",
+              "supported": false
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/hydrogen-card/capture-20261214-065812",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## gemini-4-hydrogen  {% id=\"gemini-4-hydrogen\" %}"
+                }
+              }
+            ]
           },
           "implicit_cache": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "implicit_cache",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/hydrogen-card/capture-20261214-065812",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## gemini-4-hydrogen  {% id=\"gemini-4-hydrogen\" %}"
+                }
+              }
+            ]
           },
           "reasoning_efforts": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "reasoning_efforts",
+              "levels": [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Understanding thinking levels  {% id=\"understanding-thinking-levels\" %}"
+                }
+              }
+            ]
           },
           "schema_placement": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "schema_placement",
+              "path": "generationConfig.responseFormat.text.schema"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/generate-json-schema/capture-20261214-070114",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## JSON schema support  {% id=\"json-schema-support\" %}"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "google/developer/generate-json-schema/capture-20261214-070114",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Recipe Extractor  {% id=\"recipe\" %}"
+                }
+              }
+            ]
           },
           "segment_tokens": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "segment_tokens",
+              "max": 65536
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Migrate from Gemini 3.8 Flash and earlier  {% id=\"migrate-from-gemini-3-8-flash\" %}"
+                }
+              }
+            ]
           },
           "shared_context": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "shared_context",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Migrate from Gemini 3.8 Flash and earlier  {% id=\"migrate-from-gemini-3-8-flash\" %}"
+                }
+              }
+            ]
           },
           "signature_replay": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "signature_replay",
+              "placement": "original_part"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/generate-reference/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Content  {% id=\"Resource:Content\" %}"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "google/developer/hydrogen-guide/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Migrate from Gemini 3.8 Flash and earlier  {% id=\"migrate-from-gemini-3-8-flash\" %}"
+                }
+              }
+            ]
           }
         }
       }
@@ -55,40 +244,174 @@
   "generation": {
     "input": {
       "text": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/models/capture-20261214-002558.339716",
+            "locator": {
+              "kind": "section",
+              "heading": "## All Gemini 4 models  {% id=&quot;all-gemini-4-models&quot; %}"
+            }
+          }
+        ]
       },
       "image": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/models/capture-20261214-002558.339716",
+            "locator": {
+              "kind": "section",
+              "heading": "## All Gemini 4 models  {% id=&quot;all-gemini-4-models&quot; %}"
+            }
+          }
+        ]
       },
       "audio": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/models/capture-20261214-002558.339716",
+            "locator": {
+              "kind": "section",
+              "heading": "## All Gemini 4 models  {% id=&quot;all-gemini-4-models&quot; %}"
+            }
+          }
+        ]
       },
       "video": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/models/capture-20261214-002558.339716",
+            "locator": {
+              "kind": "section",
+              "heading": "## All Gemini 4 models  {% id=&quot;all-gemini-4-models&quot; %}"
+            }
+          }
+        ]
       },
       "document": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/models/capture-20261214-002558.339716",
+            "locator": {
+              "kind": "section",
+              "heading": "## All Gemini 4 models  {% id=&quot;all-gemini-4-models&quot; %}"
+            }
+          }
+        ]
       }
     },
     "output": {
       "text": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/hydrogen-card/capture-20261214-065812",
+            "locator": {
+              "kind": "section",
+              "heading": "## gemini-4-hydrogen  {% id=\"gemini-4-hydrogen\" %}"
+            }
+          }
+        ]
       }
     },
     "structured_outputs": {
       "json_schema": {
-        "state": "unknown"
+        "state": "established",
+        "value": "supported",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-json-schema/capture-20261214-070114",
+            "locator": {
+              "kind": "section",
+              "heading": "## JSON schema support  {% id=\"json-schema-support\" %}"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-json-schema/capture-20261214-070114",
+            "locator": {
+              "kind": "section",
+              "heading": "## Limitations  {% id=\"limitations\" %}"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-json-schema/capture-20261214-070114",
+            "locator": {
+              "kind": "section",
+              "heading": "## Model support  {% id=\"model-support\" %}"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-json-schema/capture-20261214-070114",
+            "locator": {
+              "kind": "section",
+              "heading": "### Recipe Extractor  {% id=\"recipe\" %}"
+            }
+          }
+        ]
       }
     },
     "tools": {
       "calling": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/hydrogen-card/capture-20261214-065812",
+            "locator": {
+              "kind": "section",
+              "heading": "## gemini-4-hydrogen  {% id=\"gemini-4-hydrogen\" %}"
+            }
+          }
+        ]
       },
       "parallel_calls": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/hydrogen-guide/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "### Migrate from Gemini 3.8 Flash and earlier  {% id=\"migrate-from-gemini-3-8-flash\" %}"
+            }
+          }
+        ]
       },
       "arguments": {
-        "state": "unknown"
+        "state": "established",
+        "value": "json_object",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-reference/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "### Content  {% id=\"Resource:Content\" %}"
+            }
+          }
+        ]
       }
     },
     "reasoning": {
@@ -96,7 +419,18 @@
         "state": "unknown"
       },
       "replay": {
-        "state": "unknown"
+        "state": "established",
+        "value": "all_assistant_turns",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/hydrogen-guide/capture-20261214-065835",
+            "locator": {
+              "kind": "section",
+              "heading": "### Migrate from Gemini 3.8 Flash and earlier  {% id=\"migrate-from-gemini-3-8-flash\" %}"
+            }
+          }
+        ]
       },
       "control": {
         "state": "unknown"
@@ -104,7 +438,26 @@
     },
     "streaming": {
       "framing": {
-        "state": "unknown"
+        "state": "established",
+        "value": "sse",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-streaming/capture-20261214-070025",
+            "locator": {
+              "kind": "section",
+              "heading": "## Content generation  {% id=\"content-generation\" %}"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "google/developer/generate-streaming/capture-20261214-070025",
+            "locator": {
+              "kind": "section",
+              "heading": "## Streaming responses  {% id=\"streaming-responses\" %}"
+            }
+          }
+        ]
       },
       "termination": {
         "state": "unknown"
@@ -115,7 +468,18 @@
     },
     "limits": {
       "context_window": {
-        "state": "unknown"
+        "state": "established",
+        "value": 1048576,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "google/developer/hydrogen-card/capture-20261214-065812",
+            "locator": {
+              "kind": "section",
+              "heading": "## gemini-4-hydrogen  {% id=\"gemini-4-hydrogen\" %}"
+            }
+          }
+        ]
       },
       "max_output_tokens": {
         "state": "unknown"

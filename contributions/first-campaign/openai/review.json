@@ -1,0 +1,15 @@
+{
+  "candidate": {
+    "base": "b2c7dadc8706fb38c144fae6c4107a59dc516a3d",
+    "digest": "d10882177ebfc310fb4cf3087f1f1fc15030d8292cd35a29828840dc19e9b4e7"
+  },
+  "reviewer": {
+    "reviewer": "Codex review agent",
+    "profile": "GPT-6"
+  },
+  "findings": [],
+  "outcome": {
+    "outcome": "accepted",
+    "reason": "Independently reviewed against the regenerated base 8f2b9034fd54de90d357212d7226ca11777330a4. The 25-change structural proposal materializes byte for byte to staging base b2c7dadc8706fb38c144fae6c4107a59dc516a3d. With the current ICR binary, the 30-change semantic proposal validates to the exact candidate digest d10882177ebfc310fb4cf3087f1f1fc15030d8292cd35a29828840dc19e9b4e7; the stored candidate verifies, its diff contains only intended knowledge establishments, and its materialized registry matches final-registry byte for byte and validates. All seven source digests match the captured Markdown files and all 45 evidence locators resolve. Responses, Chat Completions, and Decisions resolve with their documented URLs, routes and matching Norte wire families. Claims for model IDs, supported modalities, tool arguments, streaming semantics, and context/output limits are supported by the captured docs. Unknown model lifecycle and unsupported capabilities remain unasserted; there are no observations or live-behavior claims."
+  }
+}

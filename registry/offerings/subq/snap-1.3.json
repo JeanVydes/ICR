@@ -2,7 +2,18 @@
   "id": "subq/snap-1.3",
   "provider": "subq",
   "model": {
-    "state": "unknown"
+    "state": "established",
+    "value": "subq/snap-1.3",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "subq/docs/models-20261214-002412z",
+        "locator": {
+          "kind": "section",
+          "heading": "SubQ Snap 1.3"
+        }
+      }
+    ]
   },
   "bindings": [
     {

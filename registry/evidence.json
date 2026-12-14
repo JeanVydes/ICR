@@ -99,6 +99,17 @@
         "url": "https://platform.claude.com/docs/en/models/opus-5-5/overview"
       }
     },
+    "anthropic/docs/parallel-tools": {
+      "id": "anthropic/docs/parallel-tools",
+      "publisher": {
+        "name": "Anthropic",
+        "url": "https://www.anthropic.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
+      }
+    },
     "anthropic/docs/sonnet-5-5": {
       "id": "anthropic/docs/sonnet-5-5",
       "publisher": {
@@ -545,6 +556,13 @@
       "retrieved_at": "2026-12-14T00:28:26Z",
       "digest": "bf3f1417f3b2d066394986670b644f5b175b0d6446e18dfbd63aea91bd564697",
       "effective_url": "https://platform.claude.com/docs/en/models/opus-5-5/overview"
+    },
+    "anthropic/docs/parallel-tools/r20261214t004035z": {
+      "id": "anthropic/docs/parallel-tools/r20261214t004035z",
+      "source": "anthropic/docs/parallel-tools",
+      "retrieved_at": "2026-12-14T00:40:35Z",
+      "digest": "b853a95048ad30b3f19795f648ff3cfa68fa152f63aeee7794ae01fbde569f57",
+      "effective_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
     },
     "anthropic/docs/sonnet-5-5/r20261214t002827z": {
       "id": "anthropic/docs/sonnet-5-5/r20261214t002827z",

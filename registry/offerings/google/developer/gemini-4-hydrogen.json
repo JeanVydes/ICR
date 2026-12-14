@@ -2,7 +2,18 @@
   "id": "google/developer/gemini-4-hydrogen",
   "provider": "google",
   "model": {
-    "state": "unknown"
+    "state": "established",
+    "value": "google/gemini-4-hydrogen",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "google/developer/models/capture-20261214-002558.339716",
+        "locator": {
+          "kind": "section",
+          "heading": "## All Gemini 4 models  {% id=&quot;all-gemini-4-models&quot; %}"
+        }
+      }
+    ]
   },
   "bindings": [
     {

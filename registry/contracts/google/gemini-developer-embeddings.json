@@ -7,28 +7,164 @@
       {
         "operation": "embeddings",
         "transport": {
-          "state": "unknown"
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+              "locator": {
+                "kind": "section",
+                "heading": "## Generating embeddings  {% id=&quot;generate-embeddings&quot; %}"
+              }
+            }
+          ]
         },
         "execution": [
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/embedding-card/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## gemini-embedding-2  {% id=\"gemini-embedding-2\" %}"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Generating embeddings  {% id=&quot;generate-embeddings&quot; %}"
+                }
+              }
+            ]
           }
         ],
         "facts": {
           "aggregate_single_content": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "aggregate_single_content",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Embedding aggregation  {% id=&quot;embedding-aggregation&quot; %}"
+                }
+              }
+            ]
           },
           "embedding_dimensions": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "embedding_dimensions",
+              "min": 128,
+              "max": 3072
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/embedding-card/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## gemini-embedding-2  {% id=\"gemini-embedding-2\" %}"
+                }
+              }
+            ]
           },
           "embedding_inputs": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "embedding_inputs",
+              "modalities": [
+                "text",
+                "image",
+                "audio",
+                "video",
+                "document"
+              ],
+              "pdf_only": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/embedding-card/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## gemini-embedding-2  {% id=\"gemini-embedding-2\" %}"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Supported modalities and limits  {% id=&quot;supported-modalities&quot; %}"
+                }
+              }
+            ]
           },
           "embedding_task_type": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "embedding_task_type",
+              "supported": false
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Task types with Embeddings 1  {% id=&quot;task-types-embeddings-1&quot; %}"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Task types with Embeddings 2  {% id=&quot;task-types-embeddings-2&quot; %}"
+                }
+              }
+            ]
           },
           "input_tokens": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "input_tokens",
+              "max": 8192
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "google/developer/embedding-card/capture-20261214-065835",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## gemini-embedding-2  {% id=\"gemini-embedding-2\" %}"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "google/developer/embeddings/capture-20261214-002559.852582",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Supported modalities and limits  {% id=&quot;supported-modalities&quot; %}"
+                }
+              }
+            ]
           }
         }
       }

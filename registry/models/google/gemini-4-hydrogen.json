@@ -1,0 +1,7 @@
+{
+  "key": "google/gemini-4-hydrogen",
+  "name": "Gemini 4 Hydrogen",
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

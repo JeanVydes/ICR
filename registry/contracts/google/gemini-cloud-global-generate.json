@@ -1,0 +1,69 @@
+{
+  "id": "google/gemini-cloud-global-generate",
+  "surface": "google/gemini-cloud-global-generate",
+  "wire": {
+    "family": "google.gemini",
+    "operations": [
+      {
+        "operation": "generation",
+        "transport": {
+          "state": "unknown"
+        }
+      }
+    ]
+  },
+  "operations": [
+    "generation"
+  ],
+  "applicability": {
+    "validity": {}
+  },
+  "generation": {
+    "input": {},
+    "output": {},
+    "tools": {
+      "calling": {
+        "state": "unknown"
+      },
+      "parallel_calls": {
+        "state": "unknown"
+      },
+      "arguments": {
+        "state": "unknown"
+      }
+    },
+    "reasoning": {
+      "format": {
+        "state": "unknown"
+      },
+      "replay": {
+        "state": "unknown"
+      },
+      "control": {
+        "state": "unknown"
+      }
+    },
+    "streaming": {
+      "framing": {
+        "state": "unknown"
+      },
+      "termination": {
+        "state": "unknown"
+      },
+      "usage": {
+        "state": "unknown"
+      }
+    },
+    "limits": {
+      "context_window": {
+        "state": "unknown"
+      },
+      "max_output_tokens": {
+        "state": "unknown"
+      }
+    }
+  },
+  "quirks": {
+    "assertions": []
+  }
+}

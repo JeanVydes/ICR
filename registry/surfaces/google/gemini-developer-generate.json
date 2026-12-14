@@ -1,0 +1,16 @@
+{
+  "id": "google/gemini-developer-generate",
+  "provider": "google",
+  "wire": "google.gemini",
+  "base_url": {
+    "state": "unknown"
+  },
+  "routes": {
+    "inference": {
+      "state": "unknown"
+    },
+    "inference_blocking": {
+      "state": "unknown"
+    }
+  }
+}

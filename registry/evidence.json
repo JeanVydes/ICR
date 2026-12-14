@@ -1,0 +1,151 @@
+{
+  "sources": {
+    "google/cloud/locations": {
+      "id": "google/cloud/locations",
+      "publisher": {
+        "name": "Google Cloud Documentation",
+        "url": "https://docs.cloud.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.cloud.google.com/gemini/platform/resources/locations"
+      }
+    },
+    "google/cloud/quickstart": {
+      "id": "google/cloud/quickstart",
+      "publisher": {
+        "name": "Google Cloud Documentation",
+        "url": "https://docs.cloud.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.cloud.google.com/gemini/platform/models/start?usertype=apikey"
+      }
+    },
+    "google/cloud/stream-generate-content": {
+      "id": "google/cloud/stream-generate-content",
+      "publisher": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/streamGenerateContent"
+      }
+    },
+    "google/developer/api-key": {
+      "id": "google/developer/api-key",
+      "publisher": {
+        "name": "Google AI for Developers",
+        "url": "https://aistudio.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/docs/api-key"
+      }
+    },
+    "google/developer/decisions": {
+      "id": "google/developer/decisions",
+      "publisher": {
+        "name": "Google AI for Developers",
+        "url": "https://aistudio.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/docs/decisions-api"
+      }
+    },
+    "google/developer/embeddings": {
+      "id": "google/developer/embeddings",
+      "publisher": {
+        "name": "Google AI for Developers",
+        "url": "https://aistudio.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/docs/embeddings"
+      }
+    },
+    "google/developer/generate-content": {
+      "id": "google/developer/generate-content",
+      "publisher": {
+        "name": "Google AI for Developers",
+        "url": "https://aistudio.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/api-reference/generate-content"
+      }
+    },
+    "google/developer/models": {
+      "id": "google/developer/models",
+      "publisher": {
+        "name": "Google AI for Developers",
+        "url": "https://aistudio.google.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://aistudio.google.com/docs/models"
+      }
+    }
+  },
+  "revisions": {
+    "google/cloud/locations/capture-20261214-002603.216506": {
+      "id": "google/cloud/locations/capture-20261214-002603.216506",
+      "source": "google/cloud/locations",
+      "retrieved_at": "2026-12-14T00:26:03.216506Z",
+      "digest": "748496a482a20b4d476163d7be28190da1a9fb18d5a8b9083f475da407d03b94",
+      "effective_url": "https://docs.cloud.google.com/gemini/platform/resources/locations"
+    },
+    "google/cloud/quickstart/capture-20261214-002604.959439": {
+      "id": "google/cloud/quickstart/capture-20261214-002604.959439",
+      "source": "google/cloud/quickstart",
+      "retrieved_at": "2026-12-14T00:26:04.959439Z",
+      "digest": "9946bcd000a7c6cc18461cec9fe1cf0f6cd3c2c3ea316a9c477e7cdbd2d63e29",
+      "effective_url": "https://docs.cloud.google.com/gemini/platform/models/start?usertype=apikey"
+    },
+    "google/cloud/stream-generate-content/capture-20261214-050121.781332": {
+      "id": "google/cloud/stream-generate-content/capture-20261214-050121.781332",
+      "source": "google/cloud/stream-generate-content",
+      "retrieved_at": "2026-12-14T05:01:21.781332Z",
+      "digest": "4787b43ba4bcd5fc34b1c07facab4e9f3ab4d18f0de91b8d931f9dcdb60baad6",
+      "effective_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/streamGenerateContent"
+    },
+    "google/developer/api-key/capture-20261214-002859.482175": {
+      "id": "google/developer/api-key/capture-20261214-002859.482175",
+      "source": "google/developer/api-key",
+      "retrieved_at": "2026-12-14T00:28:59.482175Z",
+      "digest": "11b5188df28c94a38de13caab882e2fdf544273a833cd6730fb0fc5826eb607a",
+      "effective_url": "https://aistudio.google.com/docs/api-key"
+    },
+    "google/developer/decisions/capture-20261214-002559.072709": {
+      "id": "google/developer/decisions/capture-20261214-002559.072709",
+      "source": "google/developer/decisions",
+      "retrieved_at": "2026-12-14T00:25:59.072709Z",
+      "digest": "64bc2b44468fd20736003014340f962208d95238f51fb0f832e4ac45d62b51a5",
+      "effective_url": "https://aistudio.google.com/docs/decisions-api"
+    },
+    "google/developer/embeddings/capture-20261214-002559.852582": {
+      "id": "google/developer/embeddings/capture-20261214-002559.852582",
+      "source": "google/developer/embeddings",
+      "retrieved_at": "2026-12-14T00:25:59.852582Z",
+      "digest": "d98bafc70e69fa2c403e28b583051809e69314f7ef4377f915ac4e836089983e",
+      "effective_url": "https://aistudio.google.com/docs/embeddings"
+    },
+    "google/developer/generate-content/capture-20261214-002557.549470": {
+      "id": "google/developer/generate-content/capture-20261214-002557.549470",
+      "source": "google/developer/generate-content",
+      "retrieved_at": "2026-12-14T00:25:57.54947Z",
+      "digest": "ee54623843a973da1f73ef77e270fcc4b20fd659039d44f9454e2ad02e70391e",
+      "effective_url": "https://aistudio.google.com/api-reference/generate-content"
+    },
+    "google/developer/models/capture-20261214-002558.339716": {
+      "id": "google/developer/models/capture-20261214-002558.339716",
+      "source": "google/developer/models",
+      "retrieved_at": "2026-12-14T00:25:58.339716Z",
+      "digest": "fbb7fca7d1faef40bf8c9942cfe662d383307bedbed7b89c3da1cf725889b8a6",
+      "effective_url": "https://aistudio.google.com/docs/models"
+    }
+  },
+  "observations": {}
+}

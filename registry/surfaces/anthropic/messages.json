@@ -1,0 +1,19 @@
+{
+  "id": "anthropic/messages",
+  "provider": "anthropic",
+  "wire": "anthropic.messages",
+  "base_url": {
+    "state": "unknown"
+  },
+  "routes": {
+    "inference": {
+      "state": "unknown"
+    },
+    "count_tokens": {
+      "state": "unknown"
+    },
+    "batch_submit": {
+      "state": "unknown"
+    }
+  }
+}

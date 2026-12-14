@@ -1,0 +1,15 @@
+{
+  "candidate": {
+    "base": "ec8c3edf937907982258b974022ea5cd678a8da2",
+    "digest": "47351eca4a64473cab52c92cf31acdbefc1590d371b992674c00e2b35451e9bb"
+  },
+  "reviewer": {
+    "reviewer": "Independent automated evidence reviewer",
+    "profile": "Offline candidate replay and documentation audit"
+  },
+  "findings": [],
+  "outcome": {
+    "outcome": "accepted",
+    "reason": "Technical review only, not human authorization or permission to merge. Replayed the structural proposal from 8f2b9034fd54de90d357212d7226ca11777330a4 and matched its registry byte for byte to the indicated local staging revision. Reintegrated 34 proposal changes (37 semantic differences) with CLI SHA-256 62548bdaa0573fce1d333a2b0fe3b8c3255599b43d008bdcab9de4d591911763, verified the candidate and validated its materialized registry. Resolution timestamp: 2026-12-14T06:55:00Z. 18 source hashes match, including archived Norte artifacts; 50 locators checked. Resolved Savant 1.4 Chat Completions and Responses plus Snap 1.3 Decisions. Savant preview structured outputs are documentary evidence only: Chat response_format.json_schema and Responses text.format do not establish Snap, aliases, or unrestricted schema support. Chat reasoning text or null differs from opaque Responses encrypted_content, replayed by the server for linked turns or returned unchanged in manual history. No generic reasoning or structured-output claim is inferred. The documented 4M context is not measured capacity. Offline evidence only; zero observations, no live API calls or independent source authentication. A different base or digest requires fresh review."
+  }
+}

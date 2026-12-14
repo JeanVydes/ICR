@@ -7,14 +7,61 @@
       {
         "operation": "generation",
         "transport": {
-          "state": "unknown"
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "subq/docs/chat-completions-20261214-002413z",
+              "locator": {
+                "kind": "section",
+                "heading": "Chat Completions API"
+              }
+            }
+          ]
         },
         "execution": [
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/chat-completions-20261214-002413z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request body"
+                }
+              }
+            ]
           },
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "stream"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "norte/subq/pr8-chat-results-b2f1e25-20261214-002741z",
+                "locator": {
+                  "kind": "repository_file",
+                  "path": "benchmarks/subq-conformance/results/pr8-chat-2026-12-13.jsonl",
+                  "start_line": 1,
+                  "end_line": 1
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "subq/docs/chat-completions-20261214-002413z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request body"
+                }
+              }
+            ]
           }
         ]
       }
@@ -29,26 +76,132 @@
   "generation": {
     "input": {
       "text": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/chat-completions-20261214-002413z",
+            "locator": {
+              "kind": "section",
+              "heading": "Request body"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          }
+        ]
       },
       "image": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/chat-completions-20261214-002413z",
+            "locator": {
+              "kind": "section",
+              "heading": "Images"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          }
+        ]
       }
     },
     "output": {
       "text": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/chat-completions-20261214-002413z",
+            "locator": {
+              "kind": "section",
+              "heading": "Response"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          }
+        ]
       }
     },
     "tools": {
       "calling": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/function-calling-20261214-002739z",
+            "locator": {
+              "kind": "section",
+              "heading": "How it works"
+            }
+          }
+        ]
       },
       "parallel_calls": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/function-calling-20261214-002739z",
+            "locator": {
+              "kind": "section",
+              "heading": "Handling function calls"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/function-calling-20261214-002739z",
+            "locator": {
+              "kind": "section",
+              "heading": "Tool choice"
+            }
+          }
+        ]
       },
       "arguments": {
-        "state": "unknown"
+        "state": "established",
+        "value": "json_string",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/function-calling-20261214-002739z",
+            "locator": {
+              "kind": "section",
+              "heading": "Field reference"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/function-calling-20261214-002739z",
+            "locator": {
+              "kind": "section",
+              "heading": "How it works"
+            }
+          }
+        ]
       }
     },
     "reasoning": {
@@ -64,7 +217,28 @@
     },
     "streaming": {
       "framing": {
-        "state": "unknown"
+        "state": "established",
+        "value": "sse",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "norte/subq/pr8-chat-results-b2f1e25-20261214-002741z",
+            "locator": {
+              "kind": "repository_file",
+              "path": "benchmarks/subq-conformance/results/pr8-chat-2026-12-13.jsonl",
+              "start_line": 1,
+              "end_line": 1
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/chat-completions-20261214-002413z",
+            "locator": {
+              "kind": "section",
+              "heading": "Request body"
+            }
+          }
+        ]
       },
       "termination": {
         "state": "unknown"
@@ -75,7 +249,18 @@
     },
     "limits": {
       "context_window": {
-        "state": "unknown"
+        "state": "established",
+        "value": 4000000,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          }
+        ]
       },
       "max_output_tokens": {
         "state": "unknown"

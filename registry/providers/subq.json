@@ -1,0 +1,21 @@
+{
+  "id": "subq",
+  "name": "SubQ",
+  "documentation": {
+    "sources": [
+      "subq/docs/models",
+      "subq/docs/faq",
+      "subq/docs/chat-completions",
+      "subq/docs/responses",
+      "subq/docs/decisions",
+      "subq/docs/files",
+      "subq/docs/data-retention",
+      "subq/docs/rate-limits",
+      "subq/docs/structured-outputs",
+      "subq/docs/function-calling"
+    ]
+  },
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

@@ -1,0 +1,776 @@
+{
+  "url": "https://developers.openai.com/api/docs/models/all.md",
+  "sha256": "7ca4aae151784337461bb6f14046374c748ec3cfe2a3b5b25dbb663dced2e382",
+  "rows": [
+    {
+      "title": "GPT-6.3 Astra",
+      "url": "/api/docs/models/gpt-6.3-astra.md",
+      "section": "## Flagship models",
+      "line": 13,
+      "coverage": "generation"
+    },
+    {
+      "title": "GPT-6.2 Sol",
+      "url": "/api/docs/models/gpt-6.2-sol.md",
+      "section": "## Flagship models",
+      "line": 14,
+      "coverage": "generation"
+    },
+    {
+      "title": "GPT-6.1 Terra",
+      "url": "/api/docs/models/gpt-6.1-terra.md",
+      "section": "## Flagship models",
+      "line": 15,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-6 Luna",
+      "url": "/api/docs/models/gpt-6-luna.md",
+      "section": "## Flagship models",
+      "line": 16,
+      "coverage": "generation"
+    },
+    {
+      "title": "GPT-Image-2.6 Sunburst",
+      "url": "/api/docs/models/gpt-image-2.6-sunburst.md",
+      "section": "## Image",
+      "line": 22,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Image-2.6 Flare",
+      "url": "/api/docs/models/gpt-image-2.6-flare.md",
+      "section": "## Image",
+      "line": 23,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Image-2.5 Sunburst",
+      "url": "/api/docs/models/gpt-image-2.5-sunburst.md",
+      "section": "## Image",
+      "line": 24,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Image-2.5 Flare",
+      "url": "/api/docs/models/gpt-image-2.5-flare.md",
+      "section": "## Image",
+      "line": 25,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Live-1.1",
+      "url": "/api/docs/models/gpt-live-1.1.md",
+      "section": "## Realtime & audio",
+      "line": 31,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Realtime-2.1",
+      "url": "/api/docs/models/gpt-realtime-2.1.md",
+      "section": "## Realtime & audio",
+      "line": 32,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Realtime-2.1 mini",
+      "url": "/api/docs/models/gpt-realtime-2.1-mini.md",
+      "section": "## Realtime & audio",
+      "line": 33,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Realtime-Translate",
+      "url": "/api/docs/models/gpt-realtime-translate.md",
+      "section": "## Realtime & audio",
+      "line": 34,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Live-Transcribe",
+      "url": "/api/docs/models/gpt-live-transcribe.md",
+      "section": "## Realtime & audio",
+      "line": 35,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Realtime-Whisper",
+      "url": "/api/docs/models/gpt-realtime-whisper.md",
+      "section": "## Realtime & audio",
+      "line": 36,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Realtime-1.5",
+      "url": "/api/docs/models/gpt-realtime-1.5.md",
+      "section": "## Realtime & audio",
+      "line": 37,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Audio-1.5",
+      "url": "/api/docs/models/gpt-audio-1.5.md",
+      "section": "## Realtime & audio",
+      "line": 38,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Transcribe",
+      "url": "/api/docs/models/gpt-transcribe.md",
+      "section": "## Realtime & audio",
+      "line": 39,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-6 Cyber",
+      "url": "/api/docs/models/gpt-6-cyber.md",
+      "section": "## OpenAI Daybreak",
+      "line": 45,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.6 Cyber",
+      "url": "/api/docs/models/gpt-5.6-cyber.md",
+      "section": "## OpenAI Daybreak",
+      "line": 46,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Rosalind",
+      "url": "/api/docs/pricing#specialized-models",
+      "section": "## Life sciences",
+      "line": 52,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "gpt-oss-120b",
+      "url": "/api/docs/models/gpt-oss-120b.md",
+      "section": "## Open-weight models",
+      "line": 58,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "gpt-oss-20b",
+      "url": "/api/docs/models/gpt-oss-20b.md",
+      "section": "## Open-weight models",
+      "line": 59,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "text-embedding-3-large",
+      "url": "/api/docs/models/text-embedding-3-large.md",
+      "section": "## Embedding models",
+      "line": 65,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "text-embedding-3-small",
+      "url": "/api/docs/models/text-embedding-3-small.md",
+      "section": "## Embedding models",
+      "line": 66,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "text-embedding-ada-002",
+      "url": "/api/docs/models/text-embedding-ada-002.md",
+      "section": "## Embedding models",
+      "line": 67,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-6.2 Astra",
+      "url": "/api/docs/models/gpt-6.2-astra.md",
+      "section": "## More models",
+      "line": 73,
+      "coverage": "generation"
+    },
+    {
+      "title": "GPT-6 Astra",
+      "url": "/api/docs/models/gpt-6-astra.md",
+      "section": "## More models",
+      "line": 74,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-6.1 Sol",
+      "url": "/api/docs/models/gpt-6.1-sol.md",
+      "section": "## More models",
+      "line": 75,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-6 Sol",
+      "url": "/api/docs/models/gpt-6-sol.md",
+      "section": "## More models",
+      "line": 76,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.6 Sol",
+      "url": "/api/docs/models/gpt-5.6-sol.md",
+      "section": "## More models",
+      "line": 77,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.6 Terra",
+      "url": "/api/docs/models/gpt-5.6-terra.md",
+      "section": "## More models",
+      "line": 78,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.6 Luna",
+      "url": "/api/docs/models/gpt-5.6-luna.md",
+      "section": "## More models",
+      "line": 79,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.5",
+      "url": "/api/docs/models/gpt-5.5.md",
+      "section": "## More models",
+      "line": 80,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.5 Pro",
+      "url": "/api/docs/models/gpt-5.5-pro.md",
+      "section": "## More models",
+      "line": 81,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.4",
+      "url": "/api/docs/models/gpt-5.4.md",
+      "section": "## More models",
+      "line": 82,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.4 Pro",
+      "url": "/api/docs/models/gpt-5.4-pro.md",
+      "section": "## More models",
+      "line": 83,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.4 mini",
+      "url": "/api/docs/models/gpt-5.4-mini.md",
+      "section": "## More models",
+      "line": 84,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.2",
+      "url": "/api/docs/models/gpt-5.2.md",
+      "section": "## More models",
+      "line": 85,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.2 Pro",
+      "url": "/api/docs/models/gpt-5.2-pro.md",
+      "section": "## More models",
+      "line": 86,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "omni-moderation",
+      "url": "/api/docs/models/omni-moderation-latest.md",
+      "section": "## More models",
+      "line": 87,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "Chat Latest",
+      "url": "/api/docs/models/chat-latest.md",
+      "section": "## ChatGPT models",
+      "line": 93,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Image-2",
+      "url": "/api/docs/models/gpt-image-2.md",
+      "section": "## Deprecated models",
+      "line": 99,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT Image 1.5",
+      "url": "/api/docs/models/gpt-image-1.5.md",
+      "section": "## Deprecated models",
+      "line": 100,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "chatgpt-image-latest",
+      "url": "/api/docs/models/chatgpt-image-latest.md",
+      "section": "## Deprecated models",
+      "line": 101,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT Image 1",
+      "url": "/api/docs/models/gpt-image-1.md",
+      "section": "## Deprecated models",
+      "line": 102,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT Image 1 mini",
+      "url": "/api/docs/models/gpt-image-1-mini.md",
+      "section": "## Deprecated models",
+      "line": 103,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Live-1",
+      "url": "/api/docs/models/gpt-live-1.md",
+      "section": "## Deprecated models",
+      "line": 104,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Realtime-2",
+      "url": "/api/docs/models/gpt-realtime-2.md",
+      "section": "## Deprecated models",
+      "line": 105,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Realtime",
+      "url": "/api/docs/models/gpt-realtime.md",
+      "section": "## Deprecated models",
+      "line": 106,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Audio",
+      "url": "/api/docs/models/gpt-audio.md",
+      "section": "## Deprecated models",
+      "line": 107,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4o Transcribe",
+      "url": "/api/docs/models/gpt-4o-transcribe.md",
+      "section": "## Deprecated models",
+      "line": 108,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4o Mini Transcribe",
+      "url": "/api/docs/models/gpt-4o-mini-transcribe.md",
+      "section": "## Deprecated models",
+      "line": 109,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4o Transcribe Diarize",
+      "url": "/api/docs/models/gpt-4o-transcribe-diarize.md",
+      "section": "## Deprecated models",
+      "line": 110,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "TTS-1",
+      "url": "/api/docs/models/tts-1.md",
+      "section": "## Deprecated models",
+      "line": 111,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "TTS-1 HD",
+      "url": "/api/docs/models/tts-1-hd.md",
+      "section": "## Deprecated models",
+      "line": 112,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "Whisper",
+      "url": "/api/docs/models/whisper-1.md",
+      "section": "## Deprecated models",
+      "line": 113,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Realtime mini",
+      "url": "/api/docs/models/gpt-realtime-mini.md",
+      "section": "## Deprecated models",
+      "line": 114,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-Audio mini",
+      "url": "/api/docs/models/gpt-audio-mini.md",
+      "section": "## Deprecated models",
+      "line": 115,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4o Audio",
+      "url": "/api/docs/models/gpt-4o-audio-preview.md",
+      "section": "## Deprecated models",
+      "line": 116,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4o Mini Audio",
+      "url": "/api/docs/models/gpt-4o-mini-audio-preview.md",
+      "section": "## Deprecated models",
+      "line": 117,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4o Realtime",
+      "url": "/api/docs/models/gpt-4o-realtime-preview.md",
+      "section": "## Deprecated models",
+      "line": 118,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4o Mini Realtime",
+      "url": "/api/docs/models/gpt-4o-mini-realtime-preview.md",
+      "section": "## Deprecated models",
+      "line": 119,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4o mini TTS",
+      "url": "/api/docs/models/gpt-4o-mini-tts.md",
+      "section": "## Deprecated models",
+      "line": 120,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "Daybreak Red",
+      "url": "/api/docs/models/gpt-daybreak-red-latest.md",
+      "section": "## Deprecated models",
+      "line": 121,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "Daybreak Blue",
+      "url": "/api/docs/models/gpt-daybreak-blue-latest.md",
+      "section": "## Deprecated models",
+      "line": 122,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.4 nano",
+      "url": "/api/docs/models/gpt-5.4-nano.md",
+      "section": "## Deprecated models",
+      "line": 123,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.3-Codex",
+      "url": "/api/docs/models/gpt-5.3-codex.md",
+      "section": "## Deprecated models",
+      "line": 124,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.1",
+      "url": "/api/docs/models/gpt-5.1.md",
+      "section": "## Deprecated models",
+      "line": 125,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5",
+      "url": "/api/docs/models/gpt-5.md",
+      "section": "## Deprecated models",
+      "line": 126,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5 mini",
+      "url": "/api/docs/models/gpt-5-mini.md",
+      "section": "## Deprecated models",
+      "line": 127,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5 nano",
+      "url": "/api/docs/models/gpt-5-nano.md",
+      "section": "## Deprecated models",
+      "line": 128,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5 pro",
+      "url": "/api/docs/models/gpt-5-pro.md",
+      "section": "## Deprecated models",
+      "line": 129,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "o3-pro",
+      "url": "/api/docs/models/o3-pro.md",
+      "section": "## Deprecated models",
+      "line": 130,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "o3",
+      "url": "/api/docs/models/o3.md",
+      "section": "## Deprecated models",
+      "line": 131,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4.1",
+      "url": "/api/docs/models/gpt-4.1.md",
+      "section": "## Deprecated models",
+      "line": 132,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4.1 mini",
+      "url": "/api/docs/models/gpt-4.1-mini.md",
+      "section": "## Deprecated models",
+      "line": 133,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4o mini",
+      "url": "/api/docs/models/gpt-4o-mini.md",
+      "section": "## Deprecated models",
+      "line": 134,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.3 Chat",
+      "url": "/api/docs/models/gpt-5.3-chat-latest.md",
+      "section": "## Deprecated models",
+      "line": 135,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.2 Chat",
+      "url": "/api/docs/models/gpt-5.2-chat-latest.md",
+      "section": "## Deprecated models",
+      "line": 136,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.2-Codex",
+      "url": "/api/docs/models/gpt-5.2-codex.md",
+      "section": "## Deprecated models",
+      "line": 137,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "o3-deep-research",
+      "url": "/api/docs/models/o3-deep-research.md",
+      "section": "## Deprecated models",
+      "line": 138,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "o4-mini-deep-research",
+      "url": "/api/docs/models/o4-mini-deep-research.md",
+      "section": "## Deprecated models",
+      "line": 139,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4.1 nano",
+      "url": "/api/docs/models/gpt-4.1-nano.md",
+      "section": "## Deprecated models",
+      "line": 140,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "o4-mini",
+      "url": "/api/docs/models/o4-mini.md",
+      "section": "## Deprecated models",
+      "line": 141,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "o1-pro",
+      "url": "/api/docs/models/o1-pro.md",
+      "section": "## Deprecated models",
+      "line": 142,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "computer-use-preview",
+      "url": "/api/docs/models/computer-use-preview.md",
+      "section": "## Deprecated models",
+      "line": 143,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4o mini search preview",
+      "url": "/api/docs/models/gpt-4o-mini-search-preview.md",
+      "section": "## Deprecated models",
+      "line": 144,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4o search preview",
+      "url": "/api/docs/models/gpt-4o-search-preview.md",
+      "section": "## Deprecated models",
+      "line": 145,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4.5 Preview",
+      "url": "/api/docs/models/gpt-4.5-preview.md",
+      "section": "## Deprecated models",
+      "line": 146,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "o3-mini",
+      "url": "/api/docs/models/o3-mini.md",
+      "section": "## Deprecated models",
+      "line": 147,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "o1",
+      "url": "/api/docs/models/o1.md",
+      "section": "## Deprecated models",
+      "line": 148,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "o1-mini",
+      "url": "/api/docs/models/o1-mini.md",
+      "section": "## Deprecated models",
+      "line": 149,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "o1-preview",
+      "url": "/api/docs/models/o1-preview.md",
+      "section": "## Deprecated models",
+      "line": 150,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4o",
+      "url": "/api/docs/models/gpt-4o.md",
+      "section": "## Deprecated models",
+      "line": 151,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4 Turbo",
+      "url": "/api/docs/models/gpt-4-turbo.md",
+      "section": "## Deprecated models",
+      "line": 152,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "babbage-002",
+      "url": "/api/docs/models/babbage-002.md",
+      "section": "## Deprecated models",
+      "line": 153,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "ChatGPT-4o",
+      "url": "/api/docs/models/chatgpt-4o-latest.md",
+      "section": "## Deprecated models",
+      "line": 154,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.1-Codex",
+      "url": "/api/docs/models/gpt-5.1-codex.md",
+      "section": "## Deprecated models",
+      "line": 155,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.1-Codex-Max",
+      "url": "/api/docs/models/gpt-5.1-codex-max.md",
+      "section": "## Deprecated models",
+      "line": 156,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.1-Codex-Mini",
+      "url": "/api/docs/models/gpt-5.1-codex-mini.md",
+      "section": "## Deprecated models",
+      "line": 157,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5-Codex",
+      "url": "/api/docs/models/gpt-5-codex.md",
+      "section": "## Deprecated models",
+      "line": 158,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "codex-mini-latest",
+      "url": "/api/docs/models/codex-mini-latest.md",
+      "section": "## Deprecated models",
+      "line": 159,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "davinci-002",
+      "url": "/api/docs/models/davinci-002.md",
+      "section": "## Deprecated models",
+      "line": 160,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-3.5 Turbo",
+      "url": "/api/docs/models/gpt-3.5-turbo.md",
+      "section": "## Deprecated models",
+      "line": 161,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4",
+      "url": "/api/docs/models/gpt-4.md",
+      "section": "## Deprecated models",
+      "line": 162,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-4 Turbo preview",
+      "url": "/api/docs/models/gpt-4-turbo-preview.md",
+      "section": "## Deprecated models",
+      "line": 163,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5.1 Chat",
+      "url": "/api/docs/models/gpt-5.1-chat-latest.md",
+      "section": "## Deprecated models",
+      "line": 164,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "GPT-5 Chat",
+      "url": "/api/docs/models/gpt-5-chat-latest.md",
+      "section": "## Deprecated models",
+      "line": 165,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "text-moderation",
+      "url": "/api/docs/models/text-moderation-latest.md",
+      "section": "## Deprecated models",
+      "line": 166,
+      "coverage": "inventory_only"
+    },
+    {
+      "title": "text-moderation-stable",
+      "url": "/api/docs/models/text-moderation-stable.md",
+      "section": "## Deprecated models",
+      "line": 167,
+      "coverage": "inventory_only"
+    }
+  ]
+}

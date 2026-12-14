@@ -1,0 +1,15 @@
+{
+  "candidate": {
+    "base": "2e40f273e9bb63d847b6128f8deb491b74029202",
+    "digest": "7bfca1942db3aecdbe66c797005f57736e0711abf5603a0621962f4e1bf89248"
+  },
+  "reviewer": {
+    "reviewer": "Independent automated evidence reviewer",
+    "profile": "Offline candidate and semantic review"
+  },
+  "findings": [],
+  "outcome": {
+    "outcome": "accepted",
+    "reason": "Technical review only. Verified exact candidate against structural parent on 0fb7d9fe976530553bc92a1a9d646eb903ec69a9 with CLI SHA256 3c31311fd959020b565c4ce1d66ca530e6bd220a8f6f281952bb35c7a454e987. Recomputed semantic diff; matched every operation fact with its proposal payload, evidence, materialized claim and semantic diff path. Checked 9 resolve results and 70 fact provenance entries at 2026-12-14T12:00:00Z. Prior candidate resolve output remained byte-identical on these routes. The disabled-reasoning requirement on Luna Chat is conditional. Omission of effort is required for persistent reasoning, not evidence of automatic activation. Chat aggregate usage is opt-in and may be lost on interruption. Input limits differ from total context. Selected offline evidence checks only, not exhaustive source authentication, live execution, entitlement or permission to merge."
+  }
+}

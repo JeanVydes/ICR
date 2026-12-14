@@ -11,6 +11,17 @@
         "url": "https://developers.openai.com/api/reference/overview.md"
       }
     },
+    "openai/changelog": {
+      "id": "openai/changelog",
+      "publisher": {
+        "name": "OpenAI",
+        "url": "https://openai.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://developers.openai.com/api/docs/changelog.md"
+      }
+    },
     "openai/chat-completions-create": {
       "id": "openai/chat-completions-create",
       "publisher": {
@@ -31,6 +42,17 @@
       "location": {
         "kind": "web",
         "url": "https://developers.openai.com/api/reference/resources/decisions/methods/create.md"
+      }
+    },
+    "openai/deployment-checklist": {
+      "id": "openai/deployment-checklist",
+      "publisher": {
+        "name": "OpenAI",
+        "url": "https://openai.com/"
+      },
+      "location": {
+        "kind": "web",
+        "url": "https://developers.openai.com/api/docs/guides/deployment-checklist.md"
       }
     },
     "openai/model-gpt-6-luna": {
@@ -86,6 +108,13 @@
       "digest": "a7d89ced9f4c13de148756e9fece862221067fd83ea0eb57a8a5e24e5358e318",
       "effective_url": "https://developers.openai.com/api/reference/overview.md"
     },
+    "openai/changelog/r20261214t054705z": {
+      "id": "openai/changelog/r20261214t054705z",
+      "source": "openai/changelog",
+      "retrieved_at": "2026-12-14T05:47:05Z",
+      "digest": "9db7bd7dde8baa421274a0279df947294848745832b5d9f322454f8a6c2bab5d",
+      "effective_url": "https://developers.openai.com/api/docs/changelog.md"
+    },
     "openai/chat-completions-create/r20261214t002122225z": {
       "id": "openai/chat-completions-create/r20261214t002122225z",
       "source": "openai/chat-completions-create",
@@ -99,6 +128,13 @@
       "retrieved_at": "2026-12-14T00:21:22.591Z",
       "digest": "a278dbbb3f26f7a80769f588527787f511d9b76e4b21052841d01084b170a8a4",
       "effective_url": "https://developers.openai.com/api/reference/resources/decisions/methods/create.md"
+    },
+    "openai/deployment-checklist/r20261214t054840z": {
+      "id": "openai/deployment-checklist/r20261214t054840z",
+      "source": "openai/deployment-checklist",
+      "retrieved_at": "2026-12-14T05:48:40Z",
+      "digest": "ad9a9a7d4ec2b66e3626f855617563c3f2d9889887333c9e57a930aac0748fc2",
+      "effective_url": "https://developers.openai.com/api/docs/guides/deployment-checklist.md"
     },
     "openai/model-gpt-6-luna/r20261214t002121839z": {
       "id": "openai/model-gpt-6-luna/r20261214t002121839z",

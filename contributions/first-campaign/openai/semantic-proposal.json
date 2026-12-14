@@ -1,13 +1,109 @@
 {
   "schema_version": "1",
-  "id": "openai/first-campaign-semantic-rebased-8f2b903",
+  "id": "openai/first-campaign-semantic-corrected-b2c7dad",
   "base": "b2c7dadc8706fb38c144fae6c4107a59dc516a3d",
   "origin": {
     "kind": "contributor",
     "contributor": "codex-openai-icr-campaign"
   },
-  "created_at": "2026-12-14T00:35:54Z",
+  "created_at": "2026-12-14T06:41:48Z",
   "changes": [
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "openai/deployment-checklist"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/deployment-checklist",
+          "publisher": {
+            "name": "OpenAI",
+            "url": "https://openai.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://developers.openai.com/api/docs/guides/deployment-checklist.md"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "openai/deployment-checklist/r20261214t054840z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/deployment-checklist/r20261214t054840z",
+          "source": "openai/deployment-checklist",
+          "retrieved_at": "2026-12-14T05:48:40Z",
+          "digest": "ad9a9a7d4ec2b66e3626f855617563c3f2d9889887333c9e57a930aac0748fc2",
+          "effective_url": "https://developers.openai.com/api/docs/guides/deployment-checklist.md"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "openai/changelog"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/changelog",
+          "publisher": {
+            "name": "OpenAI",
+            "url": "https://openai.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://developers.openai.com/api/docs/changelog.md"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "openai/changelog/r20261214t054705z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/changelog/r20261214t054705z",
+          "source": "openai/changelog",
+          "retrieved_at": "2026-12-14T05:47:05Z",
+          "digest": "9db7bd7dde8baa421274a0279df947294848745832b5d9f322454f8a6c2bab5d",
+          "effective_url": "https://developers.openai.com/api/docs/changelog.md"
+        }
+      }
+    },
     {
       "target": {
         "entity": {
@@ -782,33 +878,6 @@
           "kind": "contract",
           "id": "openai/gpt-6.3-astra/chat-completions"
         },
-        "pointer": "/generation/tools/arguments"
-      },
-      "expected": {
-        "state": "present",
-        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
-      },
-      "mutation": {
-        "mutation": "establish",
-        "payload": "json_string",
-        "evidence": [
-          {
-            "kind": "source",
-            "revision": "openai/chat-completions-create/r20261214t002122225z",
-            "locator": {
-              "kind": "section",
-              "heading": "### Functions"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "target": {
-        "entity": {
-          "kind": "contract",
-          "id": "openai/gpt-6.3-astra/chat-completions"
-        },
         "pointer": "/generation/streaming/framing"
       },
       "expected": {
@@ -863,33 +932,6 @@
           "kind": "contract",
           "id": "openai/gpt-6.3-astra/chat-completions"
         },
-        "pointer": "/generation/streaming/usage"
-      },
-      "expected": {
-        "state": "present",
-        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
-      },
-      "mutation": {
-        "mutation": "establish",
-        "payload": "final_only",
-        "evidence": [
-          {
-            "kind": "source",
-            "revision": "openai/chat-completions-create/r20261214t002122225z",
-            "locator": {
-              "kind": "section",
-              "heading": "### Body Parameters"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "target": {
-        "entity": {
-          "kind": "contract",
-          "id": "openai/gpt-6.3-astra/chat-completions"
-        },
         "pointer": "/generation/limits/context_window"
       },
       "expected": {
@@ -933,6 +975,388 @@
             "locator": {
               "kind": "section",
               "heading": "## Model details"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "openai/gpt-6.3-astra/chat-completions"
+        },
+        "pointer": "/generation/tools/calling"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/deployment-checklist/r20261214t054840z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Choose a model for the workload"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "openai/gpt-6.3-astra"
+        },
+        "pointer": "/lifecycle"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "active",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/changelog/r20261214t054705z",
+            "locator": {
+              "kind": "section",
+              "heading": "## December, 2026"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Endpoints"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "openai/gpt-6.3-astra"
+        },
+        "pointer": "/lifecycle"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "active",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/changelog/r20261214t054705z",
+            "locator": {
+              "kind": "section",
+              "heading": "## December, 2026"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Endpoints"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "openai/gpt-6.3-astra/responses"
+        },
+        "pointer": "/wire/operations/0/execution/0"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": {
+          "mode": "unary"
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Endpoints"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Supported features"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/responses-create/r20261214t002122134z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Body Parameters"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "openai/gpt-6.3-astra/responses"
+        },
+        "pointer": "/wire/operations/0/execution/1"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": {
+          "mode": "stream"
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Endpoints"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Supported features"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/responses-create/r20261214t002122134z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Body Parameters"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "openai/gpt-6.3-astra/chat-completions"
+        },
+        "pointer": "/wire/operations/0/execution/0"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": {
+          "mode": "unary"
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Endpoints"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Supported features"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/chat-completions-create/r20261214t002122225z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Body Parameters"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "openai/gpt-6.3-astra/chat-completions"
+        },
+        "pointer": "/wire/operations/0/execution/1"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": {
+          "mode": "stream"
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Endpoints"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Supported features"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/chat-completions-create/r20261214t002122225z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Body Parameters"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "openai/gpt-6.3-astra/responses"
+        },
+        "pointer": "/generation/reasoning/control"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "reasoning_object",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/deployment-checklist/r20261214t054840z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Set up `reasoning.effort`"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/responses-create/r20261214t002122134z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Body Parameters"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "openai/gpt-6-luna"
+        },
+        "pointer": "/lifecycle"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "active",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/changelog/r20261214t054705z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Sep 22"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Endpoints"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "openai/gpt-6-luna"
+        },
+        "pointer": "/lifecycle"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "f541413ebb09af03bdff97175eb38a6287051010326377c031b16ff6ed29a999"
+      },
+      "mutation": {
+        "mutation": "establish",
+        "payload": "active",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/changelog/r20261214t054705z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Sep 22"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/model-gpt-6-luna/r20261214t002121839z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Endpoints"
             }
           }
         ]

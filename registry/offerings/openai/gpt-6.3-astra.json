@@ -44,6 +44,25 @@
     }
   ],
   "lifecycle": {
-    "state": "unknown"
+    "state": "established",
+    "value": "active",
+    "evidence": [
+      {
+        "kind": "source",
+        "revision": "openai/changelog/r20261214t054705z",
+        "locator": {
+          "kind": "section",
+          "heading": "## December, 2026"
+        }
+      },
+      {
+        "kind": "source",
+        "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+        "locator": {
+          "kind": "section",
+          "heading": "## Endpoints"
+        }
+      }
+    ]
   }
 }

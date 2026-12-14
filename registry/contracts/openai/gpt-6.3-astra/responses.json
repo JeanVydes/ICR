@@ -22,10 +22,68 @@
         },
         "execution": [
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Endpoints"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Supported features"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/responses-create/r20261214t002122134z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              }
+            ]
           },
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "stream"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Endpoints"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Supported features"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/responses-create/r20261214t002122134z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              }
+            ]
           }
         ]
       }
@@ -171,7 +229,26 @@
         "state": "unknown"
       },
       "control": {
-        "state": "unknown"
+        "state": "established",
+        "value": "reasoning_object",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/deployment-checklist/r20261214t054840z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Set up `reasoning.effort`"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/responses-create/r20261214t002122134z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Body Parameters"
+            }
+          }
+        ]
       }
     },
     "streaming": {

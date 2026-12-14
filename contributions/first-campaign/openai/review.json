@@ -1,15 +1,15 @@
 {
   "candidate": {
     "base": "b2c7dadc8706fb38c144fae6c4107a59dc516a3d",
-    "digest": "d10882177ebfc310fb4cf3087f1f1fc15030d8292cd35a29828840dc19e9b4e7"
+    "digest": "6f429c1ff2a33f9d2f76b3a5afd3f8f4edd77907c1503a12db5ece162c949602"
   },
   "reviewer": {
-    "reviewer": "Codex review agent",
-    "profile": "GPT-6"
+    "reviewer": "Independent automated evidence reviewer",
+    "profile": "Offline candidate replay and documentation audit"
   },
   "findings": [],
   "outcome": {
     "outcome": "accepted",
-    "reason": "Independently reviewed against the regenerated base 8f2b9034fd54de90d357212d7226ca11777330a4. The 25-change structural proposal materializes byte for byte to staging base b2c7dadc8706fb38c144fae6c4107a59dc516a3d. With the current ICR binary, the 30-change semantic proposal validates to the exact candidate digest d10882177ebfc310fb4cf3087f1f1fc15030d8292cd35a29828840dc19e9b4e7; the stored candidate verifies, its diff contains only intended knowledge establishments, and its materialized registry matches final-registry byte for byte and validates. All seven source digests match the captured Markdown files and all 45 evidence locators resolve. Responses, Chat Completions, and Decisions resolve with their documented URLs, routes and matching Norte wire families. Claims for model IDs, supported modalities, tool arguments, streaming semantics, and context/output limits are supported by the captured docs. Unknown model lifecycle and unsupported capabilities remain unasserted; there are no observations or live-behavior claims."
+    "reason": "Technical review only, not human authorization or permission to merge. Rebuilt the structural registry from 8f2b9034fd54de90d357212d7226ca11777330a4 and matched the staging registry byte for byte. Reintegrated 42 proposal changes (44 semantic differences) with CLI SHA-256 62548bdaa0573fce1d333a2b0fe3b8c3255599b43d008bdcab9de4d591911763; compared the candidate export and materialized registry byte for byte, verified the candidate and validated the dataset. All 9 captured Markdown hashes match; 66 references resolve to 30 distinct file and heading pairs, each unique within its file. Resolved Astra Responses, Astra Chat Completions and Luna Decisions as of 2026-12-14T06:55:00Z. The deployment checklist requires Responses for Astra tools; the Chat contract does not inherit the Terra argument example. Audio input is scoped to Responses; video tooling does not establish video input. Luna generation, including conditional Chat functions, is outside these contracts. Context and output limits are not a separate input ceiling. No claim of exhaustiveness, source authentication, entitlement or observed runtime behavior; zero observations and no live API calls."
   }
 }

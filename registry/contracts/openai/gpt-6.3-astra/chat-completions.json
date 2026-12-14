@@ -22,10 +22,68 @@
         },
         "execution": [
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/chat-completions-create/r20261214t002122225z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Endpoints"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Supported features"
+                }
+              }
+            ]
           },
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "stream"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "openai/chat-completions-create/r20261214t002122225z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "### Body Parameters"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Endpoints"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "## Supported features"
+                }
+              }
+            ]
           }
         ]
       }
@@ -121,24 +179,24 @@
     },
     "tools": {
       "calling": {
-        "state": "unknown"
+        "state": "established",
+        "value": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/deployment-checklist/r20261214t054840z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Choose a model for the workload"
+            }
+          }
+        ]
       },
       "parallel_calls": {
         "state": "unknown"
       },
       "arguments": {
-        "state": "established",
-        "value": "json_string",
-        "evidence": [
-          {
-            "kind": "source",
-            "revision": "openai/chat-completions-create/r20261214t002122225z",
-            "locator": {
-              "kind": "section",
-              "heading": "### Functions"
-            }
-          }
-        ]
+        "state": "unknown"
       }
     },
     "reasoning": {
@@ -182,18 +240,7 @@
         ]
       },
       "usage": {
-        "state": "established",
-        "value": "final_only",
-        "evidence": [
-          {
-            "kind": "source",
-            "revision": "openai/chat-completions-create/r20261214t002122225z",
-            "locator": {
-              "kind": "section",
-              "heading": "### Body Parameters"
-            }
-          }
-        ]
+        "state": "unknown"
       }
     },
     "limits": {

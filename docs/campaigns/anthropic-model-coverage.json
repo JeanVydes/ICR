@@ -1,0 +1,244 @@
+{
+  "classification": "documentation-only; external evidence ledger, not executable defaults",
+  "scope": "Anthropic direct Claude API; all cross-model relationships are directional, for this four-model set only. Absence of an extended cap is not entitlement.",
+  "models": [
+    {
+      "model": "claude-fable-5-2",
+      "standard_context_tokens": 1000000,
+      "standard_max_output_tokens": 128000,
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ],
+      "effort_default": "high",
+      "adaptive": "always_on",
+      "disable": "rejected",
+      "cache_min_tokens": 512,
+      "reads_other_models_thinking_within_this_set": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5",
+        "claude-haiku-5-5"
+      ],
+      "batch_300k_header": null,
+      "source_keys": [
+        "fable-5-2",
+        "thinking",
+        "batch",
+        "caching"
+      ]
+    },
+    {
+      "model": "claude-opus-5-5",
+      "standard_context_tokens": 1000000,
+      "standard_max_output_tokens": 128000,
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ],
+      "effort_default": "medium",
+      "adaptive": "always_on",
+      "disable": "rejected",
+      "cache_min_tokens": 512,
+      "reads_other_models_thinking_within_this_set": [
+        "claude-sonnet-5-5",
+        "claude-haiku-5-5"
+      ],
+      "batch_300k_header": "output-300k-2026-03-24",
+      "source_keys": [
+        "opus-5-5",
+        "thinking",
+        "batch",
+        "caching"
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "standard_context_tokens": 1000000,
+      "standard_max_output_tokens": 128000,
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ],
+      "effort_default": "high",
+      "adaptive": "default_on",
+      "disable": "rejected; between_tools at high or below suppresses up-front thinking only",
+      "cache_min_tokens": 512,
+      "reads_other_models_thinking_within_this_set": [
+        "claude-haiku-5-5"
+      ],
+      "batch_300k_header": "output-300k-2026-03-24",
+      "source_keys": [
+        "sonnet-5-5",
+        "thinking",
+        "batch",
+        "caching"
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "standard_context_tokens": 1000000,
+      "standard_max_output_tokens": 128000,
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ],
+      "effort_default": "medium",
+      "adaptive": "default_on",
+      "disable": "disabled at high or below only",
+      "cache_min_tokens": 512,
+      "reads_other_models_thinking_within_this_set": [],
+      "batch_300k_header": "output-300k-2026-03-24",
+      "source_keys": [
+        "haiku-5-5",
+        "thinking",
+        "batch",
+        "caching"
+      ]
+    }
+  ],
+  "sources": {
+    "fable-5-2": {
+      "url": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+      "sha256": "018e3a74d8c397a4169581d7ef42da153e45e2d6a52c7e4c9fbd0c3f88778562",
+      "retrieved_at": "2026-12-14T00:28:26Z",
+      "sections": [
+        "Capabilities",
+        "Good to know"
+      ]
+    },
+    "opus-5-5": {
+      "url": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+      "sha256": "bf3f1417f3b2d066394986670b644f5b175b0d6446e18dfbd63aea91bd564697",
+      "retrieved_at": "2026-12-14T00:28:26Z",
+      "sections": [
+        "Capabilities",
+        "Good to know"
+      ]
+    },
+    "sonnet-5-5": {
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+      "sha256": "3f47a8b73a5a4e2fa8df6aea25e43912a7d62e753f391bf7c687574cd40c94d7",
+      "retrieved_at": "2026-12-14T00:28:27Z",
+      "sections": [
+        "Capabilities",
+        "Good to know"
+      ]
+    },
+    "haiku-5-5": {
+      "url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+      "sha256": "c7d530f11e2a46bb88891e33b489358f95faa87c6c101a0e2992ae72d572a5bd",
+      "retrieved_at": "2026-12-14T00:28:27Z",
+      "sections": [
+        "Capabilities",
+        "Good to know"
+      ]
+    },
+    "structured-outputs": {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "sha256": "d178da20cefdd5f895f5a9ec855d8827d10ed382067b1c5fa2ae1e4c65ea282a",
+      "retrieved_at": "2026-12-14T00:26:52Z",
+      "sections": [
+        "Availability",
+        "Send it in output_config.format",
+        "JSON Schema limitations",
+        "Invalid outputs",
+        "Strict tool use",
+        "Feature compatibility",
+        "Explicit limits",
+        "Using both features together"
+      ]
+    },
+    "caching": {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "sha256": "9c1ef41bb2b3dc4f1f92ed2fc923beb168dd0b6319082110229e807dd6004800",
+      "retrieved_at": "2026-12-14T00:26:52Z",
+      "sections": [
+        "Cache limitations",
+        "Caching with thinking blocks",
+        "1-hour cache duration"
+      ]
+    },
+    "files": {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+      "sha256": "714c25bce9d7e5df91ea325e8995a3ae93589ad64826149a627bc78fb42a427c",
+      "retrieved_at": "2026-12-14T00:26:54Z",
+      "sections": [
+        "Availability",
+        "Migrate from files-api-2025-04-14",
+        "Downloading a file",
+        "Storage limits",
+        "Managing files",
+        "File lifecycle"
+      ]
+    },
+    "batch": {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "sha256": "01ab4c0b2b9eacabe5e60805cf6c978000b0b96105be153ffd7b62934fd5b294",
+      "retrieved_at": "2026-12-14T00:26:55Z",
+      "sections": [
+        "Extended output (beta)",
+        "Pricing"
+      ]
+    },
+    "thinking": {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+      "sha256": "e17cb4f2500b0a98b0fb3ca1add2090f1a64c220ecb90624dc9ec64b1b7b6331",
+      "retrieved_at": "2026-12-14T00:26:50Z",
+      "sections": [
+        "Turning thinking off",
+        "Output limits",
+        "Thinking encryption",
+        "Thinking block preservation by model",
+        "Configuring thinking",
+        "Preserved thinking",
+        "Preserving thinking blocks"
+      ]
+    }
+  },
+  "structured_outputs": {
+    "scope": "Claude API Messages, all four models, unary and streaming",
+    "request": "output_config.format.type=json_schema",
+    "applies_to": "direct output, not thinking or tool calls",
+    "independent_tool_parameter_constraint": "strict: true",
+    "incompatible": [
+      "citations",
+      "prefill"
+    ],
+    "validate_stop_reason_before_parsing": [
+      "refusal",
+      "max_tokens"
+    ],
+    "combined_request_limits": {
+      "strict_tools": 20,
+      "optional_parameters": 24,
+      "union_parameters": 16
+    },
+    "source_keys": [
+      "structured-outputs"
+    ]
+  },
+  "files": {
+    "scope": "Claude API, workspace-scoped and not a generation operation",
+    "header_required": false,
+    "legacy_response_shapes_if_header": "files-api-2025-04-14",
+    "maximum_per_file": "500 MB",
+    "storage_per_organization": "1 TB",
+    "lifetime": "until deletion or expiration",
+    "download": "downloadable=true only; uploaded files are not downloadable",
+    "source_keys": [
+      "files"
+    ]
+  }
+}

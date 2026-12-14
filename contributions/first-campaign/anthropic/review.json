@@ -1,0 +1,15 @@
+{
+  "candidate": {
+    "base": "d90f725f0998f1b21f208a1bf4317558b39127db",
+    "digest": "e1ad25b301b3674fdde71d940d027265a77ece957bd01d64b9a7c770390477ba"
+  },
+  "reviewer": {
+    "reviewer": "Independent automated evidence reviewer",
+    "profile": "Offline replay and semantic review"
+  },
+  "findings": [],
+  "outcome": {
+    "outcome": "accepted",
+    "reason": "Technical assessment only; no human authorization or permission to merge. Checked staging registry against structural output based on af694a3a786e2c637b6761918fb5f49531b8903d. Reintegrated the semantic proposal with CLI SHA-256 cafff67826a051a8838bf0b09a92180cbfe36e6ec5f957bb7fc00d2a898a9e38, verified the candidate, matched the export and materialized registry byte for byte and validated it. At query timestamp 2026-12-14T12:00:00Z checked selected operations in 12 resolutions, JSON Schema status and context limits on 4 generation pairs, and absence of generation data on other operations. The four model cards support standard 1M context and 128K output. Availability covers all Claude API Messages models for output_config.format JSON Schema with schema restrictions. Signed thinking blocks are returned intact for tool results; retention and control are not necessarily identical across models. Offline review of captured documentation, not source authentication, live behavior, entitlement or exhaustive coverage."
+  }
+}

@@ -7,36 +7,151 @@
       {
         "operation": "generation",
         "transport": {
-          "state": "unknown"
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "anthropic/docs/messages/r20261214t002649z",
+              "locator": {
+                "kind": "section",
+                "heading": "Messages"
+              }
+            }
+          ]
         },
         "execution": [
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "anthropic/docs/messages/r20261214t002649z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Messages"
+                }
+              }
+            ]
           },
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "stream"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "anthropic/docs/streaming/r20261214t002651z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Streaming messages"
+                }
+              }
+            ]
           }
         ]
       },
       {
         "operation": "count_tokens",
         "transport": {
-          "state": "unknown"
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "anthropic/docs/token-counting/r20261214t002653z",
+              "locator": {
+                "kind": "section",
+                "heading": "Count tokens in a Message"
+              }
+            }
+          ]
         },
         "execution": [
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "anthropic/docs/token-counting/r20261214t002653z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Count tokens in a Message"
+                }
+              }
+            ]
           }
         ]
       },
       {
         "operation": "batch",
         "transport": {
-          "state": "unknown"
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "anthropic/docs/batch/r20261214t002655z",
+              "locator": {
+                "kind": "section",
+                "heading": "Message Batches API"
+              }
+            }
+          ]
         },
         "execution": [
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "job",
+              "actions": [
+                "retrieve",
+                "list",
+                "cancel",
+                "results"
+              ]
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "anthropic/docs/batch/r20261214t002655z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Canceling a Message Batch"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "anthropic/docs/batch/r20261214t002655z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Listing all Message Batches"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "anthropic/docs/batch/r20261214t002655z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Retrieving batch results"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "anthropic/docs/batch/r20261214t002655z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Tracking your batch"
+                }
+              }
+            ]
           }
         ]
       }
@@ -53,15 +168,120 @@
   "generation": {
     "input": {
       "text": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/fable-5-2/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/haiku-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/opus-5-5/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/sonnet-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          }
+        ]
       },
       "image": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/fable-5-2/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/haiku-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/opus-5-5/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/sonnet-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          }
+        ]
       }
     },
     "output": {
       "text": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/fable-5-2/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/haiku-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/opus-5-5/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/sonnet-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          }
+        ]
       }
     },
     "structured_outputs": {
@@ -69,7 +289,58 @@
         "state": "unknown"
       },
       "json_schema": {
-        "state": "unknown"
+        "state": "established",
+        "value": "supported",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/structured-outputs/r20261214t002652z",
+            "locator": {
+              "kind": "section",
+              "heading": "Availability"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/structured-outputs/r20261214t002652z",
+            "locator": {
+              "kind": "section",
+              "heading": "Explicit limits"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/structured-outputs/r20261214t002652z",
+            "locator": {
+              "kind": "section",
+              "heading": "Feature compatibility"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/structured-outputs/r20261214t002652z",
+            "locator": {
+              "kind": "section",
+              "heading": "Invalid outputs"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/structured-outputs/r20261214t002652z",
+            "locator": {
+              "kind": "section",
+              "heading": "JSON Schema limitations"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/structured-outputs/r20261214t002652z",
+            "locator": {
+              "kind": "section",
+              "heading": "Send it in output_config.format"
+            }
+          }
+        ]
       },
       "strict_schema": {
         "state": "unknown"
@@ -77,21 +348,104 @@
     },
     "tools": {
       "calling": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/messages/r20261214t002649z",
+            "locator": {
+              "kind": "section",
+              "heading": "Messages"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/parallel-tools/r20261214t004035z",
+            "locator": {
+              "kind": "section",
+              "heading": "Execution semantics"
+            }
+          }
+        ]
       },
       "parallel_calls": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/parallel-tools/r20261214t004035z",
+            "locator": {
+              "kind": "section",
+              "heading": "Execution semantics"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/parallel-tools/r20261214t004035z",
+            "locator": {
+              "kind": "section",
+              "heading": "Maximizing parallel tool use"
+            }
+          }
+        ]
       },
       "arguments": {
-        "state": "unknown"
+        "state": "established",
+        "value": "json_object",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/messages/r20261214t002649z",
+            "locator": {
+              "kind": "section",
+              "heading": "Messages"
+            }
+          }
+        ]
       }
     },
     "reasoning": {
       "format": {
-        "state": "unknown"
+        "state": "established",
+        "value": {
+          "content_blocks": {
+            "block_type": "thinking"
+          }
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/thinking/r20261214t002650z",
+            "locator": {
+              "kind": "section",
+              "heading": "Reading thinking output"
+            }
+          }
+        ]
       },
       "replay": {
-        "state": "unknown"
+        "state": "established",
+        "value": "tool_call_turns",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/thinking/r20261214t002650z",
+            "locator": {
+              "kind": "section",
+              "heading": "Preserving thinking blocks"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/thinking/r20261214t002650z",
+            "locator": {
+              "kind": "section",
+              "heading": "Thinking block preservation by model"
+            }
+          }
+        ]
       },
       "control": {
         "state": "unknown"
@@ -99,21 +453,132 @@
     },
     "streaming": {
       "framing": {
-        "state": "unknown"
+        "state": "established",
+        "value": "sse",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/streaming/r20261214t002651z",
+            "locator": {
+              "kind": "section",
+              "heading": "Streaming messages"
+            }
+          }
+        ]
       },
       "termination": {
-        "state": "unknown"
+        "state": "established",
+        "value": "finish_event_required",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/streaming/r20261214t002651z",
+            "locator": {
+              "kind": "section",
+              "heading": "Event types"
+            }
+          }
+        ]
       },
       "usage": {
-        "state": "unknown"
+        "state": "established",
+        "value": "snapshot",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/streaming/r20261214t002651z",
+            "locator": {
+              "kind": "section",
+              "heading": "Event types"
+            }
+          }
+        ]
       }
     },
     "limits": {
       "context_window": {
-        "state": "unknown"
+        "state": "established",
+        "value": 1000000,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/fable-5-2/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/haiku-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/opus-5-5/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/sonnet-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          }
+        ]
       },
       "max_output_tokens": {
-        "state": "unknown"
+        "state": "established",
+        "value": 128000,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/fable-5-2/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/haiku-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/opus-5-5/r20261214t002826z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/sonnet-5-5/r20261214t002827z",
+            "locator": {
+              "kind": "section",
+              "heading": "Capabilities"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "anthropic/docs/thinking/r20261214t002650z",
+            "locator": {
+              "kind": "section",
+              "heading": "Output limits"
+            }
+          }
+        ]
       }
     }
   },

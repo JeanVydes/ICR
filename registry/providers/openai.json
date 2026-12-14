@@ -1,0 +1,19 @@
+{
+  "id": "openai",
+  "name": "OpenAI",
+  "website": "https://openai.com/",
+  "documentation": {
+    "sources": [
+      "openai/api-overview",
+      "openai/model-gpt-6.3-astra",
+      "openai/model-gpt-6-luna",
+      "openai/responses-create",
+      "openai/chat-completions-create",
+      "openai/decisions-create",
+      "openai/responses-streaming-guide"
+    ]
+  },
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

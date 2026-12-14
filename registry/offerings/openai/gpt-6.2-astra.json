@@ -1,0 +1,22 @@
+{
+  "id": "openai/gpt-6.2-astra",
+  "provider": "openai",
+  "model": {
+    "state": "unknown"
+  },
+  "bindings": [
+    {
+      "surface": "openai/responses",
+      "model_id": "gpt-6.2-astra",
+      "contract": "openai/gpt-6.2-astra/responses"
+    },
+    {
+      "surface": "openai/chat-completions",
+      "model_id": "gpt-6.2-astra",
+      "contract": "openai/gpt-6.2-astra/chat-completions"
+    }
+  ],
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

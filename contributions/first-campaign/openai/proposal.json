@@ -1,0 +1,1957 @@
+{
+  "schema_version": "1",
+  "id": "openai/campaign-audit-v3-structure-0fb7d9fe9765",
+  "base": "0fb7d9fe976530553bc92a1a9d646eb903ec69a9",
+  "origin": {
+    "kind": "contributor",
+    "contributor": "ICR openai campaign"
+  },
+  "created_at": "2026-12-14T07:53:44Z",
+  "changes": [
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "openai/api-overview"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/api-overview",
+          "publisher": {
+            "name": "OpenAI",
+            "url": "https://openai.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://developers.openai.com/api/reference/overview.md"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "openai/model-gpt-6.3-astra"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/model-gpt-6.3-astra",
+          "publisher": {
+            "name": "OpenAI",
+            "url": "https://openai.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "openai/model-gpt-6-luna"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/model-gpt-6-luna",
+          "publisher": {
+            "name": "OpenAI",
+            "url": "https://openai.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://developers.openai.com/api/docs/models/gpt-6-luna.md"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "openai/responses-create"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/responses-create",
+          "publisher": {
+            "name": "OpenAI",
+            "url": "https://openai.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://developers.openai.com/api/reference/resources/responses/methods/create.md"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "openai/chat-completions-create"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/chat-completions-create",
+          "publisher": {
+            "name": "OpenAI",
+            "url": "https://openai.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create.md"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "openai/decisions-create"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/decisions-create",
+          "publisher": {
+            "name": "OpenAI",
+            "url": "https://openai.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://developers.openai.com/api/reference/resources/decisions/methods/create.md"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "openai/responses-streaming-guide"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/responses-streaming-guide",
+          "publisher": {
+            "name": "OpenAI",
+            "url": "https://openai.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://developers.openai.com/api/docs/guides/streaming-responses.md"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "openai/api-overview/r20261214t002121423z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/api-overview/r20261214t002121423z",
+          "source": "openai/api-overview",
+          "retrieved_at": "2026-12-14T00:21:21.423Z",
+          "digest": "a7d89ced9f4c13de148756e9fece862221067fd83ea0eb57a8a5e24e5358e318",
+          "effective_url": "https://developers.openai.com/api/reference/overview.md"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "openai/model-gpt-6.3-astra/r20261214t002121419z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/model-gpt-6.3-astra/r20261214t002121419z",
+          "source": "openai/model-gpt-6.3-astra",
+          "retrieved_at": "2026-12-14T00:21:21.419Z",
+          "digest": "7589e60720ede6414e2bd41992c65ad3dcaffd1eb187bd08d5818e5c9ae832eb",
+          "effective_url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "openai/model-gpt-6-luna/r20261214t002121839z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/model-gpt-6-luna/r20261214t002121839z",
+          "source": "openai/model-gpt-6-luna",
+          "retrieved_at": "2026-12-14T00:21:21.839Z",
+          "digest": "1d7c38089bc23937df0393a39c23b5d4a0a0d3005d414faca6387246d6b1bd38",
+          "effective_url": "https://developers.openai.com/api/docs/models/gpt-6-luna.md"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "openai/responses-create/r20261214t002122134z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/responses-create/r20261214t002122134z",
+          "source": "openai/responses-create",
+          "retrieved_at": "2026-12-14T00:21:22.134Z",
+          "digest": "619cbd9ff7a8f7e9baec894e14ab6c2e26e89840c911131a023b39a6b25fca0e",
+          "effective_url": "https://developers.openai.com/api/reference/resources/responses/methods/create.md"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "openai/chat-completions-create/r20261214t002122225z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/chat-completions-create/r20261214t002122225z",
+          "source": "openai/chat-completions-create",
+          "retrieved_at": "2026-12-14T00:21:22.225Z",
+          "digest": "bccf5cc46c6c661c1582ca0667f8e4189d06b34831e6df6213f3f463196477aa",
+          "effective_url": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create.md"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "openai/decisions-create/r20261214t002122591z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/decisions-create/r20261214t002122591z",
+          "source": "openai/decisions-create",
+          "retrieved_at": "2026-12-14T00:21:22.591Z",
+          "digest": "a278dbbb3f26f7a80769f588527787f511d9b76e4b21052841d01084b170a8a4",
+          "effective_url": "https://developers.openai.com/api/reference/resources/decisions/methods/create.md"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "openai/responses-streaming-guide/r20261214t002122578z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/responses-streaming-guide/r20261214t002122578z",
+          "source": "openai/responses-streaming-guide",
+          "retrieved_at": "2026-12-14T00:21:22.578Z",
+          "digest": "4db46922c617d270961575675cef78b23cb34b28fd2dd3704d3dda8d04eb43b1",
+          "effective_url": "https://developers.openai.com/api/docs/guides/streaming-responses.md"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "provider",
+          "id": "openai"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai",
+          "name": "OpenAI",
+          "website": "https://openai.com",
+          "documentation": {
+            "sources": [
+              "openai/api-overview",
+              "openai/model-gpt-6.3-astra",
+              "openai/model-gpt-6-luna",
+              "openai/responses-create",
+              "openai/chat-completions-create",
+              "openai/decisions-create",
+              "openai/responses-streaming-guide"
+            ]
+          },
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "openai/gpt-6.3-astra"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "key": "openai/gpt-6.3-astra",
+          "name": "GPT-6.3 Astra",
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "openai/gpt-6-luna"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "key": "openai/gpt-6-luna",
+          "name": "GPT-6 Luna",
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "openai/responses"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/responses",
+          "provider": "openai",
+          "wire": "openai.responses",
+          "base_url": {
+            "state": "unknown"
+          },
+          "routes": {
+            "inference": {
+              "state": "unknown"
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "openai/chat-completions"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/chat-completions",
+          "provider": "openai",
+          "wire": "openai.chat",
+          "base_url": {
+            "state": "unknown"
+          },
+          "routes": {
+            "inference": {
+              "state": "unknown"
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "openai/decisions"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/decisions",
+          "provider": "openai",
+          "wire": "openai.decisions",
+          "base_url": {
+            "state": "unknown"
+          },
+          "routes": {
+            "decision": {
+              "state": "unknown"
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "openai/gpt-6.3-astra/responses"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/gpt-6.3-astra/responses",
+          "surface": "openai/responses",
+          "wire": {
+            "family": "openai.responses",
+            "operations": [
+              {
+                "operation": "generation",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  },
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "facts": {
+                  "cache_writes": {
+                    "state": "unknown"
+                  },
+                  "prompt_cache_key": {
+                    "state": "unknown"
+                  },
+                  "input_tokens": {
+                    "state": "unknown"
+                  },
+                  "schema_placement": {
+                    "state": "unknown"
+                  },
+                  "reasoning_disabled": {
+                    "state": "unknown"
+                  },
+                  "reasoning_efforts": {
+                    "state": "unknown"
+                  },
+                  "persistent_requires_omitted_effort": {
+                    "state": "unknown"
+                  },
+                  "stored_response_id": {
+                    "state": "unknown"
+                  },
+                  "stateless_encrypted_items": {
+                    "state": "unknown"
+                  },
+                  "incompatible": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "generation"
+          ],
+          "generation": {
+            "input": {
+              "text": {
+                "state": "unknown"
+              },
+              "image": {
+                "state": "unknown"
+              },
+              "audio": {
+                "state": "unknown"
+              }
+            },
+            "output": {
+              "text": {
+                "state": "unknown"
+              }
+            },
+            "tools": {
+              "calling": {
+                "state": "unknown"
+              },
+              "parallel_calls": {
+                "state": "unknown"
+              },
+              "arguments": {
+                "state": "unknown"
+              }
+            },
+            "reasoning": {
+              "format": {
+                "state": "unknown"
+              },
+              "replay": {
+                "state": "unknown"
+              },
+              "control": {
+                "state": "unknown"
+              }
+            },
+            "streaming": {
+              "framing": {
+                "state": "unknown"
+              },
+              "termination": {
+                "state": "unknown"
+              },
+              "usage": {
+                "state": "unknown"
+              }
+            },
+            "limits": {
+              "context_window": {
+                "state": "unknown"
+              },
+              "max_output_tokens": {
+                "state": "unknown"
+              }
+            },
+            "structured_outputs": {
+              "json_object": {
+                "state": "unknown"
+              },
+              "json_schema": {
+                "state": "unknown"
+              },
+              "strict_schema": {
+                "state": "unknown"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "openai/gpt-6.3-astra/chat-completions"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/gpt-6.3-astra/chat-completions",
+          "surface": "openai/chat-completions",
+          "wire": {
+            "family": "openai.chat",
+            "operations": [
+              {
+                "operation": "generation",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  },
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "facts": {
+                  "cache_writes": {
+                    "state": "unknown"
+                  },
+                  "prompt_cache_key": {
+                    "state": "unknown"
+                  },
+                  "input_tokens": {
+                    "state": "unknown"
+                  },
+                  "schema_placement": {
+                    "state": "unknown"
+                  },
+                  "stream_usage": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "generation"
+          ],
+          "generation": {
+            "input": {
+              "text": {
+                "state": "unknown"
+              },
+              "image": {
+                "state": "unknown"
+              },
+              "audio": {
+                "state": "unknown"
+              }
+            },
+            "output": {
+              "text": {
+                "state": "unknown"
+              }
+            },
+            "tools": {
+              "calling": {
+                "state": "unknown"
+              },
+              "parallel_calls": {
+                "state": "unknown"
+              },
+              "arguments": {
+                "state": "unknown"
+              }
+            },
+            "reasoning": {
+              "format": {
+                "state": "unknown"
+              },
+              "replay": {
+                "state": "unknown"
+              },
+              "control": {
+                "state": "unknown"
+              }
+            },
+            "streaming": {
+              "framing": {
+                "state": "unknown"
+              },
+              "termination": {
+                "state": "unknown"
+              },
+              "usage": {
+                "state": "unknown"
+              }
+            },
+            "limits": {
+              "context_window": {
+                "state": "unknown"
+              },
+              "max_output_tokens": {
+                "state": "unknown"
+              }
+            },
+            "structured_outputs": {
+              "json_object": {
+                "state": "unknown"
+              },
+              "json_schema": {
+                "state": "unknown"
+              },
+              "strict_schema": {
+                "state": "unknown"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "openai/gpt-6-luna/decisions"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/gpt-6-luna/decisions",
+          "surface": "openai/decisions",
+          "wire": {
+            "family": "openai.decisions",
+            "operations": [
+              {
+                "operation": "decision",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "facts": {
+                  "cache_writes": {
+                    "state": "unknown"
+                  },
+                  "prompt_cache_key": {
+                    "state": "unknown"
+                  },
+                  "decision_questions": {
+                    "state": "unknown"
+                  },
+                  "decision_options": {
+                    "state": "unknown"
+                  },
+                  "decision_kinds": {
+                    "state": "unknown"
+                  },
+                  "tool_output_requires_call_id": {
+                    "state": "unknown"
+                  },
+                  "image_file_ids": {
+                    "state": "unknown"
+                  },
+                  "refusal_answer": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "decision"
+          ]
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "openai/gpt-6.3-astra"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/gpt-6.3-astra",
+          "provider": "openai",
+          "model": {
+            "state": "unknown"
+          },
+          "bindings": [
+            {
+              "surface": "openai/responses",
+              "model_id": "gpt-6.3-astra",
+              "contract": "openai/gpt-6.3-astra/responses"
+            },
+            {
+              "surface": "openai/chat-completions",
+              "model_id": "gpt-6.3-astra",
+              "contract": "openai/gpt-6.3-astra/chat-completions"
+            }
+          ],
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "openai/gpt-6-luna"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/gpt-6-luna",
+          "provider": "openai",
+          "model": {
+            "state": "unknown"
+          },
+          "bindings": [
+            {
+              "surface": "openai/decisions",
+              "model_id": "gpt-6-luna",
+              "contract": "openai/gpt-6-luna/decisions"
+            },
+            {
+              "surface": "openai/responses",
+              "model_id": "gpt-6-luna",
+              "contract": "openai/gpt-6-luna/responses"
+            },
+            {
+              "surface": "openai/chat-completions",
+              "model_id": "gpt-6-luna",
+              "contract": "openai/gpt-6-luna/chat-completions"
+            }
+          ],
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "openai/gpt-6-luna/responses"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/gpt-6-luna/responses",
+          "surface": "openai/responses",
+          "wire": {
+            "family": "openai.responses",
+            "operations": [
+              {
+                "operation": "generation",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  },
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "facts": {
+                  "cache_writes": {
+                    "state": "unknown"
+                  },
+                  "prompt_cache_key": {
+                    "state": "unknown"
+                  },
+                  "input_tokens": {
+                    "state": "unknown"
+                  },
+                  "schema_placement": {
+                    "state": "unknown"
+                  },
+                  "reasoning_disabled": {
+                    "state": "unknown"
+                  },
+                  "reasoning_efforts": {
+                    "state": "unknown"
+                  },
+                  "default_effort": {
+                    "state": "unknown"
+                  },
+                  "stored_response_id": {
+                    "state": "unknown"
+                  },
+                  "stateless_encrypted_items": {
+                    "state": "unknown"
+                  },
+                  "incompatible": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "generation"
+          ],
+          "generation": {
+            "input": {
+              "text": {
+                "state": "unknown"
+              },
+              "image": {
+                "state": "unknown"
+              },
+              "audio": {
+                "state": "unknown"
+              }
+            },
+            "output": {
+              "text": {
+                "state": "unknown"
+              }
+            },
+            "tools": {
+              "calling": {
+                "state": "unknown"
+              },
+              "parallel_calls": {
+                "state": "unknown"
+              },
+              "arguments": {
+                "state": "unknown"
+              }
+            },
+            "reasoning": {
+              "format": {
+                "state": "unknown"
+              },
+              "replay": {
+                "state": "unknown"
+              },
+              "control": {
+                "state": "unknown"
+              }
+            },
+            "streaming": {
+              "framing": {
+                "state": "unknown"
+              },
+              "termination": {
+                "state": "unknown"
+              },
+              "usage": {
+                "state": "unknown"
+              }
+            },
+            "limits": {
+              "context_window": {
+                "state": "unknown"
+              },
+              "max_output_tokens": {
+                "state": "unknown"
+              }
+            },
+            "structured_outputs": {
+              "json_object": {
+                "state": "unknown"
+              },
+              "json_schema": {
+                "state": "unknown"
+              },
+              "strict_schema": {
+                "state": "unknown"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "openai/gpt-6-luna/chat-completions"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/gpt-6-luna/chat-completions",
+          "surface": "openai/chat-completions",
+          "wire": {
+            "family": "openai.chat",
+            "operations": [
+              {
+                "operation": "generation",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  },
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "facts": {
+                  "cache_writes": {
+                    "state": "unknown"
+                  },
+                  "prompt_cache_key": {
+                    "state": "unknown"
+                  },
+                  "input_tokens": {
+                    "state": "unknown"
+                  },
+                  "schema_placement": {
+                    "state": "unknown"
+                  },
+                  "stream_usage": {
+                    "state": "unknown"
+                  },
+                  "reasoning_disabled": {
+                    "state": "unknown"
+                  },
+                  "function_requirement": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "generation"
+          ],
+          "generation": {
+            "input": {
+              "text": {
+                "state": "unknown"
+              },
+              "image": {
+                "state": "unknown"
+              },
+              "audio": {
+                "state": "unknown"
+              }
+            },
+            "output": {
+              "text": {
+                "state": "unknown"
+              }
+            },
+            "tools": {
+              "calling": {
+                "state": "unknown"
+              },
+              "parallel_calls": {
+                "state": "unknown"
+              },
+              "arguments": {
+                "state": "unknown"
+              }
+            },
+            "reasoning": {
+              "format": {
+                "state": "unknown"
+              },
+              "replay": {
+                "state": "unknown"
+              },
+              "control": {
+                "state": "unknown"
+              }
+            },
+            "streaming": {
+              "framing": {
+                "state": "unknown"
+              },
+              "termination": {
+                "state": "unknown"
+              },
+              "usage": {
+                "state": "unknown"
+              }
+            },
+            "limits": {
+              "context_window": {
+                "state": "unknown"
+              },
+              "max_output_tokens": {
+                "state": "unknown"
+              }
+            },
+            "structured_outputs": {
+              "json_object": {
+                "state": "unknown"
+              },
+              "json_schema": {
+                "state": "unknown"
+              },
+              "strict_schema": {
+                "state": "unknown"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "openai/model-gpt-6.2-astra"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/model-gpt-6.2-astra",
+          "publisher": {
+            "name": "OpenAI",
+            "url": "https://openai.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "openai/model-gpt-6.2-astra/r20261214t054848z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/model-gpt-6.2-astra/r20261214t054848z",
+          "source": "openai/model-gpt-6.2-astra",
+          "retrieved_at": "2026-12-14T05:48:48.229486Z",
+          "digest": "3b79c233f90e68c83f233c9c0ea2f3f5f7cbabcdcdb0142ad1622ab44850ac27",
+          "effective_url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "openai/gpt-6.2-astra"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "key": "openai/gpt-6.2-astra",
+          "name": "GPT-6.2 Astra",
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "openai/gpt-6.2-astra/responses"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/gpt-6.2-astra/responses",
+          "surface": "openai/responses",
+          "wire": {
+            "family": "openai.responses",
+            "operations": [
+              {
+                "operation": "generation",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  },
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "facts": {
+                  "cache_writes": {
+                    "state": "unknown"
+                  },
+                  "prompt_cache_key": {
+                    "state": "unknown"
+                  },
+                  "input_tokens": {
+                    "state": "unknown"
+                  },
+                  "schema_placement": {
+                    "state": "unknown"
+                  },
+                  "reasoning_disabled": {
+                    "state": "unknown"
+                  },
+                  "reasoning_efforts": {
+                    "state": "unknown"
+                  },
+                  "stored_response_id": {
+                    "state": "unknown"
+                  },
+                  "stateless_encrypted_items": {
+                    "state": "unknown"
+                  },
+                  "incompatible": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "generation"
+          ],
+          "generation": {
+            "input": {
+              "text": {
+                "state": "unknown"
+              },
+              "image": {
+                "state": "unknown"
+              },
+              "audio": {
+                "state": "unknown"
+              }
+            },
+            "output": {
+              "text": {
+                "state": "unknown"
+              }
+            },
+            "tools": {
+              "calling": {
+                "state": "unknown"
+              },
+              "parallel_calls": {
+                "state": "unknown"
+              },
+              "arguments": {
+                "state": "unknown"
+              }
+            },
+            "reasoning": {
+              "format": {
+                "state": "unknown"
+              },
+              "replay": {
+                "state": "unknown"
+              },
+              "control": {
+                "state": "unknown"
+              }
+            },
+            "streaming": {
+              "framing": {
+                "state": "unknown"
+              },
+              "termination": {
+                "state": "unknown"
+              },
+              "usage": {
+                "state": "unknown"
+              }
+            },
+            "limits": {
+              "context_window": {
+                "state": "unknown"
+              },
+              "max_output_tokens": {
+                "state": "unknown"
+              }
+            },
+            "structured_outputs": {
+              "json_object": {
+                "state": "unknown"
+              },
+              "json_schema": {
+                "state": "unknown"
+              },
+              "strict_schema": {
+                "state": "unknown"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "openai/gpt-6.2-astra/chat-completions"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/gpt-6.2-astra/chat-completions",
+          "surface": "openai/chat-completions",
+          "wire": {
+            "family": "openai.chat",
+            "operations": [
+              {
+                "operation": "generation",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  },
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "facts": {
+                  "cache_writes": {
+                    "state": "unknown"
+                  },
+                  "prompt_cache_key": {
+                    "state": "unknown"
+                  },
+                  "input_tokens": {
+                    "state": "unknown"
+                  },
+                  "schema_placement": {
+                    "state": "unknown"
+                  },
+                  "stream_usage": {
+                    "state": "unknown"
+                  },
+                  "reasoning_disabled": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "generation"
+          ],
+          "generation": {
+            "input": {
+              "text": {
+                "state": "unknown"
+              },
+              "image": {
+                "state": "unknown"
+              },
+              "audio": {
+                "state": "unknown"
+              }
+            },
+            "output": {
+              "text": {
+                "state": "unknown"
+              }
+            },
+            "tools": {
+              "calling": {
+                "state": "unknown"
+              },
+              "parallel_calls": {
+                "state": "unknown"
+              },
+              "arguments": {
+                "state": "unknown"
+              }
+            },
+            "reasoning": {
+              "format": {
+                "state": "unknown"
+              },
+              "replay": {
+                "state": "unknown"
+              },
+              "control": {
+                "state": "unknown"
+              }
+            },
+            "streaming": {
+              "framing": {
+                "state": "unknown"
+              },
+              "termination": {
+                "state": "unknown"
+              },
+              "usage": {
+                "state": "unknown"
+              }
+            },
+            "limits": {
+              "context_window": {
+                "state": "unknown"
+              },
+              "max_output_tokens": {
+                "state": "unknown"
+              }
+            },
+            "structured_outputs": {
+              "json_object": {
+                "state": "unknown"
+              },
+              "json_schema": {
+                "state": "unknown"
+              },
+              "strict_schema": {
+                "state": "unknown"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "openai/gpt-6.2-astra"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/gpt-6.2-astra",
+          "provider": "openai",
+          "model": {
+            "state": "unknown"
+          },
+          "bindings": [
+            {
+              "surface": "openai/responses",
+              "model_id": "gpt-6.2-astra",
+              "contract": "openai/gpt-6.2-astra/responses"
+            },
+            {
+              "surface": "openai/chat-completions",
+              "model_id": "gpt-6.2-astra",
+              "contract": "openai/gpt-6.2-astra/chat-completions"
+            }
+          ],
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "openai/model-gpt-6.2-sol"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/model-gpt-6.2-sol",
+          "publisher": {
+            "name": "OpenAI",
+            "url": "https://openai.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "openai/model-gpt-6.2-sol/r20261214t054847z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/model-gpt-6.2-sol/r20261214t054847z",
+          "source": "openai/model-gpt-6.2-sol",
+          "retrieved_at": "2026-12-14T05:48:47.172122Z",
+          "digest": "87b8bcf6b6101aa7ecfec07198d26ddb70dd7d238fe95ca31e36e3de51fccdd0",
+          "effective_url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "openai/gpt-6.2-sol"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "key": "openai/gpt-6.2-sol",
+          "name": "GPT-6.2 Sol",
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "openai/gpt-6.2-sol/responses"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/gpt-6.2-sol/responses",
+          "surface": "openai/responses",
+          "wire": {
+            "family": "openai.responses",
+            "operations": [
+              {
+                "operation": "generation",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  },
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "facts": {
+                  "cache_writes": {
+                    "state": "unknown"
+                  },
+                  "prompt_cache_key": {
+                    "state": "unknown"
+                  },
+                  "input_tokens": {
+                    "state": "unknown"
+                  },
+                  "schema_placement": {
+                    "state": "unknown"
+                  },
+                  "reasoning_disabled": {
+                    "state": "unknown"
+                  },
+                  "reasoning_efforts": {
+                    "state": "unknown"
+                  },
+                  "stored_response_id": {
+                    "state": "unknown"
+                  },
+                  "stateless_encrypted_items": {
+                    "state": "unknown"
+                  },
+                  "incompatible": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "generation"
+          ],
+          "generation": {
+            "input": {
+              "text": {
+                "state": "unknown"
+              },
+              "image": {
+                "state": "unknown"
+              },
+              "audio": {
+                "state": "unknown"
+              }
+            },
+            "output": {
+              "text": {
+                "state": "unknown"
+              }
+            },
+            "tools": {
+              "calling": {
+                "state": "unknown"
+              },
+              "parallel_calls": {
+                "state": "unknown"
+              },
+              "arguments": {
+                "state": "unknown"
+              }
+            },
+            "reasoning": {
+              "format": {
+                "state": "unknown"
+              },
+              "replay": {
+                "state": "unknown"
+              },
+              "control": {
+                "state": "unknown"
+              }
+            },
+            "streaming": {
+              "framing": {
+                "state": "unknown"
+              },
+              "termination": {
+                "state": "unknown"
+              },
+              "usage": {
+                "state": "unknown"
+              }
+            },
+            "limits": {
+              "context_window": {
+                "state": "unknown"
+              },
+              "max_output_tokens": {
+                "state": "unknown"
+              }
+            },
+            "structured_outputs": {
+              "json_object": {
+                "state": "unknown"
+              },
+              "json_schema": {
+                "state": "unknown"
+              },
+              "strict_schema": {
+                "state": "unknown"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "openai/gpt-6.2-sol/chat-completions"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/gpt-6.2-sol/chat-completions",
+          "surface": "openai/chat-completions",
+          "wire": {
+            "family": "openai.chat",
+            "operations": [
+              {
+                "operation": "generation",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  },
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "facts": {
+                  "cache_writes": {
+                    "state": "unknown"
+                  },
+                  "prompt_cache_key": {
+                    "state": "unknown"
+                  },
+                  "input_tokens": {
+                    "state": "unknown"
+                  },
+                  "schema_placement": {
+                    "state": "unknown"
+                  },
+                  "stream_usage": {
+                    "state": "unknown"
+                  },
+                  "reasoning_disabled": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "generation"
+          ],
+          "generation": {
+            "input": {
+              "text": {
+                "state": "unknown"
+              },
+              "image": {
+                "state": "unknown"
+              },
+              "audio": {
+                "state": "unknown"
+              }
+            },
+            "output": {
+              "text": {
+                "state": "unknown"
+              }
+            },
+            "tools": {
+              "calling": {
+                "state": "unknown"
+              },
+              "parallel_calls": {
+                "state": "unknown"
+              },
+              "arguments": {
+                "state": "unknown"
+              }
+            },
+            "reasoning": {
+              "format": {
+                "state": "unknown"
+              },
+              "replay": {
+                "state": "unknown"
+              },
+              "control": {
+                "state": "unknown"
+              }
+            },
+            "streaming": {
+              "framing": {
+                "state": "unknown"
+              },
+              "termination": {
+                "state": "unknown"
+              },
+              "usage": {
+                "state": "unknown"
+              }
+            },
+            "limits": {
+              "context_window": {
+                "state": "unknown"
+              },
+              "max_output_tokens": {
+                "state": "unknown"
+              }
+            },
+            "structured_outputs": {
+              "json_object": {
+                "state": "unknown"
+              },
+              "json_schema": {
+                "state": "unknown"
+              },
+              "strict_schema": {
+                "state": "unknown"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "openai/gpt-6.2-sol"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "openai/gpt-6.2-sol",
+          "provider": "openai",
+          "model": {
+            "state": "unknown"
+          },
+          "bindings": [
+            {
+              "surface": "openai/responses",
+              "model_id": "gpt-6.2-sol",
+              "contract": "openai/gpt-6.2-sol/responses"
+            },
+            {
+              "surface": "openai/chat-completions",
+              "model_id": "gpt-6.2-sol",
+              "contract": "openai/gpt-6.2-sol/chat-completions"
+            }
+          ],
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    }
+  ]
+}

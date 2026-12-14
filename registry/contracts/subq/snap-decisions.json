@@ -1,0 +1,29 @@
+{
+  "id": "subq/snap-decisions",
+  "surface": "subq/systemone-decisions",
+  "wire": {
+    "family": "systemone.decisions",
+    "operations": [
+      {
+        "operation": "decision",
+        "transport": {
+          "state": "unknown"
+        },
+        "execution": [
+          {
+            "state": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  "operations": [
+    "decision"
+  ],
+  "applicability": {
+    "validity": {}
+  },
+  "quirks": {
+    "assertions": []
+  }
+}

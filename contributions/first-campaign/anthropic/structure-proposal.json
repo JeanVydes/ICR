@@ -1,0 +1,1677 @@
+{
+  "schema_version": "1",
+  "id": "anthropic/campaign-audit-v3-structure-0fb7d9fe9765",
+  "base": "0fb7d9fe976530553bc92a1a9d646eb903ec69a9",
+  "origin": {
+    "kind": "contributor",
+    "contributor": "ICR anthropic campaign"
+  },
+  "created_at": "2026-12-14T07:53:44Z",
+  "changes": [
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "anthropic/docs/api-overview"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/api-overview",
+          "publisher": {
+            "name": "Anthropic",
+            "url": "https://www.anthropic.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://platform.claude.com/docs/en/api/overview"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "anthropic/docs/models"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/models",
+          "publisher": {
+            "name": "Anthropic",
+            "url": "https://www.anthropic.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://platform.claude.com/docs/en/models/overview"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "anthropic/docs/fable-5-2"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/fable-5-2",
+          "publisher": {
+            "name": "Anthropic",
+            "url": "https://www.anthropic.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://platform.claude.com/docs/en/models/fable-5-2/overview"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "anthropic/docs/opus-5-5"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/opus-5-5",
+          "publisher": {
+            "name": "Anthropic",
+            "url": "https://www.anthropic.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://platform.claude.com/docs/en/models/opus-5-5/overview"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "anthropic/docs/sonnet-5-5"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/sonnet-5-5",
+          "publisher": {
+            "name": "Anthropic",
+            "url": "https://www.anthropic.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "anthropic/docs/haiku-5-5"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/haiku-5-5",
+          "publisher": {
+            "name": "Anthropic",
+            "url": "https://www.anthropic.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "anthropic/docs/messages"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/messages",
+          "publisher": {
+            "name": "Anthropic",
+            "url": "https://www.anthropic.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://platform.claude.com/docs/en/api/messages"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "anthropic/docs/thinking"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/thinking",
+          "publisher": {
+            "name": "Anthropic",
+            "url": "https://www.anthropic.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://platform.claude.com/docs/en/build-with-claude/thinking"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "anthropic/docs/streaming"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/streaming",
+          "publisher": {
+            "name": "Anthropic",
+            "url": "https://www.anthropic.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://platform.claude.com/docs/en/build-with-claude/streaming"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "anthropic/docs/batch"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/batch",
+          "publisher": {
+            "name": "Anthropic",
+            "url": "https://www.anthropic.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "anthropic/docs/token-counting"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/token-counting",
+          "publisher": {
+            "name": "Anthropic",
+            "url": "https://www.anthropic.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "anthropic/docs/api-overview/r20261214t002825z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/api-overview/r20261214t002825z",
+          "source": "anthropic/docs/api-overview",
+          "retrieved_at": "2026-12-14T00:28:25Z",
+          "digest": "10dba4a2b7b83b00d800836f2de6a0436205c79342bd62f48cc630b484748e7c",
+          "effective_url": "https://platform.claude.com/docs/en/api/overview"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "anthropic/docs/models/r20261214t002649z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/models/r20261214t002649z",
+          "source": "anthropic/docs/models",
+          "retrieved_at": "2026-12-14T00:26:49Z",
+          "digest": "49721e915d43daa6795a13b3f62137514e41a80961199ce9cfa4d58e41e86c38",
+          "effective_url": "https://platform.claude.com/docs/en/models/overview"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "anthropic/docs/fable-5-2/r20261214t002826z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/fable-5-2/r20261214t002826z",
+          "source": "anthropic/docs/fable-5-2",
+          "retrieved_at": "2026-12-14T00:28:26Z",
+          "digest": "018e3a74d8c397a4169581d7ef42da153e45e2d6a52c7e4c9fbd0c3f88778562",
+          "effective_url": "https://platform.claude.com/docs/en/models/fable-5-2/overview"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "anthropic/docs/opus-5-5/r20261214t002826z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/opus-5-5/r20261214t002826z",
+          "source": "anthropic/docs/opus-5-5",
+          "retrieved_at": "2026-12-14T00:28:26Z",
+          "digest": "bf3f1417f3b2d066394986670b644f5b175b0d6446e18dfbd63aea91bd564697",
+          "effective_url": "https://platform.claude.com/docs/en/models/opus-5-5/overview"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "anthropic/docs/sonnet-5-5/r20261214t002827z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/sonnet-5-5/r20261214t002827z",
+          "source": "anthropic/docs/sonnet-5-5",
+          "retrieved_at": "2026-12-14T00:28:27Z",
+          "digest": "3f47a8b73a5a4e2fa8df6aea25e43912a7d62e753f391bf7c687574cd40c94d7",
+          "effective_url": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "anthropic/docs/haiku-5-5/r20261214t002827z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/haiku-5-5/r20261214t002827z",
+          "source": "anthropic/docs/haiku-5-5",
+          "retrieved_at": "2026-12-14T00:28:27Z",
+          "digest": "c7d530f11e2a46bb88891e33b489358f95faa87c6c101a0e2992ae72d572a5bd",
+          "effective_url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "anthropic/docs/messages/r20261214t002649z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/messages/r20261214t002649z",
+          "source": "anthropic/docs/messages",
+          "retrieved_at": "2026-12-14T00:26:49Z",
+          "digest": "84dc7c142a449ee55e200ee8a9e46e71c42ad0428bf592f53a5bed6106d8ab02",
+          "effective_url": "https://platform.claude.com/docs/en/api/messages"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "anthropic/docs/thinking/r20261214t002650z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/thinking/r20261214t002650z",
+          "source": "anthropic/docs/thinking",
+          "retrieved_at": "2026-12-14T00:26:50Z",
+          "digest": "e17cb4f2500b0a98b0fb3ca1add2090f1a64c220ecb90624dc9ec64b1b7b6331",
+          "effective_url": "https://platform.claude.com/docs/en/build-with-claude/thinking"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "anthropic/docs/streaming/r20261214t002651z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/streaming/r20261214t002651z",
+          "source": "anthropic/docs/streaming",
+          "retrieved_at": "2026-12-14T00:26:51Z",
+          "digest": "5ce03f96b2445d275254430aaa8c7915bb61a71a6bc073dbe4bd957b515749be",
+          "effective_url": "https://platform.claude.com/docs/en/build-with-claude/streaming"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "anthropic/docs/batch/r20261214t002655z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/batch/r20261214t002655z",
+          "source": "anthropic/docs/batch",
+          "retrieved_at": "2026-12-14T00:26:55Z",
+          "digest": "01ab4c0b2b9eacabe5e60805cf6c978000b0b96105be153ffd7b62934fd5b294",
+          "effective_url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "anthropic/docs/token-counting/r20261214t002653z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/token-counting/r20261214t002653z",
+          "source": "anthropic/docs/token-counting",
+          "retrieved_at": "2026-12-14T00:26:53Z",
+          "digest": "b53f659fe842e4f174b2831f6cfe20bb60a8aeb0dc60d29c043f4a372d7ab9ef",
+          "effective_url": "https://platform.claude.com/docs/en/build-with-claude/token-counting"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "provider",
+          "id": "anthropic"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic",
+          "name": "Anthropic",
+          "website": "https://www.anthropic.com",
+          "documentation": {
+            "sources": [
+              "anthropic/docs/api-overview",
+              "anthropic/docs/models",
+              "anthropic/docs/messages"
+            ]
+          },
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "anthropic/messages"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/messages",
+          "provider": "anthropic",
+          "wire": "anthropic.messages",
+          "base_url": {
+            "state": "unknown"
+          },
+          "routes": {
+            "inference": {
+              "state": "unknown"
+            },
+            "count_tokens": {
+              "state": "unknown"
+            },
+            "batch_submit": {
+              "state": "unknown"
+            }
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "anthropic/claude-fable-5-2"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "key": "anthropic/claude-fable-5-2",
+          "name": "Claude Fable 5.2",
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "anthropic/claude-fable-5-2"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/claude-fable-5-2",
+          "provider": "anthropic",
+          "model": {
+            "state": "unknown"
+          },
+          "bindings": [
+            {
+              "surface": "anthropic/messages",
+              "model_id": "claude-fable-5-2",
+              "contract": "anthropic/messages/claude-fable-5-2"
+            }
+          ],
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "anthropic/claude-opus-5-5"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "key": "anthropic/claude-opus-5-5",
+          "name": "Claude Opus 5.5",
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "anthropic/claude-opus-5-5"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/claude-opus-5-5",
+          "provider": "anthropic",
+          "model": {
+            "state": "unknown"
+          },
+          "bindings": [
+            {
+              "surface": "anthropic/messages",
+              "model_id": "claude-opus-5-5",
+              "contract": "anthropic/messages/claude-opus-5-5"
+            }
+          ],
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "anthropic/claude-sonnet-5-5"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "key": "anthropic/claude-sonnet-5-5",
+          "name": "Claude Sonnet 5.5",
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "anthropic/claude-sonnet-5-5"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/claude-sonnet-5-5",
+          "provider": "anthropic",
+          "model": {
+            "state": "unknown"
+          },
+          "bindings": [
+            {
+              "surface": "anthropic/messages",
+              "model_id": "claude-sonnet-5-5",
+              "contract": "anthropic/messages/claude-sonnet-5-5"
+            }
+          ],
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "model",
+          "id": "anthropic/claude-haiku-5-5"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "key": "anthropic/claude-haiku-5-5",
+          "name": "Claude Haiku 5.5",
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "offering",
+          "id": "anthropic/claude-haiku-5-5"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/claude-haiku-5-5",
+          "provider": "anthropic",
+          "model": {
+            "state": "unknown"
+          },
+          "bindings": [
+            {
+              "surface": "anthropic/messages",
+              "model_id": "claude-haiku-5-5",
+              "contract": "anthropic/messages/claude-haiku-5-5"
+            }
+          ],
+          "lifecycle": {
+            "state": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/claude-fable-5-2"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/messages/claude-fable-5-2",
+          "surface": "anthropic/messages",
+          "wire": {
+            "family": "anthropic.messages",
+            "operations": [
+              {
+                "operation": "generation",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  },
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "facts": {
+                  "default_effort": {
+                    "state": "unknown"
+                  },
+                  "thinking_policy": {
+                    "state": "unknown"
+                  },
+                  "prior_claude_opus_5_5": {
+                    "state": "unknown"
+                  },
+                  "prior_claude_sonnet_5_5": {
+                    "state": "unknown"
+                  },
+                  "prior_claude_haiku_5_5": {
+                    "state": "unknown"
+                  },
+                  "signature_replay": {
+                    "state": "unknown"
+                  },
+                  "schema_placement": {
+                    "state": "unknown"
+                  },
+                  "structured_output_streaming": {
+                    "state": "unknown"
+                  },
+                  "json_schema_no_citations": {
+                    "state": "unknown"
+                  },
+                  "json_schema_no_prefill": {
+                    "state": "unknown"
+                  },
+                  "prompt_cache": {
+                    "state": "unknown"
+                  },
+                  "forced_tool_choice": {
+                    "state": "unknown"
+                  },
+                  "retention_days": {
+                    "state": "unknown"
+                  }
+                }
+              },
+              {
+                "operation": "count_tokens",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  }
+                ]
+              },
+              {
+                "operation": "batch",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  }
+                ]
+              }
+            ]
+          },
+          "operations": [
+            "generation",
+            "count_tokens",
+            "batch"
+          ],
+          "generation": {
+            "input": {
+              "text": {
+                "state": "unknown"
+              },
+              "image": {
+                "state": "unknown"
+              }
+            },
+            "output": {
+              "text": {
+                "state": "unknown"
+              }
+            },
+            "tools": {
+              "calling": {
+                "state": "unknown"
+              },
+              "parallel_calls": {
+                "state": "unknown"
+              },
+              "arguments": {
+                "state": "unknown"
+              }
+            },
+            "reasoning": {
+              "format": {
+                "state": "unknown"
+              },
+              "replay": {
+                "state": "unknown"
+              },
+              "control": {
+                "state": "unknown"
+              }
+            },
+            "streaming": {
+              "framing": {
+                "state": "unknown"
+              },
+              "termination": {
+                "state": "unknown"
+              },
+              "usage": {
+                "state": "unknown"
+              }
+            },
+            "limits": {
+              "context_window": {
+                "state": "unknown"
+              },
+              "max_output_tokens": {
+                "state": "unknown"
+              }
+            },
+            "structured_outputs": {
+              "json_schema": {
+                "state": "unknown"
+              },
+              "json_object": {
+                "state": "unknown"
+              },
+              "strict_schema": {
+                "state": "unknown"
+              }
+            }
+          },
+          "applicability": {
+            "validity": {}
+          },
+          "quirks": {
+            "assertions": []
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/claude-opus-5-5"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/messages/claude-opus-5-5",
+          "surface": "anthropic/messages",
+          "wire": {
+            "family": "anthropic.messages",
+            "operations": [
+              {
+                "operation": "generation",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  },
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "facts": {
+                  "default_effort": {
+                    "state": "unknown"
+                  },
+                  "thinking_policy": {
+                    "state": "unknown"
+                  },
+                  "prior_claude_fable_5_2": {
+                    "state": "unknown"
+                  },
+                  "prior_claude_sonnet_5_5": {
+                    "state": "unknown"
+                  },
+                  "prior_claude_haiku_5_5": {
+                    "state": "unknown"
+                  },
+                  "signature_replay": {
+                    "state": "unknown"
+                  },
+                  "schema_placement": {
+                    "state": "unknown"
+                  },
+                  "structured_output_streaming": {
+                    "state": "unknown"
+                  },
+                  "json_schema_no_citations": {
+                    "state": "unknown"
+                  },
+                  "json_schema_no_prefill": {
+                    "state": "unknown"
+                  },
+                  "prompt_cache": {
+                    "state": "unknown"
+                  }
+                }
+              },
+              {
+                "operation": "count_tokens",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  }
+                ]
+              },
+              {
+                "operation": "batch",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "facts": {
+                  "batch_output_tokens": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "generation",
+            "count_tokens",
+            "batch"
+          ],
+          "generation": {
+            "input": {
+              "text": {
+                "state": "unknown"
+              },
+              "image": {
+                "state": "unknown"
+              }
+            },
+            "output": {
+              "text": {
+                "state": "unknown"
+              }
+            },
+            "tools": {
+              "calling": {
+                "state": "unknown"
+              },
+              "parallel_calls": {
+                "state": "unknown"
+              },
+              "arguments": {
+                "state": "unknown"
+              }
+            },
+            "reasoning": {
+              "format": {
+                "state": "unknown"
+              },
+              "replay": {
+                "state": "unknown"
+              },
+              "control": {
+                "state": "unknown"
+              }
+            },
+            "streaming": {
+              "framing": {
+                "state": "unknown"
+              },
+              "termination": {
+                "state": "unknown"
+              },
+              "usage": {
+                "state": "unknown"
+              }
+            },
+            "limits": {
+              "context_window": {
+                "state": "unknown"
+              },
+              "max_output_tokens": {
+                "state": "unknown"
+              }
+            },
+            "structured_outputs": {
+              "json_schema": {
+                "state": "unknown"
+              },
+              "json_object": {
+                "state": "unknown"
+              },
+              "strict_schema": {
+                "state": "unknown"
+              }
+            }
+          },
+          "applicability": {
+            "validity": {}
+          },
+          "quirks": {
+            "assertions": []
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/claude-sonnet-5-5"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/messages/claude-sonnet-5-5",
+          "surface": "anthropic/messages",
+          "wire": {
+            "family": "anthropic.messages",
+            "operations": [
+              {
+                "operation": "generation",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  },
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "facts": {
+                  "default_effort": {
+                    "state": "unknown"
+                  },
+                  "thinking_policy": {
+                    "state": "unknown"
+                  },
+                  "prior_claude_fable_5_2": {
+                    "state": "unknown"
+                  },
+                  "prior_claude_opus_5_5": {
+                    "state": "unknown"
+                  },
+                  "prior_claude_haiku_5_5": {
+                    "state": "unknown"
+                  },
+                  "signature_replay": {
+                    "state": "unknown"
+                  },
+                  "schema_placement": {
+                    "state": "unknown"
+                  },
+                  "structured_output_streaming": {
+                    "state": "unknown"
+                  },
+                  "json_schema_no_citations": {
+                    "state": "unknown"
+                  },
+                  "json_schema_no_prefill": {
+                    "state": "unknown"
+                  },
+                  "prompt_cache": {
+                    "state": "unknown"
+                  }
+                }
+              },
+              {
+                "operation": "count_tokens",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  }
+                ]
+              },
+              {
+                "operation": "batch",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "facts": {
+                  "batch_output_tokens": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "generation",
+            "count_tokens",
+            "batch"
+          ],
+          "generation": {
+            "input": {
+              "text": {
+                "state": "unknown"
+              },
+              "image": {
+                "state": "unknown"
+              }
+            },
+            "output": {
+              "text": {
+                "state": "unknown"
+              }
+            },
+            "tools": {
+              "calling": {
+                "state": "unknown"
+              },
+              "parallel_calls": {
+                "state": "unknown"
+              },
+              "arguments": {
+                "state": "unknown"
+              }
+            },
+            "reasoning": {
+              "format": {
+                "state": "unknown"
+              },
+              "replay": {
+                "state": "unknown"
+              },
+              "control": {
+                "state": "unknown"
+              }
+            },
+            "streaming": {
+              "framing": {
+                "state": "unknown"
+              },
+              "termination": {
+                "state": "unknown"
+              },
+              "usage": {
+                "state": "unknown"
+              }
+            },
+            "limits": {
+              "context_window": {
+                "state": "unknown"
+              },
+              "max_output_tokens": {
+                "state": "unknown"
+              }
+            },
+            "structured_outputs": {
+              "json_schema": {
+                "state": "unknown"
+              },
+              "json_object": {
+                "state": "unknown"
+              },
+              "strict_schema": {
+                "state": "unknown"
+              }
+            }
+          },
+          "applicability": {
+            "validity": {}
+          },
+          "quirks": {
+            "assertions": []
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "contract",
+          "id": "anthropic/messages/claude-haiku-5-5"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/messages/claude-haiku-5-5",
+          "surface": "anthropic/messages",
+          "wire": {
+            "family": "anthropic.messages",
+            "operations": [
+              {
+                "operation": "generation",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  },
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "facts": {
+                  "default_effort": {
+                    "state": "unknown"
+                  },
+                  "thinking_policy": {
+                    "state": "unknown"
+                  },
+                  "prior_claude_fable_5_2": {
+                    "state": "unknown"
+                  },
+                  "prior_claude_opus_5_5": {
+                    "state": "unknown"
+                  },
+                  "prior_claude_sonnet_5_5": {
+                    "state": "unknown"
+                  },
+                  "signature_replay": {
+                    "state": "unknown"
+                  },
+                  "schema_placement": {
+                    "state": "unknown"
+                  },
+                  "structured_output_streaming": {
+                    "state": "unknown"
+                  },
+                  "json_schema_no_citations": {
+                    "state": "unknown"
+                  },
+                  "json_schema_no_prefill": {
+                    "state": "unknown"
+                  },
+                  "prompt_cache": {
+                    "state": "unknown"
+                  }
+                }
+              },
+              {
+                "operation": "count_tokens",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  }
+                ]
+              },
+              {
+                "operation": "batch",
+                "transport": {
+                  "state": "unknown"
+                },
+                "execution": [
+                  {
+                    "state": "unknown"
+                  }
+                ],
+                "facts": {
+                  "batch_output_tokens": {
+                    "state": "unknown"
+                  }
+                }
+              }
+            ]
+          },
+          "operations": [
+            "generation",
+            "count_tokens",
+            "batch"
+          ],
+          "generation": {
+            "input": {
+              "text": {
+                "state": "unknown"
+              },
+              "image": {
+                "state": "unknown"
+              }
+            },
+            "output": {
+              "text": {
+                "state": "unknown"
+              }
+            },
+            "tools": {
+              "calling": {
+                "state": "unknown"
+              },
+              "parallel_calls": {
+                "state": "unknown"
+              },
+              "arguments": {
+                "state": "unknown"
+              }
+            },
+            "reasoning": {
+              "format": {
+                "state": "unknown"
+              },
+              "replay": {
+                "state": "unknown"
+              },
+              "control": {
+                "state": "unknown"
+              }
+            },
+            "streaming": {
+              "framing": {
+                "state": "unknown"
+              },
+              "termination": {
+                "state": "unknown"
+              },
+              "usage": {
+                "state": "unknown"
+              }
+            },
+            "limits": {
+              "context_window": {
+                "state": "unknown"
+              },
+              "max_output_tokens": {
+                "state": "unknown"
+              }
+            },
+            "structured_outputs": {
+              "json_schema": {
+                "state": "unknown"
+              },
+              "json_object": {
+                "state": "unknown"
+              },
+              "strict_schema": {
+                "state": "unknown"
+              }
+            }
+          },
+          "applicability": {
+            "validity": {}
+          },
+          "quirks": {
+            "assertions": []
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "anthropic/docs/caching"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/caching",
+          "publisher": {
+            "name": "Anthropic",
+            "url": "https://www.anthropic.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "anthropic/docs/caching/r20261214t002652z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/caching/r20261214t002652z",
+          "source": "anthropic/docs/caching",
+          "retrieved_at": "2026-12-14T00:26:52Z",
+          "digest": "9c1ef41bb2b3dc4f1f92ed2fc923beb168dd0b6319082110229e807dd6004800",
+          "effective_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "anthropic/docs/structured-outputs"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/structured-outputs",
+          "publisher": {
+            "name": "Anthropic",
+            "url": "https://www.anthropic.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "anthropic/docs/structured-outputs/r20261214t002652z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/structured-outputs/r20261214t002652z",
+          "source": "anthropic/docs/structured-outputs",
+          "retrieved_at": "2026-12-14T00:26:52Z",
+          "digest": "d178da20cefdd5f895f5a9ec855d8827d10ed382067b1c5fa2ae1e4c65ea282a",
+          "effective_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source",
+          "id": "anthropic/docs/files"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/files",
+          "publisher": {
+            "name": "Anthropic",
+            "url": "https://www.anthropic.com"
+          },
+          "location": {
+            "kind": "web",
+            "url": "https://platform.claude.com/docs/en/build-with-claude/files"
+          }
+        }
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "source_revision",
+          "id": "anthropic/docs/files/r20261214t002654z"
+        },
+        "pointer": ""
+      },
+      "expected": {
+        "state": "absent"
+      },
+      "mutation": {
+        "mutation": "set",
+        "payload": {
+          "id": "anthropic/docs/files/r20261214t002654z",
+          "source": "anthropic/docs/files",
+          "retrieved_at": "2026-12-14T00:26:54Z",
+          "digest": "714c25bce9d7e5df91ea325e8995a3ae93589ad64826149a627bc78fb42a427c",
+          "effective_url": "https://platform.claude.com/docs/en/build-with-claude/files"
+        }
+      }
+    }
+  ]
+}

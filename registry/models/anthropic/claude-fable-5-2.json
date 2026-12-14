@@ -1,0 +1,7 @@
+{
+  "key": "anthropic/claude-fable-5-2",
+  "name": "Claude Fable 5.2",
+  "lifecycle": {
+    "state": "unknown"
+  }
+}

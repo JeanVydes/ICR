@@ -7,70 +7,474 @@
       {
         "operation": "generation",
         "transport": {
-          "state": "unknown"
+          "state": "established",
+          "value": "http",
+          "evidence": [
+            {
+              "kind": "source",
+              "revision": "subq/docs/responses-20261214-002414z",
+              "locator": {
+                "kind": "section",
+                "heading": "Responses API"
+              }
+            }
+          ]
         },
         "execution": [
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "unary"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request body"
+                }
+              }
+            ]
           },
           {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "mode": "stream"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Streaming"
+                }
+              }
+            ]
           }
         ],
         "facts": {
           "cache_key_order": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "cache_key_order",
+              "keys": [
+                "prompt_cache_key",
+                "x-session-id",
+                "conversation_id"
+              ]
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request body"
+                }
+              }
+            ]
           },
           "default_effort": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "default_effort",
+              "level": "high"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Reasoning effort"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request body"
+                }
+              }
+            ]
           },
           "exclusive_continuation": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "incompatible",
+              "left": "previous_response_id",
+              "right": "conversation"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request body"
+                }
+              }
+            ]
           },
           "forced_tool_choice": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "forced_tool_choice",
+              "supported": false
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/function-calling-20261214-002739z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Tool choice"
+                }
+              }
+            ]
           },
           "image_file_ids": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "image_file_ids",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/files-20261214-002416z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Files API"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Uploaded images"
+                }
+              }
+            ]
           },
           "last_reasoning_before_assistant": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "continuation",
+              "strategy": "last_reasoning_before_assistant"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request body"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Sending reasoning back"
+                }
+              }
+            ]
           },
           "min_output_tokens": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "min_output_tokens",
+              "min": 16
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request body"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Token limits"
+                }
+              }
+            ]
           },
           "output_includes_reasoning": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "output_includes_reasoning",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Token limits"
+                }
+              }
+            ]
           },
           "preview_file_limits": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "preview_file_limits",
+              "per_file_mib": 50,
+              "image_mib": 10,
+              "scope": "organization"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/files-20261214-002416z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Files API"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "subq/docs/files-20261214-002416z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Limits"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Uploaded files (file_id)"
+                }
+              }
+            ]
           },
           "prompt_cache_key": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "prompt_cache_key",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request body"
+                }
+              }
+            ]
           },
           "reasoning_disabled": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "reasoning_disabled",
+              "supported": false
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Reasoning effort"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request body"
+                }
+              }
+            ]
           },
           "reasoning_efforts": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "reasoning_efforts",
+              "levels": [
+                "low",
+                "high",
+                "max"
+              ]
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Reasoning effort"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request body"
+                }
+              }
+            ]
           },
           "schema_placement": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "schema_placement",
+              "path": "text.format"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/structured-outputs-20261214-002418z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Field reference"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "subq/docs/structured-outputs-20261214-002418z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Structured outputs"
+                }
+              }
+            ]
           },
           "stateless_encrypted_items": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "continuation",
+              "strategy": "stateless_encrypted_items"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request body"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Sending reasoning back"
+                }
+              }
+            ]
           },
           "stored_response_id": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "continuation",
+              "strategy": "stored_response_id"
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Request body"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "subq/docs/responses-20261214-002414z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Sending reasoning back"
+                }
+              }
+            ]
           },
           "tool_choice_auto": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "tool_choice_auto",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/function-calling-20261214-002739z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Tool choice"
+                }
+              }
+            ]
           },
           "tool_choice_none": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "tool_choice_none",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/function-calling-20261214-002739z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Tool choice"
+                }
+              }
+            ]
           },
           "tool_output_requires_call_id": {
-            "state": "unknown"
+            "state": "established",
+            "value": {
+              "kind": "feature",
+              "feature": "tool_output_requires_call_id",
+              "supported": true
+            },
+            "evidence": [
+              {
+                "kind": "source",
+                "revision": "subq/docs/function-calling-20261214-002739z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Field reference"
+                }
+              },
+              {
+                "kind": "source",
+                "revision": "subq/docs/function-calling-20261214-002739z",
+                "locator": {
+                  "kind": "section",
+                  "heading": "Handling function calls"
+                }
+              }
+            ]
           }
         }
       }
@@ -85,31 +489,188 @@
   "generation": {
     "input": {
       "text": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/responses-20261214-002414z",
+            "locator": {
+              "kind": "section",
+              "heading": "Request body"
+            }
+          }
+        ]
       },
       "image": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/files-20261214-002416z",
+            "locator": {
+              "kind": "section",
+              "heading": "Endpoints"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/responses-20261214-002414z",
+            "locator": {
+              "kind": "section",
+              "heading": "Input"
+            }
+          }
+        ]
       }
     },
     "output": {
       "text": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/responses-20261214-002414z",
+            "locator": {
+              "kind": "section",
+              "heading": "Response"
+            }
+          }
+        ]
       }
     },
     "structured_outputs": {
       "json_schema": {
-        "state": "unknown"
+        "state": "established",
+        "value": "preview",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/structured-outputs-20261214-002418z",
+            "locator": {
+              "kind": "section",
+              "heading": "Example"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/structured-outputs-20261214-002418z",
+            "locator": {
+              "kind": "section",
+              "heading": "Field reference"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/structured-outputs-20261214-002418z",
+            "locator": {
+              "kind": "section",
+              "heading": "Schema requirements"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/structured-outputs-20261214-002418z",
+            "locator": {
+              "kind": "section",
+              "heading": "Structured outputs"
+            }
+          }
+        ]
       }
     },
     "tools": {
       "calling": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/function-calling-20261214-002739z",
+            "locator": {
+              "kind": "section",
+              "heading": "How it works"
+            }
+          }
+        ]
       },
       "parallel_calls": {
-        "state": "unknown"
+        "state": "established",
+        "value": true,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/function-calling-20261214-002739z",
+            "locator": {
+              "kind": "section",
+              "heading": "Handling function calls"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/function-calling-20261214-002739z",
+            "locator": {
+              "kind": "section",
+              "heading": "Tool choice"
+            }
+          }
+        ]
       },
       "arguments": {
-        "state": "unknown"
+        "state": "established",
+        "value": "json_string",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/function-calling-20261214-002739z",
+            "locator": {
+              "kind": "section",
+              "heading": "Field reference"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/function-calling-20261214-002739z",
+            "locator": {
+              "kind": "section",
+              "heading": "How it works"
+            }
+          }
+        ]
       }
     },
     "reasoning": {
@@ -120,15 +681,64 @@
         "state": "unknown"
       },
       "control": {
-        "state": "unknown"
+        "state": "established",
+        "value": "reasoning_object",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/responses-20261214-002414z",
+            "locator": {
+              "kind": "section",
+              "heading": "Reasoning effort"
+            }
+          }
+        ]
       }
     },
     "streaming": {
       "framing": {
-        "state": "unknown"
+        "state": "established",
+        "value": "sse",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/responses-20261214-002414z",
+            "locator": {
+              "kind": "section",
+              "heading": "Streaming"
+            }
+          }
+        ]
       },
       "termination": {
-        "state": "unknown"
+        "state": "established",
+        "value": "finish_event_required",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/responses-20261214-002414z",
+            "locator": {
+              "kind": "section",
+              "heading": "Streaming"
+            }
+          }
+        ]
       },
       "usage": {
         "state": "unknown"
@@ -136,7 +746,18 @@
     },
     "limits": {
       "context_window": {
-        "state": "unknown"
+        "state": "established",
+        "value": 4000000,
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/models-20261214-002412z",
+            "locator": {
+              "kind": "section",
+              "heading": "SubQ Savant 1.4"
+            }
+          }
+        ]
       },
       "max_output_tokens": {
         "state": "unknown"

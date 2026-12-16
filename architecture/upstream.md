@@ -1,11 +1,11 @@
 # Norte shared types
 
 ICR pins the consolidated Norte SDK at
-`4515b8ddc92a6c79a9ded6dc9e53b6eded699600`.
+`22e137b20a8f12d40e56362118c8a5de349cdb1b`.
 
 ```toml
-norte = { git = "https://github.com/JeanVydes/Norte", rev = "4515b8ddc92a6c79a9ded6dc9e53b6eded699600", default-features = false, features = ["schema"] }
-norte-types = { git = "https://github.com/JeanVydes/Norte", rev = "4515b8ddc92a6c79a9ded6dc9e53b6eded699600", default-features = false, features = ["schema"] }
+norte = { git = "https://github.com/JeanVydes/Norte", rev = "22e137b20a8f12d40e56362118c8a5de349cdb1b", default-features = false, features = ["schema"] }
+norte-types = { git = "https://github.com/JeanVydes/Norte", rev = "22e137b20a8f12d40e56362118c8a5de349cdb1b", default-features = false, features = ["schema"] }
 ```
 
 ICR uses the facade `norte` for the core shared vocabulary, including

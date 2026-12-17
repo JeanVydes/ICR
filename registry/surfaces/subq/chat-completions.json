@@ -19,7 +19,7 @@
   "routes": {
     "inference": {
       "state": "established",
-      "value": "/chat/completions",
+      "value": "chat/completions",
       "evidence": [
         {
           "kind": "source",
@@ -27,6 +27,14 @@
           "locator": {
             "kind": "section",
             "heading": "Chat Completions API"
+          }
+        },
+        {
+          "kind": "source",
+          "revision": "subq/docs/chat-completions-20261214-002413z",
+          "locator": {
+            "kind": "section",
+            "heading": "Request examples"
           }
         }
       ]

@@ -19,8 +19,16 @@
   "routes": {
     "inference": {
       "state": "established",
-      "value": "/responses",
+      "value": "responses",
       "evidence": [
+        {
+          "kind": "source",
+          "revision": "subq/docs/responses-20261214-002414z",
+          "locator": {
+            "kind": "section",
+            "heading": "Request examples"
+          }
+        },
         {
           "kind": "source",
           "revision": "subq/docs/responses-20261214-002414z",

@@ -27,7 +27,7 @@
   "routes": {
     "inference": {
       "state": "established",
-      "value": "/chat/completions",
+      "value": "chat/completions",
       "evidence": [
         {
           "kind": "source",
@@ -35,6 +35,14 @@
           "locator": {
             "kind": "section",
             "heading": "## Create chat completion"
+          }
+        },
+        {
+          "kind": "source",
+          "revision": "openai/chat-completions-create/r20261214t002122225z",
+          "locator": {
+            "kind": "section",
+            "heading": "### Example"
           }
         }
       ]

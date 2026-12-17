@@ -1,0 +1,152 @@
+{
+  "schema_version": "1",
+  "id": "generation/evidenced-service-relative-routes-36a4f3b",
+  "base": "36a4f3bd03908ee077c6db022ed7ce5335b6c5d1",
+  "origin": {
+    "kind": "contributor",
+    "contributor": "North binding integration"
+  },
+  "created_at": "2026-12-17T22:37:39Z",
+  "changes": [
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "openai/chat-completions"
+        },
+        "pointer": "/routes/inference"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "04c4d8679d6a08be82265195ef4dc91d0f636243fa798f1c51c09c7d2f6f7734"
+      },
+      "mutation": {
+        "mutation": "correct",
+        "payload": "chat/completions",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/chat-completions-create/r20261214t002122225z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Create chat completion"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/chat-completions-create/r20261214t002122225z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Example"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "openai/responses"
+        },
+        "pointer": "/routes/inference"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "ee31fcd8225a4b04161172516a3dc40a1b2e6f6f3f44c1a65e88d80fd98d5b99"
+      },
+      "mutation": {
+        "mutation": "correct",
+        "payload": "responses",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "openai/responses-create/r20261214t002122134z",
+            "locator": {
+              "kind": "section",
+              "heading": "## Create a model response"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "openai/responses-create/r20261214t002122134z",
+            "locator": {
+              "kind": "section",
+              "heading": "### Example"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "subq/chat-completions"
+        },
+        "pointer": "/routes/inference"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "e48467459e6a71d9d11361cd69c227a5e2fcd2afc8201dda4cfa64eec6ad33c9"
+      },
+      "mutation": {
+        "mutation": "correct",
+        "payload": "chat/completions",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/chat-completions-20261214-002413z",
+            "locator": {
+              "kind": "section",
+              "heading": "Chat Completions API"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/chat-completions-20261214-002413z",
+            "locator": {
+              "kind": "section",
+              "heading": "Request examples"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "entity": {
+          "kind": "surface",
+          "id": "subq/responses"
+        },
+        "pointer": "/routes/inference"
+      },
+      "expected": {
+        "state": "present",
+        "digest": "588f9ecacb6dace2905d94c2162e7ea7b1bf9b4456f3b4f8fe9537f9240623f3"
+      },
+      "mutation": {
+        "mutation": "correct",
+        "payload": "responses",
+        "evidence": [
+          {
+            "kind": "source",
+            "revision": "subq/docs/responses-20261214-002414z",
+            "locator": {
+              "kind": "section",
+              "heading": "Responses API"
+            }
+          },
+          {
+            "kind": "source",
+            "revision": "subq/docs/responses-20261214-002414z",
+            "locator": {
+              "kind": "section",
+              "heading": "Request examples"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

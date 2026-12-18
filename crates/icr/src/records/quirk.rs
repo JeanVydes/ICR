@@ -259,7 +259,7 @@ pub fn effective_for_excluding(
         .filter(|assertion| assertion.scope.is_valid_at(as_of) && conditions.is_valid_at(as_of))
         .collect();
     let mut effective = norte_types::Quirks::new();
-    let mut seen: BTreeMap<Option<QuirkCategory>, &Quirk> = BTreeMap::new();
+    let mut seen: BTreeMap<QuirkCategory, &Quirk> = BTreeMap::new();
     for assertion in applicable {
         let quirk = assertion.deviation.value();
         let category = category_index(quirk);
@@ -292,7 +292,7 @@ impl QuirkKnowledge {
 ///
 /// Two quirks of the same variant share it; `Quirk` is `#[non_exhaustive]`, so
 /// the list is matched by variant rather than by an exhaustive enum.
-pub(crate) fn category_index(quirk: &Quirk) -> Option<QuirkCategory> {
+pub(crate) fn category_index(quirk: &Quirk) -> QuirkCategory {
     category_of(quirk)
 }
 
@@ -302,12 +302,12 @@ pub(crate) fn category_index(quirk: &Quirk) -> Option<QuirkCategory> {
 /// itself: an assertion is identified by its target, scope and category.
 #[must_use]
 pub fn quirk_category(quirk: &Quirk) -> Option<QuirkCategory> {
-    category_of(quirk)
+    Some(category_of(quirk))
 }
 
 /// The variant index of `quirk`.
-fn category_of(quirk: &Quirk) -> Option<QuirkCategory> {
-    Some(match quirk {
+fn category_of(quirk: &Quirk) -> QuirkCategory {
+    match quirk {
         Quirk::NoStreamUsage => QuirkCategory::NoStreamUsage,
         Quirk::NoPromptCacheKey => QuirkCategory::NoPromptCacheKey,
         Quirk::NoPromptCacheBreakpoints => QuirkCategory::NoPromptCacheBreakpoints,
@@ -334,5 +334,5 @@ fn category_of(quirk: &Quirk) -> Option<QuirkCategory> {
         Quirk::RankingResultsEnvelope => QuirkCategory::RankingResultsEnvelope,
         Quirk::RankingMeteredMetadata => QuirkCategory::RankingMeteredMetadata,
         Quirk::Host { .. } => QuirkCategory::Host,
-    })
+    }
 }

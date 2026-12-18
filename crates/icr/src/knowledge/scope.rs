@@ -137,6 +137,12 @@ impl Applicability {
         }
     }
 
+    /// The interval during which this scope applies.
+    #[must_use]
+    pub const fn validity(&self) -> &ValidityInterval {
+        &self.validity
+    }
+
     /// Whether an instant falls inside the validity interval.
     #[must_use]
     pub fn is_valid_at(&self, instant: &jiff::Timestamp) -> bool {

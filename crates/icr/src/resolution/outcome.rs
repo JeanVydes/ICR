@@ -57,8 +57,12 @@ pub struct ResolvedContract {
 
 impl ResolvedContract {
     /// First instant at which a participating validity bound could change
-    /// this resolution: the requested conditions, the contract record's own
-    /// applicability and every asserted quirk scope. `None` is unbounded.
+    /// this resolution. The participating scopes are the requested
+    /// conditions, the applicability of every contract record for this
+    /// surface, and every quirk assertion for this surface in those records:
+    /// assertions not yet effective can enter the resolution when their
+    /// scope opens, and effective ones can leave it when theirs closes.
+    /// `None` is unbounded.
     #[must_use]
     pub fn stable_until(
         &self,
@@ -66,10 +70,22 @@ impl ResolvedContract {
         conditions: &Applicability,
         now: &jiff::Timestamp,
     ) -> Option<jiff::Timestamp> {
-        let record = registry.contracts().get(&self.contract);
+        let surface_records = registry
+            .contracts()
+            .values()
+            .filter(|record| record.surface == self.surface);
         earliest_validity_bound(
             std::iter::once(conditions)
-                .chain(record.map(|record| &record.applicability))
+                .chain(surface_records.flat_map(|record| {
+                    std::iter::once(&record.applicability).chain(
+                        record
+                            .quirks
+                            .assertions
+                            .iter()
+                            .filter(|assertion| assertion.surface == self.surface)
+                            .map(|assertion| &assertion.scope),
+                    )
+                }))
                 .chain(self.quirks.iter().map(|assertion| &assertion.scope)),
             now,
         )

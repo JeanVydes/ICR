@@ -23,7 +23,7 @@ pub use offering::{Offering, OfferingBinding};
 pub use provider::{Documentation, Provider};
 pub use quirk::{
     QuirkCategory, QuirkRelation, applies_to, effective_for, effective_for_excluding,
-    quirk_category, relate, structural_inconsistency,
+    quirk_category, relate, semantic_quirk_category, structural_inconsistency,
 };
 pub use surface::{ApiSurface, RouteKnowledge};
 pub use wire::{

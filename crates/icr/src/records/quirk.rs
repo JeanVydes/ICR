@@ -28,8 +28,7 @@ use crate::{
     records::{QuirkAssertion, QuirkConflict, QuirkKnowledge},
 };
 
-use category::category_index;
-pub use category::{QuirkCategory, quirk_category};
+pub use category::{QuirkCategory, quirk_category, semantic_quirk_category};
 
 /// How two quirk assertions of one category relate.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -62,7 +61,7 @@ pub fn relate(left: &QuirkAssertion, right: &QuirkAssertion) -> QuirkRelation {
     }
     let first = left.deviation.value();
     let second = right.deviation.value();
-    if category_index(first) != category_index(second) || first == second {
+    if semantic_quirk_category(first) != semantic_quirk_category(second) || first == second {
         return QuirkRelation::Compatible;
     }
     if left.scope == right.scope {
@@ -196,17 +195,17 @@ pub fn effective_for_excluding(
     let applicable: Vec<&QuirkAssertion> = assertions
         .iter()
         .filter(|assertion| {
-            quirk_category(assertion.deviation.value())
+            semantic_quirk_category(assertion.deviation.value())
                 .is_none_or(|category| !excluded.contains(&category))
         })
         .filter(|assertion| applies_to(&assertion.scope, conditions))
         .filter(|assertion| assertion.scope.is_valid_at(as_of) && conditions.is_valid_at(as_of))
         .collect();
     let mut effective = norte_types::Quirks::new();
-    let mut seen: BTreeMap<QuirkCategory, &Quirk> = BTreeMap::new();
+    let mut seen: BTreeMap<Option<QuirkCategory>, &Quirk> = BTreeMap::new();
     for assertion in applicable {
         let quirk = assertion.deviation.value();
-        let category = category_index(quirk);
+        let category = semantic_quirk_category(quirk);
         match seen.get(&category) {
             Some(existing) if *existing != quirk => {
                 return Err(QuirkConflict::Incompatible {

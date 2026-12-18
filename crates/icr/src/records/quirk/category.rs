@@ -61,44 +61,123 @@ pub enum QuirkCategory {
     Host,
 }
 
-/// The category index used to group assertions by quirk variant.
-pub(super) fn category_index(quirk: &Quirk) -> QuirkCategory {
-    category_of(quirk)
-}
+const CATEGORIES: &[(fn(&Quirk) -> bool, QuirkCategory)] = &[
+    (
+        |quirk| matches!(quirk, Quirk::NoStreamUsage),
+        QuirkCategory::NoStreamUsage,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::NoPromptCacheKey),
+        QuirkCategory::NoPromptCacheKey,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::NoPromptCacheBreakpoints),
+        QuirkCategory::NoPromptCacheBreakpoints,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::NoDeveloperRole),
+        QuirkCategory::NoDeveloperRole,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::AssistantContentRequired),
+        QuirkCategory::AssistantContentRequired,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::ToolResultNameRequired),
+        QuirkCategory::ToolResultNameRequired,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::MaxTokensField(_)),
+        QuirkCategory::MaxTokensField,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::ThinkingControl(_)),
+        QuirkCategory::ThinkingControl,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::ReasoningEffortMap(_)),
+        QuirkCategory::ReasoningEffortMap,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::ReasoningFormat(_)),
+        QuirkCategory::ReasoningFormat,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::ReasoningReplay(_)),
+        QuirkCategory::ReasoningReplay,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::ToolCallIndexOptional),
+        QuirkCategory::ToolCallIndexOptional,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::ToolCallArgumentsFormat(_)),
+        QuirkCategory::ToolCallArgumentsFormat,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::ToolCallContinuityField { .. }),
+        QuirkCategory::ToolCallContinuityField,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::StreamFraming(_)),
+        QuirkCategory::StreamFraming,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::StreamTermination(_)),
+        QuirkCategory::StreamTermination,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::StreamUsageMode(_)),
+        QuirkCategory::StreamUsageMode,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::UsageFieldAliases { .. }),
+        QuirkCategory::UsageFieldAliases,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::MediaByReference),
+        QuirkCategory::MediaByReference,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::SystemPromptInMessages),
+        QuirkCategory::SystemPromptInMessages,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::NoSeed),
+        QuirkCategory::NoSeed,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::NoStopSequences),
+        QuirkCategory::NoStopSequences,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::ModerationCategoryVerdictsOnly),
+        QuirkCategory::ModerationCategoryVerdictsOnly,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::RankingResultsEnvelope),
+        QuirkCategory::RankingResultsEnvelope,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::RankingMeteredMetadata),
+        QuirkCategory::RankingMeteredMetadata,
+    ),
+    (
+        |quirk| matches!(quirk, Quirk::Host { .. }),
+        QuirkCategory::Host,
+    ),
+];
 
-/// The category of `quirk`, independent of its payload.
+/// Returns the legacy numeric category index, if `quirk` is recognized.
 #[must_use]
-pub fn quirk_category(quirk: &Quirk) -> Option<QuirkCategory> {
-    Some(category_of(quirk))
+pub fn quirk_category(quirk: &Quirk) -> Option<usize> {
+    CATEGORIES.iter().position(|(matches, _)| matches(quirk))
 }
 
-fn category_of(quirk: &Quirk) -> QuirkCategory {
-    match quirk {
-        Quirk::NoStreamUsage => QuirkCategory::NoStreamUsage,
-        Quirk::NoPromptCacheKey => QuirkCategory::NoPromptCacheKey,
-        Quirk::NoPromptCacheBreakpoints => QuirkCategory::NoPromptCacheBreakpoints,
-        Quirk::NoDeveloperRole => QuirkCategory::NoDeveloperRole,
-        Quirk::AssistantContentRequired => QuirkCategory::AssistantContentRequired,
-        Quirk::ToolResultNameRequired => QuirkCategory::ToolResultNameRequired,
-        Quirk::MaxTokensField(_) => QuirkCategory::MaxTokensField,
-        Quirk::ThinkingControl(_) => QuirkCategory::ThinkingControl,
-        Quirk::ReasoningEffortMap(_) => QuirkCategory::ReasoningEffortMap,
-        Quirk::ReasoningFormat(_) => QuirkCategory::ReasoningFormat,
-        Quirk::ReasoningReplay(_) => QuirkCategory::ReasoningReplay,
-        Quirk::ToolCallIndexOptional => QuirkCategory::ToolCallIndexOptional,
-        Quirk::ToolCallArgumentsFormat(_) => QuirkCategory::ToolCallArgumentsFormat,
-        Quirk::ToolCallContinuityField { .. } => QuirkCategory::ToolCallContinuityField,
-        Quirk::StreamFraming(_) => QuirkCategory::StreamFraming,
-        Quirk::StreamTermination(_) => QuirkCategory::StreamTermination,
-        Quirk::StreamUsageMode(_) => QuirkCategory::StreamUsageMode,
-        Quirk::UsageFieldAliases { .. } => QuirkCategory::UsageFieldAliases,
-        Quirk::MediaByReference => QuirkCategory::MediaByReference,
-        Quirk::SystemPromptInMessages => QuirkCategory::SystemPromptInMessages,
-        Quirk::NoSeed => QuirkCategory::NoSeed,
-        Quirk::NoStopSequences => QuirkCategory::NoStopSequences,
-        Quirk::ModerationCategoryVerdictsOnly => QuirkCategory::ModerationCategoryVerdictsOnly,
-        Quirk::RankingResultsEnvelope => QuirkCategory::RankingResultsEnvelope,
-        Quirk::RankingMeteredMetadata => QuirkCategory::RankingMeteredMetadata,
-        Quirk::Host { .. } => QuirkCategory::Host,
-    }
+/// Returns the semantic category of `quirk`, if it is recognized.
+#[must_use]
+pub fn semantic_quirk_category(quirk: &Quirk) -> Option<QuirkCategory> {
+    CATEGORIES
+        .iter()
+        .find_map(|(matches, category)| matches(quirk).then_some(*category))
 }

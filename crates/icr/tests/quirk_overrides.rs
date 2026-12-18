@@ -21,6 +21,17 @@ use norte_types::{Quirk, StreamFraming};
 use std::collections::BTreeSet;
 
 #[test]
+fn legacy_numeric_category_and_semantic_category_are_both_available() {
+    let quirk = Quirk::StreamFraming(StreamFraming::Sse);
+
+    assert_eq!(icr::records::quirk_category(&quirk), Some(14));
+    assert_eq!(
+        icr::records::semantic_quirk_category(&quirk),
+        Some(QuirkCategory::StreamFraming)
+    );
+}
+
+#[test]
 fn an_explicitly_replaced_category_does_not_inherit_disputed_evidence() {
     let evidence: EvidenceRefs = serde_json::from_value(serde_json::Value::Array(vec![
         common::observation_evidence(),

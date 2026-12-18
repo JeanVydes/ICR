@@ -61,7 +61,9 @@ pub enum QuirkCategory {
     Host,
 }
 
-const CATEGORIES: &[(fn(&Quirk) -> bool, QuirkCategory)] = &[
+type CategoryPredicate = fn(&Quirk) -> bool;
+
+const CATEGORIES: &[(CategoryPredicate, QuirkCategory)] = &[
     (
         |quirk| matches!(quirk, Quirk::NoStreamUsage),
         QuirkCategory::NoStreamUsage,

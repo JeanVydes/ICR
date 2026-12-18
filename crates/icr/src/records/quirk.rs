@@ -17,6 +17,8 @@
 //! accepts overlapping conflicts, and resolution reports them rather than
 //! silently choosing a quirk.
 
+mod category;
+
 use std::collections::{BTreeMap, BTreeSet};
 
 use norte_types::Quirk;
@@ -26,66 +28,8 @@ use crate::{
     records::{QuirkAssertion, QuirkConflict, QuirkKnowledge},
 };
 
-/// Semantic category of a protocol deviation, independent of its payload.
-#[derive(
-    Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Deserialize, serde::Serialize,
-)]
-#[non_exhaustive]
-#[serde(rename_all = "snake_case")]
-pub enum QuirkCategory {
-    /// Stream usage reporting.
-    NoStreamUsage,
-    /// Prompt cache key support.
-    NoPromptCacheKey,
-    /// Prompt cache breakpoint support.
-    NoPromptCacheBreakpoints,
-    /// Developer-role support.
-    NoDeveloperRole,
-    /// Assistant content requirement.
-    AssistantContentRequired,
-    /// Tool result name requirement.
-    ToolResultNameRequired,
-    /// Maximum-token request field.
-    MaxTokensField,
-    /// Thinking-control encoding.
-    ThinkingControl,
-    /// Reasoning-effort mapping.
-    ReasoningEffortMap,
-    /// Reasoning representation.
-    ReasoningFormat,
-    /// Reasoning replay behavior.
-    ReasoningReplay,
-    /// Tool-call index behavior.
-    ToolCallIndexOptional,
-    /// Tool-call argument encoding.
-    ToolCallArgumentsFormat,
-    /// Tool-call continuity field.
-    ToolCallContinuityField,
-    /// Stream framing.
-    StreamFraming,
-    /// Stream termination.
-    StreamTermination,
-    /// Stream usage mode.
-    StreamUsageMode,
-    /// Usage field aliases.
-    UsageFieldAliases,
-    /// Media reference behavior.
-    MediaByReference,
-    /// System prompt message placement.
-    SystemPromptInMessages,
-    /// Seed support.
-    NoSeed,
-    /// Stop-sequence support.
-    NoStopSequences,
-    /// Moderation category verdicts.
-    ModerationCategoryVerdictsOnly,
-    /// Ranking result envelope.
-    RankingResultsEnvelope,
-    /// Ranking metered metadata.
-    RankingMeteredMetadata,
-    /// Host-defined behavior.
-    Host,
-}
+use category::category_index;
+pub use category::{QuirkCategory, quirk_category};
 
 /// How two quirk assertions of one category relate.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -285,54 +229,5 @@ impl QuirkKnowledge {
     #[must_use]
     pub fn structural_inconsistency(&self) -> Option<QuirkConflict> {
         structural_inconsistency(&self.assertions)
-    }
-}
-
-/// The index of `quirk`'s variant, used to group by category.
-///
-/// Two quirks of the same variant share it; `Quirk` is `#[non_exhaustive]`, so
-/// the list is matched by variant rather than by an exhaustive enum.
-pub(crate) fn category_index(quirk: &Quirk) -> QuirkCategory {
-    category_of(quirk)
-}
-
-/// The category index of `quirk`, for grouping assertions by what they assert.
-///
-/// Two quirks of the same variant share a category. It is not an identity by
-/// itself: an assertion is identified by its target, scope and category.
-#[must_use]
-pub fn quirk_category(quirk: &Quirk) -> Option<QuirkCategory> {
-    Some(category_of(quirk))
-}
-
-/// The variant index of `quirk`.
-fn category_of(quirk: &Quirk) -> QuirkCategory {
-    match quirk {
-        Quirk::NoStreamUsage => QuirkCategory::NoStreamUsage,
-        Quirk::NoPromptCacheKey => QuirkCategory::NoPromptCacheKey,
-        Quirk::NoPromptCacheBreakpoints => QuirkCategory::NoPromptCacheBreakpoints,
-        Quirk::NoDeveloperRole => QuirkCategory::NoDeveloperRole,
-        Quirk::AssistantContentRequired => QuirkCategory::AssistantContentRequired,
-        Quirk::ToolResultNameRequired => QuirkCategory::ToolResultNameRequired,
-        Quirk::MaxTokensField(_) => QuirkCategory::MaxTokensField,
-        Quirk::ThinkingControl(_) => QuirkCategory::ThinkingControl,
-        Quirk::ReasoningEffortMap(_) => QuirkCategory::ReasoningEffortMap,
-        Quirk::ReasoningFormat(_) => QuirkCategory::ReasoningFormat,
-        Quirk::ReasoningReplay(_) => QuirkCategory::ReasoningReplay,
-        Quirk::ToolCallIndexOptional => QuirkCategory::ToolCallIndexOptional,
-        Quirk::ToolCallArgumentsFormat(_) => QuirkCategory::ToolCallArgumentsFormat,
-        Quirk::ToolCallContinuityField { .. } => QuirkCategory::ToolCallContinuityField,
-        Quirk::StreamFraming(_) => QuirkCategory::StreamFraming,
-        Quirk::StreamTermination(_) => QuirkCategory::StreamTermination,
-        Quirk::StreamUsageMode(_) => QuirkCategory::StreamUsageMode,
-        Quirk::UsageFieldAliases { .. } => QuirkCategory::UsageFieldAliases,
-        Quirk::MediaByReference => QuirkCategory::MediaByReference,
-        Quirk::SystemPromptInMessages => QuirkCategory::SystemPromptInMessages,
-        Quirk::NoSeed => QuirkCategory::NoSeed,
-        Quirk::NoStopSequences => QuirkCategory::NoStopSequences,
-        Quirk::ModerationCategoryVerdictsOnly => QuirkCategory::ModerationCategoryVerdictsOnly,
-        Quirk::RankingResultsEnvelope => QuirkCategory::RankingResultsEnvelope,
-        Quirk::RankingMeteredMetadata => QuirkCategory::RankingMeteredMetadata,
-        Quirk::Host { .. } => QuirkCategory::Host,
     }
 }

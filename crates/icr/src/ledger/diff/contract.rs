@@ -170,7 +170,7 @@ impl QuirkKey {
             ),
             scope: render(&assertion.scope)?,
             category: crate::records::quirk_category(assertion.deviation.value())
-                .map_or_else(|| "other".to_owned(), |index| index.to_string()),
+                .map_or_else(|| "other".to_owned(), |category| format!("{category:?}")),
         })
     }
 

@@ -17,7 +17,7 @@
 //! accepts overlapping conflicts, and resolution reports them rather than
 //! silently choosing a quirk.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use norte_types::Quirk;
 
@@ -25,6 +25,67 @@ use crate::{
     knowledge::Applicability,
     records::{QuirkAssertion, QuirkConflict, QuirkKnowledge},
 };
+
+/// Semantic category of a protocol deviation, independent of its payload.
+#[derive(
+    Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Deserialize, serde::Serialize,
+)]
+#[non_exhaustive]
+#[serde(rename_all = "snake_case")]
+pub enum QuirkCategory {
+    /// Stream usage reporting.
+    NoStreamUsage,
+    /// Prompt cache key support.
+    NoPromptCacheKey,
+    /// Prompt cache breakpoint support.
+    NoPromptCacheBreakpoints,
+    /// Developer-role support.
+    NoDeveloperRole,
+    /// Assistant content requirement.
+    AssistantContentRequired,
+    /// Tool result name requirement.
+    ToolResultNameRequired,
+    /// Maximum-token request field.
+    MaxTokensField,
+    /// Thinking-control encoding.
+    ThinkingControl,
+    /// Reasoning-effort mapping.
+    ReasoningEffortMap,
+    /// Reasoning representation.
+    ReasoningFormat,
+    /// Reasoning replay behavior.
+    ReasoningReplay,
+    /// Tool-call index behavior.
+    ToolCallIndexOptional,
+    /// Tool-call argument encoding.
+    ToolCallArgumentsFormat,
+    /// Tool-call continuity field.
+    ToolCallContinuityField,
+    /// Stream framing.
+    StreamFraming,
+    /// Stream termination.
+    StreamTermination,
+    /// Stream usage mode.
+    StreamUsageMode,
+    /// Usage field aliases.
+    UsageFieldAliases,
+    /// Media reference behavior.
+    MediaByReference,
+    /// System prompt message placement.
+    SystemPromptInMessages,
+    /// Seed support.
+    NoSeed,
+    /// Stop-sequence support.
+    NoStopSequences,
+    /// Moderation category verdicts.
+    ModerationCategoryVerdictsOnly,
+    /// Ranking result envelope.
+    RankingResultsEnvelope,
+    /// Ranking metered metadata.
+    RankingMeteredMetadata,
+    /// Host-defined behavior.
+    Host,
+}
 
 /// How two quirk assertions of one category relate.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -173,13 +234,32 @@ pub fn effective_for(
     conditions: &Applicability,
     as_of: &jiff::Timestamp,
 ) -> Result<norte_types::Quirks, QuirkConflict> {
+    effective_for_excluding(assertions, conditions, as_of, &BTreeSet::new())
+}
+
+/// Resolves applicable quirks while excluding categories explicitly replaced
+/// by a higher-precedence configuration source.
+///
+/// # Errors
+/// Returns [`QuirkConflict::Incompatible`] when two remaining applicable
+/// assertions of one category disagree.
+pub fn effective_for_excluding(
+    assertions: &[QuirkAssertion],
+    conditions: &Applicability,
+    as_of: &jiff::Timestamp,
+    excluded: &BTreeSet<QuirkCategory>,
+) -> Result<norte_types::Quirks, QuirkConflict> {
     let applicable: Vec<&QuirkAssertion> = assertions
         .iter()
+        .filter(|assertion| {
+            quirk_category(assertion.deviation.value())
+                .is_none_or(|category| !excluded.contains(&category))
+        })
         .filter(|assertion| applies_to(&assertion.scope, conditions))
         .filter(|assertion| assertion.scope.is_valid_at(as_of) && conditions.is_valid_at(as_of))
         .collect();
     let mut effective = norte_types::Quirks::new();
-    let mut seen: BTreeMap<Option<usize>, &Quirk> = BTreeMap::new();
+    let mut seen: BTreeMap<Option<QuirkCategory>, &Quirk> = BTreeMap::new();
     for assertion in applicable {
         let quirk = assertion.deviation.value();
         let category = category_index(quirk);
@@ -212,7 +292,7 @@ impl QuirkKnowledge {
 ///
 /// Two quirks of the same variant share it; `Quirk` is `#[non_exhaustive]`, so
 /// the list is matched by variant rather than by an exhaustive enum.
-pub(crate) fn category_index(quirk: &Quirk) -> Option<usize> {
+pub(crate) fn category_index(quirk: &Quirk) -> Option<QuirkCategory> {
     category_of(quirk)
 }
 
@@ -221,39 +301,38 @@ pub(crate) fn category_index(quirk: &Quirk) -> Option<usize> {
 /// Two quirks of the same variant share a category. It is not an identity by
 /// itself: an assertion is identified by its target, scope and category.
 #[must_use]
-pub fn quirk_category(quirk: &Quirk) -> Option<usize> {
+pub fn quirk_category(quirk: &Quirk) -> Option<QuirkCategory> {
     category_of(quirk)
 }
 
 /// The variant index of `quirk`.
-fn category_of(quirk: &Quirk) -> Option<usize> {
-    let categories: &[fn(&Quirk) -> bool] = &[
-        |quirk| matches!(quirk, Quirk::NoStreamUsage),
-        |quirk| matches!(quirk, Quirk::NoPromptCacheKey),
-        |quirk| matches!(quirk, Quirk::NoPromptCacheBreakpoints),
-        |quirk| matches!(quirk, Quirk::NoDeveloperRole),
-        |quirk| matches!(quirk, Quirk::AssistantContentRequired),
-        |quirk| matches!(quirk, Quirk::ToolResultNameRequired),
-        |quirk| matches!(quirk, Quirk::MaxTokensField(_)),
-        |quirk| matches!(quirk, Quirk::ThinkingControl(_)),
-        |quirk| matches!(quirk, Quirk::ReasoningEffortMap(_)),
-        |quirk| matches!(quirk, Quirk::ReasoningFormat(_)),
-        |quirk| matches!(quirk, Quirk::ReasoningReplay(_)),
-        |quirk| matches!(quirk, Quirk::ToolCallIndexOptional),
-        |quirk| matches!(quirk, Quirk::ToolCallArgumentsFormat(_)),
-        |quirk| matches!(quirk, Quirk::ToolCallContinuityField { .. }),
-        |quirk| matches!(quirk, Quirk::StreamFraming(_)),
-        |quirk| matches!(quirk, Quirk::StreamTermination(_)),
-        |quirk| matches!(quirk, Quirk::StreamUsageMode(_)),
-        |quirk| matches!(quirk, Quirk::UsageFieldAliases { .. }),
-        |quirk| matches!(quirk, Quirk::MediaByReference),
-        |quirk| matches!(quirk, Quirk::SystemPromptInMessages),
-        |quirk| matches!(quirk, Quirk::NoSeed),
-        |quirk| matches!(quirk, Quirk::NoStopSequences),
-        |quirk| matches!(quirk, Quirk::ModerationCategoryVerdictsOnly),
-        |quirk| matches!(quirk, Quirk::RankingResultsEnvelope),
-        |quirk| matches!(quirk, Quirk::RankingMeteredMetadata),
-        |quirk| matches!(quirk, Quirk::Host { .. }),
-    ];
-    categories.iter().position(|category| category(quirk))
+fn category_of(quirk: &Quirk) -> Option<QuirkCategory> {
+    Some(match quirk {
+        Quirk::NoStreamUsage => QuirkCategory::NoStreamUsage,
+        Quirk::NoPromptCacheKey => QuirkCategory::NoPromptCacheKey,
+        Quirk::NoPromptCacheBreakpoints => QuirkCategory::NoPromptCacheBreakpoints,
+        Quirk::NoDeveloperRole => QuirkCategory::NoDeveloperRole,
+        Quirk::AssistantContentRequired => QuirkCategory::AssistantContentRequired,
+        Quirk::ToolResultNameRequired => QuirkCategory::ToolResultNameRequired,
+        Quirk::MaxTokensField(_) => QuirkCategory::MaxTokensField,
+        Quirk::ThinkingControl(_) => QuirkCategory::ThinkingControl,
+        Quirk::ReasoningEffortMap(_) => QuirkCategory::ReasoningEffortMap,
+        Quirk::ReasoningFormat(_) => QuirkCategory::ReasoningFormat,
+        Quirk::ReasoningReplay(_) => QuirkCategory::ReasoningReplay,
+        Quirk::ToolCallIndexOptional => QuirkCategory::ToolCallIndexOptional,
+        Quirk::ToolCallArgumentsFormat(_) => QuirkCategory::ToolCallArgumentsFormat,
+        Quirk::ToolCallContinuityField { .. } => QuirkCategory::ToolCallContinuityField,
+        Quirk::StreamFraming(_) => QuirkCategory::StreamFraming,
+        Quirk::StreamTermination(_) => QuirkCategory::StreamTermination,
+        Quirk::StreamUsageMode(_) => QuirkCategory::StreamUsageMode,
+        Quirk::UsageFieldAliases { .. } => QuirkCategory::UsageFieldAliases,
+        Quirk::MediaByReference => QuirkCategory::MediaByReference,
+        Quirk::SystemPromptInMessages => QuirkCategory::SystemPromptInMessages,
+        Quirk::NoSeed => QuirkCategory::NoSeed,
+        Quirk::NoStopSequences => QuirkCategory::NoStopSequences,
+        Quirk::ModerationCategoryVerdictsOnly => QuirkCategory::ModerationCategoryVerdictsOnly,
+        Quirk::RankingResultsEnvelope => QuirkCategory::RankingResultsEnvelope,
+        Quirk::RankingMeteredMetadata => QuirkCategory::RankingMeteredMetadata,
+        Quirk::Host { .. } => QuirkCategory::Host,
+    })
 }

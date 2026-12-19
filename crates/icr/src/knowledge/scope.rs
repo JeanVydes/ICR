@@ -137,12 +137,17 @@ impl Applicability {
         }
     }
 
+    /// The interval during which this scope applies.
+    #[must_use]
+    pub const fn validity(&self) -> &ValidityInterval {
+        &self.validity
+    }
+
     /// Whether an instant falls inside the validity interval.
     #[must_use]
     pub fn is_valid_at(&self, instant: &jiff::Timestamp) -> bool {
         self.validity.contains(instant)
     }
-
     /// Whether this scope is contained by `wider`: every restriction here is
     /// also a restriction there, so an assertion cannot claim more than its
     /// evidence.
@@ -170,6 +175,28 @@ impl Applicability {
                 .end()
                 .is_none_or(|end| self.validity.end().is_some_and(|own| own <= end))
     }
+}
+
+/// The earliest validity bound of `scopes` that lies strictly after `now`.
+///
+/// A resolution outcome is stable until that instant: no scope participating
+/// in it opens or closes before then, so re-resolving earlier cannot change
+/// the answer.
+#[must_use]
+pub fn earliest_validity_bound<'a>(
+    scopes: impl IntoIterator<Item = &'a Applicability>,
+    now: &jiff::Timestamp,
+) -> Option<jiff::Timestamp> {
+    let mut next: Option<jiff::Timestamp> = None;
+    for scope in scopes {
+        let validity = scope.validity();
+        for bound in [validity.start(), validity.end()].into_iter().flatten() {
+            if bound > now && next.is_none_or(|seen| *bound < seen) {
+                next = Some(*bound);
+            }
+        }
+    }
+    next
 }
 
 /// An applicability condition that cannot be represented.
@@ -205,5 +232,29 @@ impl<'de, T: Deserialize<'de> + Ord> Deserialize<'de> for ScopedKnowledge<T> {
             scope: document.scope,
             knowledge: document.knowledge,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn scoped(validity: &str) -> Applicability {
+        serde_json::from_str(&format!(r#"{{"validity":{validity}}}"#)).expect("scope")
+    }
+
+    #[test]
+    fn earliest_future_bound_wins() -> Result<(), Box<dyn std::error::Error>> {
+        let now: jiff::Timestamp = "2026-12-17T09:00:00Z".parse()?;
+        let unbounded = scoped("{}");
+        assert_eq!(earliest_validity_bound([&unbounded], &now), None);
+        let past = scoped(r#"{"start":"2020-01-01T00:00:00Z","end":"2021-01-01T00:00:00Z"}"#);
+        let later = scoped(r#"{"start":"2020-01-01T00:00:00Z","end":"2030-01-01T00:00:00Z"}"#);
+        let sooner = scoped(r#"{"start":"2027-01-01T00:00:00Z"}"#);
+        assert_eq!(
+            earliest_validity_bound([&unbounded, &past, &later, &sooner], &now),
+            Some("2027-01-01T00:00:00Z".parse()?)
+        );
+        Ok(())
     }
 }

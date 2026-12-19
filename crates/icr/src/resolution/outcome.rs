@@ -11,8 +11,9 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use crate::{
+    Registry,
     identity::{ContractId, OfferingId, SurfaceId},
-    knowledge::Knowledge,
+    knowledge::{Applicability, Knowledge, earliest_validity_bound},
     records::{GenerationContract, QuirkAssertion},
     resolution::PropertyProvenance,
 };
@@ -55,6 +56,41 @@ pub struct ResolvedContract {
 }
 
 impl ResolvedContract {
+    /// First instant at which a participating validity bound could change
+    /// this resolution. The participating scopes are the requested
+    /// conditions, the applicability of every contract record for this
+    /// surface, and every quirk assertion for this surface in those records:
+    /// assertions not yet effective can enter the resolution when their
+    /// scope opens, and effective ones can leave it when theirs closes.
+    /// `None` is unbounded.
+    #[must_use]
+    pub fn stable_until(
+        &self,
+        registry: &Registry,
+        conditions: &Applicability,
+        now: &jiff::Timestamp,
+    ) -> Option<jiff::Timestamp> {
+        let surface_records = registry
+            .contracts()
+            .values()
+            .filter(|record| record.surface == self.surface);
+        earliest_validity_bound(
+            std::iter::once(conditions)
+                .chain(surface_records.flat_map(|record| {
+                    std::iter::once(&record.applicability).chain(
+                        record
+                            .quirks
+                            .assertions
+                            .iter()
+                            .filter(|assertion| assertion.surface == self.surface)
+                            .map(|assertion| &assertion.scope),
+                    )
+                }))
+                .chain(self.quirks.iter().map(|assertion| &assertion.scope)),
+            now,
+        )
+    }
+
     /// The properties still holding incompatible alternatives.
     #[must_use]
     pub fn disputed_properties(&self) -> Vec<&PropertyProvenance> {

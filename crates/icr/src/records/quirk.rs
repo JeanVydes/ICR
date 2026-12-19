@@ -17,7 +17,9 @@
 //! accepts overlapping conflicts, and resolution reports them rather than
 //! silently choosing a quirk.
 
-use std::collections::BTreeMap;
+mod category;
+
+use std::collections::{BTreeMap, BTreeSet};
 
 use norte_types::Quirk;
 
@@ -25,6 +27,8 @@ use crate::{
     knowledge::Applicability,
     records::{QuirkAssertion, QuirkConflict, QuirkKnowledge},
 };
+
+pub use category::{QuirkCategory, quirk_category, semantic_quirk_category};
 
 /// How two quirk assertions of one category relate.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -57,7 +61,7 @@ pub fn relate(left: &QuirkAssertion, right: &QuirkAssertion) -> QuirkRelation {
     }
     let first = left.deviation.value();
     let second = right.deviation.value();
-    if category_index(first) != category_index(second) || first == second {
+    if semantic_quirk_category(first) != semantic_quirk_category(second) || first == second {
         return QuirkRelation::Compatible;
     }
     if left.scope == right.scope {
@@ -173,16 +177,35 @@ pub fn effective_for(
     conditions: &Applicability,
     as_of: &jiff::Timestamp,
 ) -> Result<norte_types::Quirks, QuirkConflict> {
+    effective_for_excluding(assertions, conditions, as_of, &BTreeSet::new())
+}
+
+/// Resolves applicable quirks while excluding categories explicitly replaced
+/// by a higher-precedence configuration source.
+///
+/// # Errors
+/// Returns [`QuirkConflict::Incompatible`] when two remaining applicable
+/// assertions of one category disagree.
+pub fn effective_for_excluding(
+    assertions: &[QuirkAssertion],
+    conditions: &Applicability,
+    as_of: &jiff::Timestamp,
+    excluded: &BTreeSet<QuirkCategory>,
+) -> Result<norte_types::Quirks, QuirkConflict> {
     let applicable: Vec<&QuirkAssertion> = assertions
         .iter()
+        .filter(|assertion| {
+            semantic_quirk_category(assertion.deviation.value())
+                .is_none_or(|category| !excluded.contains(&category))
+        })
         .filter(|assertion| applies_to(&assertion.scope, conditions))
         .filter(|assertion| assertion.scope.is_valid_at(as_of) && conditions.is_valid_at(as_of))
         .collect();
     let mut effective = norte_types::Quirks::new();
-    let mut seen: BTreeMap<Option<usize>, &Quirk> = BTreeMap::new();
+    let mut seen: BTreeMap<Option<QuirkCategory>, &Quirk> = BTreeMap::new();
     for assertion in applicable {
         let quirk = assertion.deviation.value();
-        let category = category_index(quirk);
+        let category = semantic_quirk_category(quirk);
         match seen.get(&category) {
             Some(existing) if *existing != quirk => {
                 return Err(QuirkConflict::Incompatible {
@@ -206,54 +229,4 @@ impl QuirkKnowledge {
     pub fn structural_inconsistency(&self) -> Option<QuirkConflict> {
         structural_inconsistency(&self.assertions)
     }
-}
-
-/// The index of `quirk`'s variant, used to group by category.
-///
-/// Two quirks of the same variant share it; `Quirk` is `#[non_exhaustive]`, so
-/// the list is matched by variant rather than by an exhaustive enum.
-pub(crate) fn category_index(quirk: &Quirk) -> Option<usize> {
-    category_of(quirk)
-}
-
-/// The category index of `quirk`, for grouping assertions by what they assert.
-///
-/// Two quirks of the same variant share a category. It is not an identity by
-/// itself: an assertion is identified by its target, scope and category.
-#[must_use]
-pub fn quirk_category(quirk: &Quirk) -> Option<usize> {
-    category_of(quirk)
-}
-
-/// The variant index of `quirk`.
-fn category_of(quirk: &Quirk) -> Option<usize> {
-    let categories: &[fn(&Quirk) -> bool] = &[
-        |quirk| matches!(quirk, Quirk::NoStreamUsage),
-        |quirk| matches!(quirk, Quirk::NoPromptCacheKey),
-        |quirk| matches!(quirk, Quirk::NoPromptCacheBreakpoints),
-        |quirk| matches!(quirk, Quirk::NoDeveloperRole),
-        |quirk| matches!(quirk, Quirk::AssistantContentRequired),
-        |quirk| matches!(quirk, Quirk::ToolResultNameRequired),
-        |quirk| matches!(quirk, Quirk::MaxTokensField(_)),
-        |quirk| matches!(quirk, Quirk::ThinkingControl(_)),
-        |quirk| matches!(quirk, Quirk::ReasoningEffortMap(_)),
-        |quirk| matches!(quirk, Quirk::ReasoningFormat(_)),
-        |quirk| matches!(quirk, Quirk::ReasoningReplay(_)),
-        |quirk| matches!(quirk, Quirk::ToolCallIndexOptional),
-        |quirk| matches!(quirk, Quirk::ToolCallArgumentsFormat(_)),
-        |quirk| matches!(quirk, Quirk::ToolCallContinuityField { .. }),
-        |quirk| matches!(quirk, Quirk::StreamFraming(_)),
-        |quirk| matches!(quirk, Quirk::StreamTermination(_)),
-        |quirk| matches!(quirk, Quirk::StreamUsageMode(_)),
-        |quirk| matches!(quirk, Quirk::UsageFieldAliases { .. }),
-        |quirk| matches!(quirk, Quirk::MediaByReference),
-        |quirk| matches!(quirk, Quirk::SystemPromptInMessages),
-        |quirk| matches!(quirk, Quirk::NoSeed),
-        |quirk| matches!(quirk, Quirk::NoStopSequences),
-        |quirk| matches!(quirk, Quirk::ModerationCategoryVerdictsOnly),
-        |quirk| matches!(quirk, Quirk::RankingResultsEnvelope),
-        |quirk| matches!(quirk, Quirk::RankingMeteredMetadata),
-        |quirk| matches!(quirk, Quirk::Host { .. }),
-    ];
-    categories.iter().position(|category| category(quirk))
 }

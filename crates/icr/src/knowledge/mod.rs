@@ -9,6 +9,7 @@ pub use claim::{Claim, DisputedClaim};
 pub use lifecycle::Lifecycle;
 pub use scope::{
     Applicability, ApplicabilityError, ConditionId, ScopedKnowledge, ValidityInterval,
+    earliest_validity_bound,
 };
 pub use state::Knowledge;
 

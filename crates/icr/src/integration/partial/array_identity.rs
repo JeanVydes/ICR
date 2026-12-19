@@ -36,7 +36,7 @@ pub(super) fn composite_identity(
         (EntityRef::Contract(_), ["quirks", "assertions"]) => {
             let assertion: QuirkAssertion = serde_json::from_value(value.clone())
                 .map_err(|_| "quirk assertion has an invalid domain identity".to_owned())?;
-            let category = crate::records::quirk_category(assertion.deviation.value());
+            let category = crate::records::semantic_quirk_category(assertion.deviation.value());
             Ok(serde_json::json!({
                 "surface":assertion.surface,
                 "operation":assertion.operation,

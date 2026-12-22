@@ -14,8 +14,8 @@ license = "MIT"
 [workspace.dependencies]
 icr = { path = "crates/icr" }
 
-norte = { git = "https://github.com/JeanVydes/Norte", rev = "6dcd676b04af5922d55c5a32eae24e1893309a3c", default-features = false, features = ["schema"] }
-norte-types = { git = "https://github.com/JeanVydes/Norte", rev = "6dcd676b04af5922d55c5a32eae24e1893309a3c", default-features = false, features = ["schema"] }
+norte = { git = "https://github.com/JeanVydes/Norte", rev = "6c7aa159e2815d97e96d9940dd418b0ad734988f", default-features = false, features = ["schema"] }
+norte-types = { git = "https://github.com/JeanVydes/Norte", rev = "6c7aa159e2815d97e96d9940dd418b0ad734988f", default-features = false, features = ["schema"] }
 
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
